@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+
+# Show notebooks as Jupyter in the language bar, and keep README assets out of stats
+assets/** linguist-documentation
+*.ipynb linguist-language=Jupyter-Notebook

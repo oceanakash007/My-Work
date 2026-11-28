@@ -1,0 +1,29 @@
+# Install once:  pip install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=20000"]
+      - id: detect-private-key
+      - id: check-yaml
+      - id: check-json
+      - id: end-of-file-fixer
+        exclude: \.ipynb$
+      - id: trailing-whitespace
+        exclude: \.(ipynb|md)$
+      - id: check-merge-conflict
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      - id: ruff
+        types_or: [python, jupyter]
+
+  - repo: local
+    hooks:
+      - id: privacy-guard
+        name: privacy guard (no secrets / emails / personal paths)
+        entry: python scripts/privacy_guard.py
+        language: system
+        pass_filenames: true

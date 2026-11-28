@@ -1,0 +1,14 @@
+# Optional, heavier dependencies used by specific projects.
+#   pip install -r requirements.txt -r requirements-extra.txt
+
+# Deep learning & computer vision (AI-ML-Projects 03, 04, 05; Data-Science applied-ai-azure 01)
+tensorflow>=2.16
+opencv-python-headless>=4.9
+
+# Recommender (AI-ML-Projects 02). Needs a C compiler; numpy<2 is recommended for scikit-surprise.
+scikit-surprise>=1.1.4
+
+# Azure AI (Data-Science-Projects/applied-ai-azure)
+openai>=1.30
+azure-cognitiveservices-speech>=1.37
+sounddevice>=0.4

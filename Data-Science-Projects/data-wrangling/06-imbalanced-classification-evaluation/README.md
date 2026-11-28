@@ -2,7 +2,7 @@
 
 **Topic:** Measure how increasing class imbalance affects different classifiers and which metrics stay reliable.
 
-Systematic experiment: synthetic binary datasets with imbalance ratios from balanced to extreme, standard and imbalance-aware classifiers (Logistic Regression, Decision Tree, Random Forest, Balanced Random Forest, EasyEnsemble, RUSBoost), and evaluation with metrics that stay meaningful under imbalance (G-mean, Cohen's kappa, AUC) using stratified cross-validation.
+Systematic experiment on synthetic binary datasets with imbalance ratios from 5:1 to 100:1. A Random Forest baseline is compared with resampling methods (ROS, RUS, SMOTE, Borderline-SMOTE) and algorithm-level methods (Balanced Random Forest, EasyEnsemble), evaluated with metrics that stay meaningful under imbalance (G-mean, Cohen's kappa, AUC) using stratified cross-validation.
 
 ## Techniques
 

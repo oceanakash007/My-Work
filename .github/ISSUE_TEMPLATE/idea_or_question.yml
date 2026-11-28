@@ -1,0 +1,16 @@
+name: 💡 Idea or question
+description: Suggest an improvement, a different technique, or ask how something works.
+labels: ["question"]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Which project?
+      placeholder: Robotics-Projects/03-rrt-path-planning
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea or question
+      description: For example, "Have you tried RRT* here?" or "Why is SMOTE applied after the split?"
+    validations:
+      required: true

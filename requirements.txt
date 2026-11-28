@@ -1,0 +1,27 @@
+# Core environment for the Python notebooks (CPU-only, works in Codespaces / Docker).
+# Heavier, project-specific extras live in requirements-extra.txt.
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+imbalanced-learn>=0.12
+xgboost>=2.0
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.20
+joblib>=1.3
+tqdm>=4.66
+requests>=2.31
+pillow>=10.0
+python-dotenv>=1.0
+
+# Notebooks & apps
+jupyterlab>=4.1
+ipywidgets>=8.1
+nbconvert>=7.16
+streamlit>=1.35
+
+# Text mining (StackExchange project)
+nltk>=3.8
+gensim>=4.3
+wordcloud>=1.9

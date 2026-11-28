@@ -1,0 +1,28 @@
+{
+  "name": "My-Work (Python + Jupyter)",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
+  "postCreateCommand": "pip install -r requirements.txt && pip install pre-commit && pre-commit install",
+  "forwardPorts": [8888, 8501],
+  "portsAttributes": {
+    "8888": { "label": "JupyterLab" },
+    "8501": { "label": "Streamlit app" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-toolsai.jupyter",
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "bierner.markdown-mermaid"
+      ]
+    },
+    "codespaces": {
+      "openFiles": ["README.md"]
+    }
+  },
+  "secrets": {
+    "AZURE_VISION_KEY": { "description": "Optional: Azure AI Vision key for the applied-ai-azure notebooks" },
+    "AZURE_OPENAI_KEY": { "description": "Optional: Azure OpenAI key for the multimodal bot" },
+    "AZURE_SPEECH_KEY": { "description": "Optional: Azure Speech key for the multimodal bot" }
+  }
+}
