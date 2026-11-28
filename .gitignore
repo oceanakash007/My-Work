@@ -1,0 +1,11 @@
+data/
+*.csv
+*.npy
+*.h5
+*.keras
+*.joblib
+*.pkl
+*.mat
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
