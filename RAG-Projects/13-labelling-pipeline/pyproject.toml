@@ -1,0 +1,155 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "labelq"
+version = "0.1.0"
+description = "An annotation pipeline whose agreement numbers mean something"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "labelq contributors" }]
+keywords = ["annotation", "labelling", "inter-annotator-agreement", "krippendorff", "data-quality"]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Typing :: Typed",
+]
+dependencies = [
+  "pydantic>=2.7,<3",
+  "pydantic-settings>=2.3,<3",
+  "PyYAML>=6.0",
+  "fastapi>=0.111",
+  "uvicorn[standard]>=0.30",
+  "typer>=0.12",
+  "rich>=13.7",
+  "structlog>=24.1",
+  "prometheus-client>=0.20",
+  "opentelemetry-api>=1.25",
+  "opentelemetry-sdk>=1.25",
+  "PyJWT[crypto]>=2.8",
+]
+
+[project.optional-dependencies]
+otlp = ["opentelemetry-exporter-otlp-proto-http>=1.25"]
+# `ruff` and `mypy` are pinned exactly, unlike everything else here: CI gates on
+# `ruff format --check` and `mypy --strict`, so a release nobody chose can turn an untouched
+# branch red. The pins are the versions this repository is verified against; bump them
+# deliberately, in their own commit.
+dev = [
+  "pytest>=8.2",
+  "pytest-cov>=5.0",
+  "httpx>=0.27",
+  "pytest-asyncio>=0.23",
+  "ruff==0.16.9",
+  "mypy==2.3.1",
+  "types-PyYAML",
+  "pip-audit>=2.7",
+  "pre-commit>=3.7",
+]
+
+[project.scripts]
+lq = "labelq.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/labelq"]
+
+# The corpus, the configs and the golden set travel *inside* the package. A data file outside
+# the package is not installed anywhere a running process can find it, and the failure shows up
+# as an empty corpus at the far end of somebody else's deployment.
+[tool.hatch.build.targets.wheel.force-include]
+"configs" = "labelq/_configs"
+"data" = "labelq/_data"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E", "F", "W", "I", "N", "UP", "B", "A", "C4", "PT", "SIM", "TID", "PL", "RUF",
+  "ANN", "S", "DTZ", "RET", "ARG",
+]
+ignore = [
+  "ANN401",   # `Any` is correct for a value read out of a user-defined source.
+  "PLR0913",  # A scoring rule genuinely takes many parameters, all of them named.
+  "PLR0917",  # Likewise: the alternative is a parameter object that hides the arithmetic.
+  "RUF001",   # Typographic quotes and dashes are deliberate in prose.
+  "RUF002",
+  "RUF003",
+  # A decision function with ten early returns is *clearer* than one with a nested cascade: each
+  # return is one refusal with its own explanation attached, and the alternative is a single exit
+  # whose reason is reconstructed from flags. Both `Pipeline.run` and the scoring passes are that
+  # shape on purpose.
+  "PLR0911",
+  "PLR0912",
+  # `2` in `len(unit) >= 2` is not a magic value, it is the definition of a comparison; the same
+  # goes for a float tolerance next to the comment that explains it. Named constants are used where
+  # the number is a *policy* (see `HIGH_BIAS_INDEX`, `LOWEST_USEFUL_ALPHA`), and those are the ones
+  # worth naming.
+  "PLR2004",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests assert on internals on purpose, use `assert`, and build fixtures inline. `S311`: the
+# simulations model annotators, not secrets -- a CSPRNG would make them unseedable and therefore
+# unrepeatable, which is worse than the risk it removes.
+"tests/**" = ["S101", "PLR2004", "ANN401", "S311", "SLF001", "PLC0415", "ARG001"]
+# Scripts are executable documents: they print, they take no arguments, and the synthetic data
+# they build is full of literal numbers that are the point.
+"scripts/**" = ["T201", "PLR2004", "S101", "S311", "PLR0915", "E402", "PLC0415"]
+# The CLI's option defaults are function calls by design (typer), printing is its entire job,
+# and a command with six options takes six parameters.
+"src/labelq/cli.py" = ["B008", "T201", "PLR0915", "PLR0913"]
+# `Depends(...)` in a default is FastAPI's dependency-injection idiom; moving it into the body
+# is how you lose the OpenAPI schema and the auth wiring with it.
+"src/labelq/api/*.py" = ["B008"]
+# The harness simulates annotator populations. Same reasoning as `tests/**` above.
+"src/labelq/eval/harness.py" = ["S311"]
+# The simulations in the bootstrap model resampling, not secrets. Same reasoning.
+"src/labelq/agreement.py" = ["S311"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["labelq"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests", "scripts"]
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+warn_no_return = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+# Third-party packages without complete stubs. Every call site is annotated.
+module = ["prometheus_client.*", "opentelemetry.*", "jwt.*", "uvicorn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+asyncio_mode = "auto"
+markers = [
+  "slow: exercises a subprocess, a wheel build, or many simulated annotator populations",
+]
+filterwarnings = [
+  "error::DeprecationWarning",
+  # Matched by message, not by module: a warning raised with stacklevel=2 is attributed to
+  # whichever of our modules imported the package, so a module filter silently never matches.
+  "ignore:datetime.datetime.utcnow:DeprecationWarning",
+  # Starlette's own notice about httpx, raised while importing its TestClient. Note the category:
+  # `StarletteDeprecationWarning` subclasses `UserWarning`, not `DeprecationWarning`, so the
+  # obvious filter never matches -- the same shape of mistake as filtering by module above.
+  "ignore:Using `httpx` with `starlette.testclient`:UserWarning",
+]
+
+[tool.coverage.run]
+source = ["src/labelq"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]

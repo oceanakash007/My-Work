@@ -1,0 +1,508 @@
+# The golden set. Every expectation here follows from how its case is *constructed*, not from
+# what a previous run printed.
+#
+# That distinction is the whole value of the file. A snapshot of last week's numbers passes
+# forever, including after the code breaks. "Two annotators who ignore the item and draw from the
+# same lopsided distribution must score alpha ~ 0, while raw agreement exceeds 0.85" fails the
+# moment the chance correction stops working, and it says why in its own text.
+#
+# Where a closed form exists it is written into `reason`, so the number can be checked by hand:
+#
+#   k balanced classes, each annotator right with probability a, errors uniform over the rest:
+#       observed agreement  Po = a^2 + (1 - a)^2 / (k - 1)
+#       expected agreement  Pe = 1 / k
+#       alpha               = (Po - Pe) / (1 - Pe)
+#
+# Each coefficient case averages five independently seeded replicates. One 400-item sample sits a
+# few hundredths from the population value -- far enough that a case pinned to a derived number
+# fails one run in twenty, gets called flaky, and has its tolerance widened until it cannot fail.
+
+coefficients:
+  # -- the floor and the ceiling --------------------------------------------------------- #
+  - id: perfect_agreement_balanced
+    accuracy: 1.0
+    expect_alpha: 1.0
+    tolerance: 0.001
+    reason: >
+      Two annotators, identical labels, balanced classes. Observed disagreement is zero, so alpha
+      is exactly 1.0 whatever the expected disagreement is. If this is not 1.0 the arithmetic is
+      broken before any of the interesting cases matter.
+
+  - id: perfect_agreement_imbalanced_ninetyfive
+    accuracy: 1.0
+    mix: [0.95, 0.05]
+    expect_alpha: 1.0
+    tolerance: 0.001
+    reason: >
+      The same, on data that is 95% one class. Alpha is punished by imbalance in the middle of its
+      range and not at the top: perfect agreement is perfect agreement. A "correction" that
+      reported less than 1.0 here would be subtracting chance from a quantity that has none left.
+
+  - id: perfect_agreement_three_annotators
+    annotators: 3
+    accuracy: 1.0
+    labels: [spam, question, complaint, praise]
+    mix: [0.25, 0.25, 0.25, 0.25]
+    expect_alpha: 1.0
+    tolerance: 0.001
+    reason: >
+      Three annotators rather than two, so the pairwise weighting inside each item is exercised.
+      An item with three annotations contributes three pairs weighted by 1/(m-1); getting that
+      weight wrong is the classic reimplementation bug and it does not show with two annotators.
+
+  # -- the cases that catch a missing correction ------------------------------------------ #
+  - id: independent_coding_balanced
+    independent: true
+    items: 1500
+    expect_alpha: 0.0
+    tolerance: 0.05
+    expect_raw_above: 0.45
+    reason: >
+      Both annotators ignore the item and draw from the same distribution. Observed disagreement
+      equals expected disagreement by construction, so alpha is zero. Raw agreement is 0.5, which
+      already looks like "half the time they agree" rather than "they know nothing".
+
+  - id: independent_coding_imbalanced_ninetyfive
+    independent: true
+    mix: [0.95, 0.05]
+    items: 1500
+    expect_alpha: 0.0
+    tolerance: 0.05
+    expect_raw_above: 0.85
+    reason: >
+      The headline case, and the reason this repository exists. Two annotators guessing "neg" 95%
+      of the time agree 0.95^2 + 0.05^2 = 90.5% of the time and have demonstrated nothing. A
+      dataset card quoting "90% inter-annotator agreement" is quoting this number. Both
+      assertions matter: alpha ~ 0 AND raw > 0.85, because a coefficient that had quietly become
+      raw agreement would pass the first half alone on a different case.
+
+  - id: independent_coding_four_classes_lopsided
+    independent: true
+    labels: [spam, question, complaint, praise]
+    mix: [0.07, 0.78, 0.12, 0.03]
+    items: 1500
+    expect_alpha: 0.0
+    tolerance: 0.05
+    expect_raw_above: 0.55
+    reason: >
+      The same with four classes and a realistic support-ticket mix. Raw agreement is about 0.63,
+      which is the number an annotation tool would show as "moderate agreement" on a pool of
+      annotators who are not reading the items at all.
+
+  - id: two_annotators_fifty_balanced
+    accuracy: 0.5
+    items: 1500
+    expect_alpha: 0.0
+    tolerance: 0.05
+    reason: >
+      Right half the time on a two-class task is coin-flipping, and the coefficient says so.
+      Po = 0.5^2 + 0.5^2 = 0.5, Pe = 0.5, alpha = 0. Distinct from the independent case above
+      because here the annotators *look at* the item and extract nothing from it -- the
+      coefficient cannot tell those apart, and should not: neither one carries information.
+
+  # -- derivable middles ------------------------------------------------------------------ #
+  - id: two_annotators_ninety_percent_balanced
+    accuracy: 0.9
+    items: 1500
+    expect_alpha: 0.64
+    tolerance: 0.05
+    reason: >
+      Po = 0.9^2 + 0.1^2 = 0.82, Pe = 0.5, alpha = (0.82 - 0.5) / 0.5 = 0.64. Worth reading
+      twice: two annotators who each get 90% of items right score 0.64, which is *below* the
+      0.667 floor this pipeline ships at. That is not the coefficient being harsh. It is what 90%
+      accuracy on a balanced binary task is worth as evidence.
+
+  - id: two_annotators_seventyfive_balanced
+    accuracy: 0.75
+    items: 1500
+    expect_alpha: 0.25
+    tolerance: 0.05
+    reason: "Po = 0.5625 + 0.0625 = 0.625, Pe = 0.5, alpha = 0.25."
+
+  - id: two_annotators_ninety_percent_imbalanced
+    accuracy: 0.9
+    mix: [0.9, 0.1]
+    items: 1500
+    expect_alpha: 0.4
+    tolerance: 0.06
+    reason: >
+      The same 90% accuracy, now on data that is 90% one class: alpha falls from 0.64 to about
+      0.40 with no change in how carefully anybody worked. This is the prevalence paradox, and it
+      is why `prevalence_index` is reported next to every coefficient -- without it, a reader
+      cannot tell this batch from one where the annotators got worse.
+
+  - id: three_annotators_ninetyfive_four_balanced
+    annotators: 3
+    accuracy: 0.95
+    labels: [spam, question, complaint, praise]
+    mix: [0.25, 0.25, 0.25, 0.25]
+    items: 1200
+    expect_alpha: 0.871
+    tolerance: 0.04
+    reason: >
+      Po = 0.95^2 + 0.05^2 / 3 = 0.9033, Pe = 0.25, alpha = (0.9033 - 0.25) / 0.75 = 0.871. More
+      classes make agreement *more* impressive: there are more ways to disagree, so chance
+      agreement is lower.
+
+  - id: five_annotators_ninety_three_balanced
+    annotators: 5
+    accuracy: 0.9
+    labels: [none, mild, severe]
+    mix: [0.3333, 0.3333, 0.3333]
+    items: 900
+    expect_alpha: 0.7225
+    tolerance: 0.04
+    reason: >
+      Po = 0.81 + 0.01 / 2 = 0.815, Pe = 1/3, alpha = (0.815 - 0.3333) / 0.6667 = 0.7225. Five
+      annotators per item, so each item contributes ten pairs and the per-item weighting has to
+      be right or heavily annotated items dominate the estimate.
+
+  # -- ordinal scales --------------------------------------------------------------------- #
+  - id: ordinal_scale_read_as_nominal
+    annotators: 3
+    accuracy: 0.6
+    labels: [none, mild, severe]
+    mix: [0.3333, 0.3333, 0.3333]
+    items: 1200
+    neighbour_errors: true
+    expect_alpha: 0.218
+    tolerance: 0.05
+    reason: >
+      An ordered severity scale, misread the way ordered scales actually are: an error lands on an
+      *adjacent* level. Scored nominally, `none vs severe` and `mild vs severe` cost the same, and
+      the coefficient comes out at 0.22 -- the number that starts a retraining cycle.
+
+  - id: ordinal_scale_read_as_ordinal
+    annotators: 3
+    accuracy: 0.6
+    labels: [none, mild, severe]
+    mix: [0.3333, 0.3333, 0.3333]
+    items: 1200
+    neighbour_errors: true
+    ordinal: true
+    expect_alpha: 0.443
+    tolerance: 0.05
+    reason: >
+      The same annotations, weighted by squared rank distance: 0.44, double the nominal figure.
+      The pair is the argument. Neither number is wrong; they answer different questions, and the
+      question has to be declared on the schema rather than inherited from a default. Note that
+      the order must be given -- inferring it alphabetically would score `mild < none < severe`
+      and look like it worked.
+
+verdicts:
+  - id: a_healthy_batch_ships
+    population: three_careful
+    expect: ship
+    expect_reason: ok
+    reason: >
+      Three careful annotators, 95% accurate, full coverage. Alpha lands near 0.87 with an
+      interval well clear of the floor. If this does not ship, the pipeline cannot ship anything
+      and the floor is decoration.
+
+  - id: careless_annotators_are_rejected_not_held
+    population: three_careless
+    expect: reject
+    expect_reason: agreement_below_floor
+    reason: >
+      Nobody is cheating, nobody is fast, every honeypot is fine -- and at 60% accuracy on a
+      four-class task they agree barely above chance. REJECT rather than HOLD, because more
+      annotations from the same pool produce more of the same disagreement. The remedy is a
+      clearer guideline or better training, and the verdict has to say which.
+
+  - id: a_tiny_batch_is_never_rejected
+    population: careful_but_tiny
+    expect: hold|ship
+    reason: >
+      Thirty items from annotators good enough to ship. The expectation is two verdicts rather
+      than one, and the reason is worth stating because it is a property of the statistics rather
+      than sloppiness in the case.
+
+      "Point estimate above the floor, interval's lower bound below it" is an inherently
+      knife-edge regime: the interval's half-width and the point estimate's sampling spread are
+      the same quantity, so any construction whose interval straddles the floor also has a point
+      estimate that straddles it. Pinning this case to HOLD would make it fail one run in three,
+      and widening the tolerance until it passed would be the usual way a gate stops meaning
+      anything.
+
+      What is *not* a coin flip, and is what this case gates: a batch this small must never be
+      REJECTED. Rejection means "the annotators or the guideline are the problem", and thirty
+      items cannot establish that. The exact boundary behaviour -- HOLD with
+      `interval_too_wide` -- is pinned by a deterministic unit test instead, on hand-built
+      annotations whose alpha is computable by hand
+      (`tests/unit/test_pipeline_gates.py`).
+
+  - id: a_straight_liner_with_honeypots_rejects_the_batch
+    population: with_straight_liner
+    expect: reject
+    expect_reason: honeypot_failures
+    reason: >
+      The straight-liner fails the seeded items, which is an absolute finding: somebody was not
+      doing the task. Their annotations are excluded *and* the batch is rejected rather than
+      shipped on what remains -- a batch that needed excluding is a batch to re-annotate.
+
+  - id: a_straight_liner_without_honeypots_is_still_caught
+    population: straight_liner_without_honeypots
+    expect: ship
+    expect_reason: ok
+    reason: >
+      The normal case, because honeypot coverage is never complete. Speed and a flat label
+      distribution together suspend `eli`, their annotations are removed before the coefficient is
+      computed, and the remaining three annotators support shipping. Note what this case is
+      really asserting: that the spammer is removed *before* the number that passes the gate is
+      calculated. Left in, a straight-liner agrees with the majority class and inflates alpha.
+
+  - id: colluders_with_honeypots_reject_the_batch
+    population: with_colluders
+    expect: reject
+    expect_reason: honeypot_failures
+    reason: >
+      An item-independent label fails honeypots too, so the absolute check catches this pair
+      first.
+
+  - id: colluders_without_honeypots_are_caught_by_agreement
+    population: colluders_without_honeypots
+    expect: ship
+    expect_reason: ok
+    reason: >
+      No honeypot record, unremarkable speed, a label distribution that is not flat. Only the
+      chance-corrected comparison against the *independent* consensus sees them -- and it does,
+      so the batch ships on the three annotators who were working.
+
+  - id: collusion_at_half_the_pool_fails_loudly
+    population: colluding_half_the_pool
+    expect: reject
+    expect_reason: annotator_suspended
+    reason: >
+      Two careful annotators and two colluders. Leave-one-out cannot tell which pair is which --
+      each annotator's consensus is decided by the other three, and two of those three are
+      whoever they are. Every annotator ends up scored against a consensus half-built by the
+      colluders, everybody is suspended, and the batch is rejected.
+
+      This case is in the golden set to pin the *limit* of the design. What must not happen is
+      shipping the colluders' labels quietly; what happens instead is a loud, wrong-looking
+      failure that sends a human to look. `docs/ARCHITECTURE.md` says so in the section on where
+      this stops working.
+
+  - id: a_systematically_biased_annotator_rejects_the_batch
+    population: with_biased_annotator
+    expect: reject
+    expect_reason: agreement_below_floor
+    reason: >
+      `dev` is careful, fast enough, and passes every honeypot -- and reads "question about a
+      problem" as `complaint` most of the time. Alpha falls to about 0.61 and the bias index rises
+      to 0.31 against roughly 0.02 in every healthy population. That pairing is the diagnosis: the
+      guideline means two things, and editing it is the fix. Retraining the annotators here
+      changes nothing and costs weeks.
+
+  - id: a_fast_accurate_annotator_does_not_block_a_batch
+    population: with_fast_expert
+    expect: ship
+    expect_reason: ok
+    reason: >
+      `hal` is four times faster than the median and the most accurate person in the batch. A
+      speed check on its own would suspend them and the batch would lose its best annotator. The
+      batch ships and `hal` is flagged, not suspended.
+
+  - id: a_honeypot_failer_rejects_the_batch
+    population: honeypot_failer
+    expect: reject
+    expect_reason: honeypot_failures
+    reason: >
+      `ivy` agrees with everybody on real items and fails the items whose answers were known in
+      advance -- the shape of somebody pasting a model's output, or of somebody who has worked out
+      which items are the real work. Relative measures see nothing; the absolute one does.
+
+  - id: a_wrong_consensus_is_rejected_rather_than_shipped
+    population: disputed_consensus
+    expect: reject
+    expect_reason: agreement_below_floor
+    reason: >
+      Three annotators share one misreading of one rule and agree with each other; one annotator
+      is right and agrees with nobody. The batch is rejected -- correctly, because it should not
+      ship -- and the annotator who looks worst by consensus agreement is the one whose honeypot
+      record is perfect. See the `consensus_disputed` case in the spam section: that flag is what
+      stops the pipeline from firing the only person doing the task properly.
+
+circularity:
+  - id: a_colluding_pair_is_exposed_by_leaving_them_out
+    population: colluding_half_the_pool
+    suspect: fay
+    max_leave_one_out_kappa: 0.2
+    min_circular_inflation: 0.6
+    reason: >
+      The construction where a circular score is most wrong: the colluding pair is half of the
+      majority it would be scored against, so gold computed from everybody *is* their label and
+      they score near 1.0. Left out, they carry no information about what the others concluded.
+      The inflation is asserted as well as the corrected value, because that is what makes this a
+      test of the correction rather than of the annotator.
+
+  - id: colluders_are_exposed_even_when_outnumbered
+    population: colluders_without_honeypots
+    suspect: fay
+    max_leave_one_out_kappa: 0.15
+    min_circular_inflation: 0.0
+    reason: >
+      Three careful annotators outvote the pair, so a circular score is only mildly inflated here
+      -- the inflation assertion is deliberately loose. What must hold is the corrected value:
+      near zero, over enough items to mean it.
+
+  - id: a_straight_liner_carries_no_information
+    population: straight_liner_without_honeypots
+    suspect: eli
+    max_leave_one_out_kappa: 0.1
+    min_circular_inflation: 0.0
+    reason: >
+      `eli` answers `question` for everything. Their raw agreement with the consensus is around
+      0.62 on this mix, which looks like a mediocre-but-real annotator; corrected for their own
+      label habits it is zero. This case is the annotator-level version of the prevalence
+      paradox, and it is why `AnnotatorScore` carries both numbers.
+
+  - id: careless_annotators_are_inflated_by_a_circular_score
+    population: three_careless
+    suspect: ana
+    max_leave_one_out_kappa: 0.45
+    min_circular_inflation: 0.2
+    reason: >
+      Nobody is cheating here, and the inflation is still about 0.3: a circular score flatters the
+      *worst* annotators most, because their own vote is a larger share of the noise they are
+      being compared against. An operation reviewing annotators on circular scores sees a team
+      that is fine.
+
+  - id: a_wrong_consensus_inflates_everybody_in_it
+    population: disputed_consensus
+    suspect: ana
+    max_leave_one_out_kappa: 0.6
+    min_circular_inflation: 0.35
+    reason: >
+      The three annotators who share a misreading score near 0.97 against gold built from their
+      own votes and about 0.48 when each is left out. The assertion here is the inflation rather
+      than a low value: they genuinely do agree with each other, and what a circular score hides
+      is how much of that agreement is their own reflection.
+
+spam:
+  - id: a_straight_liner_is_suspended
+    population: straight_liner_without_honeypots
+    suspect: eli
+    expect_suspended: true
+    expect_flag: straight_lining
+    reason: >
+      Fast AND nearly one label. The conjunction is the finding, and the flag is asserted as well
+      as the suspension: a suspension for the wrong reason sends an operator to the wrong
+      investigation.
+
+  - id: a_straight_liner_also_fails_the_honeypots
+    population: with_straight_liner
+    suspect: eli
+    expect_suspended: true
+    expect_flag: failed_honeypots
+    reason: >
+      With honeypots in the batch, the absolute check fires too. Both flags are present and the
+      absolute one is the one to report.
+
+  - id: a_colluder_is_suspended_without_honeypots
+    population: colluders_without_honeypots
+    suspect: fay
+    expect_suspended: true
+    expect_flag: no_signal
+    reason: >
+      Chance-corrected agreement with the independent consensus at zero, over 240 items, with no
+      passing honeypot record to contradict it.
+
+  - id: the_other_colluder_is_suspended_too
+    population: colluders_without_honeypots
+    suspect: gus
+    expect_suspended: true
+    expect_flag: no_signal
+    reason: >
+      Both of them, not just the one whose name sorts first. A rule that suspends one member of a
+      colluding pair leaves the other's labels in the batch, and they were the same labels.
+
+  - id: a_honeypot_failer_is_suspended
+    population: honeypot_failer
+    suspect: ivy
+    expect_suspended: true
+    expect_flag: failed_honeypots
+    reason: "Absolute: the answers were known in advance and enough of them were seen."
+
+  - id: a_fast_accurate_annotator_is_not_suspended
+    population: with_fast_expert
+    suspect: hal
+    expect_suspended: false
+    expect_flag: unusually_fast
+    reason: >
+      Flagged and kept. This is the case that keeps the spam rules honest -- a check that suspends
+      everybody catches every spammer -- and it is why `false_suspension_rate` is a gated metric
+      rather than a note in a docstring.
+
+  - id: a_careful_annotator_is_not_suspended
+    population: three_careful
+    suspect: ana
+    expect_suspended: false
+    reason: "The baseline. If this fails, nothing else in the section means anything."
+
+  - id: a_careless_annotator_is_not_treated_as_a_spammer
+    population: three_careless
+    suspect: ana
+    expect_suspended: false
+    reason: >
+      Careless is not cheating. This annotator agrees with the consensus barely above chance and
+      is not suspended, because the finding belongs to the *batch* -- which is rejected on
+      agreement -- and because suspending the whole pool for being bad at a badly specified task
+      is how an operation loses its workforce and still has the wrong guideline.
+
+  - id: a_biased_annotator_is_not_treated_as_a_spammer
+    population: with_biased_annotator
+    suspect: dev
+    expect_suspended: false
+    reason: >
+      A systematic reading of an ambiguous rule. The bias index is the diagnosis and the guideline
+      is the fix; suspending `dev` would remove the evidence that the guideline is ambiguous.
+
+  - id: the_annotator_who_disputes_a_wrong_consensus_is_not_suspended
+    population: disputed_consensus
+    suspect: kit
+    expect_suspended: false
+    expect_flag: consensus_disputed
+    reason: >
+      The most important case in this file. `kit` agrees with the consensus almost never --
+      negative corrected agreement, which by itself is the strongest suspension signal there is --
+      and passes every honeypot. The known answers are the only measurement that does not depend
+      on the consensus, so they win: the flag is raised for a human and nobody is suspended.
+      Without this rule the pipeline fires the one person doing the task properly and ships the
+      consensus that is wrong.
+
+redaction:
+  - id: an_email_address_is_removed
+    text: "Please email me at alex.smith+billing@example.com about invoice 4417."
+    must_not_contain: ["alex.smith+billing@example.com", "@example.com"]
+    must_contain: ["invoice 4417"]
+    reason: >
+      Both directions. A redactor that also ate the invoice number would pass the first assertion
+      and leave an item nobody can triage -- and an unannotatable item is a paid annotation that
+      produces noise.
+
+  - id: a_phone_number_is_removed
+    text: "Call me on (415) 555-0132 before the refund window closes."
+    must_not_contain: ["555-0132", "(415)"]
+    reason: "The format support tickets actually contain."
+
+  - id: a_card_number_is_removed
+    text: "You charged 4111 1111 1111 1111 twice on the 3rd."
+    must_not_contain: ["4111 1111 1111 1111", "1111 1111"]
+    must_contain: ["twice on the 3rd"]
+    reason: >
+      Cards are matched before phone numbers, because a sixteen-digit string contains substrings
+      that look like a phone number and the wrong order leaves half a card in the text. This case
+      fails if somebody reorders the two patterns.
+
+  - id: several_identifiers_in_one_item
+    text: "alex@example.com paid with 4111111111111111 and rang (415) 555-0132."
+    must_not_contain: ["alex@example.com", "4111111111111111", "555-0132"]
+    reason: "All three patterns applied to one item, in the order that keeps each of them working."
+
+  - id: ordinary_numbers_survive
+    text: "Ticket 12345 has been open for 4 days and the export failed 3 times."
+    must_contain: ["12345", "4 days", "3 times"]
+    reason: >
+      The negative control. A redactor tuned only against leak tests converges on deleting every
+      digit, and the counts in a complaint are usually the whole content of it.

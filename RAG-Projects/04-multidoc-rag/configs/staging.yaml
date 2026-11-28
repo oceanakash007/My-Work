@@ -1,0 +1,10 @@
+store:
+  backend: server
+  url: http://qdrant:6333
+  path: var/qdrant
+auth:
+  require_auth: true
+observability:
+  log_level: INFO
+  trace_exporter: otlp
+  otlp_endpoint: http://otel-collector:4317

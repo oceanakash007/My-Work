@@ -1,0 +1,9 @@
+seed: 2026
+data:
+  source: rd:openintro/simpsons_paradox_covid
+analysis:
+  # Levin et al. (2020): log10(IFR) = -3.27 + 0.0524 * age  -> log-risk slope per year of age
+  age_log_slope_per_year: 0.1207
+  age_shifts: [0, 2, 4, 6, 8, 10]
+  n_boot: 2000
+  sim_reps: 2000

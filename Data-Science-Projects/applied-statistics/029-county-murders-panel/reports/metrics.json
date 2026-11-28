@@ -1,0 +1,326 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:wooldridge/countymurders"
+      },
+      "analysis": {
+        "n_wild": 999
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "wild_seconds": 4.94,
+      "poisson_seconds": 0.22,
+      "total_seconds": 5.8
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 32952,
+      "text": "32,952",
+      "note": ""
+    },
+    "n_counties": {
+      "value": 2197,
+      "text": "2,197",
+      "note": ""
+    },
+    "n_states": {
+      "value": 46,
+      "text": "46",
+      "note": ""
+    },
+    "n_exec_years": {
+      "value": 205,
+      "text": "205",
+      "note": ""
+    },
+    "total_execs": {
+      "value": 256,
+      "text": "256",
+      "note": ""
+    },
+    "n_exec_counties": {
+      "value": 134,
+      "text": "134",
+      "note": ""
+    },
+    "n_exec_states": {
+      "value": 24,
+      "text": "24",
+      "note": ""
+    },
+    "mean_rate": {
+      "value": 0.5061067658290848,
+      "text": "0.51",
+      "note": ""
+    },
+    "pooled": {
+      "value": 0.22776091206457535,
+      "text": "0.228",
+      "note": ""
+    },
+    "pooled_lo": {
+      "value": 0.16611442789728562,
+      "text": "0.166",
+      "note": ""
+    },
+    "pooled_hi": {
+      "value": 0.2894073962318651,
+      "text": "0.289",
+      "note": ""
+    },
+    "pooled_ci": {
+      "value": null,
+      "text": "0.228 (95% CI 0.166 to 0.289)",
+      "note": ""
+    },
+    "fe_county": {
+      "value": -0.061384732181919296,
+      "text": "-0.061",
+      "note": ""
+    },
+    "fe_county_lo": {
+      "value": -0.11427520466168126,
+      "text": "-0.114",
+      "note": ""
+    },
+    "fe_county_hi": {
+      "value": -0.008494259702157336,
+      "text": "-0.008",
+      "note": ""
+    },
+    "fe_county_ci": {
+      "value": null,
+      "text": "-0.061 (95% CI -0.114 to -0.008)",
+      "note": ""
+    },
+    "fe_state": {
+      "value": -0.061384732181919296,
+      "text": "-0.061",
+      "note": ""
+    },
+    "fe_state_lo": {
+      "value": -0.10120165120598251,
+      "text": "-0.101",
+      "note": ""
+    },
+    "fe_state_hi": {
+      "value": -0.021567813157856087,
+      "text": "-0.022",
+      "note": ""
+    },
+    "fe_state_ci": {
+      "value": null,
+      "text": "-0.061 (95% CI -0.101 to -0.022)",
+      "note": ""
+    },
+    "p_wild": {
+      "value": 0.11311311311311312,
+      "text": "0.113",
+      "note": ""
+    },
+    "t_state": {
+      "value": -3.128491257597589,
+      "text": "-3.13",
+      "note": ""
+    },
+    "p_county": {
+      "value": 0.02291925984906773,
+      "text": "0.023",
+      "note": ""
+    },
+    "fe_stateexec": {
+      "value": -0.009961991323244384,
+      "text": "-0.010",
+      "note": ""
+    },
+    "fe_stateexec_lo": {
+      "value": -0.0156463888034466,
+      "text": "-0.016",
+      "note": ""
+    },
+    "fe_stateexec_hi": {
+      "value": -0.004277593843042166,
+      "text": "-0.004",
+      "note": ""
+    },
+    "fe_stateexec_ci": {
+      "value": null,
+      "text": "-0.010 (95% CI -0.016 to -0.004)",
+      "note": ""
+    },
+    "fd": {
+      "value": 0.009329314564540473,
+      "text": "0.009",
+      "note": ""
+    },
+    "fd_lo": {
+      "value": -0.051591464117710185,
+      "text": "-0.052",
+      "note": ""
+    },
+    "fd_hi": {
+      "value": 0.07025009324679113,
+      "text": "0.070",
+      "note": ""
+    },
+    "fd_ci": {
+      "value": null,
+      "text": "0.009 (95% CI -0.052 to 0.070)",
+      "note": ""
+    },
+    "ppml_rr": {
+      "value": -5.180752469590166,
+      "text": "-5.2",
+      "note": ""
+    },
+    "ppml_rr_lo": {
+      "value": -6.905421806840984,
+      "text": "-6.9",
+      "note": ""
+    },
+    "ppml_rr_hi": {
+      "value": -3.424131923358298,
+      "text": "-3.4",
+      "note": ""
+    },
+    "ppml_rr_ci": {
+      "value": null,
+      "text": "-5.2 (95% CI -6.9 to -3.4)",
+      "note": ""
+    },
+    "lead": {
+      "value": -0.015136945616028148,
+      "text": "-0.015",
+      "note": ""
+    },
+    "lead_lo": {
+      "value": -0.0659930634780203,
+      "text": "-0.066",
+      "note": ""
+    },
+    "lead_hi": {
+      "value": 0.035719172245964007,
+      "text": "0.036",
+      "note": ""
+    },
+    "lead_ci": {
+      "value": null,
+      "text": "-0.015 (95% CI -0.066 to 0.036)",
+      "note": ""
+    },
+    "se_ratio": {
+      "value": 0.7528183651469321,
+      "text": "0.8",
+      "note": ""
+    },
+    "fe_effect_pct": {
+      "value": -12.12881082144025,
+      "text": "-12.1",
+      "note": ""
+    },
+    "lincome_fe": {
+      "value": 0.35764132362101936,
+      "text": "0.36",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.09666666666666666,
+      "text": "0.1",
+      "note": ""
+    }
+  },
+  "tables": {
+    "estimates": {
+      "caption": "Association of executions with the county murder rate (murders per 10,000)",
+      "rows": [
+        {
+          "Model": "Pooled OLS",
+          "Executions (t-1)": 0.2277609121,
+          "SE": 0.0314522878,
+          "Lower 95%": 0.1661144279,
+          "Upper 95%": 0.2894073962,
+          "n": 32952,
+          "Inference": "clustered by county"
+        },
+        {
+          "Model": "County and year fixed effects",
+          "Executions (t-1)": -0.0613847322,
+          "SE": 0.0269849349,
+          "Lower 95%": -0.1142752047,
+          "Upper 95%": -0.0084942597,
+          "n": 32952,
+          "Inference": "clustered by county"
+        },
+        {
+          "Model": "County and year fixed effects",
+          "Executions (t-1)": -0.0613847322,
+          "SE": 0.0203147546,
+          "Lower 95%": -0.1012016512,
+          "Upper 95%": -0.0215678132,
+          "n": 32952,
+          "Inference": "clustered by state"
+        },
+        {
+          "Model": "Fixed effects: state executions (t-1)",
+          "Executions (t-1)": -0.0099619913,
+          "SE": 0.0029002028,
+          "Lower 95%": -0.0156463888,
+          "Upper 95%": -0.0042775938,
+          "n": 32952,
+          "Inference": "clustered by state"
+        },
+        {
+          "Model": "First differences",
+          "Executions (t-1)": 0.0093293146,
+          "SE": 0.0310820299,
+          "Lower 95%": -0.0515914641,
+          "Upper 95%": 0.0702500932,
+          "n": 30755,
+          "Inference": "clustered by state"
+        },
+        {
+          "Model": "Poisson fixed effects (murder counts)",
+          "Executions (t-1)": -0.0531977643,
+          "SE": 0.0093655487,
+          "Lower 95%": -0.0715542398,
+          "Upper 95%": -0.0348412888,
+          "n": 31725,
+          "Inference": "clustered by county; log rate ratio"
+        },
+        {
+          "Model": "Fixed effects with lead (placebo: executions t+1)",
+          "Executions (t-1)": -0.0151369456,
+          "SE": 0.0259469989,
+          "Lower 95%": -0.0659930635,
+          "Upper 95%": 0.0357191722,
+          "n": 32952,
+          "Inference": "clustered by state; coefficient on lead"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "trends": "reports/figures/trends.pdf"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "cases": 33,
+  "failures": [],
+  "gate": "PASSED",
+  "metrics": {
+    "freshness_accuracy": 1.0,
+    "leakage_rate": 0.0,
+    "null_accounting": 1.0,
+    "point_in_time_correctness": 1.0,
+    "restatement_correctness": 1.0,
+    "skew_rate": 0.0
+  },
+  "passed": 33,
+  "regressions": [],
+  "thresholds": {
+    "freshness_accuracy": 1.0,
+    "leakage_rate": 0.0,
+    "null_accounting": 1.0,
+    "point_in_time_correctness": 1.0,
+    "restatement_correctness": 1.0,
+    "skew_rate": 0.0
+  }
+}

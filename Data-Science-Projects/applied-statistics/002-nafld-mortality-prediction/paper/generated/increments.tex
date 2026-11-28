@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Incremental value: paired cluster-bootstrap differences on the test set}\label{tab:increments}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Comparison & Measure & Difference & Lower 95\% & Upper 95\% \\
+\midrule
+M1 vs M0 & Uno C & +0.0149 & +0.0057 & +0.0250 \\
+M1 vs M0 & Brier & -0.0048 & -0.0075 & -0.0020 \\
+M2 vs M1 & Uno C & +0.0012 & -0.0005 & +0.0033 \\
+M2 vs M1 & Brier & -0.0001 & -0.0006 & +0.0004 \\
+Random survival forest (M2 inputs) vs M2 & Uno C & -0.0166 & -0.0278 & -0.0068 \\
+Random survival forest (M2 inputs) vs M2 & Brier & +0.0020 & -0.0003 & +0.0045 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Positive Uno C differences and negative Brier differences favour the first model.\end{minipage}
+\end{table}

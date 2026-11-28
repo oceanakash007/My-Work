@@ -1,0 +1,113 @@
+# Base configuration. Environment files layer on top. Secrets come from the
+# environment only (LIVE_JWT_SECRET, LIVE_AUTH__WEBHOOK_SECRET, LIVE_OPENAI_API_KEY).
+
+seed_dir: data/seed
+embedding_provider: hashing
+embedding_dim: 256
+
+bus:
+  provider: memory          # memory | redis
+  url: redis://localhost:6379/0
+  stream: liverag.ingest
+  dead_letter_stream: liverag.dlq
+  group: liverag-workers
+  consumer: worker-1
+  claim_idle_seconds: 60.0
+  batch_size: 32
+  block_ms: 1000
+  max_attempts: 4
+  backoff_base_seconds: 0.25
+  backoff_max_seconds: 30.0
+  max_stream_length: 100000
+
+store:
+  provider: memory          # memory | qdrant (server mode only; see store/qdrant.py)
+  url: http://localhost:6333
+  collection: liverag
+  timeout_seconds: 10.0
+  upsert_batch: 64
+
+retrieval:
+  top_k: 6
+  # Much larger than top_k on purpose: freshness re-ranking can only promote a
+  # chunk that is already in the candidate set.
+  candidates: 40
+  min_similarity: 0.05
+  min_final_score: 0.02
+  max_per_document: 2
+
+freshness:
+  # Hours. The reasoning for each is in src/liverag/freshness.py and in
+  # docs/ARCHITECTURE.md; docs/OPERATIONS.md explains how to retune them from
+  # observed change frequency.
+  half_life_hours:
+    news: 6.0
+    events: 2.0
+    wiki: 336.0        # 14 days
+    reference: 4320.0  # 180 days
+  floor: 0.05
+  reliability: {}
+  stale_after_hours: {}
+  # A hard ceiling regardless of source kind, for deployments that want one.
+  # 0 disables it and leaves staleness entirely to the per-kind thresholds,
+  # which is the right default: a two-year-old reference page is not stale.
+  warn_evidence_older_than_hours: 0.0
+
+contradiction:
+  enabled: true
+  subject_overlap: 0.45
+  min_gap_seconds: 60.0
+  low_confidence_below: 0.6
+
+cache:
+  enabled: true
+  max_entries: 2048
+  ttl_seconds: 300.0
+
+ingest:
+  max_chunk_chars: 1200
+  chunk_overlap_chars: 120
+  poll_interval_seconds: 5.0
+  poll_timeout_seconds: 10.0
+  webhook_max_body_bytes: 256000
+  source_unavailable_after_seconds: 120.0
+  sources:
+    - name: internal-wiki
+      url: http://localhost:8181/wiki/helios
+      kind: wiki
+      interval_seconds: 5.0
+
+llm:
+  provider: extractive      # extractive | openai | anthropic
+  model: gpt-4o-mini
+  temperature: 0.0
+  max_output_tokens: 700
+  stream_chunk_chars: 24
+
+auth:
+  require_auth: false
+  jwt_algorithms: [HS256]
+  jwt_audience: liverag
+  rate_limit_per_minute: 120
+  webhook_secret: ""        # set LIVE_AUTH__WEBHOOK_SECRET; unsigned events are refused
+  webhook_max_skew_seconds: 300.0
+
+eval:
+  golden_path: src/liverag/eval/golden/golden_set.yaml
+  baseline_path: eval_baseline.json
+  min_freshness_accuracy: 0.90
+  min_faithfulness: 0.85
+  min_answer_relevancy: 0.45
+  min_correctness: 0.90
+  min_citation_coverage: 0.90
+  min_contradiction_recall: 0.80
+  min_staleness_flagging: 0.90
+  min_freshness_gain: 0.50
+  max_p95_ingest_lag_seconds: 2.0
+  regression_tolerance: 0.02
+
+observability:
+  log_level: INFO
+  log_json: true
+  trace_exporter: none
+  service_name: liverag

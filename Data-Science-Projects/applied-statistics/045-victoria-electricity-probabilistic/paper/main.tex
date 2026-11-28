@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Day-ahead probabilistic forecasting of Victorian electricity demand: accuracy, calibration and the cost of imperfect weather forecasts during heatwaves}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} System operators need probabilistic, not just point, forecasts of electricity demand, especially for extreme heat when demand peaks. Studies often use observed temperatures as if they were forecasts, which overstates achievable accuracy.
+
+\noindent\textbf{Methods.} Half-hourly demand for Victoria, Australia (\RFirst{} to \RLast) was forecast one day ahead for 2014 using models trained on 2012--2013: a seasonal naive benchmark with empirical residual quantiles, spline quantile regression and LightGBM quantile models. Each model was run with the observed temperature (an oracle weather forecast) and with the previous day's temperature (persistence). Forecasts of 19 quantiles were evaluated by pinball loss, interval coverage and calibration, overall and on the \RNHotDays{} hot days (maximum at least 35\,\textdegree C).
+
+\noindent\textbf{Results.} LightGBM with observed temperature had the lowest quantile score (\RQsGbma{} GW; skill \RSkillGbma\% over seasonal naive), but its 90\% intervals covered only \RCovGbma\% of outcomes, whereas quantile regression intervals were close to nominal (\RCovQra\%). Replacing observed with persistence temperature raised LightGBM's score by \RPctWeatherCost\% overall and \RPctWeatherCostHot\% on hot days. On hot days quantile regression outperformed LightGBM (\RQshotQrp{} vs \RQshotGbmp{} with persistence temperature), and LightGBM's 90\% interval covered only \RCovhotGbmp\% of hot-day demand.
+
+\noindent\textbf{Conclusions.} Tree ensembles gave the sharpest forecasts on ordinary days but were overconfident and failed in a record heatwave beyond the training range. Evaluations should use realistic weather inputs and report calibration on extreme days.
+\end{abstract}
+
+\keywords{probabilistic load forecasting; quantile regression; gradient boosting; pinball loss; calibration; heatwave; temperature forecast uncertainty}
+
+\section{Introduction}
+
+Probabilistic load forecasts support reserve scheduling, risk management and market bidding \citep{hong2016probabilistic2}. Since the Global Energy Forecasting Competition 2014, quantile-based methods, including quantile regression and gradient boosting, have become standard \citep{hong2016probabilistic, landry2016probabilistic}. Demand in temperate climates such as Victoria's is driven by temperature, and the highest-risk periods are heatwaves \citep{hyndman2010density}.
+
+Two practical issues are often overlooked. Many evaluations use observed temperature in place of a temperature forecast, which is unavailable for real day-ahead operation, so the reported accuracy is an upper bound. And aggregate scores can hide poor performance on the rare extreme days that matter most. Using the public Victorian demand data \citep{hyndman2021forecasting}, we compare simple, linear and tree-based quantile models with observed and persistence temperatures and examine their behaviour during the January 2014 heatwave.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data contain half-hourly electricity demand for Victoria and temperature in Melbourne from \RFirst{} to \RLast{} (\RNObs{} observations; mean demand \RMeanDemand{} GW, maximum \RMaxDemand{} GW). Times were converted to Australian Eastern Standard Time (UTC+10) throughout the year so that every day had 48 half-hours. Models were trained on 2012--2013 (\RNTrain{} half-hours after removing the first week for lags) and evaluated on 2014 (\RNTest{} half-hours). The maximum training-period temperature was \RTrainMaxTemp\,\textdegree C and the maximum training demand \RTrainMaxDemand{} GW; 2014 included a heatwave reaching \RPeakTmax\,\textdegree C on \RPeakDay{} and demand up to \RTestMaxDemand{} GW.
+
+\subsection{Features and temperature scenarios}
+
+Features available at day-ahead issue time were half-hour of day, day of week, a public-holiday indicator, day of year, demand at the same half-hour one day and one week earlier, the previous day's temperature at the same half-hour, and the target day's temperature with its daily maximum and minimum. Target-day temperature was taken either from observations (an oracle forecast, giving an upper bound on achievable accuracy) or from the same half-hour on the previous day (persistence, a lower bound for a forecaster with no weather forecast).
+
+\subsection{Models}
+
+(1) \emph{Seasonal naive}: demand one week earlier plus empirical quantiles of training residuals for each half-hour of day. (2) \emph{Quantile regression} \citep{koenker1978regression}: linear in natural cubic splines of half-hour (10 df), temperature (5 df) and daily maximum temperature (4 df), day of week, holiday, and the two demand lags, fitted separately for each quantile. (3) \emph{LightGBM quantile}: gradient-boosted trees \citep{ke2017lightgbm} with the pinball loss, 300 trees, learning rate 0.05 and 31 leaves, fixed in advance. Quantiles were 0.05, 0.10, \ldots, 0.95; crossing quantiles were sorted \citep{chernozhukov2010quantile}.
+
+\subsection{Evaluation}
+
+The quantile score was the pinball loss averaged over the 19 levels and over half-hours, a proper scoring rule approximating the continuous ranked probability score \citep{gneiting2007strictly}. We also report the mean absolute error of the median, the empirical coverage of the central 50\% and 90\% intervals, interval width and reliability across levels \citep{gneiting2007probabilistic}. Skill was measured as the percentage reduction in quantile score relative to seasonal naive. Paired differences in daily mean quantile score were given 95\% bootstrap intervals over days. Results were also computed for hot days (daily maximum at least 35\,\textdegree C). Analyses used Python with statsmodels and LightGBM (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+Table~\ref{tab:accuracy} summarises performance. With observed temperature, LightGBM had the lowest quantile score (\RQsGbma{} GW, skill \RSkillGbma\%) and median error (\RMaeGbma{} GW), better than quantile regression (\RQsQra; difference \RDGbmaQraCi). With persistence temperature, both models deteriorated (LightGBM \RQsGbmp, quantile regression \RQsQrp), but LightGBM remained better overall (\RDGbmpQrpCi). Using persistence instead of observed temperature increased LightGBM's quantile score by \RPctWeatherCost\% (difference \RDGbmpGbmaCi).
+
+\input{generated/accuracy.tex}
+
+The models differed sharply in calibration (Figure~\ref{fig:cal}, left). Quantile regression and seasonal naive intervals were close to nominal (90\% coverage \RCovQra\% and \RCovSnaive\%), whereas LightGBM was overconfident: its 90\% intervals covered \RCovGbma\% (observed temperature) and \RCovGbmp\% (persistence), and its 50\% intervals \RCovfiftyGbma\% and \RCovfiftyGbmp\%.
+
+On the \RNHotDays{} hot days, all methods deteriorated, and the ranking reversed. Quantile regression had lower hot-day scores than LightGBM (\RQshotQra{} vs \RQshotGbma{} with observed temperature; \RQshotQrp{} vs \RQshotGbmp{} with persistence), and the cost of persistence temperature for LightGBM rose to \RPctWeatherCostHot\%. LightGBM's hot-day 90\% coverage was \RCovhotGbma\% with observed and \RCovhotGbmp\% with persistence temperature. During the heatwave of January 2014 (Figure~\ref{fig:cal}, right), its median forecast plateaued below observed peaks even with observed temperature, consistent with trees being unable to extrapolate beyond the training range of demand and temperature.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{calibration_heatwave}
+\caption{Left: reliability of quantile forecasts in 2014 (observed frequency of demand below each predicted quantile; the dashed line is perfect calibration). Right: LightGBM forecasts and observed demand during the January 2014 heatwave.}
+\label{fig:cal}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+LightGBM produced the sharpest and, on ordinary days, most accurate forecasts, but they were overconfident, and they failed during the most consequential period, a heatwave beyond the training range. Quantile regression was better calibrated and more robust in extreme heat. The quality of the temperature input mattered as much as the choice of model.
+
+\subsection{Interpretation}
+
+Gradient-boosted quantiles fitted on training data inherit in-sample overfitting, so out-of-sample intervals are too narrow; conformal or post-hoc recalibration would address this. Tree predictions are piecewise constant and cannot exceed the range of the training targets, while spline regressions extrapolate approximately linearly in temperature. Since peak-demand risk lies precisely in the tail of the temperature distribution, models used for reliability planning need to extrapolate sensibly or be combined with physically motivated components \citep{hyndman2010density}. The gap between oracle and persistence temperature bounds the value of weather forecasts; real numerical weather prediction would lie between the two.
+
+\subsection{Strengths and limitations}
+
+Strengths: a full year of out-of-sample evaluation, proper scoring rules, explicit calibration checks, and separation of model and weather-input effects. Limitations: no real temperature forecasts were available; models were trained once without updating; only \RNHotDays{} hot days were observed in the test year; temperature at a single Melbourne station represents the state; and hyperparameters were not tuned.
+
+\section{Conclusions}
+
+For day-ahead probabilistic load forecasting, sharpness on typical days should not be mistaken for reliability. Evaluations should use realistic weather inputs, report calibration, and examine extreme days separately, where simpler extrapolating models may be safer than tree ensembles.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{vic\_elec} from the R \texttt{tsibbledata} package (Australian Energy Market Operator data), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public aggregate data; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

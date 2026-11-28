@@ -1,0 +1,524 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:insuranceData/dataOhlsson"
+      },
+      "analysis": {
+        "n_folds": 5,
+        "age_bins": [
+          0,
+          18,
+          25,
+          35,
+          45,
+          55,
+          65,
+          200
+        ],
+        "vehage_bins": [
+          0,
+          2,
+          5,
+          9,
+          15,
+          200
+        ]
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "cv_seconds": 0.53,
+      "total_seconds": 1.7
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 64548,
+      "text": "64,548",
+      "note": ""
+    },
+    "duration": {
+      "value": 65236.810827,
+      "text": "65,237",
+      "note": ""
+    },
+    "claims": {
+      "value": 697,
+      "text": "697",
+      "note": ""
+    },
+    "freq_pm": {
+      "value": 10.684151955992427,
+      "text": "10.7",
+      "note": ""
+    },
+    "sev": {
+      "value": 24450.243902439026,
+      "text": "24,450",
+      "note": ""
+    },
+    "pct_zero_dur": {
+      "value": 3.2131127223151763,
+      "text": "3.2",
+      "note": ""
+    },
+    "n_cells": {
+      "value": 4932,
+      "text": "4,932",
+      "note": ""
+    },
+    "n_cells_claims": {
+      "value": 509,
+      "text": "509",
+      "note": ""
+    },
+    "pct_cells_noclaim": {
+      "value": 89.67964314679642,
+      "text": "90",
+      "note": ""
+    },
+    "zone1_pp": {
+      "value": 4.930602178149096,
+      "text": "4.93",
+      "note": ""
+    },
+    "zone7_pp": {
+      "value": 0.015762568638072533,
+      "text": "0.02",
+      "note": ""
+    },
+    "class7_pp": {
+      "value": 1.993633517080526,
+      "text": "1.99",
+      "note": ""
+    },
+    "class6_pp": {
+      "value": 3.0741808068475813,
+      "text": "3.07",
+      "note": ""
+    },
+    "class1_pp": {
+      "value": 0.8728526162963092,
+      "text": "0.87",
+      "note": ""
+    },
+    "age1824_f": {
+      "value": 5.354616951050578,
+      "text": "5.35",
+      "note": ""
+    },
+    "age65_f": {
+      "value": 0.5371752062973802,
+      "text": "0.54",
+      "note": ""
+    },
+    "veh01_f": {
+      "value": 2.945213171749547,
+      "text": "2.95",
+      "note": ""
+    },
+    "veh15_f": {
+      "value": 0.545684316945186,
+      "text": "0.55",
+      "note": ""
+    },
+    "female_f": {
+      "value": 0.7250383769392877,
+      "text": "0.73",
+      "note": ""
+    },
+    "bonus12_f": {
+      "value": 0.8317629302283995,
+      "text": "0.83",
+      "note": ""
+    },
+    "sev_se_max": {
+      "value": 1.2334978230559444,
+      "text": "1.23",
+      "note": ""
+    },
+    "sev_n_sig": {
+      "value": 10,
+      "text": "10",
+      "note": ""
+    },
+    "freq_n_sig": {
+      "value": 14,
+      "text": "14",
+      "note": ""
+    },
+    "n_par": {
+      "value": 25,
+      "text": "25",
+      "note": ""
+    },
+    "cv_raw_diff": {
+      "value": 365.6223391605372,
+      "text": "+365.6",
+      "note": ""
+    },
+    "cv_cred_diff": {
+      "value": 1.4939146691172027,
+      "text": "+1.5",
+      "note": ""
+    },
+    "cv_null_diff": {
+      "value": 835.7533115252868,
+      "text": "+835.8",
+      "note": ""
+    },
+    "z_median": {
+      "value": 1.0115803659678925e-07,
+      "text": "0.00",
+      "note": ""
+    },
+    "z_min": {
+      "value": 8.124186666468946e-13,
+      "text": "0.00",
+      "note": ""
+    },
+    "z_max": {
+      "value": 0.5287392690588576,
+      "text": "0.53",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.028333333333333332,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "tariff": {
+      "caption": "Multiplicative tariff: GLM relativities by rating factor (reference levels = 1)",
+      "rows": [
+        {
+          "Factor": "Owner age",
+          "Level": "0-17",
+          "Policy-years": 464.31233,
+          "Claims": 10,
+          "Frequency relativity": 4.2306450685,
+          "Severity relativity": 0.4293662017,
+          "Pure premium relativity": 1.816496004
+        },
+        {
+          "Factor": "Owner age",
+          "Level": "18-24",
+          "Policy-years": 4056.542451,
+          "Claims": 151,
+          "Frequency relativity": 5.3546169511,
+          "Severity relativity": 0.5163235319,
+          "Pure premium relativity": 2.7647147361
+        },
+        {
+          "Factor": "Owner age",
+          "Level": "25-34",
+          "Policy-years": 10153.564346,
+          "Claims": 240,
+          "Frequency relativity": 2.7725632347,
+          "Severity relativity": 0.8489513119,
+          "Pure premium relativity": 2.3537711955
+        },
+        {
+          "Factor": "Owner age",
+          "Level": "35-44",
+          "Policy-years": 13988.860235,
+          "Claims": 93,
+          "Frequency relativity": 1.0,
+          "Severity relativity": 1.0,
+          "Pure premium relativity": 1.0
+        },
+        {
+          "Factor": "Owner age",
+          "Level": "45-54",
+          "Policy-years": 25240.331464,
+          "Claims": 141,
+          "Frequency relativity": 0.8080801461,
+          "Severity relativity": 0.5332482982,
+          "Pure premium relativity": 0.4309073627
+        },
+        {
+          "Factor": "Owner age",
+          "Level": "55-64",
+          "Policy-years": 9378.964366,
+          "Claims": 56,
+          "Frequency relativity": 0.9056078612,
+          "Severity relativity": 0.3773833734,
+          "Pure premium relativity": 0.3417613496
+        },
+        {
+          "Factor": "Owner age",
+          "Level": "65+",
+          "Policy-years": 1954.235635,
+          "Claims": 6,
+          "Frequency relativity": 0.5371752063,
+          "Severity relativity": 0.3927687185,
+          "Pure premium relativity": 0.2109856174
+        },
+        {
+          "Factor": "Owner sex",
+          "Level": "K",
+          "Policy-years": 7125.873922,
+          "Claims": 61,
+          "Frequency relativity": 0.7250383769,
+          "Severity relativity": 0.9489072663,
+          "Pure premium relativity": 0.6879941842
+        },
+        {
+          "Factor": "Owner sex",
+          "Level": "M",
+          "Policy-years": 58110.936905,
+          "Claims": 636,
+          "Frequency relativity": 1.0,
+          "Severity relativity": 1.0,
+          "Pure premium relativity": 1.0
+        },
+        {
+          "Factor": "Zone",
+          "Level": "1",
+          "Policy-years": 6205.309554,
+          "Claims": 183,
+          "Frequency relativity": 4.3202636279,
+          "Severity relativity": 1.1412734506,
+          "Pure premium relativity": 4.9306021781
+        },
+        {
+          "Factor": "Zone",
+          "Level": "2",
+          "Policy-years": 10103.090405,
+          "Claims": 167,
+          "Frequency relativity": 2.5477093562,
+          "Severity relativity": 1.3686430238,
+          "Pure premium relativity": 3.4869046371
+        },
+        {
+          "Factor": "Zone",
+          "Level": "3",
+          "Policy-years": 11676.572558,
+          "Claims": 123,
+          "Frequency relativity": 1.5606023988,
+          "Severity relativity": 0.9698014421,
+          "Pure premium relativity": 1.513474457
+        },
+        {
+          "Factor": "Zone",
+          "Level": "4",
+          "Policy-years": 32628.493073,
+          "Claims": 196,
+          "Frequency relativity": 1.0,
+          "Severity relativity": 1.0,
+          "Pure premium relativity": 1.0
+        },
+        {
+          "Factor": "Zone",
+          "Level": "5",
+          "Policy-years": 1582.112348,
+          "Claims": 9,
+          "Frequency relativity": 0.797301957,
+          "Severity relativity": 0.8397771202,
+          "Pure premium relativity": 0.6695559414
+        },
+        {
+          "Factor": "Zone",
+          "Level": "6",
+          "Policy-years": 2799.94522,
+          "Claims": 18,
+          "Frequency relativity": 1.1035505908,
+          "Severity relativity": 0.7731026667,
+          "Pure premium relativity": 0.8531579045
+        },
+        {
+          "Factor": "Zone",
+          "Level": "7",
+          "Policy-years": 241.287669,
+          "Claims": 1,
+          "Frequency relativity": 0.6889076212,
+          "Severity relativity": 0.0228805259,
+          "Pure premium relativity": 0.0157625686
+        },
+        {
+          "Factor": "MC class (EV ratio)",
+          "Level": "1",
+          "Policy-years": 5190.35067,
+          "Claims": 46,
+          "Frequency relativity": 1.3649237786,
+          "Severity relativity": 0.6394881751,
+          "Pure premium relativity": 0.8728526163
+        },
+        {
+          "Factor": "MC class (EV ratio)",
+          "Level": "2",
+          "Policy-years": 3990.115079,
+          "Claims": 57,
+          "Frequency relativity": 1.7340801515,
+          "Severity relativity": 0.7685880998,
+          "Pure premium relativity": 1.3327933685
+        },
+        {
+          "Factor": "MC class (EV ratio)",
+          "Level": "3",
+          "Policy-years": 21665.679443,
+          "Claims": 166,
+          "Frequency relativity": 1.0,
+          "Severity relativity": 1.0,
+          "Pure premium relativity": 1.0
+        },
+        {
+          "Factor": "MC class (EV ratio)",
+          "Level": "4",
+          "Policy-years": 11739.882134,
+          "Claims": 98,
+          "Frequency relativity": 1.1201214501,
+          "Severity relativity": 0.7742140432,
+          "Pure premium relativity": 0.8672137567
+        },
+        {
+          "Factor": "MC class (EV ratio)",
+          "Level": "5",
+          "Policy-years": 13439.925994,
+          "Claims": 149,
+          "Frequency relativity": 1.677573683,
+          "Severity relativity": 0.8615755041,
+          "Pure premium relativity": 1.4453563915
+        },
+        {
+          "Factor": "MC class (EV ratio)",
+          "Level": "6",
+          "Policy-years": 8880.13422,
+          "Claims": 175,
+          "Frequency relativity": 2.6512246102,
+          "Severity relativity": 1.1595323893,
+          "Pure premium relativity": 3.0741808068
+        },
+        {
+          "Factor": "MC class (EV ratio)",
+          "Level": "7",
+          "Policy-years": 330.723287,
+          "Claims": 6,
+          "Frequency relativity": 1.6373382905,
+          "Severity relativity": 1.2176063607,
+          "Pure premium relativity": 1.9936335171
+        },
+        {
+          "Factor": "Vehicle age",
+          "Level": "0-1",
+          "Policy-years": 4955.402747,
+          "Claims": 126,
+          "Frequency relativity": 2.9452131717,
+          "Severity relativity": 3.464693508,
+          "Pure premium relativity": 10.2042609557
+        },
+        {
+          "Factor": "Vehicle age",
+          "Level": "15+",
+          "Policy-years": 25588.964247,
+          "Claims": 106,
+          "Frequency relativity": 0.5456843169,
+          "Severity relativity": 0.8762916395,
+          "Pure premium relativity": 0.4781786048
+        },
+        {
+          "Factor": "Vehicle age",
+          "Level": "2-4",
+          "Policy-years": 9753.810911,
+          "Claims": 145,
+          "Frequency relativity": 1.6672049569,
+          "Severity relativity": 3.219369915,
+          "Pure premium relativity": 5.3673494802
+        },
+        {
+          "Factor": "Vehicle age",
+          "Level": "5-8",
+          "Policy-years": 9290.89589,
+          "Claims": 139,
+          "Frequency relativity": 1.2947522113,
+          "Severity relativity": 2.0934477756,
+          "Pure premium relativity": 2.7104961367
+        },
+        {
+          "Factor": "Vehicle age",
+          "Level": "9-14",
+          "Policy-years": 15647.737032,
+          "Claims": 181,
+          "Frequency relativity": 1.0,
+          "Severity relativity": 1.0,
+          "Pure premium relativity": 1.0
+        },
+        {
+          "Factor": "Bonus class",
+          "Level": "1-2",
+          "Policy-years": 19893.369799,
+          "Claims": 207,
+          "Frequency relativity": 0.8317629302,
+          "Severity relativity": 1.0008184653,
+          "Pure premium relativity": 0.8324436993
+        },
+        {
+          "Factor": "Bonus class",
+          "Level": "3-4",
+          "Policy-years": 9615.764417,
+          "Claims": 121,
+          "Frequency relativity": 0.9893545914,
+          "Severity relativity": 1.0502170037,
+          "Pure premium relativity": 1.0390370145
+        },
+        {
+          "Factor": "Bonus class",
+          "Level": "5-7",
+          "Policy-years": 35727.676611,
+          "Claims": 369,
+          "Frequency relativity": 1.0,
+          "Severity relativity": 1.0,
+          "Pure premium relativity": 1.0
+        }
+      ]
+    },
+    "cv": {
+      "caption": "Cross-validated frequency deviance: does a zone x class interaction help, and does credibility weighting matter?",
+      "rows": [
+        {
+          "Model": "Main effects",
+          "Out-of-sample Poisson deviance (5 folds)": 3470.7534599074,
+          "Difference vs main effects": 0.0
+        },
+        {
+          "Model": "Main effects + raw zone x class ratios",
+          "Out-of-sample Poisson deviance (5 folds)": 3836.375799068,
+          "Difference vs main effects": 365.6223391605
+        },
+        {
+          "Model": "Main effects + credibility zone x class",
+          "Out-of-sample Poisson deviance (5 folds)": 3472.2473745766,
+          "Difference vs main effects": 1.4939146691
+        },
+        {
+          "Model": "Null (overall frequency)",
+          "Out-of-sample Poisson deviance (5 folds)": 4306.5067714327,
+          "Difference vs main effects": 835.7533115253
+        }
+      ]
+    }
+  },
+  "figures": {
+    "relativities": "reports/figures/relativities.pdf"
+  }
+}

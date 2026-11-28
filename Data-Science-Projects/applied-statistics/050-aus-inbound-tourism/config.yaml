@@ -1,0 +1,9 @@
+seed: 2026
+data:
+  source: rd:fpp3/aus_inbound
+analysis:
+  origins: ["2015-12-01", "2016-12-01", "2017-12-01", "2018-12-01"]
+  horizon: 12
+  lny_window: [-7, 7]       # days around Spring Festival counted as holiday period
+  lny_markets: ["China (excl SARs and Taiwan province)", "Hong Kong (SAR of China)", "Singapore", "Malaysia", "South Korea"]
+  n_boot: 1000

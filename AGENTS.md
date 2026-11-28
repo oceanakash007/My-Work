@@ -4,13 +4,18 @@ Instructions for AI coding agents (Claude Code, Codex, Cursor, Copilot, Gemini C
 
 ## What this repo is
 
-A portfolio of 27 self-contained projects. There is **no shared package or build step**: each project folder stands alone.
+A portfolio of 168 self-contained projects. There is **no shared package or build step at the root**: each project folder stands alone (the only shared code is `Data-Science-Projects/applied-statistics/core/`, used by the 62 studies there).
 
 ```
 AI-ML-Projects/<NN-project>/          Python notebooks (deep learning, recommenders, CV)
 Data-Science-Projects/<area>/<NN-project>/   Python notebooks, .py, R scripts
 Robotics-Projects/<NN-project>/       MATLAB .m scripts
+FDE-Projects/<NN-project>/            FastAPI microservices (+ dataset_generator.py)
+RAG-Projects/<NN-project>/            packaged Python RAG / LLM projects with their own pyproject, tests, CI config
+Hackathon-Projects/<NN-project>/      Node / Next.js apps (never commit .env, .env.local, TLS keys)
 ```
+
+Sub-projects may carry their own stricter `pyproject.toml` / `.pre-commit-config.yaml`. The repo-wide checks always use the root config (`ruff check --config pyproject.toml .`).
 
 Each project folder contains `README.md`, the code, and optionally `images/` (result figures). Each section has a `README.md` (catalog) and `TOPICS.md` (one line per project).
 

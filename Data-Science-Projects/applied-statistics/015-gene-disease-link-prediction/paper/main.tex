@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Duplicated gene sets, not biology, drive link prediction in a public gene--disease network: an audit and a duplicate-aware evaluation}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Gene--disease networks are widely used to benchmark link-prediction methods, and readily available packaged datasets lower the barrier to such work. If a network contains systematic artefacts, link-prediction scores may reflect those artefacts instead of biological signal.
+
+\noindent\textbf{Methods.} We audited the Edgar gene--disease dataset distributed in the R \texttt{MedDataSets} package (\RNEdges{} unique links between \RNGenes{} genes and \RNDiseases{} diseases). We identified groups of diseases with identical gene sets, examined canonical single-gene disorders, and evaluated five link-prediction methods (gene popularity, disease nearest neighbours, gene cosine similarity, bipartite resource allocation and truncated SVD) by holding out 20\% of each disease's links. Evaluation was repeated after removing large templates and after keeping one disease per distinct gene set.
+
+\noindent\textbf{Results.} Only \RNUniqueSets{} of \RNDiseases{} diseases had a distinct gene set; \RPctEligInDup\% of diseases with at least five genes shared their exact gene set with another disease. Large templates were driven by single words in disease names: \RSyndromeN{} diseases containing ``syndrome'' shared the same \RSyndromeGenes{} genes, and \RPctEdgesTemplated\% of all links belonged to such templates. All ten canonical disorders checked included their causal gene, but within gene sets of median size \RCanonMedianGenes{}. On the raw network, disease nearest neighbours recalled \RRecRawKnnCi{} of held-out genes in the top 50; after deduplication, the best method recalled \RRecDdRaCi{}, and nearest-neighbour recall fell to \RRecDdKnnCi{}.
+
+\noindent\textbf{Conclusions.} This network is dominated by keyword-driven duplication, which makes link prediction appear far more accurate than it is. Duplicate-aware evaluation should be standard for network benchmarks, and this dataset should not be used for biological inference without reconstruction from its source.
+\end{abstract}
+
+\keywords{link prediction; gene--disease association; data quality; duplication; leakage; network medicine; benchmark}
+
+\section{Introduction}
+
+Networks linking genes to diseases underpin network medicine, from the human disease network \citep{goh2007human, barabasi2011network} to curated resources such as DisGeNET \citep{pinero2020disgenet}. Predicting missing links in such networks is a natural machine-learning task, and a large literature compares local similarity indices, path-based scores and matrix factorisation \citep{liben2007link, zhou2009predicting, lu2011link, kovacs2019network}.
+
+Link-prediction benchmarks are only meaningful if the network is a faithful representation of the underlying relationships, and if held-out links cannot be recovered through artefacts. Duplication is a well-known source of inflated performance in other areas of machine learning \citep{allamanis2019adverse, kapoor2023leakage}, and evaluation choices strongly affect link-prediction results \citep{yang2015evaluating}.
+
+We set out to benchmark link prediction on a large, readily available gene--disease dataset. Initial exploration showed implausible degree patterns: single diseases linked to almost every gene in the network. This paper therefore reports (i) a structured audit of the dataset, (ii) the effect of its artefacts on link-prediction performance, and (iii) a duplicate-aware evaluation protocol.
+
+\section{Methods}
+
+\subsection{Data}
+
+The dataset \texttt{edgar\_df} in the R package \texttt{MedDataSets}, accessed through the Rdatasets repository, contains \RNRows{} gene--disease pairs, described as derived from the ``Edgar database''. Its documentation gives no further provenance, extraction method or version. After removing \RNDup{} duplicate rows, there were \RNEdges{} unique links between \RNGenes{} genes and \RNDiseases{} disease names.
+
+\subsection{Audit}
+
+We examined the degree distribution of diseases and grouped diseases whose gene sets were exactly identical. Groups of at least five diseases sharing a set of at least 50 genes were labelled \emph{templates}, and for each template we identified the word most often shared by the disease names. For every disease with at least five genes, we computed the largest Jaccard similarity to any other disease's gene set. For face validity, we checked ten canonical single-gene disorders for the presence of their causal gene and the size of their gene set.
+
+\subsection{Link prediction}
+
+For each disease with at least five genes, 20\% of its links (at least one) were held out at random; the remaining links formed the training network. Five methods scored every gene for every disease: \emph{gene popularity} (training degree of the gene); \emph{disease nearest neighbours}, an item-based collaborative filter summing the genes of the 50 most cosine-similar diseases \citep{sarwar2001item}; \emph{gene cosine}, scoring genes by their cosine similarity to the disease's known genes; \emph{resource allocation}, a degree-normalised count of disease--gene--disease--gene paths \citep{zhou2009predicting}; and \emph{truncated SVD}, a rank-64 reconstruction of the IDF-weighted matrix. Held-out genes were ranked against all genes not in the training set for that disease. Metrics were recall in the top 50 (primary), area under the ROC curve, average precision and reciprocal rank of the first held-out gene, averaged over diseases with bootstrap 95\% confidence intervals (\num{1000} resamples of diseases).
+
+\subsection{Evaluation scenarios}
+
+We evaluated three versions of the network: the \emph{raw} network; the network with \emph{templates removed}; and a \emph{deduplicated} network that kept one disease (the alphabetically first) for each distinct gene set, so that no evaluated disease has an exact copy in training. Analyses used Python with NumPy and SciPy (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Audit}
+
+The degree distribution was strongly bimodal (Figure~\ref{fig:deg}). The median disease was linked to \RDegMedian{} genes, but \RNDisOverThousand{} diseases were linked to more than \num{1000}; ``\RMaxDisName{}'' was linked to \RMaxDisDegree{} genes, \RPctGenesMax\% of all genes in the network.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{degree}
+\caption{Number of genes linked to each disease (log scale), separating diseases that belong to extraction templates (groups of at least five diseases with an identical set of at least 50 genes).}
+\label{fig:deg}
+\end{figure}
+
+We found \RNTemplates{} templates covering \RNTemplated{} diseases (\RPctTemplated\%) and \RPctEdgesTemplated\% of all links. Table~\ref{tab:templates} lists the largest. In every case, all disease names in a template shared a common word, often a generic one: ``of'', ``syndrome'', ``disease'', ``deficiency'', ``type'' or ``and''. For example, Marfan syndrome, Aarskog syndrome and \RSyndromeN{} other names containing ``syndrome'' were linked to exactly the same \RSyndromeGenes{} genes. This pattern is consistent with links generated by matching words in disease names, not with curated biology.
+
+\input{generated/templates.tex}
+
+Duplication extended beyond large templates. Only \RNUniqueSets{} of the \RNDiseases{} disease names had a distinct gene set, and \RPctTwinExact\% of the \RNElig{} diseases with at least five genes had an exact twin. After deduplication, the median nearest-neighbour Jaccard similarity was \RDedupMedianNnJaccard{}, and \RDedupPctNnZeroEight\% of diseases still had a neighbour with similarity of at least 0.8.
+
+All ten canonical disorders were present and each included its causal gene (Table~\ref{tab:canonical}). However, most were embedded in large, shared gene sets: Huntington disease and Tay--Sachs disease shared the same 290 genes with each other and with 113 further diseases, and haemophilia A was linked to \num{3381} genes. Only a few disorders, such as sickle cell anaemia, had small, specific gene sets.
+
+\input{generated/canonical.tex}
+
+\subsection{Link prediction}
+
+On the raw network, neighbourhood methods appeared highly accurate (Table~\ref{tab:recall}, Figure~\ref{fig:recall}): disease nearest neighbours recalled \RRecRawKnnCi{} of held-out genes in the top 50, with an AUC of \RAucRawKnn{}. Removing large templates \emph{increased} apparent performance (recall \RRecCleanKnnCi{}), because the remaining diseases still had exact twins. Only deduplication removed this leakage: recall fell to \RRecDdKnnCi{} for nearest neighbours and \RRecDdRaCi{} for resource allocation, the best method on the deduplicated network, and average precision approximately halved (Table~\ref{tab:ranking}). Gene popularity was poor throughout (\RRecDdPopCi{} after deduplication).
+
+\input{generated/recall.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{recall}
+\caption{Recall in the top 50 of held-out genes on the raw network, after removing extraction templates, and after keeping one disease per distinct gene set.}
+\label{fig:recall}
+\end{figure}
+
+\input{generated/ranking.tex}
+
+Even after deduplication, recall remained well above what would be expected from a network of independent, curated associations, which is consistent with the residual near-duplication noted above. Performance was lowest for diseases with more than 300 genes (Table~\ref{tab:by_degree}; \RRecLargeBest{} vs \RRecSmallBest{} for diseases with 5--10 genes).
+
+\input{generated/by_degree.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+The Edgar gene--disease dataset distributed in a popular R data package is dominated by duplicated gene sets, many generated by single words in disease names. On this network, standard link-prediction methods appear almost perfect, but their success reflects copying from identical twin diseases. When evaluation guards against exact duplication, performance falls substantially and average precision roughly halves.
+
+\subsection{Interpretation}
+
+The pattern of identical gene sets attached to every name containing a generic word strongly suggests that the links were produced by word-level matching between disease names and gene annotations, with a word's gene list propagated to every name containing it. Whatever the mechanism, such a network cannot support biological conclusions: Huntington disease and Tay--Sachs disease have identical gene sets, and haemophilia A is linked to most of the genome. The causal gene was present for every canonical disorder we checked, so the network has high recall of true associations but very low precision.
+
+For link-prediction research, the main lesson is methodological. Removing obvious artefacts made matters worse, because subtler duplication remained, and only an evaluation that explicitly removed exact copies gave sensible estimates. Duplicate-aware splits are routine in some fields \citep{allamanis2019adverse} and are a specific case of the leakage problems documented across machine-learning-based science \citep{kapoor2023leakage}. Network benchmarks should report duplicate and near-duplicate structure and use evaluation protocols that prevent copying.
+
+\subsection{Strengths and limitations}
+
+Strengths include a systematic audit with simple, transparent diagnostics, face-validity checks against canonical disorders, several link-prediction families and an evaluation protocol that isolates the effect of duplication. Limitations: we could not access the original source to confirm the extraction mechanism; deduplication removed exact copies but not near-copies or supersets; the canonical-disorder check is small and descriptive; and we did not compare with a curated resource such as DisGeNET \citep{pinero2020disgenet}, which would be the natural next step.
+
+\subsection{Recommendations}
+
+Users of packaged datasets should check provenance and simple structural diagnostics before analysis, and package maintainers should document how data were derived, following datasheet practice \citep{gebru2021datasheets}. For this dataset we recommend against biological use, and for link-prediction benchmarks we recommend duplicate-aware evaluation as a minimum.
+
+\section{Conclusions}
+
+Apparent near-perfect link prediction on this gene--disease network is an artefact of duplicated, keyword-generated gene sets. Auditing data and preventing duplicate leakage changed both the ranking of methods and their absolute performance, and should precede any benchmark.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{edgar\_df} from the R \texttt{MedDataSets} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public aggregate data; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

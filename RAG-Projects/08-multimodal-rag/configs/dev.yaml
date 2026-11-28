@@ -1,0 +1,6 @@
+# A laptop: readable logs, everything offline.
+observability:
+  log_json: false
+  log_level: DEBUG
+auth:
+  require_auth: false

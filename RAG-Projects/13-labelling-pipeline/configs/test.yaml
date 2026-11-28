@@ -1,0 +1,7 @@
+# Test. Small resample counts so the suite is fast, and the thresholds are NOT relaxed: a test
+# environment that lowers the agreement floor would let every case pass a pipeline that has no
+# quality bar.
+quality:
+  bootstrap_resamples: 200
+observability:
+  log_level: WARNING

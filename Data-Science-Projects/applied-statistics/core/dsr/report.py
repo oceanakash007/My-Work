@@ -1,0 +1,164 @@
+"""Collect every reported number once, then write it everywhere.
+
+A ``Results`` object holds scalar values, tables and figures. ``write()``
+emits:
+
+* ``reports/metrics.json``          - machine-readable record of everything
+* ``reports/results.md``            - Markdown tables for the README and report
+* ``paper/generated/macros.tex``    - one LaTeX macro per scalar (``\\R<name>``)
+* ``paper/generated/<table>.tex``   - booktabs tables
+* ``paper/figures/``                - figures copied for the manuscript
+
+The manuscript cites numbers only through these macros and tables, so text
+and results cannot drift apart: rerunning the pipeline updates the paper.
+"""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+
+def _latex_escape(s: str) -> str:
+    rep = {"&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
+           "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
+    return "".join(rep.get(c, c) for c in str(s))
+
+
+_DIGITS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
+
+
+def _macro_name(key: str) -> str:
+    """'auc_test' -> 'RaucTest': letters only, as LaTeX macro names require."""
+    parts = re.split(r"[^A-Za-z0-9]+", key)
+    words = []
+    for p in parts:
+        if not p:
+            continue
+        p = re.sub(r"\d", lambda m: _DIGITS[int(m.group())], p)        # digits -> words
+        words.append(p[0].upper() + p[1:])
+    return "R" + "".join(words)
+
+
+@dataclass
+class Table:
+    df: pd.DataFrame
+    caption: str
+    formats: dict = field(default_factory=dict)      # column -> format string or callable
+    note: str = ""
+
+    def formatted(self) -> pd.DataFrame:
+        out = self.df.copy()
+        for c, f in self.formats.items():
+            if c in out:
+                out[c] = out[c].map(lambda v, f=f: "" if v is None or (isinstance(v, float) and np.isnan(v))
+                                    else (f(v) if callable(f) else f.format(v)))
+        return out.astype(str)
+
+
+class Results:
+    def __init__(self, project_dir: str | Path, synthetic: bool = False):
+        self.dir = Path(project_dir)
+        self.scalars: dict[str, dict] = {}
+        self.tables: dict[str, Table] = {}
+        self.figures: dict[str, Path] = {}
+        self.meta: dict = {"synthetic": synthetic}
+
+    # ---- collection
+    def scalar(self, name: str, value, fmt: str = "{:.3f}", note: str = "") -> str:
+        text = fmt.format(value) if value is not None and not (isinstance(value, float) and np.isnan(value)) else "n/a"
+        self.scalars[name] = {"value": _jsonable(value), "text": text, "note": note}
+        return text
+
+    def estimate(self, name: str, res: dict, fmt: str = "{:.3f}", note: str = "") -> str:
+        """Store a bootstrap-style result as name, name_lo, name_hi and name_ci ('x (a to b)')."""
+        self.scalar(name, res["estimate"], fmt, note)
+        self.scalar(name + "_lo", res["ci_low"], fmt)
+        self.scalar(name + "_hi", res["ci_high"], fmt)
+        text = f"{fmt.format(res['estimate'])} (95% CI {fmt.format(res['ci_low'])} to {fmt.format(res['ci_high'])})"
+        self.scalars[name + "_ci"] = {"value": None, "text": text, "note": note}
+        return text
+
+    def table(self, name: str, df: pd.DataFrame, caption: str, formats: dict | None = None, note: str = ""):
+        self.tables[name] = Table(df.reset_index(drop=True), caption, formats or {}, note)
+
+    def figure(self, name: str, paths: list[Path]):
+        self.figures[name] = Path([p for p in paths if p.suffix == ".pdf"][0])
+
+    # ---- output
+    def write(self) -> None:
+        rep = self.dir / "reports"
+        gen = self.dir / "paper" / "generated"
+        figs = self.dir / "paper" / "figures"
+        for d in (rep, gen, figs):
+            d.mkdir(parents=True, exist_ok=True)
+        record = {"meta": self.meta, "scalars": self.scalars,
+                  "tables": {k: {"caption": t.caption, "rows": json.loads(t.df.to_json(orient="records"))}
+                             for k, t in self.tables.items()},
+                  "figures": {k: str(v.relative_to(self.dir)) for k, v in self.figures.items()}}
+        (rep / "metrics.json").write_text(json.dumps(record, indent=2, default=_jsonable))
+
+        md = []
+        if self.meta.get("synthetic"):
+            md.append("**Synthetic data: these numbers show the code runs; they are not findings.**\n")
+        for k, t in self.tables.items():
+            md.append(f"### {t.caption}\n\n{_markdown(t.formatted())}\n")
+            if t.note:
+                md.append(f"_{t.note}_\n")
+        md.append("### Key quantities\n\n| Quantity | Value |\n|---|---|")
+        for k, v in self.scalars.items():
+            if not k.endswith(("_lo", "_hi")):
+                md.append(f"| {k} | {v['text']} |")
+        (rep / "results.md").write_text("\n".join(md) + "\n")
+
+        lines = ["% Generated by dsr.report - do not edit; rerun the pipeline instead."]
+        seen = {}
+        for k, v in self.scalars.items():
+            name = _macro_name(k)
+            if name in seen:
+                raise ValueError(f"Scalars {seen[name]!r} and {k!r} map to the same macro {name}")
+            seen[name] = k
+            lines.append(f"\\newcommand{{\\{name}}}{{{_latex_escape(v['text'])}}}")
+        (gen / "macros.tex").write_text("\n".join(lines) + "\n")
+
+        for k, t in self.tables.items():
+            (gen / f"{k}.tex").write_text(_latex_table(t, k))
+        for k, src in self.figures.items():
+            shutil.copy(src, figs / f"{k}.pdf")
+
+
+def _jsonable(v):
+    if isinstance(v, (np.integer,)):
+        return int(v)
+    if isinstance(v, (np.floating,)):
+        return float(v)
+    if isinstance(v, np.ndarray):
+        return v.tolist()
+    if isinstance(v, (pd.Timestamp,)):
+        return str(v)
+    return v
+
+
+def _markdown(df: pd.DataFrame) -> str:
+    head = "| " + " | ".join(df.columns) + " |\n|" + "---|" * len(df.columns)
+    rows = ["| " + " | ".join(r) + " |" for r in df.astype(str).values.tolist()]
+    return head + "\n" + "\n".join(rows)
+
+
+def _latex_table(t: Table, label: str) -> str:
+    df = t.formatted()
+    cols = "l" + "r" * (len(df.columns) - 1)
+    body = [" & ".join(_latex_escape(c) for c in df.columns) + r" \\", r"\midrule"]
+    body += [" & ".join(_latex_escape(x) for x in row) + r" \\" for row in df.values.tolist()]
+    note = (f"\\par\\smallskip\\begin{{minipage}}{{\\linewidth}}\\footnotesize {_latex_escape(t.note)}\\end{{minipage}}"
+            if t.note else "")
+    return ("\\begin{table}[tbp]\n\\centering\\small\n"
+            f"\\caption{{{_latex_escape(t.caption)}}}\\label{{tab:{label}}}\n"
+            "\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{%\n"
+            f"\\begin{{tabular}}{{{cols}}}\n\\toprule\n" + "\n".join(body) +
+            f"\n\\bottomrule\n\\end{{tabular}}}}\n{note}\n\\end{{table}}\n")

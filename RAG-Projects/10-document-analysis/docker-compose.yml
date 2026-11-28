@@ -1,0 +1,53 @@
+# Local staging: the API and the review UI, with Prometheus and an OTLP
+# collector.
+#
+#   export DI_JWT_SECRET=$(openssl rand -hex 32)
+#   docker compose up --build
+#   open http://localhost:8000/review
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DI_ENV: staging
+      # Generated per run rather than written into the file: a signing secret
+      # committed to a compose file is a signing secret published.
+      DI_JWT_SECRET: ${DI_JWT_SECRET:?set DI_JWT_SECRET, e.g. export DI_JWT_SECRET=$(openssl rand -hex 32)}
+      DI_EXTRACTION__PROVIDER: ${DI_EXTRACTION__PROVIDER:-rules}
+      DI_OPENAI_API_KEY: ${DI_OPENAI_API_KEY:-}
+      DI_OBSERVABILITY__TRACE_EXPORTER: otlp
+      DI_OBSERVABILITY__OTLP_ENDPOINT: http://otel:4318/v1/traces
+    volumes:
+      # Your own documents, read-only. The container never writes to the corpus.
+      - ./data/corpus:/srv/docint/data/corpus:ro
+      # The store and the audit log. Without this volume, a restart discards the
+      # record of who reviewed what.
+      - docint-var:/srv/docint/var
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health').status == 200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s
+      retries: 3
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./docs/examples/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - api
+
+  otel:
+    image: otel/opentelemetry-collector-contrib:0.109.0
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes:
+      - ./docs/examples/otel-collector.yaml:/etc/otel/config.yaml:ro
+    ports:
+      - "4318:4318"
+
+volumes:
+  docint-var:

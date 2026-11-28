@@ -1,0 +1,55 @@
+# Local staging: the API, Prometheus, and an OTLP collector.
+#
+#   export LCA_JWT_SECRET=$(openssl rand -hex 32)
+#   docker compose up --build
+#   curl -s localhost:8000/health | jq
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      LCA_ENV: staging
+      # Generated per run rather than written into the file: a signing secret
+      # committed to a compose file is a signing secret published.
+      LCA_JWT_SECRET: ${LCA_JWT_SECRET:?set LCA_JWT_SECRET, e.g. export LCA_JWT_SECRET=$(openssl rand -hex 32)}
+      # Staging defaults to a real provider; override to run the image offline.
+      LCA_LLM__PROVIDER: ${LCA_LLM__PROVIDER:-deterministic}
+      LCA_EMBEDDINGS__PROVIDER: ${LCA_EMBEDDINGS__PROVIDER:-hashing}
+      LCA_OPENAI_API_KEY: ${LCA_OPENAI_API_KEY:-}
+      LCA_TRACING__BACKEND: ${LCA_TRACING__BACKEND:-otel}
+      LCA_TRACING__OTLP_ENDPOINT: http://otel:4318/v1/traces
+      LCA_LANGSMITH_API_KEY: ${LCA_LANGSMITH_API_KEY:-}
+    volumes:
+      # Your own documentation, read-only.
+      - ./data/corpus:/srv/lcagent/data/corpus:ro
+      # The checkpoint store. Without this, restarting forgets every
+      # conversation.
+      - lcagent-var:/srv/lcagent/var
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health').status == 200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 90s
+      retries: 3
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./docs/examples/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - api
+
+  otel:
+    image: otel/opentelemetry-collector-contrib:0.109.0
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes:
+      - ./docs/examples/otel-collector.yaml:/etc/otel/config.yaml:ro
+    ports:
+      - "4318:4318"
+
+volumes:
+  lcagent-var:

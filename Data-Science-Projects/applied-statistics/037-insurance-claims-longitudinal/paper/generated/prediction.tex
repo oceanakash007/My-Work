@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Predicting period-3 claim counts for 40,000 policies}\label{tab:prediction}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Predictor & Poisson deviance & Mean log score & Gini & Share of period-3 claims in top 10\% \\
+\midrule
+Overall mean & 1.1961 & -0.7772 & -0.029 & 11\% \\
+Rating factors only (Poisson GLM) & 1.1906 & -0.7744 & 0.077 & 13\% \\
+Past claims only (mean of periods 1-2) & 1.2499 & -0.8040 & 0.564 & 56\% \\
+Credibility: rating factors + claim history & 0.6790 & -0.5055 & 0.577 & 56\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Log score: Poisson predictive except for credibility, which uses the negative binomial posterior predictive.\end{minipage}
+\end{table}

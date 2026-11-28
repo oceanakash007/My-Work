@@ -1,0 +1,591 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "https://raw.githubusercontent.com/nytimes/covid-19-data/master/us-counties.csv",
+        "min_weeks": 60
+      },
+      "analysis": {
+        "horizon_weeks": 2,
+        "first_origin": "2020-10-05",
+        "last_origin": "2022-04-11",
+        "origin_every_weeks": 8,
+        "quantiles": [
+          0.1,
+          0.9
+        ],
+        "lightgbm": {
+          "n_estimators": 250,
+          "learning_rate": 0.05,
+          "num_leaves": 31,
+          "min_child_samples": 50,
+          "subsample": 0.7,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "n_jobs": 2
+        },
+        "quantile_estimators": 150,
+        "periods": {
+          "Autumn-winter 2020/21": [
+            "2020-10-01",
+            "2021-03-31"
+          ],
+          "Spring 2021 (vaccine roll-out)": [
+            "2021-04-01",
+            "2021-06-30"
+          ],
+          "Delta (Jul-Nov 2021)": [
+            "2021-07-01",
+            "2021-11-30"
+          ],
+          "Omicron (Dec 2021-May 2022)": [
+            "2021-12-01",
+            "2022-05-31"
+          ]
+        }
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "data_seconds": 15.01,
+      "rolling_seconds": 75.69,
+      "total_seconds": 138.2
+    }
+  },
+  "scalars": {
+    "n_raw": {
+      "value": 2502832,
+      "text": "2,502,832",
+      "note": ""
+    },
+    "n_counties": {
+      "value": 3221,
+      "text": "3,221",
+      "note": ""
+    },
+    "n_states": {
+      "value": 54,
+      "text": "54",
+      "note": ""
+    },
+    "n_county_weeks": {
+      "value": 347101,
+      "text": "347,101",
+      "note": ""
+    },
+    "total_cases_m": {
+      "value": 82.089608,
+      "text": "82.1",
+      "note": ""
+    },
+    "n_forecasts": {
+      "value": 257631,
+      "text": "257,631",
+      "note": ""
+    },
+    "n_origins": {
+      "value": 10,
+      "text": "10",
+      "note": ""
+    },
+    "first_week": {
+      "value": "2020-10-05",
+      "text": "2020-10-05",
+      "note": ""
+    },
+    "last_week": {
+      "value": "2022-04-11",
+      "text": "2022-04-11",
+      "note": ""
+    },
+    "mae_naive": {
+      "value": 0.6807385959586144,
+      "text": "0.681",
+      "note": ""
+    },
+    "mae_naive_lo": {
+      "value": 0.6342882668523403,
+      "text": "0.634",
+      "note": ""
+    },
+    "mae_naive_hi": {
+      "value": 0.7308496002466531,
+      "text": "0.731",
+      "note": ""
+    },
+    "mae_naive_ci": {
+      "value": null,
+      "text": "0.681 (95% CI 0.634 to 0.731)",
+      "note": ""
+    },
+    "wape_naive": {
+      "value": 55.54342195186127,
+      "text": "55.5",
+      "note": ""
+    },
+    "mae_meanfour": {
+      "value": 0.83863824062459,
+      "text": "0.839",
+      "note": ""
+    },
+    "mae_meanfour_lo": {
+      "value": 0.7726068138922964,
+      "text": "0.773",
+      "note": ""
+    },
+    "mae_meanfour_hi": {
+      "value": 0.9148299310993748,
+      "text": "0.915",
+      "note": ""
+    },
+    "mae_meanfour_ci": {
+      "value": null,
+      "text": "0.839 (95% CI 0.773 to 0.915)",
+      "note": ""
+    },
+    "wape_meanfour": {
+      "value": 75.36817409788638,
+      "text": "75.4",
+      "note": ""
+    },
+    "mae_stgrowth": {
+      "value": 0.6447994550114418,
+      "text": "0.645",
+      "note": ""
+    },
+    "mae_stgrowth_lo": {
+      "value": 0.6097359781134195,
+      "text": "0.610",
+      "note": ""
+    },
+    "mae_stgrowth_hi": {
+      "value": 0.6889480220590106,
+      "text": "0.689",
+      "note": ""
+    },
+    "mae_stgrowth_ci": {
+      "value": null,
+      "text": "0.645 (95% CI 0.610 to 0.689)",
+      "note": ""
+    },
+    "wape_stgrowth": {
+      "value": 55.91116359446158,
+      "text": "55.9",
+      "note": ""
+    },
+    "mae_gbm": {
+      "value": 0.6479077692957246,
+      "text": "0.648",
+      "note": ""
+    },
+    "mae_gbm_lo": {
+      "value": 0.6047657386075495,
+      "text": "0.605",
+      "note": ""
+    },
+    "mae_gbm_hi": {
+      "value": 0.6977446927399011,
+      "text": "0.698",
+      "note": ""
+    },
+    "mae_gbm_ci": {
+      "value": null,
+      "text": "0.648 (95% CI 0.605 to 0.698)",
+      "note": ""
+    },
+    "wape_gbm": {
+      "value": 52.38727476110928,
+      "text": "52.4",
+      "note": ""
+    },
+    "diff_meanfour": {
+      "value": 0.15789964466597559,
+      "text": "+0.158",
+      "note": ""
+    },
+    "diff_meanfour_lo": {
+      "value": 0.11550401745540609,
+      "text": "+0.116",
+      "note": ""
+    },
+    "diff_meanfour_hi": {
+      "value": 0.20477383101536803,
+      "text": "+0.205",
+      "note": ""
+    },
+    "diff_meanfour_ci": {
+      "value": null,
+      "text": "+0.158 (95% CI +0.116 to +0.205)",
+      "note": ""
+    },
+    "diff_stgrowth": {
+      "value": -0.035939140947172744,
+      "text": "-0.036",
+      "note": ""
+    },
+    "diff_stgrowth_lo": {
+      "value": -0.06391231101244428,
+      "text": "-0.064",
+      "note": ""
+    },
+    "diff_stgrowth_hi": {
+      "value": -0.008234343708584608,
+      "text": "-0.008",
+      "note": ""
+    },
+    "diff_stgrowth_ci": {
+      "value": null,
+      "text": "-0.036 (95% CI -0.064 to -0.008)",
+      "note": ""
+    },
+    "diff_gbm": {
+      "value": -0.03283082666288998,
+      "text": "-0.033",
+      "note": ""
+    },
+    "diff_gbm_lo": {
+      "value": -0.06236407182902371,
+      "text": "-0.062",
+      "note": ""
+    },
+    "diff_gbm_hi": {
+      "value": -0.000435620887256549,
+      "text": "-0.000",
+      "note": ""
+    },
+    "diff_gbm_ci": {
+      "value": null,
+      "text": "-0.033 (95% CI -0.062 to -0.000)",
+      "note": ""
+    },
+    "diff_gbm_vs_trend": {
+      "value": 0.00310831428428276,
+      "text": "+0.003",
+      "note": ""
+    },
+    "diff_gbm_vs_trend_lo": {
+      "value": -0.027639129277209303,
+      "text": "-0.028",
+      "note": ""
+    },
+    "diff_gbm_vs_trend_hi": {
+      "value": 0.0354616179399383,
+      "text": "+0.035",
+      "note": ""
+    },
+    "diff_gbm_vs_trend_ci": {
+      "value": null,
+      "text": "+0.003 (95% CI -0.028 to +0.035)",
+      "note": ""
+    },
+    "dm_gbm": {
+      "value": -1.2931259131461197,
+      "text": "-1.29",
+      "note": ""
+    },
+    "dm_p_gbm": {
+      "value": 0.19973625213407945,
+      "text": "0.200",
+      "note": ""
+    },
+    "mae_gbm_small": {
+      "value": 0.7476263082982342,
+      "text": "0.748",
+      "note": ""
+    },
+    "mae_gbm_large": {
+      "value": 0.5329620844390259,
+      "text": "0.533",
+      "note": ""
+    },
+    "mae_naive_small": {
+      "value": 0.8005928817388285,
+      "text": "0.801",
+      "note": ""
+    },
+    "mae_naive_large": {
+      "value": 0.5847063086068659,
+      "text": "0.585",
+      "note": ""
+    },
+    "pct_irregular": {
+      "value": 9.433647348339292,
+      "text": "9.4",
+      "note": ""
+    },
+    "mae_gbm_irregular": {
+      "value": 0.7735282071823577,
+      "text": "0.774",
+      "note": ""
+    },
+    "mae_gbm_regular": {
+      "value": 0.6348227893217107,
+      "text": "0.635",
+      "note": ""
+    },
+    "mae_mean_irregular": {
+      "value": 0.8532716819160306,
+      "text": "0.853",
+      "note": ""
+    },
+    "omicron_gbm": {
+      "value": 0.8332450785146901,
+      "text": "0.833",
+      "note": ""
+    },
+    "omicron_cov": {
+      "value": 54.87998169904738,
+      "text": "55",
+      "note": ""
+    },
+    "best_period": {
+      "value": "Autumn-winter 2020/21",
+      "text": "Autumn-winter 2020/21",
+      "note": ""
+    },
+    "best_period_gbm": {
+      "value": 0.5738567463215672,
+      "text": "0.574",
+      "note": ""
+    },
+    "coverage_80": {
+      "value": 68.64973547438002,
+      "text": "68.6",
+      "note": ""
+    },
+    "coverage_below": {
+      "value": 17.77891635711541,
+      "text": "17.8",
+      "note": ""
+    },
+    "coverage_above": {
+      "value": 13.571348168504565,
+      "text": "13.6",
+      "note": ""
+    },
+    "state_mae_naive": {
+      "value": 0.5036043600359992,
+      "text": "0.504",
+      "note": ""
+    },
+    "state_mae_meanfour": {
+      "value": 0.7253225304758442,
+      "text": "0.725",
+      "note": ""
+    },
+    "state_mae_stgrowth": {
+      "value": 0.4603258003465886,
+      "text": "0.460",
+      "note": ""
+    },
+    "state_mae_gbm": {
+      "value": 0.4753122964548258,
+      "text": "0.475",
+      "note": ""
+    },
+    "states_gbm_better": {
+      "value": 41,
+      "text": "41",
+      "note": ""
+    },
+    "n_states_eval": {
+      "value": 54,
+      "text": "54",
+      "note": ""
+    },
+    "worst_state": {
+      "value": "Florida",
+      "text": "Florida",
+      "note": ""
+    },
+    "worst_state_skill": {
+      "value": -15.955046107771897,
+      "text": "-16",
+      "note": ""
+    },
+    "top_feature": {
+      "value": "ly_0",
+      "text": "ly_0",
+      "note": ""
+    },
+    "top_feature_share": {
+      "value": 67.10296089628217,
+      "text": "67",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 2.3033333333333332,
+      "text": "2.3",
+      "note": ""
+    }
+  },
+  "tables": {
+    "accuracy": {
+      "caption": "County-level two-week-ahead accuracy (3,221 counties, 257,631 forecasts)",
+      "rows": [
+        {
+          "Model": "Naive (last week)",
+          "MAE (log scale)": 0.680738596,
+          "Lower 95%": 0.6342882669,
+          "Upper 95%": 0.7308496002,
+          "WAPE": 0.5554342195
+        },
+        {
+          "Model": "Four-week mean",
+          "MAE (log scale)": 0.8386382406,
+          "Lower 95%": 0.7726068139,
+          "Upper 95%": 0.9148299311,
+          "WAPE": 0.753681741
+        },
+        {
+          "Model": "State-growth trend",
+          "MAE (log scale)": 0.644799455,
+          "Lower 95%": 0.6097359781,
+          "Upper 95%": 0.6889480221,
+          "WAPE": 0.5591116359
+        },
+        {
+          "Model": "LightGBM (global)",
+          "MAE (log scale)": 0.6479077693,
+          "Lower 95%": 0.6047657386,
+          "Upper 95%": 0.6977446927,
+          "WAPE": 0.5238727476
+        }
+      ]
+    },
+    "by_size": {
+      "caption": "MAE (log scale) by county size (quintiles of recent eight-week mean)",
+      "rows": [
+        {
+          "County size quintile": "Smallest",
+          "Median weekly cases": 3.0,
+          "Naive (last week)": 0.8005928817,
+          "Four-week mean": 0.8622617676,
+          "State-growth trend": 0.8012671636,
+          "LightGBM (global)": 0.7476263083
+        },
+        {
+          "County size quintile": "2",
+          "Median weekly cases": 16.0,
+          "Naive (last week)": 0.7549490252,
+          "Four-week mean": 0.8666336585,
+          "State-growth trend": 0.7304315878,
+          "LightGBM (global)": 0.7219380485
+        },
+        {
+          "County size quintile": "3",
+          "Median weekly cases": 41.0,
+          "Naive (last week)": 0.6566029934,
+          "Four-week mean": 0.8119681377,
+          "State-growth trend": 0.6288189199,
+          "LightGBM (global)": 0.6466818315
+        },
+        {
+          "County size quintile": "4",
+          "Median weekly cases": 101.0,
+          "Naive (last week)": 0.6068394447,
+          "Four-week mean": 0.8145393412,
+          "State-growth trend": 0.557320913,
+          "LightGBM (global)": 0.5903286384
+        },
+        {
+          "County size quintile": "Largest",
+          "Median weekly cases": 446.0,
+          "Naive (last week)": 0.5847063086,
+          "Four-week mean": 0.8377878397,
+          "State-growth trend": 0.5061556541,
+          "LightGBM (global)": 0.5329620844
+        }
+      ]
+    },
+    "by_period": {
+      "caption": "MAE (log scale) and LightGBM interval coverage by pandemic period",
+      "rows": [
+        {
+          "Period": "Autumn-winter 2020/21",
+          "Forecasts": 83697,
+          "Naive (last week)": 0.573125324,
+          "Four-week mean": 0.6770519939,
+          "State-growth trend": 0.5720734374,
+          "LightGBM (global)": 0.5738567463,
+          "80% coverage": 0.7153064029
+        },
+        {
+          "Period": "Spring 2021 (vaccine roll-out)",
+          "Forecasts": 41873,
+          "Naive (last week)": 0.7058442371,
+          "Four-week mean": 0.7682942321,
+          "State-growth trend": 0.7098119905,
+          "LightGBM (global)": 0.6318991948,
+          "80% coverage": 0.7760131827
+        },
+        {
+          "Period": "Delta (Jul-Nov 2021)",
+          "Forecasts": 70862,
+          "Naive (last week)": 0.5943736188,
+          "Four-week mean": 0.7329398836,
+          "State-growth trend": 0.5568415387,
+          "LightGBM (global)": 0.5847669819,
+          "80% coverage": 0.7184951032
+        },
+        {
+          "Period": "Omicron (Dec 2021-May 2022)",
+          "Forecasts": 61199,
+          "Naive (last week)": 0.9107367091,
+          "Four-week mean": 1.2301445681,
+          "State-growth trend": 0.8016247866,
+          "LightGBM (global)": 0.8332450785,
+          "80% coverage": 0.548799817
+        }
+      ]
+    },
+    "state_level": {
+      "caption": "Accuracy of state totals obtained by summing county forecasts (bottom-up)",
+      "rows": [
+        {
+          "Model": "Naive (last week)",
+          "State-level MAE (log scale)": 0.50360436,
+          "State-level WAPE": 0.4981536905
+        },
+        {
+          "Model": "Four-week mean",
+          "State-level MAE (log scale)": 0.7253225305,
+          "State-level WAPE": 0.7082413387
+        },
+        {
+          "Model": "State-growth trend",
+          "State-level MAE (log scale)": 0.4603258003,
+          "State-level WAPE": 0.4905309671
+        },
+        {
+          "Model": "LightGBM (global)",
+          "State-level MAE (log scale)": 0.4753122965,
+          "State-level WAPE": 0.4558207669
+        }
+      ]
+    }
+  },
+  "figures": {
+    "accuracy": "reports/figures/accuracy.pdf",
+    "importance": "reports/figures/importance.pdf",
+    "by_size": "reports/figures/by_size.pdf"
+  }
+}

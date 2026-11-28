@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Association between being male and immediate custody (n = 16,973)}\label{tab:models}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Odds ratio (male) & 95\% CI & AME (pp) & LPM coefficient (pp) & Pseudo R2 \\
+\midrule
+Sex only & 2.52 & 2.23-2.85 & +22.5 & +22.5 & 0.010 \\
++ offence, drug class, culpability & 3.11 & 2.68-3.60 & +20.0 & +19.3 & 0.222 \\
++ age, first offence, previous convictions & 2.94 & 2.52-3.42 & +18.4 & +17.5 & 0.249 \\
++ 37 aggravating and mitigating factors & 2.72 & 2.29-3.24 & +13.2 & +13.3 & 0.403 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize AME: average marginal effect of being male on the probability of custody, percentage points. LPM: linear probability model with robust standard errors. Previous convictions coded with a 'not recorded' category.\end{minipage}
+\end{table}

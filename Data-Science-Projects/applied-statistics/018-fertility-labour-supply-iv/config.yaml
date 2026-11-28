@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:AER/Fertility
+analysis:
+  ar_grid: [-12, 4, 801]     # Anderson-Rubin grid for the weeks-worked effect: min, max, points
+  n_boot: 300

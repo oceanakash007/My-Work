@@ -1,0 +1,15 @@
+seed: 2026
+data:
+  subjects: rd:survival/nafld1
+  labs: rd:survival/nafld2
+  events: rd:survival/nafld3
+  lab_window_days: 730            # baseline lab = most recent value in the 2 years up to the index date
+cohort:
+  cvd_events: [MI, ang/isc, stroke, heart failure, afib, cardiac arrest]
+analysis:
+  horizon_days: 3652              # 10-year mortality
+  test_fraction: 0.30             # split by matched set
+  n_imputations: 10               # multiple imputation for the association analysis
+  n_boot: 300                     # cluster bootstrap over matched sets
+  n_repeats: 20                   # repeated train/test splits for sensitivity
+  rsf: {n_estimators: 200, min_samples_leaf: 40, max_features: sqrt, max_samples: 0.5}

@@ -1,0 +1,14 @@
+seed: 2026
+data:
+  source: rd:MedDataSets/edgar_df
+audit:
+  template_min_diseases: 5    # identical gene sets shared by at least this many diseases ...
+  template_min_genes: 50      # ... and containing at least this many genes are flagged as templates
+evaluation:
+  min_degree: 5               # diseases with at least this many genes are evaluated
+  holdout_fraction: 0.2
+  top_k: 50
+  n_boot: 1000
+models:
+  knn_neighbours: 50
+  svd_rank: 64

@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{External validation on GBSG: discrimination (95\% bootstrap intervals)}\label{tab:performance}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Model & Harrell C & Uno C (5 y) & AUC (5 y) \\
+\midrule
+Nodes only (Cox) & 0.645 (0.616-0.676) & 0.644 (0.614-0.674) & 0.671 (0.622-0.721) \\
+Cox (full) & 0.688 (0.659-0.717) & 0.688 (0.659-0.717) & 0.743 (0.691-0.789) \\
+Ridge Cox & 0.688 (0.660-0.717) & 0.688 (0.659-0.717) & 0.742 (0.691-0.788) \\
+Random survival forest & 0.683 (0.657-0.711) & 0.682 (0.656-0.711) & 0.728 (0.674-0.777) \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Intervals from 500 bootstrap resamples of validation patients.\end{minipage}
+\end{table}

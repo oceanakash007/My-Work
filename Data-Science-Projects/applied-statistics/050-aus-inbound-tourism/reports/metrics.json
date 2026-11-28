@@ -1,0 +1,803 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:fpp3/aus_inbound"
+      },
+      "analysis": {
+        "origins": [
+          "2015-12-01",
+          "2016-12-01",
+          "2017-12-01",
+          "2018-12-01"
+        ],
+        "horizon": 12,
+        "lny_window": [
+          -7,
+          7
+        ],
+        "lny_markets": [
+          "China (excl SARs and Taiwan province)",
+          "Hong Kong (SAR of China)",
+          "Singapore",
+          "Malaysia",
+          "South Korea"
+        ],
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 37.69,
+      "total_seconds": 43.9
+    }
+  },
+  "scalars": {
+    "n_countries": {
+      "value": 19,
+      "text": "19",
+      "note": ""
+    },
+    "n_purposes": {
+      "value": 6,
+      "text": "6",
+      "note": ""
+    },
+    "first": {
+      "value": "January 2005",
+      "text": "January 2005",
+      "note": ""
+    },
+    "last": {
+      "value": "December 2019",
+      "text": "December 2019",
+      "note": ""
+    },
+    "total_2019": {
+      "value": 9.465884,
+      "text": "9.5",
+      "note": ""
+    },
+    "china_share_2019": {
+      "value": 15.198432602808147,
+      "text": "15",
+      "note": ""
+    },
+    "lny_china": {
+      "value": 49.07793250387991,
+      "text": "+49",
+      "note": ""
+    },
+    "lnyci_china": {
+      "value": 49.07793250387991,
+      "text": "+49",
+      "note": ""
+    },
+    "lnyci_china_lo": {
+      "value": 42.176685617743374,
+      "text": "+42",
+      "note": ""
+    },
+    "lnyci_china_hi": {
+      "value": 56.314165455956,
+      "text": "+56",
+      "note": ""
+    },
+    "lnyci_china_ci": {
+      "value": null,
+      "text": "+49 (95% CI +42 to +56)",
+      "note": ""
+    },
+    "growth_china": {
+      "value": 13.73357960871533,
+      "text": "+13.7",
+      "note": ""
+    },
+    "lny_hong": {
+      "value": 61.392185597316406,
+      "text": "+61",
+      "note": ""
+    },
+    "lnyci_hong": {
+      "value": 61.392185597316406,
+      "text": "+61",
+      "note": ""
+    },
+    "lnyci_hong_lo": {
+      "value": 40.26738529114975,
+      "text": "+40",
+      "note": ""
+    },
+    "lnyci_hong_hi": {
+      "value": 85.69846096305685,
+      "text": "+86",
+      "note": ""
+    },
+    "lnyci_hong_ci": {
+      "value": null,
+      "text": "+61 (95% CI +40 to +86)",
+      "note": ""
+    },
+    "growth_hong": {
+      "value": 8.56205271074928,
+      "text": "+8.6",
+      "note": ""
+    },
+    "lny_japan": {
+      "value": -2.1205562702215297,
+      "text": "-2",
+      "note": ""
+    },
+    "lnyci_japan": {
+      "value": -2.1205562702215297,
+      "text": "-2",
+      "note": ""
+    },
+    "lnyci_japan_lo": {
+      "value": -7.729774868038042,
+      "text": "-8",
+      "note": ""
+    },
+    "lnyci_japan_hi": {
+      "value": 3.8296535111874475,
+      "text": "+4",
+      "note": ""
+    },
+    "lnyci_japan_ci": {
+      "value": null,
+      "text": "-2 (95% CI -8 to +4)",
+      "note": ""
+    },
+    "growth_japan": {
+      "value": 2.582898832392999,
+      "text": "+2.6",
+      "note": ""
+    },
+    "lny_malaysia": {
+      "value": 29.66677861231939,
+      "text": "+30",
+      "note": ""
+    },
+    "lnyci_malaysia": {
+      "value": 29.66677861231939,
+      "text": "+30",
+      "note": ""
+    },
+    "lnyci_malaysia_lo": {
+      "value": 12.851192828922041,
+      "text": "+13",
+      "note": ""
+    },
+    "lnyci_malaysia_hi": {
+      "value": 48.9879996322663,
+      "text": "+49",
+      "note": ""
+    },
+    "lnyci_malaysia_ci": {
+      "value": null,
+      "text": "+30 (95% CI +13 to +49)",
+      "note": ""
+    },
+    "growth_malaysia": {
+      "value": 6.073770286339908,
+      "text": "+6.1",
+      "note": ""
+    },
+    "lny_new": {
+      "value": 0.37537141679067076,
+      "text": "+0",
+      "note": ""
+    },
+    "lnyci_new": {
+      "value": 0.37537141679067076,
+      "text": "+0",
+      "note": ""
+    },
+    "lnyci_new_lo": {
+      "value": -3.724958582052418,
+      "text": "-4",
+      "note": ""
+    },
+    "lnyci_new_hi": {
+      "value": 4.6503334474853775,
+      "text": "+5",
+      "note": ""
+    },
+    "lnyci_new_ci": {
+      "value": null,
+      "text": "+0 (95% CI -4 to +5)",
+      "note": ""
+    },
+    "growth_new": {
+      "value": 2.4792435809739777,
+      "text": "+2.5",
+      "note": ""
+    },
+    "lny_singapore": {
+      "value": 35.87106225745165,
+      "text": "+36",
+      "note": ""
+    },
+    "lnyci_singapore": {
+      "value": 35.87106225745165,
+      "text": "+36",
+      "note": ""
+    },
+    "lnyci_singapore_lo": {
+      "value": 26.982986021539634,
+      "text": "+27",
+      "note": ""
+    },
+    "lnyci_singapore_hi": {
+      "value": 45.381252539114534,
+      "text": "+45",
+      "note": ""
+    },
+    "lnyci_singapore_ci": {
+      "value": null,
+      "text": "+36 (95% CI +27 to +45)",
+      "note": ""
+    },
+    "growth_singapore": {
+      "value": 6.7909685426077,
+      "text": "+6.8",
+      "note": ""
+    },
+    "lny_south": {
+      "value": -11.070269186617121,
+      "text": "-11",
+      "note": ""
+    },
+    "lnyci_south": {
+      "value": -11.070269186617121,
+      "text": "-11",
+      "note": ""
+    },
+    "lnyci_south_lo": {
+      "value": -17.044346473902372,
+      "text": "-17",
+      "note": ""
+    },
+    "lnyci_south_hi": {
+      "value": -4.665966858392013,
+      "text": "-5",
+      "note": ""
+    },
+    "lnyci_south_ci": {
+      "value": null,
+      "text": "-11 (95% CI -17 to -5)",
+      "note": ""
+    },
+    "growth_south": {
+      "value": 2.8074042781041975,
+      "text": "+2.8",
+      "note": ""
+    },
+    "lny_usa": {
+      "value": -0.939651053856938,
+      "text": "-1",
+      "note": ""
+    },
+    "lnyci_usa": {
+      "value": -0.939651053856938,
+      "text": "-1",
+      "note": ""
+    },
+    "lnyci_usa_lo": {
+      "value": -5.71090565053839,
+      "text": "-6",
+      "note": ""
+    },
+    "lnyci_usa_hi": {
+      "value": 4.073040482943813,
+      "text": "+4",
+      "note": ""
+    },
+    "lnyci_usa_ci": {
+      "value": null,
+      "text": "-1 (95% CI -6 to +4)",
+      "note": ""
+    },
+    "growth_usa": {
+      "value": 6.119426956154861,
+      "text": "+6.1",
+      "note": ""
+    },
+    "lny_united": {
+      "value": -5.06260053911406,
+      "text": "-5",
+      "note": ""
+    },
+    "lnyci_united": {
+      "value": -5.06260053911406,
+      "text": "-5",
+      "note": ""
+    },
+    "lnyci_united_lo": {
+      "value": -16.970587278247574,
+      "text": "-17",
+      "note": ""
+    },
+    "lnyci_united_hi": {
+      "value": 8.553216516181994,
+      "text": "+9",
+      "note": ""
+    },
+    "lnyci_united_ci": {
+      "value": null,
+      "text": "-5 (95% CI -17 to +9)",
+      "note": ""
+    },
+    "growth_united": {
+      "value": 0.6806695755503078,
+      "text": "+0.7",
+      "note": ""
+    },
+    "n_lny_sig": {
+      "value": 6,
+      "text": "6",
+      "note": ""
+    },
+    "n_lny_sig_markets": {
+      "value": 4,
+      "text": "4",
+      "note": ""
+    },
+    "n_lny_markets": {
+      "value": 5,
+      "text": "5",
+      "note": ""
+    },
+    "seas_max_country": {
+      "value": "Other Europe",
+      "text": "Other Europe",
+      "note": ""
+    },
+    "seas_min_country": {
+      "value": "Hong Kong",
+      "text": "Hong Kong",
+      "note": ""
+    },
+    "seas_max": {
+      "value": 0.9820637619875633,
+      "text": "0.98",
+      "note": ""
+    },
+    "seas_min": {
+      "value": 0.7112492559815651,
+      "text": "0.71",
+      "note": ""
+    },
+    "mase_all_snaive": {
+      "value": 1.2931755511597502,
+      "text": "1.293",
+      "note": ""
+    },
+    "mase_lnym_snaive": {
+      "value": 1.4045021810118536,
+      "text": "1.405",
+      "note": ""
+    },
+    "mase_lnyjf_snaive": {
+      "value": 2.0578023973771167,
+      "text": "2.058",
+      "note": ""
+    },
+    "mase_oth_snaive": {
+      "value": 1.2534160404982848,
+      "text": "1.253",
+      "note": ""
+    },
+    "mase_othjf_snaive": {
+      "value": 1.172019602600265,
+      "text": "1.172",
+      "note": ""
+    },
+    "mase_all_hw": {
+      "value": 1.033218180228193,
+      "text": "1.033",
+      "note": ""
+    },
+    "mase_lnym_hw": {
+      "value": 1.116089745606439,
+      "text": "1.116",
+      "note": ""
+    },
+    "mase_lnyjf_hw": {
+      "value": 1.5441519488256978,
+      "text": "1.544",
+      "note": ""
+    },
+    "mase_oth_hw": {
+      "value": 1.0036211925931053,
+      "text": "1.004",
+      "note": ""
+    },
+    "mase_othjf_hw": {
+      "value": 0.7907190402111032,
+      "text": "0.791",
+      "note": ""
+    },
+    "mase_all_sarima": {
+      "value": 0.9538426919961805,
+      "text": "0.954",
+      "note": ""
+    },
+    "mase_lnym_sarima": {
+      "value": 1.115518894722121,
+      "text": "1.116",
+      "note": ""
+    },
+    "mase_lnyjf_sarima": {
+      "value": 1.3234556819996155,
+      "text": "1.323",
+      "note": ""
+    },
+    "mase_oth_sarima": {
+      "value": 0.8961011910226304,
+      "text": "0.896",
+      "note": ""
+    },
+    "mase_othjf_sarima": {
+      "value": 0.7200938484061921,
+      "text": "0.720",
+      "note": ""
+    },
+    "mase_all_lny": {
+      "value": 0.9206912636918947,
+      "text": "0.921",
+      "note": ""
+    },
+    "mase_lnym_lny": {
+      "value": 0.9986137227688058,
+      "text": "0.999",
+      "note": ""
+    },
+    "mase_lnyjf_lny": {
+      "value": 0.8165182638375699,
+      "text": "0.817",
+      "note": ""
+    },
+    "mase_oth_lny": {
+      "value": 0.8928618140215695,
+      "text": "0.893",
+      "note": ""
+    },
+    "mase_othjf_lny": {
+      "value": 0.7130675542227009,
+      "text": "0.713",
+      "note": ""
+    },
+    "best_all": {
+      "value": "Airline SARIMA + Lunar New Year",
+      "text": "Airline SARIMA + Lunar New Year",
+      "note": ""
+    },
+    "d_lny_sarima_lnyjf": {
+      "value": -0.5069374181620457,
+      "text": "-0.507",
+      "note": ""
+    },
+    "d_lny_sarima_lnyjf_lo": {
+      "value": -0.9592155472965321,
+      "text": "-0.959",
+      "note": ""
+    },
+    "d_lny_sarima_lnyjf_hi": {
+      "value": -0.08611786519408643,
+      "text": "-0.086",
+      "note": ""
+    },
+    "d_lny_sarima_lnyjf_ci": {
+      "value": null,
+      "text": "-0.507 (95% CI -0.959 to -0.086)",
+      "note": ""
+    },
+    "d_lny_sarima_othjf": {
+      "value": -0.007026294183491297,
+      "text": "-0.007",
+      "note": ""
+    },
+    "d_lny_sarima_othjf_lo": {
+      "value": -0.05258109419543519,
+      "text": "-0.053",
+      "note": ""
+    },
+    "d_lny_sarima_othjf_hi": {
+      "value": 0.03368564572828731,
+      "text": "+0.034",
+      "note": ""
+    },
+    "d_lny_sarima_othjf_ci": {
+      "value": null,
+      "text": "-0.007 (95% CI -0.053 to +0.034)",
+      "note": ""
+    },
+    "d_lny_sarima_lnym": {
+      "value": -0.1169051719533152,
+      "text": "-0.117",
+      "note": ""
+    },
+    "d_lny_sarima_lnym_lo": {
+      "value": -0.23665606066001973,
+      "text": "-0.237",
+      "note": ""
+    },
+    "d_lny_sarima_lnym_hi": {
+      "value": 0.01713114097558953,
+      "text": "+0.017",
+      "note": ""
+    },
+    "d_lny_sarima_lnym_ci": {
+      "value": null,
+      "text": "-0.117 (95% CI -0.237 to +0.017)",
+      "note": ""
+    },
+    "d_sarima_snaive": {
+      "value": -0.33933285916356976,
+      "text": "-0.339",
+      "note": ""
+    },
+    "d_sarima_snaive_lo": {
+      "value": -0.47396206966045845,
+      "text": "-0.474",
+      "note": ""
+    },
+    "d_sarima_snaive_hi": {
+      "value": -0.21641671813741092,
+      "text": "-0.216",
+      "note": ""
+    },
+    "d_sarima_snaive_ci": {
+      "value": null,
+      "text": "-0.339 (95% CI -0.474 to -0.216)",
+      "note": ""
+    },
+    "china_corr": {
+      "value": 0.9562578955937586,
+      "text": "0.96",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.7316666666666667,
+      "text": "0.7",
+      "note": ""
+    }
+  },
+  "tables": {
+    "features": {
+      "caption": "Seasonality, trend, growth and Lunar New Year effect by country of residence, 2005-2019",
+      "rows": [
+        {
+          "Country": "Hong Kong",
+          "Seasonal strength": 0.711249256,
+          "Trend strength": 0.8382407989,
+          "Peak month": "Dec",
+          "Growth 2010-19 (%/yr)": 8.5620527107,
+          "LNY effect (%)": 61.3921855973,
+          "LNY 95% CI": "+40 to +86"
+        },
+        {
+          "Country": "China",
+          "Seasonal strength": 0.8752219015,
+          "Trend strength": 0.9714796982,
+          "Peak month": "Feb",
+          "Growth 2010-19 (%/yr)": 13.7335796087,
+          "LNY effect (%)": 49.0779325039,
+          "LNY 95% CI": "+42 to +56"
+        },
+        {
+          "Country": "Singapore",
+          "Seasonal strength": 0.9285159884,
+          "Trend strength": 0.9207457193,
+          "Peak month": "Dec",
+          "Growth 2010-19 (%/yr)": 6.7909685426,
+          "LNY effect (%)": 35.8710622575,
+          "LNY 95% CI": "+27 to +45"
+        },
+        {
+          "Country": "Malaysia",
+          "Seasonal strength": 0.8298329635,
+          "Trend strength": 0.9169196543,
+          "Peak month": "Dec",
+          "Growth 2010-19 (%/yr)": 6.0737702863,
+          "LNY effect (%)": 29.6667786123,
+          "LNY 95% CI": "+13 to +49"
+        },
+        {
+          "Country": "Other Asia",
+          "Seasonal strength": 0.7552073136,
+          "Trend strength": 0.9839454154,
+          "Peak month": "Dec",
+          "Growth 2010-19 (%/yr)": 11.6721865121,
+          "LNY effect (%)": 13.842761954,
+          "LNY 95% CI": "+8 to +20"
+        },
+        {
+          "Country": "New Zealand",
+          "Seasonal strength": 0.9389338378,
+          "Trend strength": 0.864433463,
+          "Peak month": "Oct",
+          "Growth 2010-19 (%/yr)": 2.479243581,
+          "LNY effect (%)": 0.3753714168,
+          "LNY 95% CI": "-4 to +5"
+        },
+        {
+          "Country": "Other world",
+          "Seasonal strength": 0.9375187671,
+          "Trend strength": 0.9484146339,
+          "Peak month": "Dec",
+          "Growth 2010-19 (%/yr)": 4.2447497552,
+          "LNY effect (%)": -0.6588187295,
+          "LNY 95% CI": "-9 to +8"
+        },
+        {
+          "Country": "Indonesia",
+          "Seasonal strength": 0.8052792704,
+          "Trend strength": 0.8582822581,
+          "Peak month": "Jun",
+          "Growth 2010-19 (%/yr)": 6.8857690328,
+          "LNY effect (%)": -0.7530069747,
+          "LNY 95% CI": "-18 to +20"
+        },
+        {
+          "Country": "USA",
+          "Seasonal strength": 0.9539166975,
+          "Trend strength": 0.9669165821,
+          "Peak month": "Dec",
+          "Growth 2010-19 (%/yr)": 6.1194269562,
+          "LNY effect (%)": -0.9396510539,
+          "LNY 95% CI": "-6 to +4"
+        },
+        {
+          "Country": "MENA",
+          "Seasonal strength": 0.9551903855,
+          "Trend strength": 0.9065733166,
+          "Peak month": "Jul",
+          "Growth 2010-19 (%/yr)": 1.7947139293,
+          "LNY effect (%)": -1.0264987129,
+          "LNY 95% CI": "-10 to +8"
+        },
+        {
+          "Country": "Germany",
+          "Seasonal strength": 0.9817672707,
+          "Trend strength": 0.853334742,
+          "Peak month": "Dec",
+          "Growth 2010-19 (%/yr)": 2.4750489457,
+          "LNY effect (%)": -1.1891936526,
+          "LNY 95% CI": "-6 to +4"
+        },
+        {
+          "Country": "Japan",
+          "Seasonal strength": 0.913001351,
+          "Trend strength": 0.9141892445,
+          "Peak month": "Aug",
+          "Growth 2010-19 (%/yr)": 2.5828988324,
+          "LNY effect (%)": -2.1205562702,
+          "LNY 95% CI": "-8 to +4"
+        },
+        {
+          "Country": "Canada",
+          "Seasonal strength": 0.9756154377,
+          "Trend strength": 0.9004275982,
+          "Peak month": "Dec",
+          "Growth 2010-19 (%/yr)": 3.8054520056,
+          "LNY effect (%)": -3.1302690175,
+          "LNY 95% CI": "-9 to +3"
+        },
+        {
+          "Country": "Other Europe",
+          "Seasonal strength": 0.982063762,
+          "Trend strength": 0.8539313225,
+          "Peak month": "Dec",
+          "Growth 2010-19 (%/yr)": 3.0933500714,
+          "LNY effect (%)": -3.470483938,
+          "LNY 95% CI": "-9 to +2"
+        },
+        {
+          "Country": "France",
+          "Seasonal strength": 0.9729442903,
+          "Trend strength": 0.9723930976,
+          "Peak month": "Dec",
+          "Growth 2010-19 (%/yr)": 3.306131614,
+          "LNY effect (%)": -3.7947275196,
+          "LNY 95% CI": "-11 to +4"
+        },
+        {
+          "Country": "India",
+          "Seasonal strength": 0.8986463685,
+          "Trend strength": 0.9903246303,
+          "Peak month": "Dec",
+          "Growth 2010-19 (%/yr)": 12.4787219271,
+          "LNY effect (%)": -4.5246714119,
+          "LNY 95% CI": "-9 to +1"
+        },
+        {
+          "Country": "Thailand",
+          "Seasonal strength": 0.906402124,
+          "Trend strength": 0.7476162482,
+          "Peak month": "Apr",
+          "Growth 2010-19 (%/yr)": 3.5757474057,
+          "LNY effect (%)": -4.8924157897,
+          "LNY 95% CI": "-13 to +3"
+        },
+        {
+          "Country": "United Kingdom",
+          "Seasonal strength": 0.9750146825,
+          "Trend strength": 0.3065992255,
+          "Peak month": "Dec",
+          "Growth 2010-19 (%/yr)": 0.6806695756,
+          "LNY effect (%)": -5.0626005391,
+          "LNY 95% CI": "-17 to +9"
+        },
+        {
+          "Country": "South Korea",
+          "Seasonal strength": 0.803140532,
+          "Trend strength": 0.8044577382,
+          "Peak month": "Dec",
+          "Growth 2010-19 (%/yr)": 2.8074042781,
+          "LNY effect (%)": -11.0702691866,
+          "LNY 95% CI": "-17 to -5"
+        }
+      ]
+    },
+    "accuracy": {
+      "caption": "12-month-ahead forecast accuracy (19 countries, 4 origins)",
+      "rows": [
+        {
+          "Method": "Seasonal naive",
+          "MASE (all)": 1.2931755512,
+          "MASE (LNY markets)": 1.404502181,
+          "MASE (LNY markets, Jan-Feb)": 2.0578023974,
+          "MASE (other markets)": 1.2534160405,
+          "MASE (other, Jan-Feb)": 1.1720196026
+        },
+        {
+          "Method": "Holt-Winters (damped)",
+          "MASE (all)": 1.0332181802,
+          "MASE (LNY markets)": 1.1160897456,
+          "MASE (LNY markets, Jan-Feb)": 1.5441519488,
+          "MASE (other markets)": 1.0036211926,
+          "MASE (other, Jan-Feb)": 0.7907190402
+        },
+        {
+          "Method": "Airline SARIMA",
+          "MASE (all)": 0.953842692,
+          "MASE (LNY markets)": 1.1155188947,
+          "MASE (LNY markets, Jan-Feb)": 1.323455682,
+          "MASE (other markets)": 0.896101191,
+          "MASE (other, Jan-Feb)": 0.7200938484
+        },
+        {
+          "Method": "Airline SARIMA + Lunar New Year",
+          "MASE (all)": 0.9206912637,
+          "MASE (LNY markets)": 0.9986137228,
+          "MASE (LNY markets, Jan-Feb)": 0.8165182638,
+          "MASE (other markets)": 0.892861814,
+          "MASE (other, Jan-Feb)": 0.7130675542
+        }
+      ]
+    }
+  },
+  "figures": {
+    "lny": "reports/figures/lny.pdf"
+  }
+}

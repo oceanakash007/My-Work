@@ -1,0 +1,25 @@
+# Production. `Settings._guard_prod` refuses to start if the decision rule has been
+# configured into meaninglessness, so this file states what must be true rather than
+# a set of hopes.
+decision:
+  # Tighter than the default: a promotion in production is hard to reverse quietly.
+  alpha: 0.02
+  power: 0.90
+  margin: 0.01
+  max_looks: 30
+  min_sample: 2000
+  evaluate_every: 500
+  max_error_rate: 0.05
+  max_p99_ms: 400.0
+shadow:
+  # A fraction, not everything: shadowing all of production doubles the inference
+  # bill to answer a question a tenth of the traffic answers.
+  sample_rate: 0.1
+  max_concurrency: 32
+auth:
+  require_auth: true
+  rate_limit_per_minute: 12000
+observability:
+  log_level: INFO
+  log_json: true
+  tracing: otlp

@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{How far ahead can the sunspot cycle be forecast? Statistical and machine-learning models against climatological and cyclical benchmarks}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} The sunspot series is a classic test bed for time-series models, from Yule's autoregression to neural networks. Forecast skill is usually judged against the long-run mean, a benchmark that any model capturing the 11-year cycle beats easily. We ask how far ahead models add information beyond the cycle itself.
+
+\noindent\textbf{Methods.} Annual mean sunspot numbers (\RFirstYear--\RLastYear) were forecast 1--11 years ahead from \RNOrigins{} origins (1900--1972) using climatology, naive, an ``11 years earlier'' cycle benchmark, autoregression with AIC order selection, harmonic regression with AR(2) errors, a neural network autoregression (NNAR), a nearest-neighbour analog method and an equal-weight combination. Models were fitted on the square-root scale. Skill was the percentage reduction in mean absolute error (MAE), with moving-block bootstrap intervals.
+
+\noindent\textbf{Results.} Against climatology (MAE \RMaeClim), the combination, AR and NNAR models had skills of about \RSkillComb\%, significant at every horizon to 11 years (\RSkillCombHOneOneCi\% at 11 years). But the cycle benchmark alone had \RSkillCyc\% skill. Relative to it, the combination improved MAE by \RSkillcycCombHOneCi\% one year ahead, \RSkillcycCombHFiveCi\% five years ahead and \RSkillcycCombHOneOneCi\% eleven years ahead. NNAR (\RMaeNnar) was no better than AR (\RMaeAr; difference \RDNnarArCi).
+
+\noindent\textbf{Conclusions.} Beyond a few years, sunspot forecasts add little to the assumption that the last cycle repeats; long-horizon skill against the mean reflects periodicity, not predictive insight. Cyclical benchmarks should be standard for cyclical series.
+\end{abstract}
+
+\keywords{sunspots; solar cycle; forecasting; autoregression; neural networks; forecast skill; benchmarks; predictability}
+
+\section{Introduction}
+
+Sunspot numbers have been recorded systematically since the eighteenth century and show the roughly 11-year solar cycle with varying amplitude \citep{hathaway2015solar, clette2014revisiting}. \citet{yule1927method} introduced autoregression to model them, and they became a benchmark for nonlinear and neural methods \citep{tong1980threshold, zhang2003time}. Predicting the amplitude of coming cycles matters for space weather and satellite operations, and physics-based precursor methods are now the leading approach \citep{petrovay2020solar}.
+
+Statistical forecasts are often reported as skill relative to the long-run mean. For a strongly periodic series this is a weak benchmark: any method that knows the period beats it. We compare common statistical and machine-learning methods with both climatology and a cyclical benchmark (the value one cycle earlier) to determine the horizon over which models add information.
+
+\section{Methods}
+
+\subsection{Data}
+
+Monthly mean sunspot numbers (the original version-1 series, \RNMonths{} months, \RFirstYear--\RLastYear) were averaged to annual values (mean \RMeanAnnual; maximum \RMaxAnnual{} in \RMaxYear). The periodogram of the square-root annual series peaked at \RSpecPeriod{} years.
+
+\subsection{Models}
+
+All models were fitted to the square root of annual means and squared back. \emph{Climatology}: the training mean. \emph{Naive}: the last value. \emph{Cycle naive}: the value 11 years before the target year. \emph{AR}: an autoregression with lags up to 12 chosen by AIC (median order \RArOrderMedian). \emph{Harmonic regression}: two Fourier pairs with an 11-year period plus AR(2) errors. \emph{NNAR}: a feed-forward network with nine lagged inputs and six hidden units, averaged over ten random initialisations and iterated for multi-step forecasts \citep{hyndman2021forecasting}. \emph{Analog}: the average continuation of the five past 11-year windows closest to the most recent one \citep{lorenz1969atmospheric}. \emph{Combination}: the mean of AR, harmonic and NNAR forecasts \citep{bates1969combination}.
+
+\subsection{Evaluation}
+
+Forecasts were issued after every year from 1900 to 1972 for horizons of 1 to 11 years, using all data from 1749. Accuracy was measured by MAE on the sunspot-number scale, and skill as the percentage reduction in MAE relative to a benchmark. Because consecutive origins share data and targets, intervals for skill and paired differences used a moving-block bootstrap over origins with 11-year blocks \citep{kunsch1989jackknife}. Analyses used Python with statsmodels and scikit-learn (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\input{generated/accuracy.tex}
+
+Table~\ref{tab:accuracy} and Figure~\ref{fig:sk} summarise accuracy. The naive forecast was worse than climatology overall (skill \RSkillNaive\%) because the series turns over within a few years. AR (\RMaeAr), NNAR (\RMaeNnar) and the combination (\RMaeComb) were the most accurate methods and indistinguishable from one another (NNAR minus AR \RDNnarArCi; combination minus AR \RDCombArCi), followed by the analog method (\RMaeAnalog) and harmonic regression (\RMaeHarm). Against climatology, the combination's skill was \RSkillCombHOneCi\% one year ahead and remained \RSkillCombHOneOneCi\% eleven years ahead.
+
+The cycle benchmark, however, had an overall MAE of \RMaeCyc{} (skill \RSkillCyc\% against climatology) and was nearly constant across horizons. Relative to it, the combination's skill was \RSkillcycCombHOneCi\% one year ahead, fell to \RSkillcycCombHFiveCi\% at five years and was \RSkillcycCombHOneOneCi\% at eleven years (Figure~\ref{fig:sk}, left). From about five years ahead, the models' MAE (\RMaesixComb{} at six years for the combination) was no better than the cycle benchmark's (\RMaesixCyc).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{skill_example}
+\caption{Left: mean absolute error by forecast horizon. Right: forecasts issued after 1950 and observed annual sunspot numbers; the 1957 maximum, the largest in the record, was substantially under-forecast.}
+\label{fig:sk}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Statistical and machine-learning models forecast sunspot numbers well one to three years ahead, but at longer horizons they did no better than assuming that the previous cycle repeats. Large skill relative to climatology at long horizons is therefore a property of the series' periodicity rather than of the models. A neural network gave no gain over a linear autoregression.
+
+\subsection{Interpretation}
+
+Short-term skill comes from the phase of the current cycle, which autoregressive models capture well. The amplitude of the next cycle, which dominates longer-horizon errors, depends on solar dynamo processes that are only weakly reflected in the preceding cycle's sunspot counts; precursor methods based on polar magnetic fields near solar minimum are more informative \citep{petrovay2020solar}. The unusually strong cycle peaking in 1957 illustrates the limit: all methods substantially under-forecast it (Figure~\ref{fig:sk}, right).
+
+\subsection{Strengths and limitations}
+
+Strengths: a long record, many rolling origins, a range of model classes, an appropriate cyclical benchmark, and dependence-aware intervals. Limitations: the series is the superseded version-1 sunspot number ending in 1983, which contains known inhomogeneities \citep{clette2014revisiting}; annual means discard within-year information; the cycle benchmark uses a fixed 11-year lag although cycle lengths vary from about 9 to 14 years; and model hyperparameters were fixed in advance.
+
+\section{Conclusions}
+
+For cyclical series, skill should be measured against a benchmark that knows the cycle. By that standard, statistical forecasts of sunspot numbers are useful only a few years ahead, and longer-range prediction of solar activity needs physical precursors rather than more flexible time-series models.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} Monthly sunspot numbers 1749--1983 (version-1 series) from the \texttt{jbrownlee/Datasets} GitHub repository; download URL and SHA-256 checksum are recorded by the analysis code. The current version-2 series is maintained by SILSO, Royal Observatory of Belgium.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Not applicable.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

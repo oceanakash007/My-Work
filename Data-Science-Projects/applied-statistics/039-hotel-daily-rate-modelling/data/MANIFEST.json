@@ -1,0 +1,10 @@
+{
+  "rd:modeldata/hotel_rates": {
+    "bytes": 2801737,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/modeldata/hotel_rates.html",
+    "file": "raw/modeldata__hotel_rates.csv",
+    "retrieved_utc": "2026-11-21T20:52:14Z",
+    "sha256": "95cbaa8737181fb7dfc340655f37d52cd3e5ebbc0716407705f43ee83ecbf2a4",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/modeldata/hotel_rates.csv"
+  }
+}

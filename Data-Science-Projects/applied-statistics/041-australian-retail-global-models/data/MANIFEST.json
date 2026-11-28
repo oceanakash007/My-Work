@@ -1,0 +1,10 @@
+{
+  "rd:tsibbledata/aus_retail": {
+    "bytes": 5263432,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/tsibbledata/aus_retail.html",
+    "file": "raw/tsibbledata__aus_retail.csv",
+    "retrieved_utc": "2026-11-21T20:58:03Z",
+    "sha256": "82e57a40d6ad5853fb7ecd69b11c1f7197fbf044700e97697b068a222dc5140f",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/tsibbledata/aus_retail.csv"
+  }
+}

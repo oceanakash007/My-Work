@@ -1,0 +1,98 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # CI runs the fully offline configuration: embedded Qdrant in memory, the
+  # hashing embedder, the lexical reranker and the extractive generator. No
+  # API key, no network, the same answers every time.
+  RAG_ENV: test
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: ruff (lint)
+        run: ruff check src tests
+      - name: ruff (format)
+        run: ruff format --check src tests
+      - name: mypy
+        run: mypy
+      - name: pytest
+        run: pytest tests --cov=docrag --cov-report=term-missing
+
+  quality-gate:
+    # Fails the build if a change regresses faithfulness, recall, citation
+    # coverage or precision, the cross-document rate, or abstention. Absolute
+    # thresholds AND no regression against the committed baseline.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: golden set and promotion gate
+        run: dr eval
+
+  server-conformance:
+    # The store contract against a real Qdrant server. The same assertions run
+    # against embedded mode in `quality`; a divergence shows up here.
+    runs-on: ubuntu-latest
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.15.4
+        ports:
+          - 6333:6333
+    env:
+      DOCRAG_TEST_QDRANT_URL: http://localhost:6333
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: store conformance (server)
+        run: pytest tests/integration/test_store_conformance.py -m server -v
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: pip-audit
+        run: pip-audit
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build the image
+        run: docker build -t docrag:ci .
+      - name: the image can ingest and answer
+        # Proves the image has its data, entry point, permissions and a
+        # writable var/ -- nothing outside a container can.
+        run: |
+          docker run --rm -e RAG_ENV=dev docrag:ci sh -c '
+            dr ingest --quiet >/dev/null &&
+            dr query "What is the initial term of the Acme Logistics agreement?" | grep -q "36 months"
+          '

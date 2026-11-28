@@ -1,0 +1,10 @@
+{
+  "rd:causaldata/mortgages": {
+    "bytes": 6343312,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/causaldata/mortgages.html",
+    "file": "raw/causaldata__mortgages.csv",
+    "retrieved_utc": "2026-11-21T19:03:50Z",
+    "sha256": "3001d3ffea8b5a298fc786a296a65875fcba2ca78d62e6bb14464ee83abe1871",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/mortgages.csv"
+  }
+}

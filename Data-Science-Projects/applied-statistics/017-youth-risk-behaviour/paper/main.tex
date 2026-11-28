@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Correlates of daily physical activity among US high school students: beta-binomial and ordinal models with multiple imputation in Youth Risk Behavior Survey data}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Few adolescents meet the recommendation of at least 60 minutes of physical activity every day. Self-reported days of activity in the past week are bounded counts with marked heaping at zero and seven days, which standard count models handle poorly.
+
+\noindent\textbf{Methods.} We analysed \RN{} US high school students from a Youth Risk Behavior Surveillance System extract. The outcome was the number of days (0--7) with at least 60 minutes of activity. We compared binomial, beta-binomial and proportional-odds models, then estimated adjusted associations with sex, grade, race and ethnicity, body mass index (BMI), television time and sleep, using beta-binomial and logistic (all seven days) models. Missing data were handled by multiple imputation by chained equations (\RNImp{} imputations), with complete-case analysis as a sensitivity analysis.
+
+\noindent\textbf{Results.} Days of activity were U-shaped: \RPctZero\% of students reported none and \RPctSeven\% reported all seven. The binomial model was severely misspecified (Pearson dispersion \RBinomDisp{}; expected \RExpZeroBin{} students with zero days vs \RObsZero{} observed); the beta-binomial (intra-student correlation \RRhoBb{}) and proportional-odds models fitted well. Girls had about half the odds of activity on a given day (odds ratio \RBbFemaleCi{}) and much lower odds of activity on all seven days (\RLgFemaleCi{}). Activity declined with grade, was lower among Black, Hispanic and Asian students than White students, and was lower with higher BMI (\RBbBmiCi{} per 5~kg/m$^2$) and more television (\RBbTvCi{} per hour); each additional hour of sleep was associated with more activity (\RBbSleepCi{}). Results were nearly identical with complete cases.
+
+\noindent\textbf{Conclusions.} Bounded, heaped activity counts require overdispersed or ordinal models. The large sex gap and the gradients by grade, ethnicity, sleep and screen time point to groups and behaviours for intervention, although the cross-sectional, unweighted extract limits causal and population-level interpretation.
+\end{abstract}
+
+\keywords{physical activity; adolescents; YRBSS; beta-binomial regression; ordinal regression; multiple imputation; sleep; screen time}
+
+\section{Introduction}
+
+Regular physical activity in adolescence benefits cardiometabolic, musculoskeletal and mental health, and guidelines recommend an average of at least 60 minutes of moderate-to-vigorous activity per day \citep{bull2020who}. Globally, about four in five adolescents do not meet this recommendation, with consistently lower activity among girls \citep{guthold2020global}. In the United States, the Youth Risk Behavior Surveillance System (YRBSS) monitors activity with a question on the number of days in the past week with at least 60 minutes of activity \citep{brener2013methodology, kann2018youth}.
+
+This outcome is a count bounded between zero and seven. Responses heap at the extremes: many students report every day or none, so the distribution is U-shaped. A binomial model, which assumes each day is an independent trial with a common probability, cannot reproduce this pattern, and its standard errors are too small. Beta-binomial \citep{prentice1986binary} and ordinal \citep{mccullagh1980regression} models are natural alternatives but are less often used for this outcome.
+
+We aimed (i) to compare models for days of activity, (ii) to estimate adjusted associations of activity with demographic characteristics, BMI, screen time and sleep, which have been identified as correlates of youth activity \citep{sallis2000review, chaput2016systematic}, and (iii) to assess the influence of missing data using multiple imputation.
+
+\section{Methods}
+
+\subsection{Data}
+
+We used the YRBSS extract distributed in the R \texttt{openintro} package, which contains \RN{} students with 13 variables. The extract includes no survey weights, strata or year, so analyses are unweighted and describe this sample, not the US student population. Race was missing for \RPctRaceMissingRaw\% of students, mainly because it was missing for \RPctRaceMissingHisp\% of Hispanic students; we therefore defined a combined race and ethnicity variable (Hispanic of any race; non-Hispanic White, Black, Asian, and other), which was missing for \RPctRaceethMissing\%. BMI was computed from self-reported height and weight. Television hours and sleep hours were converted from categories to numbers (for example, ``less than 1'' to 0.5 and ``10 or more'' to 10).
+
+\subsection{Outcome and models}
+
+The outcome was the number of days in the past seven with at least 60 minutes of activity. We compared three models with the same covariates on complete cases (\RNCc{} students, \RPctCc\%): a binomial generalised linear model; a beta-binomial model with a logit link for the mean proportion of active days and a constant precision parameter, fitted by maximum likelihood; and a proportional-odds logistic model. Fit was compared using the Akaike information criterion (AIC) and by comparing observed and expected frequencies of each value. We also fitted a logistic model for activity on all seven days, the threshold that corresponds to the guideline.
+
+Covariates were sex, grade (9 to 12), race and ethnicity, BMI (per 5 kg/m$^2$), television hours on a school night and sleep hours on a school night. Strength training days were not included as a covariate because they measure part of the same construct (correlation with the outcome \RRStrength{}).
+
+\subsection{Missing data}
+
+The main analysis used multiple imputation by chained equations \citep{vanbuuren2011mice, white2011multiple}, creating \RNImp{} imputed data sets. Numeric and ordinal variables were imputed by predictive mean matching with five donors and race and ethnicity by multinomial logistic regression, with each conditional model fitted to a bootstrap sample of observed cases. The imputation model included the outcome, all covariates, strength training days and whether the student drove (auxiliary variables). Estimates were combined by Rubin's rules \citep{rubin1987multiple} with Barnard--Rubin degrees of freedom \citep{barnard1999small}. Analyses used Python with statsmodels, SciPy and scikit-learn (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Distribution and missing data}
+
+Students reported a mean of \RMeanDays{} active days. The distribution was U-shaped (Figure~\ref{fig:fit}): \RPctZero\% reported no active days and \RPctSeven\% reported seven, \RPctSevenM\% of boys and \RPctSevenF\% of girls. Missing data were modest for each variable, at most 9.2\% for sleep hours (Table~\ref{tab:missing}), but only \RPctCc\% of students had complete data for all model variables.
+
+\input{generated/missing.tex}
+
+\subsection{Model comparison}
+
+The binomial model fitted poorly (Table~\ref{tab:model_comparison}). Its Pearson dispersion was \RBinomDisp{}, and it predicted \RExpZeroBin{} students with no active days and \RExpSevenBin{} with seven, compared with \RObsZero{} and \RObsSeven{} observed (Figure~\ref{fig:fit}). The beta-binomial model, with an intra-student correlation of \RRhoBb{} between days, reduced the AIC from \RAicBin{} to \RAicBb{} and reproduced the U shape (\RExpZeroBb{} and \RExpSevenBb{} expected). The proportional-odds model, with seven thresholds, fitted best (AIC \RAicPo{}) and also captured the secondary peak at five days, which probably reflects school-day activity.
+
+\input{generated/model_comparison.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fit}
+\caption{Observed distribution of days physically active and expected frequencies under binomial, beta-binomial and proportional-odds models (complete cases).}
+\label{fig:fit}
+\end{figure}
+
+\subsection{Adjusted associations}
+
+Table~\ref{tab:estimates} and Figure~\ref{fig:forest} give the multiply imputed estimates. Girls had about half the odds of being active on a given day (odds ratio \RBbFemaleCi{}) and about a third of the odds of being active on all seven days (\RLgFemaleCi{}). Activity declined across grades, to \RBbGradeOneTwoCi{} in grade 12 compared with grade 9. Compared with White students, activity was lower among Black (\RBbBlackCi{}), Hispanic (\RBbHispanicCi{}) and Asian students (\RBbAsianCi{}). Each 5~kg/m$^2$ higher BMI was associated with lower activity (\RBbBmiCi{}), as was each additional hour of television (\RBbTvCi{}), whereas each additional hour of sleep was associated with higher activity (\RBbSleepCi{}). The logistic model for activity on all seven days gave the same pattern.
+
+\input{generated/estimates.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{forest}
+\caption{Adjusted odds ratios for the mean proportion of active days from the beta-binomial model after multiple imputation (95\% confidence intervals).}
+\label{fig:forest}
+\end{figure}
+
+\subsection{Sensitivity to missing data}
+
+The fraction of missing information was at most \RFmiMax{}, and complete-case estimates were very close to the multiply imputed estimates (largest difference \RMaxCcMiDiff{} on the log-odds scale, for grade 12).
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+In this sample of US high school students, reported days of activity were U-shaped, and a binomial model was strongly misspecified. Overdispersed and ordinal models fitted well and gave a consistent picture: girls were much less active than boys, activity declined from grade 9 to grade 12, was lower among Black, Hispanic and Asian students, and was associated with lower BMI, less television and more sleep.
+
+\subsection{Interpretation}
+
+The heaping at zero and seven days suggests that many students answer in habitual terms (``every day'', ``never''), and the secondary peak at five days suggests school-day routines such as physical education or sport. For analysis, these features mean that the number of days is not a sum of independent daily trials, and models that allow correlation between days, or treat the outcome as ordinal, are needed. The beta-binomial model is attractive because its coefficients refer to the mean proportion of active days and it uses a single extra parameter.
+
+The sex difference, the largest association, agrees with global surveillance \citep{guthold2020global} and the correlates literature \citep{sallis2000review}. The associations with sleep and television are consistent with a broader cluster of health behaviours \citep{chaput2016systematic}, but their direction cannot be established here: active students may sleep better, and screen time may displace activity or simply mark different preferences.
+
+\subsection{Strengths and limitations}
+
+Strengths include a large sample, explicit comparison of models for a bounded heaped count, multiple imputation with auxiliary variables and Rubin's rules, and full reproducibility. Limitations: the extract has no survey weights, design variables or year, so estimates are unweighted, standard errors ignore clustering by school, and results do not represent the US student population; all measures are self-reported; BMI was not converted to age- and sex-specific percentiles; categorical answers were converted to numbers; and the data are cross-sectional.
+
+\section{Conclusions}
+
+Days of physical activity reported by adolescents should be analysed with overdispersed or ordinal models rather than binomial or Poisson models. In this sample, sex was the strongest correlate of activity, followed by grade, ethnicity, BMI, screen time and sleep.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} YRBSS extract from the R \texttt{openintro} package (\texttt{yrbss}), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of public, de-identified survey data. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

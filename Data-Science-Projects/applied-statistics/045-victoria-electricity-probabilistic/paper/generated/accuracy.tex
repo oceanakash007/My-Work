@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Day-ahead probabilistic forecast accuracy for 2014 (17,518 half-hours; 10 hot days)}\label{tab:accuracy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & Quantile score & Quantile score (hot days) & MAE of median & Coverage 50\% (\%) & Coverage 90\% (\%) & Coverage 90\% hot (\%) & Width 90\% (GW) \\
+\midrule
+Seasonal naive + empirical & 0.1393 & 0.7139 & 0.343 & 50.8 & 90.4 & 32.7 & 1.593 \\
+Quantile regression (actual temp.) & 0.0771 & 0.1608 & 0.208 & 48.4 & 89.3 & 69.6 & 0.829 \\
+LightGBM quantile (actual temp.) & 0.0511 & 0.1670 & 0.131 & 39.9 & 78.8 & 56.5 & 0.470 \\
+Quantile regression (persistence temp.) & 0.0961 & 0.4175 & 0.260 & 48.4 & 89.3 & 63.7 & 1.024 \\
+LightGBM quantile (persistence temp.) & 0.0819 & 0.5250 & 0.211 & 38.0 & 75.9 & 25.6 & 0.589 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Quantile score: pinball loss in GW averaged over 19 quantile levels (0.05 to 0.95); lower is better. Hot days: daily maximum temperature at least 35 degrees C. 'Actual temp.' uses observed temperature (an oracle weather forecast); 'persistence temp.' uses the previous day's temperature.\end{minipage}
+\end{table}

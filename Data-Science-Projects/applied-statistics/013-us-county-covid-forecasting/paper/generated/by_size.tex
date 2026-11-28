@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{MAE (log scale) by county size (quintiles of recent eight-week mean)}\label{tab:by_size}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+County size quintile & Median weekly cases & Naive (last week) & Four-week mean & State-growth trend & LightGBM (global) \\
+\midrule
+Smallest & 3 & 0.801 & 0.862 & 0.801 & 0.748 \\
+2 & 16 & 0.755 & 0.867 & 0.730 & 0.722 \\
+3 & 41 & 0.657 & 0.812 & 0.629 & 0.647 \\
+4 & 101 & 0.607 & 0.815 & 0.557 & 0.590 \\
+Largest & 446 & 0.585 & 0.838 & 0.506 & 0.533 \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

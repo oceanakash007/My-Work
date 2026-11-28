@@ -1,0 +1,21 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Rate ratios (observed vs projected without the intervention), primary specification: +/-12 years, linear trend}\label{tab:effects}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Disease & Intervention year & Years after & Rate ratio & Lower 95\% & Upper 95\% \\
+\midrule
+Measles & 1963 & 2 & 0.340 & 0.284 & 0.408 \\
+Measles & 1963 & 5 & 0.219 & 0.176 & 0.272 \\
+Measles & 1963 & 10 & 0.105 & 0.072 & 0.153 \\
+Polio & 1955 & 2 & 0.109 & 0.089 & 0.134 \\
+Polio & 1955 & 5 & 0.019 & 0.016 & 0.024 \\
+Polio & 1955 & 10 & 0.001 & 0.001 & 0.001 \\
+Pertussis & 1963 & 2 & 0.781 & 0.228 & 2.681 \\
+Pertussis & 1963 & 5 & 0.450 & 0.172 & 1.183 \\
+Pertussis & 1963 & 10 & 0.180 & 0.075 & 0.432 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Negative binomial models with state fixed effects, exposure = population x weeks reported / 52, two-year phase-in excluded, standard errors clustered by state. Polio is a positive control (vaccine licensed 1955); pertussis at 1963 is a negative control.\end{minipage}
+\end{table}

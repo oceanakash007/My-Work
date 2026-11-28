@@ -1,0 +1,10 @@
+{
+  "rd:tsibbledata/global_economy": {
+    "bytes": 1442577,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/tsibbledata/global_economy.html",
+    "file": "raw/tsibbledata__global_economy.csv",
+    "retrieved_utc": "2026-11-21T20:28:23Z",
+    "sha256": "41fb76a649865ea22aeaf123d8bde4536dc7f63308dd8ea606e3f90c80f743a1",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/tsibbledata/global_economy.csv"
+  }
+}

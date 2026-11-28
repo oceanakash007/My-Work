@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Model comparison: Gaussian HMMs with 1-4 states (full sample) and out-of-sample predictive log score (1980-2023, trained to 1979)}\label{tab:selection}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+States & Parameters & Log-likelihood (full) & BIC (full) & Out-of-sample log score per week \\
+\midrule
+1 & 2 & -16,610 & 33,239 & -2.2641 \\
+2 & 7 & -15,615 & 31,292 & -2.1514 \\
+3 & 14 & -15,473 & 31,070 & -2.1346 \\
+4 & 23 & -15,436 & 31,076 & -2.1352 \\
+i.i.d. Student t & 3 & -16,006 & 32,039 & -2.1834 \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

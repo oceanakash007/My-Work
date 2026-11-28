@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Accuracy of age-specific fertility forecasts (9 regions, 18 origins 1995-2012, horizons 1-10 years)}\label{tab:accuracy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & MAE h=1 & MAE h=5 & MAE h=10 & MAE (all h) & TFR abs. error (all h) & TFR bias (all h) \\
+\midrule
+Naive (last year's curve) & 3.17 & 5.88 & 8.98 & 6.17 & 0.126 & +0.008 \\
+Age-wise random walk with drift & 3.15 & 5.78 & 9.32 & 6.19 & 0.145 & +0.026 \\
+Lee-Carter & 6.04 & 8.15 & 11.16 & 8.51 & 0.137 & +0.030 \\
+FDM (random walk with drift) & 3.50 & 5.40 & 8.32 & 5.76 & 0.126 & +0.006 \\
+FDM (damped trend) & 3.95 & 6.30 & 9.69 & 6.71 & 0.140 & +0.032 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize MAE: mean absolute error of births per 1000 women, averaged over single years of age 15-49. TFR: total fertility rate (births per woman).\end{minipage}
+\end{table}

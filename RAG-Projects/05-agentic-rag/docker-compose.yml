@@ -1,0 +1,30 @@
+services:
+  agentrag:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      RAG_ENV: ${RAG_ENV:-prod}
+      # `prod` refuses to start with the development default, so compose
+      # generates a throwaway one for local use. Use a real secret manager
+      # anywhere that matters.
+      RAG_JWT_SECRET: ${RAG_JWT_SECRET:-local-compose-only-do-not-use-in-production-0123456789}
+      RAG_OBSERVABILITY__TRACE_EXPORTER: ${RAG_OBSERVABILITY__TRACE_EXPORTER:-none}
+      RAG_OBSERVABILITY__PERSIST_TRACES: "true"
+      RAG_AUTH__REQUIRE_AUTH: ${RAG_AUTH__REQUIRE_AUTH:-false}
+      RAG_OPENAI_API_KEY: ${RAG_OPENAI_API_KEY:-}
+      RAG_TAVILY_API_KEY: ${RAG_TAVILY_API_KEY:-}
+    volumes:
+      # Traces are one JSON file per run; a volume keeps them across restarts
+      # and keeps them out of the image layer.
+      - agentrag-traces:/app/var/traces
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=4).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  agentrag-traces:

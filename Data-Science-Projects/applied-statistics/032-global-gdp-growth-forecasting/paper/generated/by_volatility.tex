@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering\small
+\caption{MAE (pp) by pre-1990 growth volatility tercile}\label{tab:by_volatility}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Group & Countries & Random walk (last year) & Country mean (expanding) & Country AR(1) & Pooled panel AR & Pooled LightGBM & Combination (mean of AR models and LightGBM) \\
+\midrule
+Low volatility & 55 & 2.31 & 2.30 & 2.07 & 2.12 & 2.00 & 2.00 \\
+Medium & 52 & 3.45 & 3.63 & 3.22 & 3.28 & 3.02 & 3.08 \\
+High volatility & 55 & 3.47 & 3.48 & 3.24 & 3.19 & 3.07 & 3.09 \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

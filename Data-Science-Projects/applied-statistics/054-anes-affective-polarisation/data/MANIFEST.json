@@ -1,0 +1,10 @@
+{
+  "rd:stevedata/anes_partytherms": {
+    "bytes": 1934823,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/stevedata/anes_partytherms.html",
+    "file": "raw/stevedata__anes_partytherms.csv",
+    "retrieved_utc": "2026-11-21T22:22:15Z",
+    "sha256": "2ec07ab342aeebadc782f26f6732602432cfed713211ae2e0c78c015f9051a84",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/stevedata/anes_partytherms.csv"
+  }
+}

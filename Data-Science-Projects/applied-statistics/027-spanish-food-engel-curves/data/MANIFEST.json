@@ -1,0 +1,10 @@
+{
+  "rd:Ecdat/BudgetFood": {
+    "bytes": 1030556,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/BudgetFood.html",
+    "file": "raw/Ecdat__BudgetFood.csv",
+    "retrieved_utc": "2026-11-21T20:11:45Z",
+    "sha256": "f1a308b45002f856eddffb3f23ac2e255a4542fb1c846a6e48cdb49d61ca0eeb",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/Ecdat/BudgetFood.csv"
+  }
+}

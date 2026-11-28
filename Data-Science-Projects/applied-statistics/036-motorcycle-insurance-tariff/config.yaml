@@ -1,0 +1,7 @@
+seed: 2026
+data:
+  source: rd:insuranceData/dataOhlsson
+analysis:
+  n_folds: 5
+  age_bins: [0, 18, 25, 35, 45, 55, 65, 200]
+  vehage_bins: [0, 2, 5, 9, 15, 200]

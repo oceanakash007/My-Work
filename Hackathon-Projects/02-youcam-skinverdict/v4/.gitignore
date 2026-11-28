@@ -1,0 +1,7 @@
+node_modules/
+.env
+.cert/
+data/
+last-result.json
+rules-for-review.csv
+.DS_Store

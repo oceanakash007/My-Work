@@ -1,0 +1,9 @@
+seed: 2026
+data:
+  source: rd:causaldata/abortion
+analysis:
+  base_year: 1985
+  window: [1986, 1992]
+  controls: [acc, ir, crack, alcohol, income, ur, poverty]
+  n_wild: 999
+  n_perm: 2000

@@ -1,0 +1,10 @@
+{
+  "rd:openintro/mn_police_use_of_force": {
+    "bytes": 1944701,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/mn_police_use_of_force.html",
+    "file": "raw/openintro__mn_police_use_of_force.csv",
+    "retrieved_utc": "2026-11-22T00:54:04Z",
+    "sha256": "d80adff451ce358a947c2412b918a4fefd76e89c5947a5a5a90434d27d9cee54",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/openintro/mn_police_use_of_force.csv"
+  }
+}

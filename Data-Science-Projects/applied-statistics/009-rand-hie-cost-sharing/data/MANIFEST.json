@@ -1,0 +1,10 @@
+{
+  "rd:sampleSelection/RandHIE": {
+    "bytes": 6105888,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/sampleSelection/RandHIE.html",
+    "file": "raw/sampleSelection__RandHIE.csv",
+    "retrieved_utc": "2026-11-21T18:04:25Z",
+    "sha256": "ee37d1f769532423dcf790ef9e0f0cdd9415d041706e44b5c011dde8e5896d27",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/sampleSelection/RandHIE.csv"
+  }
+}

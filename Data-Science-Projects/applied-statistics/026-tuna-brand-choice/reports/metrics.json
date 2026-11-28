@@ -1,0 +1,415 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:Ecdat/Tuna"
+      },
+      "analysis": {
+        "alternatives": [
+          "skw",
+          "cosw",
+          "pw",
+          "sko",
+          "coso"
+        ],
+        "nests": {
+          "water": [
+            "skw",
+            "cosw",
+            "pw"
+          ],
+          "oil": [
+            "sko",
+            "coso"
+          ]
+        }
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 3.55,
+      "total_seconds": 4.4
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 13705,
+      "text": "13,705",
+      "note": ""
+    },
+    "n_hh": {
+      "value": 3093,
+      "text": "3,093",
+      "note": ""
+    },
+    "share_skw": {
+      "value": 44.18095585552718,
+      "text": "44.2",
+      "note": ""
+    },
+    "price_skw": {
+      "value": 69.27836556001459,
+      "text": "69",
+      "note": ""
+    },
+    "share_cosw": {
+      "value": 16.32980663991244,
+      "text": "16.3",
+      "note": ""
+    },
+    "price_cosw": {
+      "value": 74.73228748631887,
+      "text": "75",
+      "note": ""
+    },
+    "share_pw": {
+      "value": 7.661437431594309,
+      "text": "7.7",
+      "note": ""
+    },
+    "price_pw": {
+      "value": 63.34914264866837,
+      "text": "63",
+      "note": ""
+    },
+    "share_sko": {
+      "value": 17.796424662531923,
+      "text": "17.8",
+      "note": ""
+    },
+    "price_sko": {
+      "value": 72.58934695366654,
+      "text": "73",
+      "note": ""
+    },
+    "share_coso": {
+      "value": 14.03137541043415,
+      "text": "14.0",
+      "note": ""
+    },
+    "price_coso": {
+      "value": 70.40663991244071,
+      "text": "70",
+      "note": ""
+    },
+    "pct_repeat": {
+      "value": 73.9728609121749,
+      "text": "74",
+      "note": ""
+    },
+    "n_train": {
+      "value": 9017,
+      "text": "9,017",
+      "note": ""
+    },
+    "n_test": {
+      "value": 1595,
+      "text": "1,595",
+      "note": ""
+    },
+    "lam_water": {
+      "value": 0.8194828015612134,
+      "text": "0.82",
+      "note": ""
+    },
+    "lam_oil": {
+      "value": 0.9999996687597693,
+      "text": "1.00",
+      "note": ""
+    },
+    "beta_p": {
+      "value": -5.695012944831793,
+      "text": "-5.70",
+      "note": ""
+    },
+    "beta_se_p": {
+      "value": 0.23085065477453395,
+      "text": "0.23",
+      "note": ""
+    },
+    "ll_p": {
+      "value": -11146.394439637847,
+      "text": "-11,146",
+      "note": ""
+    },
+    "hit_p": {
+      "value": 44.76489028213167,
+      "text": "44.8",
+      "note": ""
+    },
+    "score_p": {
+      "value": -1.491062055546704,
+      "text": "-1.491",
+      "note": ""
+    },
+    "beta_pl": {
+      "value": -6.591301598945449,
+      "text": "-6.59",
+      "note": ""
+    },
+    "beta_se_pl": {
+      "value": 0.21470118499472607,
+      "text": "0.21",
+      "note": ""
+    },
+    "ll_pl": {
+      "value": -6184.08597490005,
+      "text": "-6,184",
+      "note": ""
+    },
+    "hit_pl": {
+      "value": 56.175548589341695,
+      "text": "56.2",
+      "note": ""
+    },
+    "score_pl": {
+      "value": -1.0953538030925978,
+      "text": "-1.095",
+      "note": ""
+    },
+    "beta_nl": {
+      "value": -6.133144218581346,
+      "text": "-6.13",
+      "note": ""
+    },
+    "beta_se_nl": {
+      "value": 0.21434212017666476,
+      "text": "0.21",
+      "note": ""
+    },
+    "ll_nl": {
+      "value": -6163.963815676409,
+      "text": "-6,164",
+      "note": ""
+    },
+    "hit_nl": {
+      "value": 56.61442006269593,
+      "text": "56.6",
+      "note": ""
+    },
+    "score_nl": {
+      "value": -1.0874589657193439,
+      "text": "-1.087",
+      "note": ""
+    },
+    "loyalty": {
+      "value": 2.986642484573395,
+      "text": "2.99",
+      "note": ""
+    },
+    "loyalty_or": {
+      "value": 19.81902796524677,
+      "text": "19.8",
+      "note": ""
+    },
+    "lr_nl": {
+      "value": 40.24431844728315,
+      "text": "40.2",
+      "note": ""
+    },
+    "lr_nl_p": {
+      "value": 1.8241362973866361e-09,
+      "text": "1.8e-09",
+      "note": ""
+    },
+    "hit_base": {
+      "value": 8.025078369905957,
+      "text": "8.0",
+      "note": ""
+    },
+    "hm_stat": {
+      "value": 145.10937296468038,
+      "text": "145.1",
+      "note": ""
+    },
+    "hm_p": {
+      "value": 3.0895841218978995e-32,
+      "text": "3.1e-32",
+      "note": ""
+    },
+    "beta_restricted": {
+      "value": -6.366786143877349,
+      "text": "-6.37",
+      "note": ""
+    },
+    "own_mnl_skw": {
+      "value": -1.1243562512097682,
+      "text": "-1.12",
+      "note": ""
+    },
+    "own_mnl_cosw": {
+      "value": -1.6943975110350618,
+      "text": "-1.69",
+      "note": ""
+    },
+    "own_mnl_pw": {
+      "value": -2.164028139732821,
+      "text": "-2.16",
+      "note": ""
+    },
+    "own_mnl_sko": {
+      "value": -1.4665246563638767,
+      "text": "-1.47",
+      "note": ""
+    },
+    "own_mnl_coso": {
+      "value": -1.8129184736093151,
+      "text": "-1.81",
+      "note": ""
+    },
+    "own_nl_skw": {
+      "value": -1.1490587211260284,
+      "text": "-1.15",
+      "note": ""
+    },
+    "own_nl_cosw": {
+      "value": -1.6726853553095111,
+      "text": "-1.67",
+      "note": ""
+    },
+    "own_nl_pw": {
+      "value": -2.193020885741248,
+      "text": "-2.19",
+      "note": ""
+    },
+    "own_nl_sko": {
+      "value": -1.4814465057588766,
+      "text": "-1.48",
+      "note": ""
+    },
+    "own_nl_coso": {
+      "value": -1.7966864360163814,
+      "text": "-1.80",
+      "note": ""
+    },
+    "cross_nl_cosw_skw": {
+      "value": 0.7643038606941488,
+      "text": "0.76",
+      "note": ""
+    },
+    "cross_nl_sko_skw": {
+      "value": 0.7256379884768016,
+      "text": "0.73",
+      "note": ""
+    },
+    "cross_nl_pw_skw": {
+      "value": 1.1701393894569811,
+      "text": "1.17",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.07333333333333333,
+      "text": "0.1",
+      "note": ""
+    }
+  },
+  "tables": {
+    "models": {
+      "caption": "Brand choice models (household-clustered standard errors)",
+      "rows": [
+        {
+          "Model": "MNL: price only",
+          "Parameters": 5,
+          "Log-likelihood": -11146.3944396378,
+          "AIC": 22302.7888792757,
+          "Price coefficient": -5.6950129448,
+          "Price SE": 0.2308506548,
+          "Loyalty coefficient": null,
+          "Holdout log score": -1.4910620555,
+          "Holdout hit rate": 0.4476489028,
+          "Notes": ""
+        },
+        {
+          "Model": "MNL: price + loyalty",
+          "Parameters": 6,
+          "Log-likelihood": -6184.0859749001,
+          "AIC": 12380.1719498001,
+          "Price coefficient": -6.5913015989,
+          "Price SE": 0.214701185,
+          "Loyalty coefficient": 2.9866424846,
+          "Holdout log score": -1.0953538031,
+          "Holdout hit rate": 0.5617554859,
+          "Notes": ""
+        },
+        {
+          "Model": "Nested logit (water/oil): price + loyalty",
+          "Parameters": 8,
+          "Log-likelihood": -6163.9638156764,
+          "AIC": 12343.9276313528,
+          "Price coefficient": -6.1331442186,
+          "Price SE": 0.2143421202,
+          "Loyalty coefficient": 2.7923277935,
+          "Holdout log score": -1.0874589657,
+          "Holdout hit rate": 0.5661442006,
+          "Notes": "lambda water = 0.82, oil = 1.00"
+        }
+      ]
+    },
+    "elasticities": {
+      "caption": "Average price elasticities of choice shares from the nested logit model (row: share; column: price)",
+      "rows": [
+        {
+          "Share of / price of": "StarKist water",
+          "StarKist water": -1.1490587211,
+          "Chicken of the Sea water": 0.3181962812,
+          "Private label water": 0.1606821369,
+          "StarKist oil": 0.3190932375,
+          "Chicken of the Sea oil": 0.219709038
+        },
+        {
+          "Share of / price of": "Chicken of the Sea water",
+          "StarKist water": 0.7643038607,
+          "Chicken of the Sea water": -1.6726853553,
+          "Private label water": 0.1759914164,
+          "StarKist oil": 0.3736775797,
+          "Chicken of the Sea oil": 0.3071463359
+        },
+        {
+          "Share of / price of": "Private label water",
+          "StarKist water": 1.1701393895,
+          "Chicken of the Sea water": 0.5676935275,
+          "Private label water": -2.1930208857,
+          "StarKist oil": 0.5855975593,
+          "Chicken of the Sea oil": 0.316121727
+        },
+        {
+          "Share of / price of": "StarKist oil",
+          "StarKist water": 0.7256379885,
+          "Chicken of the Sea water": 0.3795527157,
+          "Private label water": 0.179331709,
+          "StarKist oil": -1.4814465058,
+          "Chicken of the Sea oil": 0.2202803106
+        },
+        {
+          "Share of / price of": "Chicken of the Sea oil",
+          "StarKist water": 0.8855298635,
+          "Chicken of the Sea water": 0.561887323,
+          "Private label water": 0.1678669055,
+          "StarKist oil": 0.414702964,
+          "Chicken of the Sea oil": -1.796686436
+        }
+      ]
+    }
+  },
+  "figures": {
+    "elasticities": "reports/figures/elasticities.pdf"
+  }
+}

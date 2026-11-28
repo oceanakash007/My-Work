@@ -1,0 +1,767 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:DAAG/nassCDS"
+      },
+      "analysis": {
+        "trim_quantile": 0.99,
+        "n_boot": 300
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "bootstrap_seconds": 68.53,
+      "total_seconds": 99.6
+    }
+  },
+  "scalars": {
+    "n_raw": {
+      "value": 26217,
+      "text": "26,217",
+      "note": ""
+    },
+    "n": {
+      "value": 26004,
+      "text": "26,004",
+      "note": ""
+    },
+    "n_deaths": {
+      "value": 1180,
+      "text": "1,180",
+      "note": ""
+    },
+    "n_psu": {
+      "value": 27,
+      "text": "27",
+      "note": ""
+    },
+    "deff": {
+      "value": 11.762278802177313,
+      "text": "11.8",
+      "note": ""
+    },
+    "weight_max_share": {
+      "value": 0.47729110387651813,
+      "text": "0.48",
+      "note": ""
+    },
+    "wrate_airbag": {
+      "value": 0.3903428374298106,
+      "text": "0.39",
+      "note": ""
+    },
+    "urate_airbag": {
+      "value": 3.5915096991847064,
+      "text": "3.59",
+      "note": ""
+    },
+    "wrate_none": {
+      "value": 0.7233652114304244,
+      "text": "0.72",
+      "note": ""
+    },
+    "urate_none": {
+      "value": 5.681046195652174,
+      "text": "5.68",
+      "note": ""
+    },
+    "or_w_crude": {
+      "value": 0.5378165942104951,
+      "text": "0.54",
+      "note": ""
+    },
+    "or_w_crude_lo": {
+      "value": 0.4252183746100857,
+      "text": "0.43",
+      "note": ""
+    },
+    "or_w_crude_hi": {
+      "value": 0.6802309266936267,
+      "text": "0.68",
+      "note": ""
+    },
+    "or_w_crude_ci": {
+      "value": null,
+      "text": "0.54 (95% CI 0.43 to 0.68)",
+      "note": ""
+    },
+    "or_u_crude": {
+      "value": 0.6184896203668725,
+      "text": "0.62",
+      "note": ""
+    },
+    "or_u_crude_lo": {
+      "value": 0.5371499769502123,
+      "text": "0.54",
+      "note": ""
+    },
+    "or_u_crude_hi": {
+      "value": 0.7121463779510022,
+      "text": "0.71",
+      "note": ""
+    },
+    "or_u_crude_ci": {
+      "value": null,
+      "text": "0.62 (95% CI 0.54 to 0.71)",
+      "note": ""
+    },
+    "or_w_belt": {
+      "value": 0.715516077222852,
+      "text": "0.72",
+      "note": ""
+    },
+    "or_w_belt_lo": {
+      "value": 0.6131405806462342,
+      "text": "0.61",
+      "note": ""
+    },
+    "or_w_belt_hi": {
+      "value": 0.8349851125899748,
+      "text": "0.83",
+      "note": ""
+    },
+    "or_w_belt_ci": {
+      "value": null,
+      "text": "0.72 (95% CI 0.61 to 0.83)",
+      "note": ""
+    },
+    "or_u_belt": {
+      "value": 0.7513892824100107,
+      "text": "0.75",
+      "note": ""
+    },
+    "or_u_belt_lo": {
+      "value": 0.6487213619883719,
+      "text": "0.65",
+      "note": ""
+    },
+    "or_u_belt_hi": {
+      "value": 0.87030563012468,
+      "text": "0.87",
+      "note": ""
+    },
+    "or_u_belt_ci": {
+      "value": null,
+      "text": "0.75 (95% CI 0.65 to 0.87)",
+      "note": ""
+    },
+    "or_w_speed": {
+      "value": 1.0676245233171975,
+      "text": "1.07",
+      "note": ""
+    },
+    "or_w_speed_lo": {
+      "value": 0.8980455904406647,
+      "text": "0.90",
+      "note": ""
+    },
+    "or_w_speed_hi": {
+      "value": 1.2692252319049533,
+      "text": "1.27",
+      "note": ""
+    },
+    "or_w_speed_ci": {
+      "value": null,
+      "text": "1.07 (95% CI 0.90 to 1.27)",
+      "note": ""
+    },
+    "or_u_speed": {
+      "value": 0.9684225705424925,
+      "text": "0.97",
+      "note": ""
+    },
+    "or_u_speed_lo": {
+      "value": 0.830081862039333,
+      "text": "0.83",
+      "note": ""
+    },
+    "or_u_speed_hi": {
+      "value": 1.1298190190929502,
+      "text": "1.13",
+      "note": ""
+    },
+    "or_u_speed_ci": {
+      "value": null,
+      "text": "0.97 (95% CI 0.83 to 1.13)",
+      "note": ""
+    },
+    "or_w_frontal": {
+      "value": 0.9675567804787744,
+      "text": "0.97",
+      "note": ""
+    },
+    "or_w_frontal_lo": {
+      "value": 0.7913654724794522,
+      "text": "0.79",
+      "note": ""
+    },
+    "or_w_frontal_hi": {
+      "value": 1.1829756996060485,
+      "text": "1.18",
+      "note": ""
+    },
+    "or_w_frontal_ci": {
+      "value": null,
+      "text": "0.97 (95% CI 0.79 to 1.18)",
+      "note": ""
+    },
+    "or_u_frontal": {
+      "value": 0.8769904458173008,
+      "text": "0.88",
+      "note": ""
+    },
+    "or_u_frontal_lo": {
+      "value": 0.7542602225300388,
+      "text": "0.75",
+      "note": ""
+    },
+    "or_u_frontal_hi": {
+      "value": 1.019690842869813,
+      "text": "1.02",
+      "note": ""
+    },
+    "or_u_frontal_ci": {
+      "value": null,
+      "text": "0.88 (95% CI 0.75 to 1.02)",
+      "note": ""
+    },
+    "or_w_occ": {
+      "value": 0.9905185515207181,
+      "text": "0.99",
+      "note": ""
+    },
+    "or_w_occ_lo": {
+      "value": 0.798240535663708,
+      "text": "0.80",
+      "note": ""
+    },
+    "or_w_occ_hi": {
+      "value": 1.2291119744889052,
+      "text": "1.23",
+      "note": ""
+    },
+    "or_w_occ_ci": {
+      "value": null,
+      "text": "0.99 (95% CI 0.80 to 1.23)",
+      "note": ""
+    },
+    "or_u_occ": {
+      "value": 0.8832466688249104,
+      "text": "0.88",
+      "note": ""
+    },
+    "or_u_occ_lo": {
+      "value": 0.7746085277011499,
+      "text": "0.77",
+      "note": ""
+    },
+    "or_u_occ_hi": {
+      "value": 1.0071212103816125,
+      "text": "1.01",
+      "note": ""
+    },
+    "or_u_occ_ci": {
+      "value": null,
+      "text": "0.88 (95% CI 0.77 to 1.01)",
+      "note": ""
+    },
+    "or_w_full": {
+      "value": 0.7225309220626194,
+      "text": "0.72",
+      "note": ""
+    },
+    "or_w_full_lo": {
+      "value": 0.5020872421943354,
+      "text": "0.50",
+      "note": ""
+    },
+    "or_w_full_hi": {
+      "value": 1.0397613989454773,
+      "text": "1.04",
+      "note": ""
+    },
+    "or_w_full_ci": {
+      "value": null,
+      "text": "0.72 (95% CI 0.50 to 1.04)",
+      "note": ""
+    },
+    "or_u_full": {
+      "value": 0.7838241378497476,
+      "text": "0.78",
+      "note": ""
+    },
+    "or_u_full_lo": {
+      "value": 0.6143300635770119,
+      "text": "0.61",
+      "note": ""
+    },
+    "or_u_full_hi": {
+      "value": 1.0000817402596185,
+      "text": "1.00",
+      "note": ""
+    },
+    "or_u_full_ci": {
+      "value": null,
+      "text": "0.78 (95% CI 0.61 to 1.00)",
+      "note": ""
+    },
+    "or_trim": {
+      "value": 0.7101426225962194,
+      "text": "0.71",
+      "note": ""
+    },
+    "or_trim_lo": {
+      "value": 0.4979646572538755,
+      "text": "0.50",
+      "note": ""
+    },
+    "or_trim_hi": {
+      "value": 1.0127275843408499,
+      "text": "1.01",
+      "note": ""
+    },
+    "or_trim_ci": {
+      "value": null,
+      "text": "0.71 (95% CI 0.50 to 1.01)",
+      "note": ""
+    },
+    "or_frontal": {
+      "value": 0.7139727265643575,
+      "text": "0.71",
+      "note": ""
+    },
+    "or_frontal_lo": {
+      "value": 0.4695878033936636,
+      "text": "0.47",
+      "note": ""
+    },
+    "or_frontal_hi": {
+      "value": 1.0855415123514283,
+      "text": "1.09",
+      "note": ""
+    },
+    "or_frontal_ci": {
+      "value": null,
+      "text": "0.71 (95% CI 0.47 to 1.09)",
+      "note": ""
+    },
+    "or_nonfrontal": {
+      "value": 0.7236139795351487,
+      "text": "0.72",
+      "note": ""
+    },
+    "or_nonfrontal_lo": {
+      "value": 0.3666174318425566,
+      "text": "0.37",
+      "note": ""
+    },
+    "or_nonfrontal_hi": {
+      "value": 1.4282386648858565,
+      "text": "1.43",
+      "note": ""
+    },
+    "or_nonfrontal_ci": {
+      "value": null,
+      "text": "0.72 (95% CI 0.37 to 1.43)",
+      "note": ""
+    },
+    "or_given_deploy": {
+      "value": 0.45768926199241217,
+      "text": "0.46",
+      "note": ""
+    },
+    "or_given_deploy_lo": {
+      "value": 0.29354901161730107,
+      "text": "0.29",
+      "note": ""
+    },
+    "or_given_deploy_hi": {
+      "value": 0.7136098309070671,
+      "text": "0.71",
+      "note": ""
+    },
+    "or_given_deploy_ci": {
+      "value": null,
+      "text": "0.46 (95% CI 0.29 to 0.71)",
+      "note": ""
+    },
+    "or_deploy_itself": {
+      "value": 2.1254184440923596,
+      "text": "2.13",
+      "note": ""
+    },
+    "or_deploy_itself_lo": {
+      "value": 1.5686702123161937,
+      "text": "1.57",
+      "note": ""
+    },
+    "or_deploy_itself_hi": {
+      "value": 2.8797662676451856,
+      "text": "2.88",
+      "note": ""
+    },
+    "or_deploy_itself_ci": {
+      "value": null,
+      "text": "2.13 (95% CI 1.57 to 2.88)",
+      "note": ""
+    },
+    "dr_rd": {
+      "value": 5.418662816497443,
+      "text": "5.4",
+      "note": ""
+    },
+    "dr_rd_lo": {
+      "value": -2.6751999146766776,
+      "text": "-2.7",
+      "note": ""
+    },
+    "dr_rd_hi": {
+      "value": 24.09514774834712,
+      "text": "24.1",
+      "note": ""
+    },
+    "dr_rd_ci": {
+      "value": null,
+      "text": "5.4 (95% CI -2.7 to 24.1)",
+      "note": ""
+    },
+    "dr_rr": {
+      "value": 1.834197198231212,
+      "text": "1.83",
+      "note": ""
+    },
+    "dr_rr_lo": {
+      "value": 0.5624320065146007,
+      "text": "0.56",
+      "note": ""
+    },
+    "dr_rr_hi": {
+      "value": 3.8793691523490197,
+      "text": "3.88",
+      "note": ""
+    },
+    "dr_rr_ci": {
+      "value": null,
+      "text": "1.83 (95% CI 0.56 to 3.88)",
+      "note": ""
+    },
+    "dr_risk_airbag": {
+      "value": 1.191432454730509,
+      "text": "1.19",
+      "note": ""
+    },
+    "dr_risk_none": {
+      "value": 0.6495661730807647,
+      "text": "0.65",
+      "note": ""
+    },
+    "e_value_point": {
+      "value": 3.0711620982053445,
+      "text": "3.07",
+      "note": ""
+    },
+    "e_value_ci": {
+      "value": 1.0,
+      "text": "1.00",
+      "note": ""
+    },
+    "n_boot": {
+      "value": 300,
+      "text": "300",
+      "note": ""
+    },
+    "ps_min": {
+      "value": 0.01,
+      "text": "0.010",
+      "note": ""
+    },
+    "ps_max": {
+      "value": 0.99,
+      "text": "0.990",
+      "note": ""
+    },
+    "ps_clipped_pct": {
+      "value": 30.75680664513152,
+      "text": "30.8",
+      "note": ""
+    },
+    "overlap_first": {
+      "value": 1990,
+      "text": "1990",
+      "note": ""
+    },
+    "overlap_last": {
+      "value": 1994,
+      "text": "1994",
+      "note": ""
+    },
+    "n_overlap": {
+      "value": 7618,
+      "text": "7,618",
+      "note": ""
+    },
+    "deaths_overlap": {
+      "value": 371,
+      "text": "371",
+      "note": ""
+    },
+    "or_overlap": {
+      "value": 0.6862625021892016,
+      "text": "0.69",
+      "note": ""
+    },
+    "or_overlap_lo": {
+      "value": 0.4320256061038858,
+      "text": "0.43",
+      "note": ""
+    },
+    "or_overlap_hi": {
+      "value": 1.0901118249869124,
+      "text": "1.09",
+      "note": ""
+    },
+    "or_overlap_ci": {
+      "value": null,
+      "text": "0.69 (95% CI 0.43 to 1.09)",
+      "note": ""
+    },
+    "dr_rr_overlap": {
+      "value": 0.7528957336167967,
+      "text": "0.75",
+      "note": ""
+    },
+    "dr_rr_overlap_lo": {
+      "value": 0.4983954331439494,
+      "text": "0.50",
+      "note": ""
+    },
+    "dr_rr_overlap_hi": {
+      "value": 1.1320588153274664,
+      "text": "1.13",
+      "note": ""
+    },
+    "dr_rr_overlap_ci": {
+      "value": null,
+      "text": "0.75 (95% CI 0.50 to 1.13)",
+      "note": ""
+    },
+    "dr_rd_overlap": {
+      "value": -1.426186497353779,
+      "text": "-1.4",
+      "note": ""
+    },
+    "dr_rd_overlap_lo": {
+      "value": -4.045393082209406,
+      "text": "-4.0",
+      "note": ""
+    },
+    "dr_rd_overlap_hi": {
+      "value": 0.6399928561086631,
+      "text": "0.6",
+      "note": ""
+    },
+    "dr_rd_overlap_ci": {
+      "value": null,
+      "text": "-1.4 (95% CI -4.0 to 0.6)",
+      "note": ""
+    },
+    "ps_clipped_overlap_pct": {
+      "value": 0.0,
+      "text": "0.0",
+      "note": ""
+    },
+    "e_value_overlap": {
+      "value": 1.9884504126497418,
+      "text": "1.99",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 1.66,
+      "text": "1.7",
+      "note": ""
+    }
+  },
+  "tables": {
+    "table1": {
+      "caption": "Front-seat occupants of towed vehicles by airbag availability",
+      "rows": [
+        {
+          "Characteristic": "Occupants",
+          "Airbag": "14,228",
+          "No airbag": "11,776"
+        },
+        {
+          "Characteristic": "Deaths",
+          "Airbag": "511",
+          "No airbag": "669"
+        },
+        {
+          "Characteristic": "Death rate, unweighted",
+          "Airbag": "3.59%",
+          "No airbag": "5.68%"
+        },
+        {
+          "Characteristic": "Death rate, weighted",
+          "Airbag": "0.39%",
+          "No airbag": "0.72%"
+        },
+        {
+          "Characteristic": "Belted (weighted)",
+          "Airbag": "86.7%",
+          "No airbag": "75.1%"
+        },
+        {
+          "Characteristic": "Frontal impact (weighted)",
+          "Airbag": "60.8%",
+          "No airbag": "65.3%"
+        },
+        {
+          "Characteristic": "Impact speed 40+ km/h (weighted)",
+          "Airbag": "3.6%",
+          "No airbag": "7.0%"
+        },
+        {
+          "Characteristic": "Vehicle model year, mean (weighted)",
+          "Airbag": "1996.1",
+          "No airbag": "1988.4"
+        }
+      ]
+    },
+    "adjustment": {
+      "caption": "Odds ratio for death, airbag versus no airbag, under progressive adjustment",
+      "rows": [
+        {
+          "Adjustment": "Crude",
+          "OR (survey-weighted)": 0.5378165942,
+          "Lower 95%": 0.4252183746,
+          "Upper 95%": 0.6802309267,
+          "OR (unweighted)": 0.6184896204,
+          "Lower 95% ": 0.537149977,
+          "Upper 95% ": 0.712146378
+        },
+        {
+          "Adjustment": "+ seatbelt",
+          "OR (survey-weighted)": 0.7155160772,
+          "Lower 95%": 0.6131405806,
+          "Upper 95%": 0.8349851126,
+          "OR (unweighted)": 0.7513892824,
+          "Lower 95% ": 0.648721362,
+          "Upper 95% ": 0.8703056301
+        },
+        {
+          "Adjustment": "+ impact speed",
+          "OR (survey-weighted)": 1.0676245233,
+          "Lower 95%": 0.8980455904,
+          "Upper 95%": 1.2692252319,
+          "OR (unweighted)": 0.9684225705,
+          "Lower 95% ": 0.830081862,
+          "Upper 95% ": 1.1298190191
+        },
+        {
+          "Adjustment": "+ frontal impact",
+          "OR (survey-weighted)": 0.9675567805,
+          "Lower 95%": 0.7913654725,
+          "Upper 95%": 1.1829756996,
+          "OR (unweighted)": 0.8769904458,
+          "Lower 95% ": 0.7542602225,
+          "Upper 95% ": 1.0196908429
+        },
+        {
+          "Adjustment": "+ occupant age, sex, role",
+          "OR (survey-weighted)": 0.9905185515,
+          "Lower 95%": 0.7982405357,
+          "Upper 95%": 1.2291119745,
+          "OR (unweighted)": 0.8832466688,
+          "Lower 95% ": 0.7746085277,
+          "Upper 95% ": 1.0071212104
+        },
+        {
+          "Adjustment": "+ vehicle model year",
+          "OR (survey-weighted)": 0.7225309221,
+          "Lower 95%": 0.5020872422,
+          "Upper 95%": 1.0397613989,
+          "OR (unweighted)": 0.7838241378,
+          "Lower 95% ": 0.6143300636,
+          "Upper 95% ": 1.0000817403
+        }
+      ]
+    },
+    "modification": {
+      "caption": "Fully adjusted odds ratio for airbags by crash direction (survey-weighted)",
+      "rows": [
+        {
+          "Crash direction": "Frontal",
+          "Occupants": 16690,
+          "Deaths": 582,
+          "OR": 0.7139727266,
+          "Lower 95%": 0.4695878034,
+          "Upper 95%": 1.0855415124
+        },
+        {
+          "Crash direction": "Non-frontal",
+          "Occupants": 9314,
+          "Deaths": 598,
+          "OR": 0.7236139795,
+          "Lower 95%": 0.3666174318,
+          "Upper 95%": 1.4282386649
+        }
+      ]
+    },
+    "estimators": {
+      "caption": "Estimates in all vehicles and in the overlap population of model years where both groups are common",
+      "rows": [
+        {
+          "Population": "All vehicles",
+          "Estimator": "Logistic regression, full adjustment (OR)",
+          "Estimate": 0.7225309221,
+          "Lower 95%": 0.5020872422,
+          "Upper 95%": 1.0397613989
+        },
+        {
+          "Population": "All vehicles",
+          "Estimator": "Doubly robust (risk ratio)",
+          "Estimate": 1.8341971982,
+          "Lower 95%": 0.5624320065,
+          "Upper 95%": 3.8793691523
+        },
+        {
+          "Population": "Model years 1990-1994",
+          "Estimator": "Logistic regression, full adjustment (OR)",
+          "Estimate": 0.6862625022,
+          "Lower 95%": 0.4320256061,
+          "Upper 95%": 1.090111825
+        },
+        {
+          "Population": "Model years 1990-1994",
+          "Estimator": "Doubly robust (risk ratio)",
+          "Estimate": 0.7528957336,
+          "Lower 95%": 0.4983954331,
+          "Upper 95%": 1.1320588153
+        }
+      ]
+    }
+  },
+  "figures": {
+    "adjustment": "reports/figures/adjustment.pdf",
+    "airbag_by_year": "reports/figures/airbag_by_year.pdf"
+  }
+}

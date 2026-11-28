@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{How much of the health advantage of the insured is selection? Five adjustment strategies and a coefficient-stability analysis in the 2009 National Health Interview Survey}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Insured adults report better health than uninsured adults, but the insured also differ in education, income and employment. Randomised evidence suggests modest short-term health effects of insurance. We quantify how much of the observational gap survives adjustment and how fragile the remainder is.
+
+\noindent\textbf{Methods.} We analysed \RN{} married adults aged 26--59 in the 2009 National Health Interview Survey, the sample used in a widely taught textbook comparison, separately for husbands and wives. The outcome was a five-point self-rated health index. With survey weights, we compared unadjusted differences with regression adjustment, inverse probability weighting, augmented inverse probability weighting (AIPW) and entropy balancing, adjusting for race, age, education, family size, employment and log family income. Robustness to unobserved confounding was assessed with Oster's coefficient-stability method.
+
+\noindent\textbf{Results.} Unadjusted, insured husbands and wives scored \RUnadjHusbands{} and \RUnadjWives{} points higher. Insured adults had \REduGapHusbands{} more years of education and about \$\RIncGapHusbands{},000 higher family income. After adjustment the gap fell to between \RRegHusbands{} and \RIpwHusbands{} for husbands (AIPW \RAipwHusbandsCi{}) and between \RRegWives{} and \RIpwWives{} for wives (AIPW \RAipwWivesCi{}); covariates accounted for \RPctExplainedHusbands\% and \RPctExplainedWives\% of the gap. Regression and weighting estimates differed for wives, and under Oster's proportional-selection benchmark the bias-adjusted effects were \ROsterStarHusbands{} and \ROsterStarWives{}.
+
+\noindent\textbf{Conclusions.} Most of the health advantage of insured married adults reflects observable differences in socioeconomic status. What remains is small, depends on the estimator and is not robust to plausible unobserved confounding, which agrees with randomised evidence of limited short-run effects on self-rated health.
+\end{abstract}
+
+\keywords{health insurance; self-rated health; selection bias; propensity score; doubly robust estimation; entropy balancing; coefficient stability; NHIS}
+
+\section{Introduction}
+
+Whether health insurance improves health is a central question for health policy. Observational comparisons consistently show that insured people are healthier, but insurance coverage is strongly related to education, income and employment, each of which is related to health. Randomised and quasi-experimental studies give a more cautious picture: the Oregon Health Insurance Experiment found improvements in self-reported health and mental health, financial protection and some processes of care, but no detectable effect on several clinical measures in the first two years \citep{finkelstein2012oregon, baicker2013oregon}, while later quasi-experimental studies found effects on mortality \citep{miller2021medicaid, sommers2017health}.
+
+The 2009 National Health Interview Survey (NHIS) sample of married adults has become a standard teaching example of selection bias \citep{angrist2014mastering}: insured husbands and wives are healthier, but also richer and better educated. This paper uses that sample as a worked research case. We ask (i) how much of the observed health gap survives adjustment for measured characteristics, (ii) whether the answer depends on the adjustment method, and (iii) how sensitive the remaining gap is to unmeasured confounding.
+
+\section{Methods}
+
+\subsection{Data}
+
+We used the NHIS 2009 extract distributed in the R \texttt{stevedata} package, which reproduces the sample in \citet{angrist2014mastering}: \RN{} married adults aged 26--59 (\RNHusbands{} husbands and \RNWives{} wives). Variables were health insurance (any coverage), self-rated health on a five-point index from 1 (poor) to 5 (excellent), sex, non-white race, age, years of education, family size, employment, family income and the NHIS person weight. Family income is recorded at \RNIncomeLevels{} distinct values, apparently bracket values, and is top-coded at \$\RTopIncome{} for \RPctTopIncome\% of respondents. Self-rated health is a strong predictor of mortality \citep{idler1997self}. Husbands and wives were analysed separately, as in the original comparison, which also avoids dependence between spouses.
+
+\subsection{Estimators}
+
+All analyses used the survey weights \citep{dugoff2014generalizing}. The estimand was the average difference in health index between insurance and no insurance in the weighted population. We compared five estimators: (1) the unadjusted difference in weighted means; (2) regression adjustment, the coefficient on insurance in weighted least squares with additive covariates; (3) inverse probability weighting (IPW) with a weighted logistic propensity score, clipped at 0.01 and 0.99, and normalised (H\'ajek) weights \citep{austin2011introduction}; (4) augmented IPW, combining the propensity score with arm-specific weighted linear outcome models, which is consistent if either model is correct \citep{robins1994estimation}; and (5) entropy balancing, which reweights each arm so that its covariate means equal those of the whole weighted sample while staying as close as possible to the survey weights \citep{hainmueller2012entropy}. Covariates were non-white race, age, education, family size, employment and log family income. Confidence intervals were percentile bootstrap intervals with \num{300} resamples of individuals; the bootstrap does not reproduce the NHIS design-based variance, as stratum and cluster identifiers are not available in the extract.
+
+\subsection{Diagnostics and sensitivity}
+
+Covariate balance was assessed with weighted standardised mean differences before and after weighting, and overlap with the distribution of propensity scores. Robustness to unobserved confounding was assessed with the coefficient-stability approach of \citet{oster2019unobservable}, using her suggested benchmark $R^2_{\max}=1.3\tilde R^2$, where $\tilde R^2$ is the $R^2$ of the controlled regression. We report the bias-adjusted coefficient when selection on unobservables is as strong as selection on observables ($\delta=1$), and the value of $\delta$ that would make the coefficient zero. We also estimated effects by family income (below or above \$50,000) and on a binary outcome (very good or excellent health). Analyses used Python with statsmodels and SciPy (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Selection on observables}
+
+Table~\ref{tab:selection} reproduces the textbook comparison. Insured husbands rated their health \RGapHusbands{} points higher than uninsured husbands, and insured wives \RGapWives{} points higher. The insured were also older, had \REduGapHusbands{} (husbands) and \REduGapWives{} (wives) more years of education, had family incomes about \$\RIncGapHusbands{},000 higher, and were more often employed (by \REmplGapHusbands{} percentage points for husbands and \REmplGapWives{} for wives). Standardised differences reached \RMaxSmdBefore{} for log income (Figure~\ref{fig:bal}).
+
+\input{generated/selection.tex}
+
+\subsection{Adjusted estimates}
+
+Adjustment removed most of the gap (Table~\ref{tab:estimates}, Figure~\ref{fig:est}). For husbands, adjusted estimates ranged from \RRegHusbands{} (regression) to \RIpwHusbands{} (IPW), with AIPW \RAipwHusbandsCi{}; all confidence intervals included zero. For wives, regression gave \RRegWivesCi{}, whereas the weighting estimators were larger: IPW \RIpwWivesCi{}, AIPW \RAipwWivesCi{} and entropy balancing \REbWivesCi{}. Measured covariates accounted for about \RPctExplainedHusbands\% of the unadjusted gap for husbands and \RPctExplainedWives\% for wives, judged by AIPW.
+
+\input{generated/estimates.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{estimates}
+\caption{Difference in mean self-rated health index between insured and uninsured married adults under five estimators, with 95\% bootstrap confidence intervals.}
+\label{fig:est}
+\end{figure}
+
+Weighting greatly improved balance: the largest absolute standardised difference after IPW was \RMaxSmdAfter{} (Figure~\ref{fig:bal}). Overlap was adequate: the smallest propensity score was \RPsMinHusbands{} for husbands and \RPsMinWives{} for wives, and fewer than \RPsClippedHusbands\% of scores were clipped.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{balance}
+\caption{Absolute standardised mean differences between insured and uninsured adults before and after inverse probability weighting. The dashed line marks 0.1.}
+\label{fig:bal}
+\end{figure}
+
+\subsection{Sensitivity to unobserved confounding}
+
+Adding covariates raised the $R^2$ from about 0.01--0.02 to \RRTwoLongHusbands{} (husbands) and \RRTwoLongWives{} (wives) while the coefficient fell sharply (Table~\ref{tab:oster}). Under Oster's benchmark, the bias-adjusted coefficients were \ROsterStarHusbands{} for husbands and \ROsterStarWives{} for wives. For wives, unobserved selection only \ROsterDeltaWives{} times as strong as observed selection would reduce the regression coefficient to zero; for husbands the controlled coefficient was already negative.
+
+\input{generated/oster.tex}
+
+\subsection{Subgroups and binary outcome}
+
+Effects did not differ clearly by income (Table~\ref{tab:heterogeneity}), although uninsurance was concentrated in lower-income families (\RUninsLowHusbands\% of husbands below \$50,000 vs \RUninsHighHusbands\% above). For the binary outcome, insurance was associated with a \RGoodWivesCi{} percentage-point higher probability of very good or excellent health among wives (baseline \RGoodBaseWives\%) and \RGoodHusbandsCi{} among husbands.
+
+\input{generated/heterogeneity.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+The large health advantage of insured married adults in the NHIS shrinks to about a tenth (husbands) or a third (wives) of its size after adjustment for six socioeconomic and demographic characteristics. The remaining difference is small, statistically uncertain for husbands, sensitive to the estimator for wives, and not robust to unobserved confounding of plausible strength.
+
+\subsection{Interpretation}
+
+The disagreement between regression and weighting estimators for wives is informative. Regression with additive covariates estimates a weighted average of covariate-specific effects that gives most weight to groups where insurance status varies most \citep{angrist1998estimating, aronow2016does}, which here are lower-income families; weighting estimators target the population average. If effects were larger where insurance is nearly universal, the two would diverge as observed. Either way, the estimates are small relative to the unadjusted gap. Our results agree with the textbook message \citep{angrist2014mastering} and with randomised evidence that short-run effects on general health measures are modest \citep{finkelstein2012oregon, baicker2013oregon}, while not ruling out effects on specific conditions, financial security or mortality over longer horizons \citep{miller2021medicaid, sommers2017health}.
+
+\subsection{Strengths and limitations}
+
+Strengths include a nationally representative survey with weights, several estimators with different assumptions, explicit balance and overlap diagnostics, and a formal sensitivity analysis. Limitations: the design is cross-sectional, so reverse causation (people in poor health may seek or lose coverage) cannot be excluded; health status before coverage, chronic conditions and type of insurance are not available; income is bracketed and top-coded; the bootstrap ignores the complex survey design, so intervals are likely too narrow; self-rated health is a coarse outcome; and the sample is restricted to married adults aged 26--59, so results may not generalise.
+
+\section{Conclusions}
+
+Observable differences in socioeconomic status explain most of the health advantage of insured married adults. The remaining association is small and fragile, illustrating why credible estimates of the health effects of insurance require randomised or quasi-experimental designs.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} NHIS 2009 extract from the R \texttt{stevedata} package (\texttt{mm\_nhis}), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of public, de-identified survey data. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,22 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Difference in mean health index, insured minus uninsured}\label{tab:estimates}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Group & Estimator & Estimate & Lower 95\% & Upper 95\% \\
+\midrule
+Husbands & Unadjusted & 0.313 & 0.249 & 0.383 \\
+Husbands & Regression adjustment & -0.036 & -0.110 & 0.040 \\
+Husbands & Inverse probability weighting & 0.072 & -0.039 & 0.177 \\
+Husbands & Augmented IPW (doubly robust) & 0.031 & -0.074 & 0.132 \\
+Husbands & Entropy balancing & 0.018 & -0.083 & 0.107 \\
+Wives & Unadjusted & 0.394 & 0.322 & 0.460 \\
+Wives & Regression adjustment & 0.052 & -0.019 & 0.121 \\
+Wives & Inverse probability weighting & 0.140 & 0.015 & 0.264 \\
+Wives & Augmented IPW (doubly robust) & 0.127 & 0.006 & 0.238 \\
+Wives & Entropy balancing & 0.130 & -0.011 & 0.233 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Survey-weighted. Adjusted estimators use non-white, age (years), education (years), family size, employed, log family income. Percentile bootstrap (300 resamples).\end{minipage}
+\end{table}

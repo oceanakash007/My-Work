@@ -1,0 +1,253 @@
+{
+  "version": "1.0.0",
+  "data_dir": "data/m5_sample",
+  "synthetic_sample": true,
+  "n_series": 600,
+  "n_days": 800,
+  "observations": 480000,
+  "zero_share": 0.43846666666666667,
+  "horizon": 28,
+  "train_days": 500,
+  "folds": [
+    {
+      "fold": 1,
+      "cutoff_date": "2013-01-13",
+      "test_from": "2013-01-14",
+      "test_to": "2013-02-10",
+      "train_rows": 293895,
+      "trees": 133,
+      "metrics": {
+        "Naive (last day)": {
+          "wrmsse": 1.1795693361835322,
+          "mean_rmsse": 1.121269027650229,
+          "mae": 2.12375,
+          "bias": 0.2906406765085281,
+          "total_daily_wape": 0.3176436863981654,
+          "n_series": 600
+        },
+        "Seasonal naive (last week)": {
+          "wrmsse": 1.075166293875308,
+          "mean_rmsse": 1.0664518064339765,
+          "mae": 1.8055357142857142,
+          "bias": -0.0063351010462949775,
+          "total_daily_wape": 0.06418231331517844,
+          "n_series": 600
+        },
+        "Weekday mean (8 weeks)": {
+          "wrmsse": 0.8098062576748709,
+          "mean_rmsse": 0.8016923003975979,
+          "mae": 1.408080357142857,
+          "bias": -0.09005303138884913,
+          "total_daily_wape": 0.09219578615450767,
+          "n_series": 600
+        },
+        "Moving average (28 days)": {
+          "wrmsse": 0.80483757403755,
+          "mean_rmsse": 0.7841200576586922,
+          "mae": 1.411811224486058,
+          "bias": -0.0531747190179499,
+          "total_daily_wape": 0.16659227227035286,
+          "n_series": 600
+        },
+        "LightGBM (global, direct)": {
+          "wrmsse": 0.7638928963661351,
+          "mean_rmsse": 0.7548296720843815,
+          "mae": 1.3540365241478471,
+          "bias": -0.02716611502442179,
+          "total_daily_wape": 0.03891662711004621,
+          "n_series": 600
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "cutoff_date": "2013-02-10",
+      "test_from": "2013-02-11",
+      "test_to": "2013-03-10",
+      "train_rows": 295562,
+      "trees": 108,
+      "metrics": {
+        "Naive (last day)": {
+          "wrmsse": 1.1689702687250607,
+          "mean_rmsse": 1.095695810013631,
+          "mae": 2.0879761904761907,
+          "bias": 0.2030717646422584,
+          "total_daily_wape": 0.24363203720729004,
+          "n_series": 600
+        },
+        "Seasonal naive (last week)": {
+          "wrmsse": 1.149304665800055,
+          "mean_rmsse": 1.0902154252679048,
+          "mae": 1.9089285714285715,
+          "bias": 0.013790492672110854,
+          "total_daily_wape": 0.056622140500784165,
+          "n_series": 600
+        },
+        "Weekday mean (8 weeks)": {
+          "wrmsse": 0.8680255487184263,
+          "mean_rmsse": 0.8262804400196404,
+          "mae": 1.4779613095238096,
+          "bias": -0.08178302958195882,
+          "total_daily_wape": 0.08189795035422638,
+          "n_series": 600
+        },
+        "Moving average (28 days)": {
+          "wrmsse": 0.8593387687913709,
+          "mean_rmsse": 0.8106711414796298,
+          "mae": 1.4725510204991414,
+          "bias": -0.056703261969027086,
+          "total_daily_wape": 0.16602092130894072,
+          "n_series": 600
+        },
+        "LightGBM (global, direct)": {
+          "wrmsse": 0.8124817732224359,
+          "mean_rmsse": 0.7799353388065424,
+          "mae": 1.405830805845673,
+          "bias": -0.04335841414132602,
+          "total_daily_wape": 0.05398531483925177,
+          "n_series": 600
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "cutoff_date": "2013-03-10",
+      "test_from": "2013-03-11",
+      "test_to": "2013-04-07",
+      "train_rows": 296928,
+      "trees": 124,
+      "metrics": {
+        "Naive (last day)": {
+          "wrmsse": 1.2305646280146956,
+          "mean_rmsse": 1.125546146082165,
+          "mae": 2.195535714285714,
+          "bias": 0.24802404830392089,
+          "total_daily_wape": 0.2736271994609863,
+          "n_series": 600
+        },
+        "Seasonal naive (last week)": {
+          "wrmsse": 1.1714942607314267,
+          "mean_rmsse": 1.1130194365075412,
+          "mae": 1.9892261904761905,
+          "bias": -0.008733058643654923,
+          "total_daily_wape": 0.07227448236544093,
+          "n_series": 600
+        },
+        "Weekday mean (8 weeks)": {
+          "wrmsse": 0.8628320800314447,
+          "mean_rmsse": 0.8349842006184012,
+          "mae": 1.508169642857143,
+          "bias": -0.06881494726476456,
+          "total_daily_wape": 0.07490476560677914,
+          "n_series": 600
+        },
+        "Moving average (28 days)": {
+          "wrmsse": 0.8561506008282138,
+          "mean_rmsse": 0.8190022722252087,
+          "mae": 1.5013945564002331,
+          "bias": -0.041643992983104616,
+          "total_daily_wape": 0.15849446346580992,
+          "n_series": 600
+        },
+        "LightGBM (global, direct)": {
+          "wrmsse": 0.809148109592642,
+          "mean_rmsse": 0.7887061589841218,
+          "mae": 1.4239631364212253,
+          "bias": -0.04977214052904577,
+          "total_daily_wape": 0.05820554061379258,
+          "n_series": 600
+        }
+      }
+    }
+  ],
+  "summary": {
+    "Naive (last day)": {
+      "wrmsse": 1.193034744307763,
+      "mean_rmsse": 1.1141703279153417,
+      "mae": 2.1357539682539683,
+      "bias": 0.24724549648490246,
+      "total_daily_wape": 0.27830097435548057
+    },
+    "Seasonal naive (last week)": {
+      "wrmsse": 1.1319884068022632,
+      "mean_rmsse": 1.0898955560698076,
+      "mae": 1.9012301587301588,
+      "bias": -0.00042588900594634865,
+      "total_daily_wape": 0.06435964539380118
+    },
+    "Weekday mean (8 weeks)": {
+      "wrmsse": 0.8468879621415807,
+      "mean_rmsse": 0.8209856470118799,
+      "mae": 1.4647371031746033,
+      "bias": -0.08021700274519084,
+      "total_daily_wape": 0.08299950070517106
+    },
+    "Moving average (28 days)": {
+      "wrmsse": 0.8401089812190449,
+      "mean_rmsse": 0.8045978237878436,
+      "mae": 1.4619189337951441,
+      "bias": -0.050507324656693865,
+      "total_daily_wape": 0.16370255234836784
+    },
+    "LightGBM (global, direct)": {
+      "wrmsse": 0.7951742597270709,
+      "mean_rmsse": 0.7744903899583485,
+      "mae": 1.3946101554715817,
+      "bias": -0.040098889898264524,
+      "total_daily_wape": 0.05036916085436352
+    }
+  },
+  "improvement_vs_seasonal_naive": {
+    "Naive (last day)": {
+      "improvement": -0.053928411663262565,
+      "ci95": [
+        -0.08729063875012386,
+        -0.018763832956443943
+      ]
+    },
+    "Weekday mean (8 weeks)": {
+      "improvement": 0.2518580955993809,
+      "ci95": [
+        0.23930682582486074,
+        0.2639713471849141
+      ]
+    },
+    "Moving average (28 days)": {
+      "improvement": 0.2578466596683856,
+      "ci95": [
+        0.2451490561622308,
+        0.26984021606674613
+      ]
+    },
+    "LightGBM (global, direct)": {
+      "improvement": 0.2975420461725896,
+      "ci95": [
+        0.2841385058452168,
+        0.31072735715179
+      ]
+    }
+  },
+  "lightgbm_vs_best_baseline": {
+    "baseline": "Moving average (28 days)",
+    "improvement": 0.05348677200114338,
+    "ci95": [
+      0.04548852672308937,
+      0.06199207311057359
+    ]
+  },
+  "quantile_eval": {
+    "quantile": 0.9,
+    "fold": 3,
+    "LightGBM quantile": {
+      "coverage": 0.88375,
+      "pinball": 0.3989410378822939
+    },
+    "Empirical quantile (56 days)": {
+      "coverage": 0.9038690476190476,
+      "pinball": 0.43551191687583923
+    }
+  },
+  "final_model_trees": 122,
+  "forecast_file": "reports/forecast_next_28d.csv",
+  "runtime_seconds": 41.6
+}

@@ -1,0 +1,366 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:gt/pizzaplace"
+      },
+      "analysis": {
+        "test_days": 56,
+        "n_perm": 1000,
+        "fdr": 0.05,
+        "min_support": 0.01,
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "perm_seconds": 8.92,
+      "total_seconds": 10.3
+    }
+  },
+  "scalars": {
+    "n_lines": {
+      "value": 49574,
+      "text": "49,574",
+      "note": ""
+    },
+    "n_orders": {
+      "value": 21350,
+      "text": "21,350",
+      "note": ""
+    },
+    "n_pizzas": {
+      "value": 32,
+      "text": "32",
+      "note": ""
+    },
+    "revenue": {
+      "value": 817.8600499999999,
+      "text": "818",
+      "note": ""
+    },
+    "n_open_days": {
+      "value": 358,
+      "text": "358",
+      "note": ""
+    },
+    "mean_order_size": {
+      "value": 2.321967213114754,
+      "text": "2.32",
+      "note": ""
+    },
+    "pct_single": {
+      "value": 37.99063231850117,
+      "text": "38",
+      "note": ""
+    },
+    "mean_daily": {
+      "value": 138.47486033519553,
+      "text": "138",
+      "note": ""
+    },
+    "lr_month": {
+      "value": 38.14141762636427,
+      "text": "38.1",
+      "note": ""
+    },
+    "p_month": {
+      "value": 7.405089404549433e-05,
+      "text": "0.000",
+      "note": ""
+    },
+    "disp_daily": {
+      "value": 2.7431349459067356,
+      "text": "2.74",
+      "note": ""
+    },
+    "fri_vs_mon": {
+      "value": 23.611868860645725,
+      "text": "+24",
+      "note": ""
+    },
+    "sun_vs_mon": {
+      "value": -12.603886309976865,
+      "text": "-13",
+      "note": ""
+    },
+    "mae_sn": {
+      "value": 25.696428571428573,
+      "text": "25.7",
+      "note": ""
+    },
+    "mape_sn": {
+      "value": 18.65602826991946,
+      "text": "18.7",
+      "note": ""
+    },
+    "mae_meanfour": {
+      "value": 24.174107142857142,
+      "text": "24.2",
+      "note": ""
+    },
+    "mape_meanfour": {
+      "value": 18.099123414184863,
+      "text": "18.1",
+      "note": ""
+    },
+    "mae_meanmonth": {
+      "value": 23.894132653061227,
+      "text": "23.9",
+      "note": ""
+    },
+    "mape_meanmonth": {
+      "value": 18.011000716888415,
+      "text": "18.0",
+      "note": ""
+    },
+    "mae_glm": {
+      "value": 19.874234884153648,
+      "text": "19.9",
+      "note": ""
+    },
+    "mape_glm": {
+      "value": 15.128236726261646,
+      "text": "15.1",
+      "note": ""
+    },
+    "mae_poisson_floor": {
+      "value": 9.433335302448345,
+      "text": "9.4",
+      "note": ""
+    },
+    "d_glm_meanfour": {
+      "value": -4.299872258703493,
+      "text": "-4.3",
+      "note": ""
+    },
+    "d_glm_meanfour_lo": {
+      "value": -7.041510910916483,
+      "text": "-7.0",
+      "note": ""
+    },
+    "d_glm_meanfour_hi": {
+      "value": -1.532186950288511,
+      "text": "-1.5",
+      "note": ""
+    },
+    "d_glm_meanfour_ci": {
+      "value": null,
+      "text": "-4.3 (95% CI -7.0 to -1.5)",
+      "note": ""
+    },
+    "n_pairs": {
+      "value": 496,
+      "text": "496",
+      "note": ""
+    },
+    "n_rej_fisher": {
+      "value": 1,
+      "text": "1",
+      "note": ""
+    },
+    "n_rej_perm": {
+      "value": 0,
+      "text": "0",
+      "note": ""
+    },
+    "n_p_nominal": {
+      "value": 114,
+      "text": "114",
+      "note": ""
+    },
+    "expected_nominal": {
+      "value": 24.8,
+      "text": "25",
+      "note": ""
+    },
+    "n_rules_support": {
+      "value": 26,
+      "text": "26",
+      "note": ""
+    },
+    "n_rules_lift": {
+      "value": 13,
+      "text": "13",
+      "note": ""
+    },
+    "max_lift": {
+      "value": 1.4996424101555517,
+      "text": "1.50",
+      "note": ""
+    },
+    "min_lift": {
+      "value": 0.6573275862068966,
+      "text": "0.66",
+      "note": ""
+    },
+    "max_lift_null_p": {
+      "value": 0.774,
+      "text": "0.77",
+      "note": ""
+    },
+    "null_lift_mean": {
+      "value": 1.0990763800391883,
+      "text": "1.099",
+      "note": ""
+    },
+    "obs_lift_mean": {
+      "value": 1.0919684539028987,
+      "text": "1.092",
+      "note": ""
+    },
+    "lift_sd_obs": {
+      "value": 0.11596921924581989,
+      "text": "0.116",
+      "note": ""
+    },
+    "lift_sd_null": {
+      "value": 0.11206208592363799,
+      "text": "0.112",
+      "note": ""
+    },
+    "ks_p": {
+      "value": 3.2010970338186174e-55,
+      "text": "0.00",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.1716666666666667,
+      "text": "0.2",
+      "note": ""
+    }
+  },
+  "tables": {
+    "demand": {
+      "caption": "One-day-ahead forecasts of daily pizzas sold (56 test days)",
+      "rows": [
+        {
+          "Method": "Same weekday last week",
+          "MAE (pizzas/day)": 25.6964285714,
+          "RMSE": 37.0985656249,
+          "MASE": 1.3450046892,
+          "MAPE (%)": 18.6560282699
+        },
+        {
+          "Method": "Mean of last 4 same weekdays",
+          "MAE (pizzas/day)": 24.1741071429,
+          "RMSE": 33.3651169155,
+          "MASE": 1.2653232092,
+          "MAPE (%)": 18.0991234142
+        },
+        {
+          "Method": "Mean of last 28 days",
+          "MAE (pizzas/day)": 23.8941326531,
+          "RMSE": 34.0147924325,
+          "MASE": 1.2506687602,
+          "MAPE (%)": 18.0110007169
+        },
+        {
+          "Method": "Poisson GLM (weekday, holiday, trend)",
+          "MAE (pizzas/day)": 19.8742348842,
+          "RMSE": 28.7938414799,
+          "MASE": 1.0402589231,
+          "MAPE (%)": 15.1282367263
+        }
+      ]
+    },
+    "pairs": {
+      "caption": "The eight pizza pairs with the highest lift (496 pairs tested; 21,350 orders)",
+      "rows": [
+        {
+          "Pair": "ital_veggie + pep_msh_pep",
+          "Orders": 88,
+          "Support (%)": 0.4121779859,
+          "Lift": 1.4996424102,
+          "Fisher p": 8.8838e-05,
+          "Permutation p": 0.005994006,
+          "Significant (FDR 5%)": "no"
+        },
+        {
+          "Pair": "ital_veggie + soppressata",
+          "Orders": 60,
+          "Support (%)": 0.281030445,
+          "Lift": 1.4299556167,
+          "Fisher p": 0.0034574507,
+          "Permutation p": 0.02997003,
+          "Significant (FDR 5%)": "no"
+        },
+        {
+          "Pair": "brie_carre + ckn_pesto",
+          "Orders": 30,
+          "Support (%)": 0.1405152225,
+          "Lift": 1.4225746269,
+          "Fisher p": 0.0340514973,
+          "Permutation p": 0.1558441558,
+          "Significant (FDR 5%)": "no"
+        },
+        {
+          "Pair": "mediterraneo + the_greek",
+          "Orders": 82,
+          "Support (%)": 0.3840749415,
+          "Lift": 1.4104534849,
+          "Fisher p": 0.0010074673,
+          "Permutation p": 0.025974026,
+          "Significant (FDR 5%)": "no"
+        },
+        {
+          "Pair": "brie_carre + spinach_supr",
+          "Orders": 29,
+          "Support (%)": 0.1358313817,
+          "Lift": 1.4051152869,
+          "Fisher p": 0.0419562866,
+          "Permutation p": 0.1808191808,
+          "Significant (FDR 5%)": "no"
+        },
+        {
+          "Pair": "ckn_pesto + veggie_veg",
+          "Orders": 90,
+          "Support (%)": 0.4215456674,
+          "Lift": 1.400210159,
+          "Fisher p": 0.0007257559,
+          "Permutation p": 0.016983017,
+          "Significant (FDR 5%)": "no"
+        },
+        {
+          "Pair": "four_cheese + ital_veggie",
+          "Orders": 111,
+          "Support (%)": 0.5199063232,
+          "Lift": 1.37608526,
+          "Fisher p": 0.0003339982,
+          "Permutation p": 0.011988012,
+          "Significant (FDR 5%)": "no"
+        },
+        {
+          "Pair": "ckn_pesto + mediterraneo",
+          "Orders": 55,
+          "Support (%)": 0.2576112412,
+          "Lift": 1.3726597277,
+          "Fisher p": 0.010978471,
+          "Permutation p": 0.0889110889,
+          "Significant (FDR 5%)": "no"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "hours_qq": "reports/figures/hours_qq.pdf"
+  }
+}

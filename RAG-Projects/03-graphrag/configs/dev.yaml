@@ -1,0 +1,7 @@
+observability:
+  log_level: INFO
+  log_json: false
+  trace_exporter: none
+
+auth:
+  require_auth: false

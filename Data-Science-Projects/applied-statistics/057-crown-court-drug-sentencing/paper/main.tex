@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Gender and custody in Crown Court drug sentencing in England and Wales, 2012--2015: adjusted gaps, heterogeneity and sensitivity to unmeasured factors}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Men receive custodial sentences more often than women, but they also differ in offences and case circumstances. We estimate how much of the gender gap in custody for drug offences remains after accounting for the factors that sentencing guidelines ask judges to consider.
+
+\noindent\textbf{Methods.} We analysed \RNCases{} drug offence cases from the Crown Court Sentencing Survey. Logistic and linear probability models of immediate custody added, in turn, offence type, drug class and culpability; age, first-offence status and previous convictions; and \RNFactors{} recorded aggravating and mitigating factors. We report average marginal effects (AMEs), heterogeneity by culpability and drug, a complete-case check, and Cinelli--Hazlett robustness values.
+
+\noindent\textbf{Results.} \RCustodyMale\% of men and \RCustodyFemale\% of women received custody (gap \RRawGap{} points). Women were more often in a lesser role (\RPctFemaleLesser\% vs \RPctMaleLesser\%). After all adjustments, men's probability of custody remained \RAmeFullBCi{} points higher (odds ratio \ROrFull); covariates accounted for \RPctExplained\% of the raw gap. Restricting to cases with recorded previous convictions gave \RAmeCc{} points. An unmeasured factor would need to explain \RRvAlpha\% of the residual variance of both sex and custody to make the gap insignificant, compared with \RBenchCulpRTwoy\% of custody variance explained by culpability.
+
+\noindent\textbf{Conclusions.} A substantial gender gap in custody remains after accounting for guideline factors. It is reasonably robust to unmeasured confounding of the strength of observed factors, but cannot by itself be interpreted as discrimination.
+\end{abstract}
+
+\keywords{sentencing; gender disparities; drug offences; Crown Court; sensitivity analysis; average marginal effects}
+
+\section{Introduction}
+
+Women generally receive more lenient sentences than men, a pattern found in many jurisdictions \citep{starr2015estimating}. Whether it reflects legally relevant differences in offending, personal mitigation or differential treatment is contested. In England and Wales, sentencing guidelines structure decisions around harm, culpability and listed aggravating and mitigating factors, and the Crown Court Sentencing Survey recorded these factors for 2011--2015 \citep{pina2020sentencing}. We revisit the drug-offence data used by \citet{pina2020sentencing} and \citet{huntington2021effect} and quantify the adjusted gap, its variation and its sensitivity to unmeasured factors \citep{cinelli2020making}.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data contain \RNCases{} drug offence cases sentenced between 2012 and 2015 (\RPctMale\% men), with immediate custody, sex, age band, first-offence status, previous convictions, offence type, drug class, culpability and \RNFactors{} binary indicators of guideline factors that increase or reduce seriousness. Previous convictions were missing for \RPctPrevMissing\% of cases and were coded as a separate category; the main model also includes the first-offence indicator. Records were not fully consistent: \RNFirstWithPrev{} cases marked as first offences had previous convictions recorded.
+
+\subsection{Analysis}
+
+Four nested logistic models were estimated, and the gap was summarised as the AME of being male on the probability of custody, which is comparable across nested models \citep{mood2010logistic}; bootstrap intervals (100 replicates) were computed for the full model. Linear probability models with robust errors gave the inputs for sensitivity analysis: the robustness value is the minimum partial $R^2$ that an omitted confounder would need with both sex and custody to remove the estimate, or to make it insignificant at the 5\% level \citep{cinelli2020making}. For comparison, we computed the partial $R^2$ with custody of culpability and of criminal record. A complete-case model and models within culpability levels and drug classes (at least 80 women) assessed robustness and heterogeneity. Analyses used Python with statsmodels.
+
+\section{Results}
+
+\input{generated/models.tex}
+
+The raw gap of \RAmeRaw{} points fell to \RAmeOffence{} after offence, drug and culpability, \RAmeRecord{} after age and record, and \RAmeFull{} after the guideline factors (Table~\ref{tab:models}; Figure~\ref{fig:gap}, left), so measured factors accounted for \RPctExplained\% of the gap. The adjusted gap was \RAmeFullBCi{} points. In the complete-case sample of \RNCc{} cases with recorded previous convictions, it was \RAmeCc{} points.
+
+The linear-probability estimate had $t = \RLpmT$, and sex explained \RPartialRtwo\% of the residual variance in custody. The robustness value was \RRvOne\% (\RRvAlpha\% for significance at the 5\% level). For comparison, culpability explained \RBenchCulpRTwoy\% and criminal record \RBenchRecordRTwoy\% of the residual variance in custody, so a confounder as strongly related to custody as culpability would need a much stronger relation with sex than any observed factor to remove the gap.
+
+\input{generated/het.tex}
+
+Adjusted gaps were positive in every subgroup (Table~\ref{tab:het}; Figure~\ref{fig:gap}, right), \RHetLesser{} points for lesser-role and \RHetSignif{} for significant-role cases, and smallest for heroin offences.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{gap}
+\caption{Left: average marginal effect of being male on custody as covariates are added. Right: raw and adjusted gaps by culpability and drug class.}
+\label{fig:gap}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+About two-fifths of the gender gap in custody for drug offences is explained by recorded offence characteristics, criminal record and guideline factors; men remain about 13 percentage points more likely to be sent to custody than comparable women.
+
+\subsection{Interpretation}
+
+The remaining gap could reflect unrecorded mitigation, such as caring responsibilities, which guidelines permit judges to consider, differences in the detail behind recorded factors, or differential treatment. The sensitivity analysis shows that an explanation would need a factor more strongly associated with sex than any observed covariate. The smaller complete-case gap suggests that incomplete criminal-record information matters, and the inconsistency between first-offence and previous-conviction fields warrants caution.
+
+\subsection{Strengths and limitations}
+
+Strengths: a large national sample with guideline factors, AMEs comparable across models, heterogeneity analysis and formal sensitivity analysis. Limitations: custody only, without sentence length; missing and inconsistent criminal-record data; binary factor indicators that do not capture their weight; possible selection into the Crown Court; and an observational design.
+
+\section{Conclusions}
+
+A gender gap in custody for drug offences persists after adjustment for the factors sentencing guidelines specify. Data on personal mitigation would be needed to judge whether it is warranted.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{ccdrug} from the R \texttt{causaldata} package (Crown Court Sentencing Survey extract), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of anonymised public administrative data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

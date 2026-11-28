@@ -1,0 +1,8 @@
+observability:
+  log_level: WARNING
+  log_json: false
+store:
+  path: ":memory:"
+manifest_path: var/test-manifest.json
+decomposition:
+  use_llm: false

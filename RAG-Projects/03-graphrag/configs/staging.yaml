@@ -1,0 +1,14 @@
+observability:
+  log_level: INFO
+  log_json: true
+  trace_exporter: otlp
+
+auth:
+  require_auth: true
+  rate_limit_per_minute: 120
+
+graph:
+  backend: memory
+
+eval:
+  regression_tolerance: 0.03

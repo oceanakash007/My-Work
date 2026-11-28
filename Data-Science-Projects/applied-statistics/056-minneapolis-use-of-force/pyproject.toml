@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p056"
+version = "1.0.0"
+description = "Minneapolis police use of force 2016-2021: trends, the 2020 break, force types and concentration"
+requires-python = ">=3.10"
+dependencies = ["dsr", "pandas>=2.1", "numpy>=1.26", "pyyaml>=6", "statsmodels>=0.14", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

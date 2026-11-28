@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Pop, soda or coke? Regional structure, partial pooling and data-driven dialect regions in a large volunteer survey}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} The word Americans use for a carbonated soft drink is a well-known regional dialect marker. We quantify how strongly it follows Census regions and whether data-driven groupings of states recover those regions.
+
+\noindent\textbf{Methods.} We analysed \RN{} volunteer responses from the 50 states and the District of Columbia (\RNMin--\RNMax{} per state). We tabulated terms by region, estimated empirical-Bayes beta-binomial shrinkage of state ``pop'' shares, decomposed between-state variation in logit ``pop'' shares into between- and within-region parts, and clustered states by their term profiles, comparing clusters with Census regions by the adjusted Rand index.
+
+\noindent\textbf{Results.} ``Soda'' (\RPctSoda\%) and ``pop'' (\RPctPop\%) dominated, followed by ``coke'' (\RPctCoke\%). ``Pop'' was the majority term in the Midwest (\RPopMidwest\%), ``soda'' in the Northeast (\RSodaNortheast\%) and West (\RSodaWest\%), and ``coke'' in the South (\RCokeSouth\%). Region accounted for \RPctRegionPop\% of the variance in state logit ``pop'' shares. State samples were so large that shrinkage changed no state's share by more than \RMaxShrink{} percentage points. Four clusters (pop, mixed soda, coke and strong soda) agreed only moderately with Census regions (adjusted Rand index \RAri), with \RNMismatch{} states outside their cluster's majority region.
+
+\noindent\textbf{Conclusions.} Census regions capture the broad pattern but miss dialect boundaries that cut across them. With hundreds of respondents per state, partial pooling is unnecessary for state estimates; the main threat is the self-selected sample.
+\end{abstract}
+
+\keywords{dialect geography; regional variation; empirical Bayes; partial pooling; clustering; survey data}
+
+\section{Introduction}
+
+Lexical variation such as ``pop'' versus ``soda'' versus ``coke'' is among the most familiar regional differences in American English \citep{labov2006atlas, grieve2016regional}. The popvssoda.com volunteer survey, distributed with \citet{johnson2022bayes}, collects hundreds of thousands of answers. It is used to illustrate hierarchical models, in which state estimates borrow strength from their region \citep{efron1975data}. We ask how much partial pooling matters with these sample sizes and how well administrative regions describe dialect geography.
+
+\section{Methods}
+
+Each respondent reported a state and the word used for fizzy cola drinks (pop, soda, coke or other). For each state we computed term shares. For ``pop'', a beta prior was fitted by the method of moments across states and posterior means computed (empirical-Bayes partial pooling). The proportion of variance in shrunken logit ``pop'' shares lying between Census regions was computed by a one-way decomposition. States were clustered by their pop, soda and coke shares with k-means ($k = 4$, 20 starts), and agreement with the four Census regions was measured by the adjusted Rand index \citep{hubert1985comparing}. Analyses used Python with scikit-learn.
+
+\section{Results}
+
+\input{generated/regions.tex}
+
+Regional differences were large (Table~\ref{tab:regions}; Figure~\ref{fig:st}). Region accounted for \RPctRegionPop\% of the variance in state logit ``pop'' shares, so substantial variation remained within regions. Between-state differences were so large relative to sampling error that the fitted prior was very weak (prior sample size about \RPriorStrength), and the largest change due to shrinkage was \RMaxShrink{} percentage points (\RMaxShrinkState, the smallest sample).
+
+\input{generated/clusters.tex}
+
+Clustering identified a ``pop'' group of Midwestern and north-western states, a ``coke'' group of Southern states, a strong ``soda'' group of north-eastern states, California and the District of Columbia, and a mixed group with ``soda'' as the most common term (Table~\ref{tab:clusters}). Agreement with Census regions was moderate (adjusted Rand index \RAri): \RNMismatch{} states belonged to a cluster dominated by another region, notably Western states in the ``pop'' cluster and Southern states with ``soda'' majorities.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{states}
+\caption{State shares of ``pop'' against ``soda'' (left) and ``coke'' (right), coloured by Census region; point size proportional to respondents.}
+\label{fig:st}
+\end{figure}
+
+\section{Discussion}
+
+The pop--soda--coke divide follows broad regional lines, but administrative regions explain only part of it, and data-driven groupings cross regional boundaries. With large state samples, hierarchical shrinkage barely changes state estimates, so its value lies in smaller units such as counties. The main limitation is the self-selected, unweighted sample: respondents are likely younger and more online than the population, and state of residence need not be where a respondent's usage was formed. No finer geography or time information was available.
+
+\section{Conclusions}
+
+Dialect regions for soft-drink terms are better described by data-driven clusters than by Census regions, and with samples of this size the choice of pooling model matters far less than the representativeness of the data.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{pop\_vs\_soda} from the R \texttt{bayesrules} package (popvssoda.com survey), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of anonymised public survey data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

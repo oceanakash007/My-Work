@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Mean recall@50 of held-out disease genes, raw versus cleaned network}\label{tab:recall}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Raw: all & Raw: templated & Raw: not templated & Templates removed & Deduplicated \\
+\midrule
+Gene popularity & 0.081 & 0.116 & 0.057 & 0.089 & 0.060 \\
+Disease kNN (cosine) & 0.888 & 0.790 & 0.952 & 0.970 & 0.687 \\
+Gene cosine & 0.606 & 0.670 & 0.563 & 0.695 & 0.442 \\
+Resource allocation & 0.872 & 0.749 & 0.953 & 0.970 & 0.715 \\
+Truncated SVD & 0.686 & 0.779 & 0.624 & 0.661 & 0.559 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Evaluated diseases: raw 5,929 (templated and other subsets shown separately); templates removed 3,564; deduplicated (one disease per identical gene set) 723. Bootstrap CIs over diseases in the text.\end{minipage}
+\end{table}

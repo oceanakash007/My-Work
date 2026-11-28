@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Coverage of 90\% intervals by carat band}\label{tab:bands}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Coverage, <0.5 ct & Coverage, 0.5-1 ct & Coverage, 1-1.5 ct & Coverage, 1.5-2 ct & Coverage, 2+ ct \\
+\midrule
+Hedonic OLS, normal theory & 86\% & 95\% & 90\% & 92\% & 83\% \\
+Hedonic OLS, split conformal & 86\% & 95\% & 90\% & 92\% & 83\% \\
+LightGBM, split conformal & 92\% & 90\% & 88\% & 85\% & 76\% \\
+LightGBM, normalised conformal & 90\% & 92\% & 89\% & 85\% & 79\% \\
+LightGBM quantiles (uncalibrated) & 79\% & 83\% & 82\% & 76\% & 68\% \\
+LightGBM quantiles + CQR & 91\% & 90\% & 89\% & 86\% & 82\% \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

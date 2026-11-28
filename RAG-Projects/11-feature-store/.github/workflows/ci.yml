@@ -1,0 +1,133 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FS_ENV: test
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      - name: ruff
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: mypy --strict
+        run: mypy
+
+      # The parquet files are generated, not authored: every expected value in the
+      # golden set is a number read out of them, so a hand-edited table makes the
+      # whole gate quietly wrong.
+      - name: the dataset matches its generator
+        run: python scripts/make_dataset.py --check
+
+      - name: tests
+        run: pytest -q --cov=fstore --cov-report=term-missing
+
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      # The gate runs offline -- no cloud store, no API key, no spend -- which is
+      # the only reason it can block a pull request. A gate that costs money or
+      # flakes on a network call is a gate somebody switches off in week two.
+      - name: the quality gate
+        run: |
+          set -o pipefail
+          fsctl eval --env test --json | tee eval_result.json
+
+      # The demonstration is an assertion, not a printout: the leaking pipeline must
+      # still look better offline and still lose in production. If that stops being
+      # true the dataset has drifted and the README's central claim is stale.
+      - name: the leakage demonstration still demonstrates the leak
+        run: python scripts/leakage_demo.py
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-result
+          path: eval_result.json
+          if-no-files-found: ignore
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      - name: dependency vulnerability scan
+        run: pip-audit --strict
+
+      - name: the auth tests, on their own so a failure is unmissable
+        run: pytest tests/integration/test_serving_and_skew.py -q -k "token or scope or pii"
+
+      - name: prod refuses a development configuration
+        run: |
+          set +e
+          fsctl status --env prod
+          if [ $? -eq 0 ]; then
+            echo "prod started with the development signing secret; the guard is broken"
+            exit 1
+          fi
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: fstore:ci
+
+      # The container has to be able to do the thing the repository is about, not
+      # merely start. This builds a training set inside it and fails if the
+      # point-in-time value is wrong -- which is what catches a packaging mistake
+      # that leaves the configs or the golden set outside the wheel.
+      - name: an anchored value, computed inside the container
+        run: |
+          docker run --rm -e FS_ENV=test -v "$PWD/data:/app/data:ro" \
+            --entrypoint fsctl fstore:ci \
+            explain merchant_risk:risk_score m01 --at 2026-03-17T03:00:00Z --env test --json \
+            > out.json
+          python - <<'PY'
+          import json, sys
+          payload = json.load(open("out.json"))
+          if abs(float(payload["value"]) - 0.0215) > 1e-9:
+              sys.exit(f"expected 0.0215, got {payload['value']!r}")
+          if payload["rejected_as_unknowable"] < 1:
+              sys.exit("the restatement should have been rejected as not yet arrived")
+          print("the container computed the point-in-time value correctly")
+          PY

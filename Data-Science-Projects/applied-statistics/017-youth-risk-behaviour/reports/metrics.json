@@ -1,0 +1,860 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:openintro/yrbss"
+      },
+      "analysis": {
+        "n_imputations": 20,
+        "bmi_plausible": [
+          12,
+          60
+        ]
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "mi_seconds": 208.17,
+      "total_seconds": 213.6
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 13583,
+      "text": "13,583",
+      "note": ""
+    },
+    "pct_race_missing_raw": {
+      "value": 20.650813516896118,
+      "text": "20.7",
+      "note": ""
+    },
+    "pct_race_missing_hisp": {
+      "value": 57.18457943925234,
+      "text": "57",
+      "note": ""
+    },
+    "pct_raceeth_missing": {
+      "value": 6.235735846278436,
+      "text": "6.2",
+      "note": ""
+    },
+    "n_bmi_implausible": {
+      "value": 0,
+      "text": "0",
+      "note": ""
+    },
+    "n_cc": {
+      "value": 10703,
+      "text": "10,703",
+      "note": ""
+    },
+    "pct_cc": {
+      "value": 78.79702569388206,
+      "text": "79",
+      "note": ""
+    },
+    "pct_zero": {
+      "value": 16.318557475582267,
+      "text": "16",
+      "note": ""
+    },
+    "pct_seven": {
+      "value": 27.21262208865515,
+      "text": "27",
+      "note": ""
+    },
+    "mean_days": {
+      "value": 3.9030052592036064,
+      "text": "3.90",
+      "note": ""
+    },
+    "pct_seven_f": {
+      "value": 17.097115239389822,
+      "text": "17",
+      "note": ""
+    },
+    "pct_seven_m": {
+      "value": 35.74100719424461,
+      "text": "36",
+      "note": ""
+    },
+    "r_strength": {
+      "value": 0.6209829130796984,
+      "text": "0.62",
+      "note": ""
+    },
+    "aic_bin": {
+      "value": 62732.674908789326,
+      "text": "62,733",
+      "note": ""
+    },
+    "aic_bb": {
+      "value": 41933.37738437411,
+      "text": "41,933",
+      "note": ""
+    },
+    "aic_po": {
+      "value": 41231.19008573957,
+      "text": "41,231",
+      "note": ""
+    },
+    "rho_bb": {
+      "value": 0.4517890226264424,
+      "text": "0.45",
+      "note": ""
+    },
+    "binom_disp": {
+      "value": 3.5978842133309636,
+      "text": "3.6",
+      "note": ""
+    },
+    "obs_zero": {
+      "value": 1698,
+      "text": "1,698",
+      "note": ""
+    },
+    "exp_zero_bin": {
+      "value": 93.26012151711684,
+      "text": "93",
+      "note": ""
+    },
+    "exp_zero_bb": {
+      "value": 1631.4460022819121,
+      "text": "1,631",
+      "note": ""
+    },
+    "obs_seven": {
+      "value": 2888,
+      "text": "2,888",
+      "note": ""
+    },
+    "exp_seven_bin": {
+      "value": 345.8251879471366,
+      "text": "346",
+      "note": ""
+    },
+    "exp_seven_bb": {
+      "value": 2718.517802706907,
+      "text": "2,719",
+      "note": ""
+    },
+    "n_imp": {
+      "value": 20,
+      "text": "20",
+      "note": ""
+    },
+    "fmi_max": {
+      "value": 0.12409859446686568,
+      "text": "0.12",
+      "note": ""
+    },
+    "bb_female": {
+      "value": 0.4763334446876147,
+      "text": "0.48",
+      "note": ""
+    },
+    "bb_female_lo": {
+      "value": 0.45264016276500435,
+      "text": "0.45",
+      "note": ""
+    },
+    "bb_female_hi": {
+      "value": 0.5012669426901131,
+      "text": "0.50",
+      "note": ""
+    },
+    "bb_female_ci": {
+      "value": null,
+      "text": "0.48 (95% CI 0.45 to 0.50)",
+      "note": ""
+    },
+    "lg_female": {
+      "value": 0.3612760796195789,
+      "text": "0.36",
+      "note": ""
+    },
+    "lg_female_lo": {
+      "value": 0.3329214143084275,
+      "text": "0.33",
+      "note": ""
+    },
+    "lg_female_hi": {
+      "value": 0.3920456903513411,
+      "text": "0.39",
+      "note": ""
+    },
+    "lg_female_ci": {
+      "value": null,
+      "text": "0.36 (95% CI 0.33 to 0.39)",
+      "note": ""
+    },
+    "cc_female": {
+      "value": 0.4763310102661381,
+      "text": "0.48",
+      "note": ""
+    },
+    "bb_grade10": {
+      "value": 0.9664308138869417,
+      "text": "0.97",
+      "note": ""
+    },
+    "bb_grade10_lo": {
+      "value": 0.899675670293755,
+      "text": "0.90",
+      "note": ""
+    },
+    "bb_grade10_hi": {
+      "value": 1.038139130432657,
+      "text": "1.04",
+      "note": ""
+    },
+    "bb_grade10_ci": {
+      "value": null,
+      "text": "0.97 (95% CI 0.90 to 1.04)",
+      "note": ""
+    },
+    "lg_grade10": {
+      "value": 0.9592605561764064,
+      "text": "0.96",
+      "note": ""
+    },
+    "lg_grade10_lo": {
+      "value": 0.859201563175175,
+      "text": "0.86",
+      "note": ""
+    },
+    "lg_grade10_hi": {
+      "value": 1.0709719978107872,
+      "text": "1.07",
+      "note": ""
+    },
+    "lg_grade10_ci": {
+      "value": null,
+      "text": "0.96 (95% CI 0.86 to 1.07)",
+      "note": ""
+    },
+    "cc_grade10": {
+      "value": 0.9734389614293825,
+      "text": "0.97",
+      "note": ""
+    },
+    "bb_grade11": {
+      "value": 0.8708664192715109,
+      "text": "0.87",
+      "note": ""
+    },
+    "bb_grade11_lo": {
+      "value": 0.8105586883597904,
+      "text": "0.81",
+      "note": ""
+    },
+    "bb_grade11_hi": {
+      "value": 0.9356612064074762,
+      "text": "0.94",
+      "note": ""
+    },
+    "bb_grade11_ci": {
+      "value": null,
+      "text": "0.87 (95% CI 0.81 to 0.94)",
+      "note": ""
+    },
+    "lg_grade11": {
+      "value": 0.8957386153365505,
+      "text": "0.90",
+      "note": ""
+    },
+    "lg_grade11_lo": {
+      "value": 0.8010310169489885,
+      "text": "0.80",
+      "note": ""
+    },
+    "lg_grade11_hi": {
+      "value": 1.00164369422431,
+      "text": "1.00",
+      "note": ""
+    },
+    "lg_grade11_ci": {
+      "value": null,
+      "text": "0.90 (95% CI 0.80 to 1.00)",
+      "note": ""
+    },
+    "cc_grade11": {
+      "value": 0.8533928783759277,
+      "text": "0.85",
+      "note": ""
+    },
+    "bb_grade12": {
+      "value": 0.7980049761560079,
+      "text": "0.80",
+      "note": ""
+    },
+    "bb_grade12_lo": {
+      "value": 0.7439082276246153,
+      "text": "0.74",
+      "note": ""
+    },
+    "bb_grade12_hi": {
+      "value": 0.8560356214948243,
+      "text": "0.86",
+      "note": ""
+    },
+    "bb_grade12_ci": {
+      "value": null,
+      "text": "0.80 (95% CI 0.74 to 0.86)",
+      "note": ""
+    },
+    "lg_grade12": {
+      "value": 0.8174081443726878,
+      "text": "0.82",
+      "note": ""
+    },
+    "lg_grade12_lo": {
+      "value": 0.7317081540419148,
+      "text": "0.73",
+      "note": ""
+    },
+    "lg_grade12_hi": {
+      "value": 0.9131455906237264,
+      "text": "0.91",
+      "note": ""
+    },
+    "lg_grade12_ci": {
+      "value": null,
+      "text": "0.82 (95% CI 0.73 to 0.91)",
+      "note": ""
+    },
+    "cc_grade12": {
+      "value": 0.7503951039576852,
+      "text": "0.75",
+      "note": ""
+    },
+    "bb_black": {
+      "value": 0.7389357858283477,
+      "text": "0.74",
+      "note": ""
+    },
+    "bb_black_lo": {
+      "value": 0.6901335630361418,
+      "text": "0.69",
+      "note": ""
+    },
+    "bb_black_hi": {
+      "value": 0.7911890173484619,
+      "text": "0.79",
+      "note": ""
+    },
+    "bb_black_ci": {
+      "value": null,
+      "text": "0.74 (95% CI 0.69 to 0.79)",
+      "note": ""
+    },
+    "lg_black": {
+      "value": 0.8818557432855257,
+      "text": "0.88",
+      "note": ""
+    },
+    "lg_black_lo": {
+      "value": 0.7915982699944288,
+      "text": "0.79",
+      "note": ""
+    },
+    "lg_black_hi": {
+      "value": 0.9824043096647246,
+      "text": "0.98",
+      "note": ""
+    },
+    "lg_black_ci": {
+      "value": null,
+      "text": "0.88 (95% CI 0.79 to 0.98)",
+      "note": ""
+    },
+    "cc_black": {
+      "value": 0.7571466208039637,
+      "text": "0.76",
+      "note": ""
+    },
+    "bb_hispanic": {
+      "value": 0.8284435390635597,
+      "text": "0.83",
+      "note": ""
+    },
+    "bb_hispanic_lo": {
+      "value": 0.7767140169253547,
+      "text": "0.78",
+      "note": ""
+    },
+    "bb_hispanic_hi": {
+      "value": 0.8836182719258351,
+      "text": "0.88",
+      "note": ""
+    },
+    "bb_hispanic_ci": {
+      "value": null,
+      "text": "0.83 (95% CI 0.78 to 0.88)",
+      "note": ""
+    },
+    "lg_hispanic": {
+      "value": 0.8615133258863842,
+      "text": "0.86",
+      "note": ""
+    },
+    "lg_hispanic_lo": {
+      "value": 0.7788577370738786,
+      "text": "0.78",
+      "note": ""
+    },
+    "lg_hispanic_hi": {
+      "value": 0.952940665991506,
+      "text": "0.95",
+      "note": ""
+    },
+    "lg_hispanic_ci": {
+      "value": null,
+      "text": "0.86 (95% CI 0.78 to 0.95)",
+      "note": ""
+    },
+    "cc_hispanic": {
+      "value": 0.8326740447267816,
+      "text": "0.83",
+      "note": ""
+    },
+    "bb_asian": {
+      "value": 0.7273152072812024,
+      "text": "0.73",
+      "note": ""
+    },
+    "bb_asian_lo": {
+      "value": 0.6334456745199767,
+      "text": "0.63",
+      "note": ""
+    },
+    "bb_asian_hi": {
+      "value": 0.8350951502563553,
+      "text": "0.84",
+      "note": ""
+    },
+    "bb_asian_ci": {
+      "value": null,
+      "text": "0.73 (95% CI 0.63 to 0.84)",
+      "note": ""
+    },
+    "lg_asian": {
+      "value": 0.674076009994262,
+      "text": "0.67",
+      "note": ""
+    },
+    "lg_asian_lo": {
+      "value": 0.5374031163951939,
+      "text": "0.54",
+      "note": ""
+    },
+    "lg_asian_hi": {
+      "value": 0.8455076894560563,
+      "text": "0.85",
+      "note": ""
+    },
+    "lg_asian_ci": {
+      "value": null,
+      "text": "0.67 (95% CI 0.54 to 0.85)",
+      "note": ""
+    },
+    "cc_asian": {
+      "value": 0.736565135016155,
+      "text": "0.74",
+      "note": ""
+    },
+    "bb_other": {
+      "value": 0.9213797993649339,
+      "text": "0.92",
+      "note": ""
+    },
+    "bb_other_lo": {
+      "value": 0.7608205135353663,
+      "text": "0.76",
+      "note": ""
+    },
+    "bb_other_hi": {
+      "value": 1.115822614630781,
+      "text": "1.12",
+      "note": ""
+    },
+    "bb_other_ci": {
+      "value": null,
+      "text": "0.92 (95% CI 0.76 to 1.12)",
+      "note": ""
+    },
+    "lg_other": {
+      "value": 1.085276697299028,
+      "text": "1.09",
+      "note": ""
+    },
+    "lg_other_lo": {
+      "value": 0.8146510687286067,
+      "text": "0.81",
+      "note": ""
+    },
+    "lg_other_hi": {
+      "value": 1.4458036758467296,
+      "text": "1.45",
+      "note": ""
+    },
+    "lg_other_ci": {
+      "value": null,
+      "text": "1.09 (95% CI 0.81 to 1.45)",
+      "note": ""
+    },
+    "cc_other": {
+      "value": 0.9730701334060295,
+      "text": "0.97",
+      "note": ""
+    },
+    "bb_bmi": {
+      "value": 0.9193084538329307,
+      "text": "0.92",
+      "note": ""
+    },
+    "bb_bmi_lo": {
+      "value": 0.8951585398460092,
+      "text": "0.90",
+      "note": ""
+    },
+    "bb_bmi_hi": {
+      "value": 0.9441098930185907,
+      "text": "0.94",
+      "note": ""
+    },
+    "bb_bmi_ci": {
+      "value": null,
+      "text": "0.92 (95% CI 0.90 to 0.94)",
+      "note": ""
+    },
+    "lg_bmi": {
+      "value": 0.8591549058579192,
+      "text": "0.86",
+      "note": ""
+    },
+    "lg_bmi_lo": {
+      "value": 0.8217800634378625,
+      "text": "0.82",
+      "note": ""
+    },
+    "lg_bmi_hi": {
+      "value": 0.8982295690792743,
+      "text": "0.90",
+      "note": ""
+    },
+    "lg_bmi_ci": {
+      "value": null,
+      "text": "0.86 (95% CI 0.82 to 0.90)",
+      "note": ""
+    },
+    "cc_bmi": {
+      "value": 0.9166242564366136,
+      "text": "0.92",
+      "note": ""
+    },
+    "bb_tv": {
+      "value": 0.9643345866441705,
+      "text": "0.96",
+      "note": ""
+    },
+    "bb_tv_lo": {
+      "value": 0.9484386106012872,
+      "text": "0.95",
+      "note": ""
+    },
+    "bb_tv_hi": {
+      "value": 0.9804969816745681,
+      "text": "0.98",
+      "note": ""
+    },
+    "bb_tv_ci": {
+      "value": null,
+      "text": "0.96 (95% CI 0.95 to 0.98)",
+      "note": ""
+    },
+    "lg_tv": {
+      "value": 0.9570115145366902,
+      "text": "0.96",
+      "note": ""
+    },
+    "lg_tv_lo": {
+      "value": 0.93229158349066,
+      "text": "0.93",
+      "note": ""
+    },
+    "lg_tv_hi": {
+      "value": 0.9823869003800624,
+      "text": "0.98",
+      "note": ""
+    },
+    "lg_tv_ci": {
+      "value": null,
+      "text": "0.96 (95% CI 0.93 to 0.98)",
+      "note": ""
+    },
+    "cc_tv": {
+      "value": 0.956382847603016,
+      "text": "0.96",
+      "note": ""
+    },
+    "bb_sleep": {
+      "value": 1.1142575237165406,
+      "text": "1.11",
+      "note": ""
+    },
+    "bb_sleep_lo": {
+      "value": 1.0923197014631791,
+      "text": "1.09",
+      "note": ""
+    },
+    "bb_sleep_hi": {
+      "value": 1.1366359386320828,
+      "text": "1.14",
+      "note": ""
+    },
+    "bb_sleep_ci": {
+      "value": null,
+      "text": "1.11 (95% CI 1.09 to 1.14)",
+      "note": ""
+    },
+    "lg_sleep": {
+      "value": 1.1261070920296878,
+      "text": "1.13",
+      "note": ""
+    },
+    "lg_sleep_lo": {
+      "value": 1.0913459171570434,
+      "text": "1.09",
+      "note": ""
+    },
+    "lg_sleep_hi": {
+      "value": 1.1619754678910659,
+      "text": "1.16",
+      "note": ""
+    },
+    "lg_sleep_ci": {
+      "value": null,
+      "text": "1.13 (95% CI 1.09 to 1.16)",
+      "note": ""
+    },
+    "cc_sleep": {
+      "value": 1.1110227630472747,
+      "text": "1.11",
+      "note": ""
+    },
+    "max_cc_mi_diff": {
+      "value": 0.06151496012075311,
+      "text": "0.06",
+      "note": ""
+    },
+    "pred_m9": {
+      "value": 5.097032120633541,
+      "text": "5.1",
+      "note": ""
+    },
+    "pred_f12": {
+      "value": 3.531439868290649,
+      "text": "3.5",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 3.56,
+      "text": "3.6",
+      "note": ""
+    }
+  },
+  "tables": {
+    "missing": {
+      "caption": "Missing data by variable",
+      "rows": [
+        {
+          "Variable": "Days active (outcome)",
+          "Missing (%)": 2.0098652728
+        },
+        {
+          "Variable": "Sex",
+          "Missing (%)": 0.0883457263
+        },
+        {
+          "Variable": "Grade",
+          "Missing (%)": 0.7509386733
+        },
+        {
+          "Variable": "Race/ethnicity",
+          "Missing (%)": 6.2357358463
+        },
+        {
+          "Variable": "BMI",
+          "Missing (%)": 7.3915924317
+        },
+        {
+          "Variable": "TV hours",
+          "Missing (%)": 2.4884046234
+        },
+        {
+          "Variable": "Sleep hours",
+          "Missing (%)": 9.1879555327
+        },
+        {
+          "Variable": "Strength training days",
+          "Missing (%)": 8.657881175
+        },
+        {
+          "Variable": "Drives",
+          "Missing (%)": 6.7584480601
+        }
+      ]
+    },
+    "model_comparison": {
+      "caption": "Models for days physically active (0-7), complete cases (n = 10,703)",
+      "rows": [
+        {
+          "Model": "Binomial",
+          "Parameters": 12,
+          "Log-likelihood": -31354.3374543947,
+          "AIC": 62732.6749087893
+        },
+        {
+          "Model": "Beta-binomial",
+          "Parameters": 13,
+          "Log-likelihood": -20953.6886921871,
+          "AIC": 41933.3773843741
+        },
+        {
+          "Model": "Proportional-odds logit",
+          "Parameters": 18,
+          "Log-likelihood": -20597.5950428698,
+          "AIC": 41231.1900857396
+        }
+      ]
+    },
+    "estimates": {
+      "caption": "Adjusted associations with physical activity: beta-binomial mean model and logistic model for activity on all seven days",
+      "rows": [
+        {
+          "Characteristic": "Female",
+          "Mean-days OR (MI)": 0.4763334447,
+          "95% CI": "0.45 to 0.50",
+          "Complete cases": 0.4763310103,
+          "Active all 7 days OR (MI)": 0.3612760796,
+          "95% CI ": "0.33 to 0.39",
+          "FMI": 0.0320719597
+        },
+        {
+          "Characteristic": "Grade 10",
+          "Mean-days OR (MI)": 0.9664308139,
+          "95% CI": "0.90 to 1.04",
+          "Complete cases": 0.9734389614,
+          "Active all 7 days OR (MI)": 0.9592605562,
+          "95% CI ": "0.86 to 1.07",
+          "FMI": 0.0180342617
+        },
+        {
+          "Characteristic": "Grade 11",
+          "Mean-days OR (MI)": 0.8708664193,
+          "95% CI": "0.81 to 0.94",
+          "Complete cases": 0.8533928784,
+          "Active all 7 days OR (MI)": 0.8957386153,
+          "95% CI ": "0.80 to 1.00",
+          "FMI": 0.021908388
+        },
+        {
+          "Characteristic": "Grade 12",
+          "Mean-days OR (MI)": 0.7980049762,
+          "95% CI": "0.74 to 0.86",
+          "Complete cases": 0.750395104,
+          "Active all 7 days OR (MI)": 0.8174081444,
+          "95% CI ": "0.73 to 0.91",
+          "FMI": 0.0235245437
+        },
+        {
+          "Characteristic": "Black",
+          "Mean-days OR (MI)": 0.7389357858,
+          "95% CI": "0.69 to 0.79",
+          "Complete cases": 0.7571466208,
+          "Active all 7 days OR (MI)": 0.8818557433,
+          "95% CI ": "0.79 to 0.98",
+          "FMI": 0.060302214
+        },
+        {
+          "Characteristic": "Hispanic",
+          "Mean-days OR (MI)": 0.8284435391,
+          "95% CI": "0.78 to 0.88",
+          "Complete cases": 0.8326740447,
+          "Active all 7 days OR (MI)": 0.8615133259,
+          "95% CI ": "0.78 to 0.95",
+          "FMI": 0.0953008293
+        },
+        {
+          "Characteristic": "Asian",
+          "Mean-days OR (MI)": 0.7273152073,
+          "95% CI": "0.63 to 0.84",
+          "Complete cases": 0.736565135,
+          "Active all 7 days OR (MI)": 0.67407601,
+          "95% CI ": "0.54 to 0.85",
+          "FMI": 0.102122823
+        },
+        {
+          "Characteristic": "Other",
+          "Mean-days OR (MI)": 0.9213797994,
+          "95% CI": "0.76 to 1.12",
+          "Complete cases": 0.9730701334,
+          "Active all 7 days OR (MI)": 1.0852766973,
+          "95% CI ": "0.81 to 1.45",
+          "FMI": 0.1240985945
+        },
+        {
+          "Characteristic": "BMI (per 5 kg/m2)",
+          "Mean-days OR (MI)": 0.9193084538,
+          "95% CI": "0.90 to 0.94",
+          "Complete cases": 0.9166242564,
+          "Active all 7 days OR (MI)": 0.8591549059,
+          "95% CI ": "0.82 to 0.90",
+          "FMI": 0.100199109
+        },
+        {
+          "Characteristic": "TV (per hour)",
+          "Mean-days OR (MI)": 0.9643345866,
+          "95% CI": "0.95 to 0.98",
+          "Complete cases": 0.9563828476,
+          "Active all 7 days OR (MI)": 0.9570115145,
+          "95% CI ": "0.93 to 0.98",
+          "FMI": 0.0502404057
+        },
+        {
+          "Characteristic": "Sleep (per hour)",
+          "Mean-days OR (MI)": 1.1142575237,
+          "95% CI": "1.09 to 1.14",
+          "Complete cases": 1.111022763,
+          "Active all 7 days OR (MI)": 1.126107092,
+          "95% CI ": "1.09 to 1.16",
+          "FMI": 0.0904841056
+        }
+      ]
+    }
+  },
+  "figures": {
+    "fit": "reports/figures/fit.pdf",
+    "forest": "reports/figures/forest.pdf"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "rd:stevedata/TV16": {
+    "bytes": 7074236,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/stevedata/TV16.html",
+    "file": "raw/stevedata__TV16.csv",
+    "retrieved_utc": "2026-11-21T22:12:25Z",
+    "sha256": "48fa8f7082177787c664731a1dfd6b50f0c29daadef2ba4baa71b30e8b6e2349",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/stevedata/TV16.csv"
+  }
+}

@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Serum free light chains and all-cause mortality in the general population: dose--response, timing, causes of death and incremental predictive value}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Elevated polyclonal serum free light chains (FLC) have been linked to higher mortality in the general population, but the shape of the relation, its persistence over time, its dependence on kidney function, and its value for individual prediction deserve separate examination.
+
+\noindent\textbf{Methods.} We analysed the public, age- and sex-stratified half sample of a population study of residents of Olmsted County, Minnesota, aged 50 years or older (\RN{} people, \RDeaths{} deaths, median follow-up \RMedianFuYears{} years). FLC was the sum of kappa and lambda chains. Cox models with natural cubic splines for age and FLC were fitted with missing creatinine (\RCreatMissingPct{}\%) multiply imputed. We estimated hazard ratios for the top FLC decile and per doubling of FLC, the dose--response curve, period-specific and cause-specific hazard ratios, and the cross-validated gain in 10-year discrimination.
+
+\noindent\textbf{Results.} After adjustment for age, sex, creatinine and monoclonal gammopathy, the top FLC decile was associated with a hazard ratio of \RHrTopCCi{} and each doubling of FLC with \RHrDblCCi{}. The relation was non-linear (likelihood ratio $\chi^2=\RNonlinChiTwo{}$ on \RNonlinDf{} df, $P<0.001$). The association was strongest in the first two years (\RHrPeriodZeroTwoCi{}) but persisted beyond five years (\RHrPeriodFiveOneFiveCi{}), and was similar for circulatory, neoplastic, respiratory and other deaths. Adding FLC to a model with age, sex, creatinine and gammopathy status increased cross-validated Uno's C from \RCBase{} to \RCFlc{} (difference \RDeltaCCi{}).
+
+\noindent\textbf{Conclusions.} FLC is a strong, non-specific and largely kidney-independent marker of mortality. Its incremental value for discrimination is real but modest, consistent with a marker of general physiological reserve rather than a specific disease pathway.
+\end{abstract}
+
+\keywords{free light chains; immunoglobulin; mortality; general population; restricted cubic splines; multiple imputation; incremental value}
+
+\section{Introduction}
+
+Serum free light chains are produced in excess of intact immunoglobulin by plasma cells and are measured clinically to detect monoclonal plasma cell disorders \citep{katzmann2002reference}. In people without such disorders, the polyclonal FLC concentration reflects both immune activation and renal clearance, because free light chains are filtered and catabolised by the kidney \citep{hutchison2008polyclonal}. In a population study in Olmsted County, Minnesota, originally designed to estimate the prevalence of monoclonal gammopathy of undetermined significance (MGUS) \citep{kyle2006prevalence}, \citet{dispenzieri2012flc} found that higher nonclonal FLC concentrations were associated with higher all-cause mortality.
+
+Four questions follow from that finding. Is the relation graded and of what shape? Is it explained by reduced kidney function? Does it reflect short-term frailty or a long-lasting risk? And, distinct from association, does FLC improve the prediction of death for individuals \citep{pepe2004limitations, pencina2008evaluating}? We address each using the public subset of the Olmsted County data, with multiple imputation for missing creatinine and with every estimate accompanied by its uncertainty.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data are the public release distributed with the R \texttt{survival} package: an age- and sex-stratified random sample of \RN{} of the original subjects, with identifiers and dates removed. Variables are age, sex, year of sampling, kappa and lambda FLC (mg/l), the FLC decile group used in the original analysis, serum creatinine (mg/dl), MGUS status, follow-up time in days, vital status and, for decedents, the ICD-9 chapter of the primary cause of death. Three people whose sample was taken on the day of death were assigned 0.5 days of follow-up. The study population and sampling are described by \citet{kyle2006prevalence} and \citet{dispenzieri2012flc}.
+
+\subsection{Exposure and covariates}
+
+Total FLC was the sum of kappa and lambda. FLC was analysed in three forms: the top decile versus the rest (the original study's grouping; top decile threshold \RTopDecileCut{} mg/l); $\log_2$ FLC, so that coefficients describe a doubling; and a natural cubic spline in $\log_2$ FLC with four degrees of freedom. Age entered as a natural cubic spline with four degrees of freedom. Adjustment sets were (a) age and sex, (b) additionally $\log$ creatinine, and (c) additionally MGUS. Log FLC and log creatinine were moderately correlated (Pearson $r=\RCorrFlcCreat{}$).
+
+\subsection{Missing data}
+
+Creatinine was missing for \RCreatMissingPct{}\% of participants. It was multiply imputed ten times by chained equations including age, sex, FLC, MGUS and the outcome (log follow-up time and vital status) \citep{white2009imputing}. Estimates were pooled with Rubin's rules \citep{rubin1987multiple}; the dose--response curve was pooled pointwise.
+
+\subsection{Statistical analysis}
+
+Hazard ratios came from Cox models \citep{therneau2000modeling}. Non-linearity was tested by a likelihood ratio test of the spline against the linear term in complete cases (n = \RNComplete{}). To examine whether the association changed over follow-up, hazard ratios for the top decile were estimated separately for years 0--2, 2--5 and 5--15 by fitting Cox models to people alive at the start of each period, with left truncation at the period start and censoring at its end. Cause-specific hazard ratios were estimated for circulatory, neoplastic, respiratory and all other deaths, censoring other causes; $P$ values were adjusted with Holm's method \citep{holm1979simple}. As a sensitivity analysis, models were additionally adjusted for recruitment in 1997 or later.
+
+Incremental predictive value was assessed with ten-fold cross-validation: within each fold, creatinine was imputed with a model fitted on the training folds without outcome information, and two Cox models predicting 10-year mortality were fitted (age, sex, creatinine and MGUS, with and without the FLC spline). Out-of-fold predictions were evaluated with Uno's C at 10 years \citep{uno2011cstatistics}, the Brier score and the observed-to-expected ratio; intervals for the difference in C came from 500 bootstrap resamples of the cross-validated predictions. Analyses used Python with lifelines \citep{davidsonpilon2019lifelines}; all reported numbers are generated by the code (run time \RRuntimeMin{} minutes). Splines and modelling choices follow \citet{harrell2015regression}.
+
+\section{Results}
+
+\subsection{Participants}
+
+Table~\ref{tab:table1} compares people in the top FLC decile with the rest. They were older, had higher creatinine and a much higher crude mortality. Figure~\ref{fig:km} shows survival by FLC group.
+
+\input{generated/table1.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{km}
+\caption{Kaplan--Meier survival by FLC group, with 95\% confidence bands.}
+\label{fig:km}
+\end{figure}
+
+\subsection{Association and kidney function}
+
+Table~\ref{tab:association} shows pooled hazard ratios. Adjusted for age and sex, the top decile had a hazard ratio of \RHrTopACi{}; adding creatinine attenuated this only slightly, to \RHrTopBCi{}, and adding MGUS left it unchanged (\RHrTopCCi{}). Per doubling of FLC, the corresponding estimates were \RHrDblACi{}, \RHrDblBCi{} and \RHrDblCCi{}. Additional adjustment for recruitment period gave \RHrTopRecruitAdjCi{} for the top decile.
+
+\input{generated/association.tex}
+
+\subsection{Dose--response}
+
+The spline (Figure~\ref{fig:dose}) showed a graded relation across the whole FLC distribution, departing from linearity on the log scale ($\chi^2=\RNonlinChiTwo{}$ on \RNonlinDf{} df, $P<0.001$). Relative to the median FLC of \RMedianFlc{} mg/l, people at the 90th percentile had a hazard ratio of \RHrPNineZeroVsMedianCi{} and people at the 10th percentile \RHrPOneZeroVsMedianCi{}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{dose_response}
+\caption{Hazard ratio for death by total FLC relative to the median, from a Cox model with natural cubic splines adjusted for age, sex, creatinine and MGUS, pooled over ten imputations (shaded: 95\% pointwise confidence band). Grey bars show the distribution of FLC (1st to 99th percentile).}
+\label{fig:dose}
+\end{figure}
+
+\subsection{Timing and causes of death}
+
+The association was strongest in the first two years after sampling (\RHrPeriodZeroTwoCi{}), weaker in years 2--5 (\RHrPeriodTwoFiveCi{}) and still clear in years 5--15 (\RHrPeriodFiveOneFiveCi{}; Table~\ref{tab:periods}). Hazard ratios were similar for circulatory (\RHrCauseCirculatoryCi{}), neoplastic (\RHrCauseNeoplasmsCi{}), respiratory (\RHrCauseRespiratoryCi{}) and other deaths (\RHrCauseOtherCi{}), all significant after Holm adjustment (Table~\ref{tab:causes}, Figure~\ref{fig:forest}).
+
+\input{generated/periods.tex}
+\input{generated/causes.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\linewidth]{forest}
+\caption{Hazard ratios for the top FLC decile by period of follow-up and by cause of death (adjusted for age, sex, creatinine and MGUS; pooled over imputations).}
+\label{fig:forest}
+\end{figure}
+
+\subsection{Incremental predictive value}
+
+In cross-validation, the model with age, sex, creatinine and MGUS had Uno's C of \RCBaseCi{} for 10-year mortality; adding FLC raised it to \RCFlcCi{}, a difference of \RDeltaCCi{} (Table~\ref{tab:prediction}). The Brier score changed by \RDeltaBrierCi{}. Both models were well calibrated in the large (observed-to-expected ratios \ROeBase{} and \ROeFlc{}).
+
+\input{generated/prediction.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+In this general-population sample, higher polyclonal FLC was associated with higher mortality in a graded, non-linear fashion. Adjustment for creatinine attenuated the association only slightly, so impaired renal clearance explains little of it. The association was strongest in the first two years but persisted for more than a decade, and it was similar across major causes of death. Adding FLC to age, sex, creatinine and MGUS produced a clear but modest gain in discrimination.
+
+\subsection{Interpretation}
+
+The lack of cause specificity and the persistence over time are consistent with FLC acting as a marker of general physiological reserve, perhaps reflecting chronic immune activation, rather than of a particular disease. The stronger short-term association suggests that part of the signal reflects illness present at the time of sampling. The modest gain in concordance despite a hazard ratio of about two per decile contrast is expected: concordance in a population of older adults is dominated by age, and a marker must separate individuals well beyond age to change ranking substantially \citep{pepe2004limitations}.
+
+\subsection{Strengths and limitations}
+
+Strengths include a population-based sample with long follow-up and few losses, flexible modelling of both age and FLC, multiple imputation of creatinine, explicit examination of timing and cause specificity, and a cross-validated, out-of-fold assessment of predictive value with uncertainty. Limitations: the public data are a stratified half sample without dates, so results do not reproduce the original publication exactly; creatinine is a crude measure of kidney function and cystatin C or estimated glomerular filtration rate were unavailable, so residual confounding by kidney function remains possible; other potential confounders such as inflammation markers, comorbidity and smoking were not available; and the population is predominantly of European ancestry, which may limit generalisability. Cause of death was coded by ICD-9 chapter only.
+
+\section{Conclusions}
+
+Polyclonal serum free light chain concentration is a strong, graded, non-specific marker of mortality in older adults that is not explained by creatinine. It adds modestly to the prediction of 10-year death beyond age, sex and kidney function.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} The data are publicly available in the R \texttt{survival} package (\texttt{flchain}) and through the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of publicly released, de-identified data. [Confirm with your institution whether ethical review is required.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

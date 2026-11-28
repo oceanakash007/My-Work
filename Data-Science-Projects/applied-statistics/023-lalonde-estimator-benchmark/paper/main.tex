@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Benchmarking observational causal estimators against an experiment: the National Supported Work demonstration revisited with six estimators, two covariate sets and overlap trimming}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} LaLonde showed that econometric estimators applied to a non-experimental comparison group failed to reproduce the experimental effect of the National Supported Work (NSW) job-training programme. Later work argued that propensity score methods succeed. We benchmark six modern estimators against the experimental estimate and examine how much of their performance depends on covariates and overlap.
+
+\noindent\textbf{Methods.} The \RNTreated{} NSW participants in the Dehejia--Wahba subsample were compared with \RNCps{} men from the Current Population Survey (CPS). The experimental benchmark was the difference in 1978 earnings between NSW participants and \RNExpControls{} randomised controls. We estimated the average treatment effect on the treated with difference in means, regression adjustment, propensity score matching, inverse probability weighting, augmented inverse probability weighting and entropy balancing, using LaLonde's covariates or the Dehejia--Wahba specification, with and without trimming to propensity scores in [0.1, 0.9]. Confidence intervals came from a stratified bootstrap with re-estimated propensity scores.
+
+\noindent\textbf{Results.} The experimental benchmark was \$\RBenchCi{}. The CPS sample differed greatly from participants (largest standardised difference \RMaxSmd{}); the unadjusted difference was \$\RNaiveBn{}. All adjusted estimators came within about \$1,300 of the benchmark: without trimming, estimates ranged from \$\RIpwBn{} (weighting) to \$\RPsmBn{} (matching) with LaLonde covariates; with trimming and the same covariates, from \$\RNaiveBt{} to \$\RPsmBt{}. Twenty-two of 24 confidence intervals included the benchmark, but the benchmark itself was imprecise, and \RPctCpsLowPs\% of CPS men had propensity scores below 0.01.
+
+\noindent\textbf{Conclusions.} With pre-programme earnings and careful handling of overlap, modern estimators approximately recover the experimental effect. Agreement is a weak test, however, because the benchmark is imprecise and estimates differ by several hundred to a thousand dollars across reasonable choices. Overlap diagnostics matter more than the choice among estimators.
+\end{abstract}
+
+\keywords{causal inference; propensity score; matching; doubly robust estimation; entropy balancing; job training; LaLonde; benchmark}
+
+\section{Introduction}
+
+\citet{lalonde1986evaluating} compared the experimental estimate of the NSW programme with non-experimental estimates obtained by replacing the randomised controls with samples from national surveys. The non-experimental estimates varied widely and were often far from the experimental result, a finding that shaped the credibility revolution in empirical economics. \citet{dehejia1999causal, dehejia2002propensity} later showed that propensity score methods applied to a subsample with two years of pre-programme earnings came close to the benchmark, although \citet{smith2005does} found that this success was sensitive to sample and specification.
+
+The NSW benchmark is now a standard testbed for causal estimators \citep{imbens2015matching, cunningham2021causal}. We use it to compare six estimators, two covariate specifications and overlap trimming, and to ask how informative agreement with the benchmark really is.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data, from the R \texttt{causaldata} package, are the Dehejia--Wahba subsample of the NSW experiment (\RNTreated{} participants and \RNExpControls{} randomised controls) and the CPS-1 comparison sample of \RNCps{} men \citep{dehejia1999causal}. Covariates are age, years of education, Black, Hispanic, married, no high-school degree, and real earnings in 1974 and 1975; the outcome is real earnings in 1978.
+
+\subsection{Benchmark and estimators}
+
+The experimental benchmark was the difference in mean 1978 earnings between participants and randomised controls. For the non-experimental analysis, participants were compared with CPS men, targeting the average treatment effect on the treated (ATT). Six estimators were used: the difference in means; regression adjustment (ordinary least squares with a treatment indicator and covariates); 1:1 nearest-neighbour matching with replacement on the logit propensity score with a caliper of 0.2 standard deviations \citep{abadie2006large}; inverse probability weighting with odds weights for controls; augmented inverse probability weighting, combining a control-group outcome regression with odds weights \citep{robins1994estimation}; and entropy balancing of control means to treated means \citep{hainmueller2012entropy}. Propensity scores were estimated by logistic regression with either LaLonde's covariates or the Dehejia--Wahba specification, which adds squares of age and education, indicators of zero earnings in 1974 and 1975, squared earnings and an education--earnings interaction.
+
+\subsection{Overlap and inference}
+
+Each analysis was repeated after trimming to propensity scores between 0.1 and 0.9 \citep{crump2009dealing}. Trimming changes the target population, so we also computed an experimental benchmark for the corresponding subpopulation by applying the same propensity model to the experimental sample and keeping units with scores in the same range. Confidence intervals were percentile intervals from \num{200} bootstrap resamples drawn separately within participants and controls, re-estimating the propensity score each time; for matching, bootstrap intervals are known to be imperfect \citep{abadie2008failure}. Analyses used Python with statsmodels and SciPy (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{The comparison group}
+
+The CPS men were very different from NSW participants (Table~\ref{tab:covariates}): older, more educated, far more often married, rarely Black, and with average 1975 earnings of \$\RReSevenFiveCps{} compared with \$\RReSevenFiveTr{}. With the Dehejia--Wahba specification, \RPctCpsLowPs\% of CPS men had estimated propensity scores below 0.01 (Figure~\ref{fig:overlap}), and trimming retained \RNTrimTreated{} participants and \RNTrimControls{} CPS controls.
+
+\input{generated/covariates.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{overlap}
+\caption{Distribution of estimated propensity scores for NSW participants and CPS controls (Dehejia--Wahba specification; log count scale).}
+\label{fig:overlap}
+\end{figure}
+
+\subsection{Estimates}
+
+The experimental benchmark was \$\RBenchCi{} (\$\RBenchAdj{} with covariate adjustment). The unadjusted non-experimental difference was \$\RNaiveBn{}, reflecting the much higher earnings of CPS men. All adjusted estimators moved close to the benchmark (Table~\ref{tab:estimates}, Figure~\ref{fig:est}). Without trimming, regression adjustment gave \$\ROlsBnCi{}, matching \$\RPsmBnCi{}, weighting \$\RIpwBnCi{}, the doubly robust estimator \$\RAipwBnCi{} and entropy balancing \$\REbBnCi{} with LaLonde covariates. With the Dehejia--Wahba specification, estimates ranged from \$\RRangeDwMin{} to \$\RRangeDwMax{}. The mean absolute deviation from the benchmark across adjusted estimators was \$\RMaeBasic{} with LaLonde covariates and \$\RMaeDw{} with the Dehejia--Wahba specification. After trimming, even the simple difference in means was close to the benchmark (\$\RNaiveBtCi{} with LaLonde covariates).
+
+\input{generated/estimates.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{estimates}
+\caption{Non-experimental estimates of the effect of NSW on 1978 earnings with 95\% bootstrap intervals; the dotted line is the experimental benchmark.}
+\label{fig:est}
+\end{figure}
+
+Trimming changes the population. In the experimental sample, the subpopulation within the trimmed propensity range had an effect of \$\RBenchTrimBasicCi{} (LaLonde specification) and \$\RBenchTrimDwCi{} (Dehejia--Wahba specification), so the higher trimmed estimates with the Dehejia--Wahba specification are consistent with a larger effect in that subpopulation. Overall, \RNCover{} of \RNEst{} intervals included the overall benchmark; the two that did not were the unadjusted differences.
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Given pre-programme earnings and basic demographics, all six estimators substantially reduced the enormous bias of the unadjusted comparison and produced estimates within about \$1,300 of the experimental benchmark. Restricting to the region of common support mattered more than the choice of estimator: after trimming, even a simple difference in means approximated the benchmark.
+
+\subsection{Interpretation}
+
+The results agree with \citet{dehejia1999causal} that, in this sample, adjustment for pre-programme earnings removes most selection bias. They also illustrate why this benchmark is a weak test. The experimental estimate is imprecise (95\% interval \$\RBenchLo{} to \$\RBenchHi{}), so estimates differing by more than \$1,000 are all ``consistent'' with it. Estimates moved by several hundred dollars with covariate specification and trimming, and trimming changes the estimand. The Dehejia--Wahba subsample was itself selected to have two years of pre-programme earnings, which \citet{smith2005does} argue drives much of the apparent success; with fuller samples and other comparison groups, performance is worse \citep{heckman1998characterizing}.
+
+\subsection{Strengths and limitations}
+
+Strengths include a true experimental benchmark, six estimators applied consistently, two covariate specifications, explicit overlap trimming with a matched experimental benchmark for the trimmed population, and a bootstrap that re-estimates the propensity score. Limitations: only one comparison group (CPS-1) and one subsample were used; bootstrap intervals for matching may be inaccurate; a few bootstrap resamples failed in the trimmed analyses (\RBootFailDw{} of \num{200} with the Dehejia--Wahba specification); and the benchmark's own imprecision limits the conclusions.
+
+\section{Conclusions}
+
+Modern observational estimators recover the NSW experimental effect approximately when pre-programme earnings are available and overlap is addressed. Because the experimental benchmark is imprecise and estimates shift with reasonable analytic choices, agreement with it should be viewed as necessary rather than sufficient evidence that an estimator works.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{nsw\_mixtape} and \texttt{cps\_mixtape} from the R \texttt{causaldata} package, via the Rdatasets repository; download URLs and SHA-256 checksums are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of public, de-identified data. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

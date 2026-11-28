@@ -1,0 +1,12 @@
+# As close to prod as possible, with the live providers pointed at their real
+# endpoints and a smaller budget so an experiment cannot spend a day's quota.
+observability:
+  log_json: true
+  log_level: INFO
+  trace_exporter: otlp
+auth:
+  require_auth: true
+  rate_limit_per_minute: 20
+budget:
+  max_total_sources: 30
+  max_cost_usd: 1.50

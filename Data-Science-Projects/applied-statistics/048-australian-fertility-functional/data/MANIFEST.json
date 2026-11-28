@@ -1,0 +1,10 @@
+{
+  "rd:fpp3/aus_fertility": {
+    "bytes": 501570,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/fpp3/aus_fertility.html",
+    "file": "raw/fpp3__aus_fertility.csv",
+    "retrieved_utc": "2026-11-21T21:57:21Z",
+    "sha256": "c56841dae9677e81c2e84b792ca1e11ec7b1b8694de54e651b6d10d0af97448b",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/fpp3/aus_fertility.csv"
+  }
+}

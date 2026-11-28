@@ -1,0 +1,9 @@
+bus:
+  provider: redis
+store:
+  provider: qdrant
+auth:
+  require_auth: true
+observability:
+  trace_exporter: otlp
+  otlp_endpoint: http://otel-collector:4318/v1/traces

@@ -1,0 +1,10 @@
+{
+  "rd:causaldata/scorecard": {
+    "bytes": 3106195,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/causaldata/scorecard.html",
+    "file": "raw/causaldata__scorecard.csv",
+    "retrieved_utc": "2026-11-21T20:01:18Z",
+    "sha256": "15b35a077d543013f6ee9b356162470c3c6c1e77e575484c811498fa99e0896f",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/scorecard.csv"
+  }
+}

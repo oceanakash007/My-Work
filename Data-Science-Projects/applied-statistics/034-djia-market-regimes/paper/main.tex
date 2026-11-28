@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Calm, normal and turbulent: hidden Markov regimes in 138 years of weekly Dow Jones returns}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Stock returns alternate between calm and turbulent periods. Hidden Markov models (HMMs) describe this with a small number of latent regimes, but the appropriate number of regimes and whether regime models improve forecasts out of sample remain open questions.
+
+\noindent\textbf{Methods.} We analysed \RNWeeks{} weekly log returns of the Dow Jones Industrial Average from \RFirst{} to \RLast. Gaussian HMMs with one to four states were estimated by the expectation--maximisation algorithm with multiple starts. Models were compared by the Bayesian information criterion (BIC) on the full sample and by one-step-ahead predictive log scores for 1980--2023, using parameters estimated on 1885--1979, with an independent Student-$t$ model as benchmark.
+
+\noindent\textbf{Results.} BIC and out-of-sample predictive performance both selected three regimes. The calm regime (annualised volatility \RVolZero\%, mean weekly return \RMuZero\%) lasted \RDurZero{} weeks on average and covered \RShareZero\% of weeks; the normal regime (\RVolOne\%) lasted \RDurOne{} weeks; and the turbulent regime (\RVolTwo\%, mean \RMuTwo\% per week) lasted \RDurTwo{} weeks and covered \RShareTwo\% of weeks, concentrated in the \RTurbPeakDecade{} (\RTurbOneNineThreeZeros\% of weeks). Out of sample, the three-state model improved the predictive log score over the Student-$t$ model by \RGainVsT{} per week ($z=\RGainVsTZ{}$).
+
+\noindent\textbf{Conclusions.} Three persistent regimes summarise more than a century of US equity returns and improve density forecasts out of sample. The turbulent regime combines very high volatility with negative mean returns, but is rare outside the Great Depression.
+\end{abstract}
+
+\keywords{hidden Markov model; regime switching; stock returns; volatility; Dow Jones; density forecasting}
+
+\section{Introduction}
+
+Stock market volatility changes over time \citep{schwert1989stock}, and return distributions are fat-tailed with clustered large movements \citep{cont2001empirical}. Regime-switching models capture this by letting returns be drawn from a small number of distributions with Markov transitions between them \citep{hamilton1989new, ryden1998stylized}. Regimes are used in asset allocation, where they generate time-varying expected returns and correlations \citep{ang2002international, guidolin2007asset}.
+
+The Dow Jones Industrial Average provides one of the longest continuous records of equity prices. We ask how many regimes describe its weekly returns since 1885, how persistent they are, and whether a regime model fitted before 1980 forecasts the return distribution better than a static fat-tailed model since then.
+
+\section{Methods}
+
+\subsection{Data}
+
+Daily closing values of the Dow Jones Industrial Average from \RFirst{} to \RLast{} were taken from the R \texttt{stevedata} package. To reduce the effect of irregular trading days in early years, we used weekly (Friday) closes and computed weekly log returns in percent (\RNWeeks{} weeks; mean \RMeanW\%, standard deviation \RSdW\%, excess kurtosis \RKurt).
+
+\subsection{Model}
+
+A $K$-state Gaussian HMM assumes that the return $r_t$ is normal with mean $\mu_{s_t}$ and standard deviation $\sigma_{s_t}$, where the state $s_t$ follows a first-order Markov chain with transition matrix $A$ \citep{rabiner1989tutorial, zucchini2016hidden}. Parameters were estimated by the Baum--Welch algorithm with scaled forward--backward recursions, from eight random starts, keeping the solution with the highest likelihood. States were ordered by volatility. The most likely state sequence was obtained by the Viterbi algorithm, and expected regime durations by $1/(1-A_{kk})$.
+
+\subsection{Model selection and forecast evaluation}
+
+Models with one to four states were compared by BIC \citep{schwarz1978estimating} on the full sample. For out-of-sample evaluation, models were estimated on 1885--1979 (\RNTrain{} weeks); for each week of 1980--2023 (\RNTest{} weeks), the predictive density was computed from the filtered state probabilities, with parameters fixed. Predictive performance was measured by the mean log score, a strictly proper scoring rule \citep{gneiting2007strictly}, and compared with an i.i.d.\ Student-$t$ distribution fitted to the same training data. Analyses used Python with NumPy and SciPy (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Number of regimes}
+
+Table~\ref{tab:selection} compares the models. Moving from one to two states improved fit substantially, and three states improved it further; a fourth state did not reduce BIC. Out of sample, the three-state model had the best predictive log score (\ROosThree{} per week, compared with \ROosTwo{} for two states, \ROosFour{} for four and \ROosT{} for the Student-$t$ model). The gain over the Student-$t$ benchmark was \RGainVsT{} per week ($z=\RGainVsTZ{}$), and over a single Gaussian \RGainVsOne{}.
+
+\input{generated/selection.tex}
+
+\subsection{Regime characteristics}
+
+The three regimes (Table~\ref{tab:regimes}) were a calm regime with annualised volatility of \RVolZero\% and a mean weekly return of \RMuZero\%, a normal regime (\RVolOne\%, \RMuOne\%) and a turbulent regime (\RVolTwo\%, \RMuTwo\%). All were persistent, with expected durations of \RDurZero{}, \RDurOne{} and \RDurTwo{} weeks. The Viterbi path (Figure~\ref{fig:reg}) shows long calm spells such as the 1950s and early 1960s (\RTurbOneNineFiveZeros\% turbulent weeks in the 1950s), turbulence concentrated in the 1930s (\RTurbOneNineThreeZeros\% of weeks) and shorter episodes in 1974, 1987, 2000--2001, 2008--2009 and 2020 (\RTurbTwoZeroZeroZeros\% of weeks in the 2000s).
+
+\input{generated/regimes.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{regimes}
+\caption{Dow Jones Industrial Average (log scale) and the most likely regime sequence from the three-state hidden Markov model.}
+\label{fig:reg}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Three regimes describe weekly Dow Jones returns over 138 years, and the same three-regime structure estimated before 1980 forecast the return distribution after 1980 better than a fat-tailed static model. The regimes are persistent, with expected durations of months, and the turbulent regime combines high volatility with negative average returns.
+
+\subsection{Interpretation}
+
+The negative mean in the turbulent regime reflects the association between volatility spikes and market declines. Because regimes are identified mainly by volatility, the model is closely related to volatility clustering models; its advantage is an interpretable, discrete description and a natural mixture distribution for returns \citep{ryden1998stylized}. That the out-of-sample gain persisted over four decades suggests that the regime structure is stable, although the turbulent regime's frequency varies greatly across decades.
+
+\subsection{Strengths and limitations}
+
+Strengths include a very long sample, likelihood-based model selection and a genuinely out-of-sample evaluation with a proper scoring rule. Limitations: the index is price-only and excludes dividends; its composition and calculation changed over time; Gaussian emissions within regimes may understate tail risk; transition probabilities are constant; parameters were fixed after 1979 rather than updated; and regimes are statistical constructs, not causal states.
+
+\section{Conclusions}
+
+A three-state hidden Markov model provides a parsimonious and predictive description of US equity market regimes over more than a century, separating calm, normal and turbulent markets that each persist for months.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{DJIA} from the R \texttt{stevedata} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public market data; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,497 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:stevedata/anes_partytherms"
+      },
+      "analysis": {
+        "early_years": [
+          1978,
+          1980,
+          1982
+        ],
+        "late_years": [
+          2008,
+          2012
+        ],
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 9.9
+    }
+  },
+  "scalars": {
+    "n_rows": {
+      "value": 33830,
+      "text": "33,830",
+      "note": ""
+    },
+    "n_years": {
+      "value": 16,
+      "text": "16",
+      "note": ""
+    },
+    "n_partisans": {
+      "value": 27199,
+      "text": "27,199",
+      "note": ""
+    },
+    "pct_pure_indep": {
+      "value": 12.279042270174402,
+      "text": "12",
+      "note": ""
+    },
+    "gap_1978": {
+      "value": 22.647127103888568,
+      "text": "22.6",
+      "note": ""
+    },
+    "in_1978": {
+      "value": 70.63203714451538,
+      "text": "70.6",
+      "note": ""
+    },
+    "out_1978": {
+      "value": 47.984910040626815,
+      "text": "48.0",
+      "note": ""
+    },
+    "strong_1978": {
+      "value": 27.161926871735346,
+      "text": "27",
+      "note": ""
+    },
+    "gap_1980": {
+      "value": 25.42977099236641,
+      "text": "25.4",
+      "note": ""
+    },
+    "in_1980": {
+      "value": 71.96717557251908,
+      "text": "72.0",
+      "note": ""
+    },
+    "out_1980": {
+      "value": 46.537404580152675,
+      "text": "46.5",
+      "note": ""
+    },
+    "strong_1980": {
+      "value": 30.916030534351147,
+      "text": "31",
+      "note": ""
+    },
+    "gap_2008": {
+      "value": 37.3521980798383,
+      "text": "37.4",
+      "note": ""
+    },
+    "in_2008": {
+      "value": 72.58868115209702,
+      "text": "72.6",
+      "note": ""
+    },
+    "out_2008": {
+      "value": 35.236483072258714,
+      "text": "35.2",
+      "note": ""
+    },
+    "strong_2008": {
+      "value": 40.37392622536635,
+      "text": "40",
+      "note": ""
+    },
+    "gap_2012": {
+      "value": 43.41031699153377,
+      "text": "43.4",
+      "note": ""
+    },
+    "in_2012": {
+      "value": 70.71411695215593,
+      "text": "70.7",
+      "note": ""
+    },
+    "out_2012": {
+      "value": 27.303799960622168,
+      "text": "27.3",
+      "note": ""
+    },
+    "strong_2012": {
+      "value": 44.18192557590076,
+      "text": "44",
+      "note": ""
+    },
+    "d_gap": {
+      "value": 16.267203883800683,
+      "text": "+16.3",
+      "note": ""
+    },
+    "d_gap_lo": {
+      "value": 15.153648019535202,
+      "text": "+15.2",
+      "note": ""
+    },
+    "d_gap_hi": {
+      "value": 17.36426232680793,
+      "text": "+17.4",
+      "note": ""
+    },
+    "d_gap_ci": {
+      "value": null,
+      "text": "+16.3 (95% CI +15.2 to +17.4)",
+      "note": ""
+    },
+    "d_in": {
+      "value": -0.6954879785808856,
+      "text": "-0.7",
+      "note": ""
+    },
+    "d_in_lo": {
+      "value": -1.3667085036681048,
+      "text": "-1.4",
+      "note": ""
+    },
+    "d_in_hi": {
+      "value": -0.024962163458699522,
+      "text": "-0.0",
+      "note": ""
+    },
+    "d_in_ci": {
+      "value": null,
+      "text": "-0.7 (95% CI -1.4 to -0.0)",
+      "note": ""
+    },
+    "d_out": {
+      "value": -16.962691862381572,
+      "text": "-17.0",
+      "note": ""
+    },
+    "d_out_lo": {
+      "value": -17.70107217935116,
+      "text": "-17.7",
+      "note": ""
+    },
+    "d_out_hi": {
+      "value": -16.21975379131995,
+      "text": "-16.2",
+      "note": ""
+    },
+    "d_out_ci": {
+      "value": null,
+      "text": "-17.0 (95% CI -17.7 to -16.2)",
+      "note": ""
+    },
+    "trend_gap": {
+      "value": 5.316263849179232,
+      "text": "+5.3",
+      "note": ""
+    },
+    "trend_in": {
+      "value": -0.504092681936288,
+      "text": "-0.5",
+      "note": ""
+    },
+    "trend_out": {
+      "value": -5.8203565311155385,
+      "text": "-5.8",
+      "note": ""
+    },
+    "trend_gap_dem": {
+      "value": 6.2462968235570715,
+      "text": "+6.2",
+      "note": ""
+    },
+    "trend_gap_rep": {
+      "value": 3.7485437380302002,
+      "text": "+3.7",
+      "note": ""
+    },
+    "pct_zero_out_early": {
+      "value": 6.359753203607024,
+      "text": "6",
+      "note": ""
+    },
+    "pct_zero_out_late": {
+      "value": 21.790875602153584,
+      "text": "22",
+      "note": ""
+    },
+    "pct_le_twenty_out_early": {
+      "value": 11.865211200759374,
+      "text": "12",
+      "note": ""
+    },
+    "pct_le_twenty_out_late": {
+      "value": 40.83309719467271,
+      "text": "41",
+      "note": ""
+    },
+    "ss_total": {
+      "value": 16.267203883800683,
+      "text": "+16.3",
+      "note": ""
+    },
+    "ss_comp": {
+      "value": 3.073324192543352,
+      "text": "+3.1",
+      "note": ""
+    },
+    "ss_within": {
+      "value": 13.193879691257331,
+      "text": "+13.2",
+      "note": ""
+    },
+    "ss_comp_pct": {
+      "value": 18.892762483931556,
+      "text": "19",
+      "note": ""
+    },
+    "ss_comp_pct_lo": {
+      "value": 16.055567406554925,
+      "text": "16",
+      "note": ""
+    },
+    "ss_comp_pct_hi": {
+      "value": 21.84610158575217,
+      "text": "22",
+      "note": ""
+    },
+    "chg_strong": {
+      "value": 16.58176605572146,
+      "text": "+16.6",
+      "note": ""
+    },
+    "chg_weak": {
+      "value": 10.803152774241088,
+      "text": "+10.8",
+      "note": ""
+    },
+    "chg_leaner": {
+      "value": 11.795720852250248,
+      "text": "+11.8",
+      "note": ""
+    },
+    "het_college": {
+      "value": 0.3321014841645237,
+      "text": "+0.3",
+      "note": ""
+    },
+    "het_college_lo": {
+      "value": -0.6505498138073269,
+      "text": "-0.7",
+      "note": ""
+    },
+    "het_college_hi": {
+      "value": 1.3147527821363743,
+      "text": "+1.3",
+      "note": ""
+    },
+    "het_college_ci": {
+      "value": null,
+      "text": "+0.3 (95% CI -0.7 to +1.3)",
+      "note": ""
+    },
+    "het_interest": {
+      "value": 1.3539289792018192,
+      "text": "+1.4",
+      "note": ""
+    },
+    "het_interest_lo": {
+      "value": 0.3108462488670587,
+      "text": "+0.3",
+      "note": ""
+    },
+    "het_interest_hi": {
+      "value": 2.3970117095365797,
+      "text": "+2.4",
+      "note": ""
+    },
+    "het_interest_ci": {
+      "value": null,
+      "text": "+1.4 (95% CI +0.3 to +2.4)",
+      "note": ""
+    },
+    "het_age": {
+      "value": -0.08843479573575347,
+      "text": "-0.1",
+      "note": ""
+    },
+    "het_age_lo": {
+      "value": -0.3493877857839614,
+      "text": "-0.3",
+      "note": ""
+    },
+    "het_age_hi": {
+      "value": 0.17251819431245446,
+      "text": "+0.2",
+      "note": ""
+    },
+    "het_age_ci": {
+      "value": null,
+      "text": "-0.1 (95% CI -0.3 to +0.2)",
+      "note": ""
+    },
+    "het_base": {
+      "value": 2.297388317575929,
+      "text": "+2.3",
+      "note": ""
+    },
+    "n_het": {
+      "value": 19645,
+      "text": "19,645",
+      "note": ""
+    },
+    "n_panel_pairs": {
+      "value": 2483,
+      "text": "2,483",
+      "note": ""
+    },
+    "panel_r": {
+      "value": 0.4951171835496487,
+      "text": "0.50",
+      "note": ""
+    },
+    "panel_abs_change": {
+      "value": 19.46757954087797,
+      "text": "19.5",
+      "note": ""
+    },
+    "panel_mean_change": {
+      "value": 1.9701973419250907,
+      "text": "+2.0",
+      "note": ""
+    },
+    "panel_pct_party_switch": {
+      "value": 9.807482746095165,
+      "text": "10",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.165,
+      "text": "0.2",
+      "note": ""
+    }
+  },
+  "tables": {
+    "trends": {
+      "caption": "Linear trends in party thermometer ratings among partisans, 1978-2012 (n = 27,199)",
+      "rows": [
+        {
+          "Outcome": "Gap (in minus out)",
+          "Group": "All partisans",
+          "1978 level": 22.5735574506,
+          "Change per decade": 5.3162638492,
+          "95% CI": "+5.0 to +5.6"
+        },
+        {
+          "Outcome": "Gap (in minus out)",
+          "Group": "Democrat",
+          "1978 level": 23.133383261,
+          "Change per decade": 6.2462968236,
+          "95% CI": "+5.8 to +6.7"
+        },
+        {
+          "Outcome": "Gap (in minus out)",
+          "Group": "Republican",
+          "1978 level": 22.1124598408,
+          "Change per decade": 3.748543738,
+          "95% CI": "+3.3 to +4.2"
+        },
+        {
+          "Outcome": "In-party rating",
+          "Group": "All partisans",
+          "1978 level": 72.7459601754,
+          "Change per decade": -0.5040926819,
+          "95% CI": "-0.7 to -0.3"
+        },
+        {
+          "Outcome": "In-party rating",
+          "Group": "Democrat",
+          "1978 level": 73.4681598843,
+          "Change per decade": 0.0567998306,
+          "95% CI": "-0.2 to +0.3"
+        },
+        {
+          "Outcome": "In-party rating",
+          "Group": "Republican",
+          "1978 level": 71.9499849741,
+          "Change per decade": -1.4691491099,
+          "95% CI": "-1.8 to -1.2"
+        },
+        {
+          "Outcome": "Out-party rating",
+          "Group": "All partisans",
+          "1978 level": 50.1724027248,
+          "Change per decade": -5.8203565311,
+          "95% CI": "-6.0 to -5.6"
+        },
+        {
+          "Outcome": "Out-party rating",
+          "Group": "Democrat",
+          "1978 level": 50.3347766233,
+          "Change per decade": -6.1894969929,
+          "95% CI": "-6.5 to -5.9"
+        },
+        {
+          "Outcome": "Out-party rating",
+          "Group": "Republican",
+          "1978 level": 49.8375251333,
+          "Change per decade": -5.2176928479,
+          "95% CI": "-5.6 to -4.9"
+        }
+      ]
+    },
+    "shiftshare": {
+      "caption": "Partisan strength composition and affective gap, 1978/1980/1982 vs 2008/2012",
+      "rows": [
+        {
+          "Strength": "Strong",
+          "Share early (%)": 30.4461319411,
+          "Share late (%)": 43.1141966563,
+          "Gap early": 42.5003897116,
+          "Gap late": 59.0821557673,
+          "Change in gap": 16.5817660557
+        },
+        {
+          "Strength": "Weak",
+          "Share early (%)": 43.6877076412,
+          "Share late (%)": 29.2859166903,
+          "Gap early": 20.3313416621,
+          "Gap late": 31.1344944364,
+          "Change in gap": 10.8031527742
+        },
+        {
+          "Strength": "Leaner",
+          "Share early (%)": 25.8661604177,
+          "Share late (%)": 27.5998866534,
+          "Gap early": 14.004587156,
+          "Gap late": 25.8003080082,
+          "Change in gap": 11.7957208523
+        }
+      ]
+    }
+  },
+  "figures": {
+    "trends": "reports/figures/trends.pdf"
+  }
+}

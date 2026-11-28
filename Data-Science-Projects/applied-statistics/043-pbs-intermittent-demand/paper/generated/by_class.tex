@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Mean MASE / RMSSE by demand class (Syntetos-Boylan-Croston)}\label{tab:by_class}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Class & N & Zero & Seasonal naive & SES & Damped ETS (seasonal) & SBA & TSB \\
+\midrule
+Smooth & 426 & 11.65 / 8.03 & 1.58 / 1.28 & 2.11 / 1.71 & 1.22 / 1.01 & 2.36 / 1.85 & 2.22 / 1.76 \\
+Erratic & 431 & 2.66 / 1.87 & 0.38 / 0.28 & 2.13 / 1.51 & 0.47 / 0.34 & 2.04 / 1.26 & 2.04 / 1.25 \\
+Intermittent & 30 & 7.55 / 2.36 & 3.85 / 1.45 & 3.44 / 1.23 & 3.34 / 1.15 & 6.35 / 1.95 & 4.93 / 1.58 \\
+Lumpy & 20 & 8.38 / 1.58 & 7.39 / 1.44 & 3.62 / 1.03 & 5.60 / 1.22 & 8.32 / 1.53 & 8.07 / 1.50 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Classes from the training data at each origin: ADI cut-off 1.32, CV\$\textasciicircum{}2\$ cut-off 0.49.\end{minipage}
+\end{table}

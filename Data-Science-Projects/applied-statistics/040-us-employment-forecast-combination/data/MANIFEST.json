@@ -1,0 +1,10 @@
+{
+  "rd:fpp3/us_employment": {
+    "bytes": 11250369,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/fpp3/us_employment.html",
+    "file": "raw/fpp3__us_employment.csv",
+    "retrieved_utc": "2026-11-21T20:54:39Z",
+    "sha256": "6ae447949016bc0ca65041f35fbf8c74f1426fe6f5ea766ca1b0738a0509242c",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/fpp3/us_employment.csv"
+  }
+}

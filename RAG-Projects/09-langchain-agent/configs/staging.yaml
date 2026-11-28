@@ -1,0 +1,15 @@
+# As close to prod as possible, with a real provider and a real trace backend,
+# so that what breaks breaks here.
+llm:
+  provider: openai
+  model: gpt-4o-mini
+embeddings:
+  provider: openai
+tracing:
+  backend: langsmith
+  project: lcagent-staging
+memory:
+  checkpointer: sqlite
+  ttl_hours: 24
+auth:
+  require_auth: true

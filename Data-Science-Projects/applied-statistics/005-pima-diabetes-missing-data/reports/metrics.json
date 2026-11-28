@@ -1,0 +1,1247 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv"
+      },
+      "analysis": {
+        "n_imputations": 20,
+        "n_imputations_pred": 5,
+        "cv_folds": 5,
+        "cv_repeats": 10,
+        "sim_reps": 200,
+        "sim_imputations": 5
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "cv_seconds": 139.83,
+      "simulation_seconds": 357.71,
+      "total_seconds": 505.7
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 768,
+      "text": "768",
+      "note": ""
+    },
+    "n_cases": {
+      "value": 268,
+      "text": "268",
+      "note": ""
+    },
+    "n_complete": {
+      "value": 392,
+      "text": "392",
+      "note": ""
+    },
+    "pct_incomplete": {
+      "value": 48.95833333333333,
+      "text": "49.0",
+      "note": ""
+    },
+    "prev_all": {
+      "value": 34.89583333333333,
+      "text": "34.9",
+      "note": ""
+    },
+    "prev_complete": {
+      "value": 33.16326530612245,
+      "text": "33.2",
+      "note": ""
+    },
+    "insulin_missing_pct": {
+      "value": 48.69791666666667,
+      "text": "48.7",
+      "note": ""
+    },
+    "skin_missing_pct": {
+      "value": 29.557291666666668,
+      "text": "29.6",
+      "note": ""
+    },
+    "mech_or_diabetes": {
+      "value": 1.440292729433853,
+      "text": "1.44",
+      "note": ""
+    },
+    "mech_or_diabetes_lo": {
+      "value": 0.9782917292738129,
+      "text": "0.98",
+      "note": ""
+    },
+    "mech_or_diabetes_hi": {
+      "value": 2.120474991646796,
+      "text": "2.12",
+      "note": ""
+    },
+    "mech_or_diabetes_ci": {
+      "value": null,
+      "text": "1.44 (95% CI 0.98 to 2.12)",
+      "note": ""
+    },
+    "mech_p_age": {
+      "value": 8.33982777705767e-06,
+      "text": "0.000",
+      "note": ""
+    },
+    "or_insulin_zeros": {
+      "value": 0.9421554948284668,
+      "text": "0.94",
+      "note": ""
+    },
+    "or_insulin_zeros_lo": {
+      "value": 0.8625144035670218,
+      "text": "0.86",
+      "note": ""
+    },
+    "or_insulin_zeros_hi": {
+      "value": 1.0291503223186436,
+      "text": "1.03",
+      "note": ""
+    },
+    "or_insulin_zeros_ci": {
+      "value": null,
+      "text": "0.94 (95% CI 0.86 to 1.03)",
+      "note": ""
+    },
+    "or_skin_zeros": {
+      "value": 1.0062088390768575,
+      "text": "1.01",
+      "note": ""
+    },
+    "or_skin_zeros_lo": {
+      "value": 0.8789426424459719,
+      "text": "0.88",
+      "note": ""
+    },
+    "or_skin_zeros_hi": {
+      "value": 1.151902500735288,
+      "text": "1.15",
+      "note": ""
+    },
+    "or_skin_zeros_ci": {
+      "value": null,
+      "text": "1.01 (95% CI 0.88 to 1.15)",
+      "note": ""
+    },
+    "or_bp_zeros": {
+      "value": 0.8755040782751377,
+      "text": "0.88",
+      "note": ""
+    },
+    "or_bp_zeros_lo": {
+      "value": 0.7901501055078404,
+      "text": "0.79",
+      "note": ""
+    },
+    "or_bp_zeros_hi": {
+      "value": 0.9700781987287762,
+      "text": "0.97",
+      "note": ""
+    },
+    "or_bp_zeros_ci": {
+      "value": null,
+      "text": "0.88 (95% CI 0.79 to 0.97)",
+      "note": ""
+    },
+    "or_glucose_zeros": {
+      "value": 1.4213926722156,
+      "text": "1.42",
+      "note": ""
+    },
+    "or_glucose_zeros_lo": {
+      "value": 1.3217383680036507,
+      "text": "1.32",
+      "note": ""
+    },
+    "or_glucose_zeros_hi": {
+      "value": 1.5285605514196767,
+      "text": "1.53",
+      "note": ""
+    },
+    "or_glucose_zeros_ci": {
+      "value": null,
+      "text": "1.42 (95% CI 1.32 to 1.53)",
+      "note": ""
+    },
+    "or_bmi_zeros": {
+      "value": 1.5659690758550842,
+      "text": "1.57",
+      "note": ""
+    },
+    "or_bmi_zeros_lo": {
+      "value": 1.3507349362214318,
+      "text": "1.35",
+      "note": ""
+    },
+    "or_bmi_zeros_hi": {
+      "value": 1.815499903626108,
+      "text": "1.82",
+      "note": ""
+    },
+    "or_bmi_zeros_ci": {
+      "value": null,
+      "text": "1.57 (95% CI 1.35 to 1.82)",
+      "note": ""
+    },
+    "or_insulin_complete": {
+      "value": 0.9595741954847803,
+      "text": "0.96",
+      "note": ""
+    },
+    "or_insulin_complete_lo": {
+      "value": 0.8442603996528792,
+      "text": "0.84",
+      "note": ""
+    },
+    "or_insulin_complete_hi": {
+      "value": 1.0906381929305775,
+      "text": "1.09",
+      "note": ""
+    },
+    "or_insulin_complete_ci": {
+      "value": null,
+      "text": "0.96 (95% CI 0.84 to 1.09)",
+      "note": ""
+    },
+    "or_skin_complete": {
+      "value": 1.1187521342799702,
+      "text": "1.12",
+      "note": ""
+    },
+    "or_skin_complete_lo": {
+      "value": 0.8004184335436987,
+      "text": "0.80",
+      "note": ""
+    },
+    "or_skin_complete_hi": {
+      "value": 1.5636900469854778,
+      "text": "1.56",
+      "note": ""
+    },
+    "or_skin_complete_ci": {
+      "value": null,
+      "text": "1.12 (95% CI 0.80 to 1.56)",
+      "note": ""
+    },
+    "or_bp_complete": {
+      "value": 0.9858974835847449,
+      "text": "0.99",
+      "note": ""
+    },
+    "or_bp_complete_lo": {
+      "value": 0.7818180860576756,
+      "text": "0.78",
+      "note": ""
+    },
+    "or_bp_complete_hi": {
+      "value": 1.2432480975721856,
+      "text": "1.24",
+      "note": ""
+    },
+    "or_bp_complete_ci": {
+      "value": null,
+      "text": "0.99 (95% CI 0.78 to 1.24)",
+      "note": ""
+    },
+    "or_glucose_complete": {
+      "value": 1.4662310884598067,
+      "text": "1.47",
+      "note": ""
+    },
+    "or_glucose_complete_lo": {
+      "value": 1.3095063194259435,
+      "text": "1.31",
+      "note": ""
+    },
+    "or_glucose_complete_hi": {
+      "value": 1.6417130432088827,
+      "text": "1.64",
+      "note": ""
+    },
+    "or_glucose_complete_ci": {
+      "value": null,
+      "text": "1.47 (95% CI 1.31 to 1.64)",
+      "note": ""
+    },
+    "or_bmi_complete": {
+      "value": 1.422887009620136,
+      "text": "1.42",
+      "note": ""
+    },
+    "or_bmi_complete_lo": {
+      "value": 1.088433907738538,
+      "text": "1.09",
+      "note": ""
+    },
+    "or_bmi_complete_hi": {
+      "value": 1.860110593533697,
+      "text": "1.86",
+      "note": ""
+    },
+    "or_bmi_complete_ci": {
+      "value": null,
+      "text": "1.42 (95% CI 1.09 to 1.86)",
+      "note": ""
+    },
+    "or_insulin_mean": {
+      "value": 0.9613891809404135,
+      "text": "0.96",
+      "note": ""
+    },
+    "or_insulin_mean_lo": {
+      "value": 0.8569425784068948,
+      "text": "0.86",
+      "note": ""
+    },
+    "or_insulin_mean_hi": {
+      "value": 1.0785660329161708,
+      "text": "1.08",
+      "note": ""
+    },
+    "or_insulin_mean_ci": {
+      "value": null,
+      "text": "0.96 (95% CI 0.86 to 1.08)",
+      "note": ""
+    },
+    "or_skin_mean": {
+      "value": 1.0354432385518022,
+      "text": "1.04",
+      "note": ""
+    },
+    "or_skin_mean_lo": {
+      "value": 0.8003545902221517,
+      "text": "0.80",
+      "note": ""
+    },
+    "or_skin_mean_hi": {
+      "value": 1.3395846208179467,
+      "text": "1.34",
+      "note": ""
+    },
+    "or_skin_mean_ci": {
+      "value": null,
+      "text": "1.04 (95% CI 0.80 to 1.34)",
+      "note": ""
+    },
+    "or_bp_mean": {
+      "value": 0.9157276219779726,
+      "text": "0.92",
+      "note": ""
+    },
+    "or_bp_mean_lo": {
+      "value": 0.7742688617090784,
+      "text": "0.77",
+      "note": ""
+    },
+    "or_bp_mean_hi": {
+      "value": 1.083030868376197,
+      "text": "1.08",
+      "note": ""
+    },
+    "or_bp_mean_ci": {
+      "value": null,
+      "text": "0.92 (95% CI 0.77 to 1.08)",
+      "note": ""
+    },
+    "or_glucose_mean": {
+      "value": 1.452814833639927,
+      "text": "1.45",
+      "note": ""
+    },
+    "or_glucose_mean_lo": {
+      "value": 1.3464635922792356,
+      "text": "1.35",
+      "note": ""
+    },
+    "or_glucose_mean_hi": {
+      "value": 1.567566292135204,
+      "text": "1.57",
+      "note": ""
+    },
+    "or_glucose_mean_ci": {
+      "value": null,
+      "text": "1.45 (95% CI 1.35 to 1.57)",
+      "note": ""
+    },
+    "or_bmi_mean": {
+      "value": 1.5928956056162875,
+      "text": "1.59",
+      "note": ""
+    },
+    "or_bmi_mean_lo": {
+      "value": 1.337404151602009,
+      "text": "1.34",
+      "note": ""
+    },
+    "or_bmi_mean_hi": {
+      "value": 1.897194955879534,
+      "text": "1.90",
+      "note": ""
+    },
+    "or_bmi_mean_ci": {
+      "value": null,
+      "text": "1.59 (95% CI 1.34 to 1.90)",
+      "note": ""
+    },
+    "or_insulin_indicator": {
+      "value": 0.9682562148470981,
+      "text": "0.97",
+      "note": ""
+    },
+    "or_insulin_indicator_lo": {
+      "value": 0.8623314900150532,
+      "text": "0.86",
+      "note": ""
+    },
+    "or_insulin_indicator_hi": {
+      "value": 1.0871922322744634,
+      "text": "1.09",
+      "note": ""
+    },
+    "or_insulin_indicator_ci": {
+      "value": null,
+      "text": "0.97 (95% CI 0.86 to 1.09)",
+      "note": ""
+    },
+    "or_skin_indicator": {
+      "value": 1.0409082641478904,
+      "text": "1.04",
+      "note": ""
+    },
+    "or_skin_indicator_lo": {
+      "value": 0.7998750681678928,
+      "text": "0.80",
+      "note": ""
+    },
+    "or_skin_indicator_hi": {
+      "value": 1.3545740547371972,
+      "text": "1.35",
+      "note": ""
+    },
+    "or_skin_indicator_ci": {
+      "value": null,
+      "text": "1.04 (95% CI 0.80 to 1.35)",
+      "note": ""
+    },
+    "or_bp_indicator": {
+      "value": 0.9008934185984364,
+      "text": "0.90",
+      "note": ""
+    },
+    "or_bp_indicator_lo": {
+      "value": 0.7587328597188524,
+      "text": "0.76",
+      "note": ""
+    },
+    "or_bp_indicator_hi": {
+      "value": 1.069689998631031,
+      "text": "1.07",
+      "note": ""
+    },
+    "or_bp_indicator_ci": {
+      "value": null,
+      "text": "0.90 (95% CI 0.76 to 1.07)",
+      "note": ""
+    },
+    "or_glucose_indicator": {
+      "value": 1.4598101750514982,
+      "text": "1.46",
+      "note": ""
+    },
+    "or_glucose_indicator_lo": {
+      "value": 1.351161443128931,
+      "text": "1.35",
+      "note": ""
+    },
+    "or_glucose_indicator_hi": {
+      "value": 1.5771954994874262,
+      "text": "1.58",
+      "note": ""
+    },
+    "or_glucose_indicator_ci": {
+      "value": null,
+      "text": "1.46 (95% CI 1.35 to 1.58)",
+      "note": ""
+    },
+    "or_bmi_indicator": {
+      "value": 1.6160132594085685,
+      "text": "1.62",
+      "note": ""
+    },
+    "or_bmi_indicator_lo": {
+      "value": 1.3534650074627457,
+      "text": "1.35",
+      "note": ""
+    },
+    "or_bmi_indicator_hi": {
+      "value": 1.9294912245126423,
+      "text": "1.93",
+      "note": ""
+    },
+    "or_bmi_indicator_ci": {
+      "value": null,
+      "text": "1.62 (95% CI 1.35 to 1.93)",
+      "note": ""
+    },
+    "or_insulin_mi": {
+      "value": 0.9887544333865553,
+      "text": "0.99",
+      "note": ""
+    },
+    "or_insulin_mi_lo": {
+      "value": 0.8647258208612472,
+      "text": "0.86",
+      "note": ""
+    },
+    "or_insulin_mi_hi": {
+      "value": 1.130572611521957,
+      "text": "1.13",
+      "note": ""
+    },
+    "or_insulin_mi_ci": {
+      "value": null,
+      "text": "0.99 (95% CI 0.86 to 1.13)",
+      "note": ""
+    },
+    "or_skin_mi": {
+      "value": 1.0403354284562945,
+      "text": "1.04",
+      "note": ""
+    },
+    "or_skin_mi_lo": {
+      "value": 0.7999727948232711,
+      "text": "0.80",
+      "note": ""
+    },
+    "or_skin_mi_hi": {
+      "value": 1.3529182626022194,
+      "text": "1.35",
+      "note": ""
+    },
+    "or_skin_mi_ci": {
+      "value": null,
+      "text": "1.04 (95% CI 0.80 to 1.35)",
+      "note": ""
+    },
+    "or_bp_mi": {
+      "value": 0.9224756239927054,
+      "text": "0.92",
+      "note": ""
+    },
+    "or_bp_mi_lo": {
+      "value": 0.778380665280464,
+      "text": "0.78",
+      "note": ""
+    },
+    "or_bp_mi_hi": {
+      "value": 1.0932456506407635,
+      "text": "1.09",
+      "note": ""
+    },
+    "or_bp_mi_ci": {
+      "value": null,
+      "text": "0.92 (95% CI 0.78 to 1.09)",
+      "note": ""
+    },
+    "or_glucose_mi": {
+      "value": 1.4475629825857732,
+      "text": "1.45",
+      "note": ""
+    },
+    "or_glucose_mi_lo": {
+      "value": 1.326208068996834,
+      "text": "1.33",
+      "note": ""
+    },
+    "or_glucose_mi_hi": {
+      "value": 1.580022499891472,
+      "text": "1.58",
+      "note": ""
+    },
+    "or_glucose_mi_ci": {
+      "value": null,
+      "text": "1.45 (95% CI 1.33 to 1.58)",
+      "note": ""
+    },
+    "or_bmi_mi": {
+      "value": 1.5721763562149025,
+      "text": "1.57",
+      "note": ""
+    },
+    "or_bmi_mi_lo": {
+      "value": 1.2835327570548691,
+      "text": "1.28",
+      "note": ""
+    },
+    "or_bmi_mi_hi": {
+      "value": 1.9257307469991627,
+      "text": "1.93",
+      "note": ""
+    },
+    "or_bmi_mi_ci": {
+      "value": null,
+      "text": "1.57 (95% CI 1.28 to 1.93)",
+      "note": ""
+    },
+    "width_ratio_cc_mi": {
+      "value": 1.4006626916257028,
+      "text": "1.40",
+      "note": ""
+    },
+    "auc_zeros": {
+      "value": 0.8287835820895524,
+      "text": "0.829",
+      "note": ""
+    },
+    "slope_zeros": {
+      "value": 0.9221441594669887,
+      "text": "0.92",
+      "note": ""
+    },
+    "auc_mean": {
+      "value": 0.8347529850746269,
+      "text": "0.835",
+      "note": ""
+    },
+    "slope_mean": {
+      "value": 0.9309024880863314,
+      "text": "0.93",
+      "note": ""
+    },
+    "auc_indicator": {
+      "value": 0.8315798507462686,
+      "text": "0.832",
+      "note": ""
+    },
+    "slope_indicator": {
+      "value": 0.845141775770438,
+      "text": "0.85",
+      "note": ""
+    },
+    "auc_mi": {
+      "value": 0.8363470149253732,
+      "text": "0.836",
+      "note": ""
+    },
+    "slope_mi": {
+      "value": 0.9425493416955671,
+      "text": "0.94",
+      "note": ""
+    },
+    "auc_diff_mi_zeros_mean": {
+      "value": 0.0075634328358208935,
+      "text": "0.0076",
+      "note": ""
+    },
+    "auc_diff_mi_zeros_min": {
+      "value": 0.005671641791044624,
+      "text": "0.0057",
+      "note": ""
+    },
+    "auc_diff_mi_zeros_max": {
+      "value": 0.011335820895522541,
+      "text": "0.0113",
+      "note": ""
+    },
+    "sim_missing_insulin_pct": {
+      "value": 43.42818428130719,
+      "text": "43.4",
+      "note": ""
+    },
+    "sim_cover_insulin_zeros": {
+      "value": 70.0,
+      "text": "70",
+      "note": ""
+    },
+    "sim_bias_insulin_zeros": {
+      "value": -0.09375166548174717,
+      "text": "-0.094",
+      "note": ""
+    },
+    "sim_cover_skin_zeros": {
+      "value": 88.5,
+      "text": "88",
+      "note": ""
+    },
+    "sim_bias_skin_zeros": {
+      "value": -0.07159720349051632,
+      "text": "-0.072",
+      "note": ""
+    },
+    "sim_cover_glucose_zeros": {
+      "value": 88.5,
+      "text": "88",
+      "note": ""
+    },
+    "sim_bias_glucose_zeros": {
+      "value": 0.04315525728808339,
+      "text": "+0.043",
+      "note": ""
+    },
+    "sim_cover_bmi_zeros": {
+      "value": 86.0,
+      "text": "86",
+      "note": ""
+    },
+    "sim_bias_bmi_zeros": {
+      "value": 0.0802239751345909,
+      "text": "+0.080",
+      "note": ""
+    },
+    "sim_cover_insulin_complete": {
+      "value": 83.0,
+      "text": "83",
+      "note": ""
+    },
+    "sim_bias_insulin_complete": {
+      "value": -0.08709381564969323,
+      "text": "-0.087",
+      "note": ""
+    },
+    "sim_cover_skin_complete": {
+      "value": 93.5,
+      "text": "94",
+      "note": ""
+    },
+    "sim_bias_skin_complete": {
+      "value": 0.08481468338201414,
+      "text": "+0.085",
+      "note": ""
+    },
+    "sim_cover_glucose_complete": {
+      "value": 90.5,
+      "text": "90",
+      "note": ""
+    },
+    "sim_bias_glucose_complete": {
+      "value": 0.05387462043027535,
+      "text": "+0.054",
+      "note": ""
+    },
+    "sim_cover_bmi_complete": {
+      "value": 93.5,
+      "text": "94",
+      "note": ""
+    },
+    "sim_bias_bmi_complete": {
+      "value": -0.01610376616954918,
+      "text": "-0.016",
+      "note": ""
+    },
+    "sim_cover_insulin_mean": {
+      "value": 76.5,
+      "text": "76",
+      "note": ""
+    },
+    "sim_bias_insulin_mean": {
+      "value": -0.09559409230853749,
+      "text": "-0.096",
+      "note": ""
+    },
+    "sim_cover_skin_mean": {
+      "value": 98.0,
+      "text": "98",
+      "note": ""
+    },
+    "sim_bias_skin_mean": {
+      "value": -0.01021690905511326,
+      "text": "-0.010",
+      "note": ""
+    },
+    "sim_cover_glucose_mean": {
+      "value": 91.5,
+      "text": "92",
+      "note": ""
+    },
+    "sim_bias_glucose_mean": {
+      "value": 0.039718941965832914,
+      "text": "+0.040",
+      "note": ""
+    },
+    "sim_cover_bmi_mean": {
+      "value": 92.5,
+      "text": "92",
+      "note": ""
+    },
+    "sim_bias_bmi_mean": {
+      "value": 0.04494829188443509,
+      "text": "+0.045",
+      "note": ""
+    },
+    "sim_cover_insulin_indicator": {
+      "value": 77.5,
+      "text": "78",
+      "note": ""
+    },
+    "sim_bias_insulin_indicator": {
+      "value": -0.09145143886497419,
+      "text": "-0.091",
+      "note": ""
+    },
+    "sim_cover_skin_indicator": {
+      "value": 98.0,
+      "text": "98",
+      "note": ""
+    },
+    "sim_bias_skin_indicator": {
+      "value": 0.010707511581961447,
+      "text": "+0.011",
+      "note": ""
+    },
+    "sim_cover_glucose_indicator": {
+      "value": 87.5,
+      "text": "88",
+      "note": ""
+    },
+    "sim_bias_glucose_indicator": {
+      "value": 0.04815097454358258,
+      "text": "+0.048",
+      "note": ""
+    },
+    "sim_cover_bmi_indicator": {
+      "value": 90.0,
+      "text": "90",
+      "note": ""
+    },
+    "sim_bias_bmi_indicator": {
+      "value": 0.055426975723985576,
+      "text": "+0.055",
+      "note": ""
+    },
+    "sim_cover_insulin_mi": {
+      "value": 97.0,
+      "text": "97",
+      "note": ""
+    },
+    "sim_bias_insulin_mi": {
+      "value": -0.03816581962961879,
+      "text": "-0.038",
+      "note": ""
+    },
+    "sim_cover_skin_mi": {
+      "value": 98.0,
+      "text": "98",
+      "note": ""
+    },
+    "sim_bias_skin_mi": {
+      "value": 0.008812804750539662,
+      "text": "+0.009",
+      "note": ""
+    },
+    "sim_cover_glucose_mi": {
+      "value": 96.0,
+      "text": "96",
+      "note": ""
+    },
+    "sim_bias_glucose_mi": {
+      "value": 0.034829955454823654,
+      "text": "+0.035",
+      "note": ""
+    },
+    "sim_cover_bmi_mi": {
+      "value": 96.5,
+      "text": "96",
+      "note": ""
+    },
+    "sim_bias_bmi_mi": {
+      "value": 0.012737482845595388,
+      "text": "+0.013",
+      "note": ""
+    },
+    "sim_reps": {
+      "value": 200,
+      "text": "200",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 8.428333333333333,
+      "text": "8.4",
+      "note": ""
+    }
+  },
+  "tables": {
+    "missingness": {
+      "caption": "Recorded zeros treated as missing, overall and by diabetes status",
+      "rows": [
+        {
+          "Variable": "Glucose",
+          "Missing (zero) n": 5,
+          "Missing %": 0.6510416667,
+          "Missing % if diabetes": 0.7462686567,
+          "Missing % if no diabetes": 0.6
+        },
+        {
+          "Variable": "Diastolic BP",
+          "Missing (zero) n": 35,
+          "Missing %": 4.5572916667,
+          "Missing % if diabetes": 5.9701492537,
+          "Missing % if no diabetes": 3.8
+        },
+        {
+          "Variable": "Skinfold",
+          "Missing (zero) n": 227,
+          "Missing %": 29.5572916667,
+          "Missing % if diabetes": 32.8358208955,
+          "Missing % if no diabetes": 27.8
+        },
+        {
+          "Variable": "Insulin",
+          "Missing (zero) n": 374,
+          "Missing %": 48.6979166667,
+          "Missing % if diabetes": 51.4925373134,
+          "Missing % if no diabetes": 47.2
+        },
+        {
+          "Variable": "BMI",
+          "Missing (zero) n": 11,
+          "Missing %": 1.4322916667,
+          "Missing % if diabetes": 0.7462686567,
+          "Missing % if no diabetes": 1.8
+        }
+      ]
+    },
+    "mechanism": {
+      "caption": "Predictors of missing insulin (logistic regression on observed variables)",
+      "rows": [
+        {
+          "Predictor": "Pregnancies (per 1)",
+          "OR": 1.0327598003,
+          "Lower 95%": 0.978234405,
+          "Upper 95%": 1.0903243636,
+          "p": 0.2441053308
+        },
+        {
+          "Predictor": "Glucose (per 10 mg/dl)",
+          "OR": 0.94097423,
+          "Lower 95%": 0.8872017955,
+          "Upper 95%": 0.9980057593,
+          "p": 0.0427181931
+        },
+        {
+          "Predictor": "BMI (per 5 kg/m2)",
+          "OR": 0.872426371,
+          "Lower 95%": 0.7757522423,
+          "Upper 95%": 0.9811480153,
+          "p": 0.0227518673
+        },
+        {
+          "Predictor": "Pedigree function (per 0.5)",
+          "OR": 0.5698819746,
+          "Lower 95%": 0.4391383272,
+          "Upper 95%": 0.7395516283,
+          "p": 2.34738e-05
+        },
+        {
+          "Predictor": "Age (per 10 years)",
+          "OR": 1.4579546997,
+          "Lower 95%": 1.2351674831,
+          "Upper 95%": 1.720926057,
+          "p": 8.3398e-06
+        },
+        {
+          "Predictor": "Diabetes",
+          "OR": 1.4402927294,
+          "Lower 95%": 0.9782917293,
+          "Upper 95%": 2.1204749916,
+          "p": 0.0644936086
+        }
+      ]
+    },
+    "coefficients": {
+      "caption": "Odds ratios (95% CI) for diabetes under five missing-data strategies",
+      "rows": [
+        {
+          "Predictor": "Pregnancies (per 1)",
+          "Zeros as values": "1.13 (1.06-1.20)",
+          "Complete cases": "1.09 (0.97-1.21)",
+          "Mean imputation": "1.13 (1.06-1.21)",
+          "Mean + missing indicator": "1.13 (1.06-1.21)",
+          "Multiple imputation": "1.13 (1.06-1.21)"
+        },
+        {
+          "Predictor": "Glucose (per 10 mg/dl)",
+          "Zeros as values": "1.42 (1.32-1.53)",
+          "Complete cases": "1.47 (1.31-1.64)",
+          "Mean imputation": "1.45 (1.35-1.57)",
+          "Mean + missing indicator": "1.46 (1.35-1.58)",
+          "Multiple imputation": "1.45 (1.33-1.58)"
+        },
+        {
+          "Predictor": "Diastolic BP (per 10 mmHg)",
+          "Zeros as values": "0.88 (0.79-0.97)",
+          "Complete cases": "0.99 (0.78-1.24)",
+          "Mean imputation": "0.92 (0.77-1.08)",
+          "Mean + missing indicator": "0.90 (0.76-1.07)",
+          "Multiple imputation": "0.92 (0.78-1.09)"
+        },
+        {
+          "Predictor": "Skinfold (per 10 mm)",
+          "Zeros as values": "1.01 (0.88-1.15)",
+          "Complete cases": "1.12 (0.80-1.56)",
+          "Mean imputation": "1.04 (0.80-1.34)",
+          "Mean + missing indicator": "1.04 (0.80-1.35)",
+          "Multiple imputation": "1.04 (0.80-1.35)"
+        },
+        {
+          "Predictor": "Insulin (per 50 uU/ml)",
+          "Zeros as values": "0.94 (0.86-1.03)",
+          "Complete cases": "0.96 (0.84-1.09)",
+          "Mean imputation": "0.96 (0.86-1.08)",
+          "Mean + missing indicator": "0.97 (0.86-1.09)",
+          "Multiple imputation": "0.99 (0.86-1.13)"
+        },
+        {
+          "Predictor": "BMI (per 5 kg/m2)",
+          "Zeros as values": "1.57 (1.35-1.82)",
+          "Complete cases": "1.42 (1.09-1.86)",
+          "Mean imputation": "1.59 (1.34-1.90)",
+          "Mean + missing indicator": "1.62 (1.35-1.93)",
+          "Multiple imputation": "1.57 (1.28-1.93)"
+        },
+        {
+          "Predictor": "Pedigree function (per 0.5)",
+          "Zeros as values": "1.60 (1.20-2.15)",
+          "Complete cases": "1.77 (1.16-2.69)",
+          "Mean imputation": "1.54 (1.15-2.06)",
+          "Mean + missing indicator": "1.63 (1.21-2.20)",
+          "Multiple imputation": "1.55 (1.16-2.07)"
+        },
+        {
+          "Predictor": "Age (per 10 years)",
+          "Zeros as values": "1.16 (0.97-1.39)",
+          "Complete cases": "1.40 (0.98-2.01)",
+          "Mean imputation": "1.14 (0.95-1.37)",
+          "Mean + missing indicator": "1.13 (0.94-1.36)",
+          "Multiple imputation": "1.14 (0.94-1.38)"
+        }
+      ]
+    },
+    "prediction": {
+      "caption": "Cross-validated predictive performance (10 repeats of 5-fold CV; means over repeats)",
+      "rows": [
+        {
+          "Strategy": "Zeros as values",
+          "AUC": 0.8287835821,
+          "AUC range": "0.824-0.833",
+          "Brier": 0.1578452984,
+          "Calibration slope": 0.9221441595,
+          "ECE": 0.0293068334
+        },
+        {
+          "Strategy": "Mean imputation",
+          "AUC": 0.8347529851,
+          "AUC range": "0.831-0.837",
+          "Brier": 0.1572356242,
+          "Calibration slope": 0.9309024881,
+          "ECE": 0.0359530015
+        },
+        {
+          "Strategy": "Mean + missing indicator",
+          "AUC": 0.8315798507,
+          "AUC range": "0.826-0.839",
+          "Brier": 0.1578261002,
+          "Calibration slope": 0.8451417758,
+          "ECE": 0.0377357861
+        },
+        {
+          "Strategy": "Multiple imputation",
+          "AUC": 0.8363470149,
+          "AUC range": "0.832-0.839",
+          "Brier": 0.1564449036,
+          "Calibration slope": 0.9425493417,
+          "ECE": 0.0390446075
+        }
+      ]
+    },
+    "simulation": {
+      "caption": "Simulation study (200 replications): bias, RMSE and 95% CI coverage of log-odds coefficients",
+      "rows": [
+        {
+          "Strategy": "Zeros as values",
+          "Coefficient": "Insulin (per 50 uU/ml)",
+          "Bias": -0.0937516655,
+          "RMSE": 0.1234755403,
+          "Coverage": 0.7,
+          "CI width": 0.2656501351
+        },
+        {
+          "Strategy": "Zeros as values",
+          "Coefficient": "Skinfold (per 10 mm)",
+          "Bias": -0.0715972035,
+          "RMSE": 0.1260979133,
+          "Coverage": 0.885,
+          "CI width": 0.4040105076
+        },
+        {
+          "Strategy": "Zeros as values",
+          "Coefficient": "Glucose (per 10 mg/dl)",
+          "Bias": 0.0431552573,
+          "RMSE": 0.074931362,
+          "Coverage": 0.885,
+          "CI width": 0.2278589899
+        },
+        {
+          "Strategy": "Zeros as values",
+          "Coefficient": "BMI (per 5 kg/m2)",
+          "Bias": 0.0802239751,
+          "RMSE": 0.1620157853,
+          "Coverage": 0.86,
+          "CI width": 0.4662475917
+        },
+        {
+          "Strategy": "Complete cases",
+          "Coefficient": "Insulin (per 50 uU/ml)",
+          "Bias": -0.0870938156,
+          "RMSE": 0.1532272666,
+          "Coverage": 0.83,
+          "CI width": 0.3932207311
+        },
+        {
+          "Strategy": "Complete cases",
+          "Coefficient": "Skinfold (per 10 mm)",
+          "Bias": 0.0848146834,
+          "RMSE": 0.2743290288,
+          "Coverage": 0.935,
+          "CI width": 0.9900653306
+        },
+        {
+          "Strategy": "Complete cases",
+          "Coefficient": "Glucose (per 10 mg/dl)",
+          "Bias": 0.0538746204,
+          "RMSE": 0.1177970257,
+          "Coverage": 0.905,
+          "CI width": 0.3517167139
+        },
+        {
+          "Strategy": "Complete cases",
+          "Coefficient": "BMI (per 5 kg/m2)",
+          "Bias": -0.0161037662,
+          "RMSE": 0.2165210058,
+          "Coverage": 0.935,
+          "CI width": 0.7863815285
+        },
+        {
+          "Strategy": "Mean imputation",
+          "Coefficient": "Insulin (per 50 uU/ml)",
+          "Bias": -0.0955940923,
+          "RMSE": 0.142785672,
+          "Coverage": 0.765,
+          "CI width": 0.3340926164
+        },
+        {
+          "Strategy": "Mean imputation",
+          "Coefficient": "Skinfold (per 10 mm)",
+          "Bias": -0.0102169091,
+          "RMSE": 0.1811101273,
+          "Coverage": 0.98,
+          "CI width": 0.7555680253
+        },
+        {
+          "Strategy": "Mean imputation",
+          "Coefficient": "Glucose (per 10 mg/dl)",
+          "Bias": 0.039718942,
+          "RMSE": 0.075134395,
+          "Coverage": 0.915,
+          "CI width": 0.2326363256
+        },
+        {
+          "Strategy": "Mean imputation",
+          "Coefficient": "BMI (per 5 kg/m2)",
+          "Bias": 0.0449482919,
+          "RMSE": 0.16013358,
+          "Coverage": 0.925,
+          "CI width": 0.5306912848
+        },
+        {
+          "Strategy": "Mean + missing indicator",
+          "Coefficient": "Insulin (per 50 uU/ml)",
+          "Bias": -0.0914514389,
+          "RMSE": 0.1427318981,
+          "Coverage": 0.775,
+          "CI width": 0.3407524118
+        },
+        {
+          "Strategy": "Mean + missing indicator",
+          "Coefficient": "Skinfold (per 10 mm)",
+          "Bias": 0.0107075116,
+          "RMSE": 0.1859746823,
+          "Coverage": 0.98,
+          "CI width": 0.7737865956
+        },
+        {
+          "Strategy": "Mean + missing indicator",
+          "Coefficient": "Glucose (per 10 mg/dl)",
+          "Bias": 0.0481509745,
+          "RMSE": 0.0815287246,
+          "Coverage": 0.875,
+          "CI width": 0.2368165516
+        },
+        {
+          "Strategy": "Mean + missing indicator",
+          "Coefficient": "BMI (per 5 kg/m2)",
+          "Bias": 0.0554269757,
+          "RMSE": 0.1664225349,
+          "Coverage": 0.9,
+          "CI width": 0.5367016361
+        },
+        {
+          "Strategy": "Multiple imputation",
+          "Coefficient": "Insulin (per 50 uU/ml)",
+          "Bias": -0.0381658196,
+          "RMSE": 0.0856423771,
+          "Coverage": 0.97,
+          "CI width": 0.3666839971
+        },
+        {
+          "Strategy": "Multiple imputation",
+          "Coefficient": "Skinfold (per 10 mm)",
+          "Bias": 0.0088128048,
+          "RMSE": 0.1647329447,
+          "Coverage": 0.98,
+          "CI width": 0.8258739313
+        },
+        {
+          "Strategy": "Multiple imputation",
+          "Coefficient": "Glucose (per 10 mg/dl)",
+          "Bias": 0.0348299555,
+          "RMSE": 0.0727591687,
+          "Coverage": 0.96,
+          "CI width": 0.2659884038
+        },
+        {
+          "Strategy": "Multiple imputation",
+          "Coefficient": "BMI (per 5 kg/m2)",
+          "Bias": 0.0127374828,
+          "RMSE": 0.158502872,
+          "Coverage": 0.965,
+          "CI width": 0.6005339069
+        }
+      ]
+    }
+  },
+  "figures": {
+    "coefficients": "reports/figures/coefficients.pdf",
+    "simulation_coverage": "reports/figures/simulation_coverage.pdf"
+  }
+}

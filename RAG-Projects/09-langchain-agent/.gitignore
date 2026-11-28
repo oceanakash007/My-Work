@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Runtime state: the Chroma collection and the checkpoint store. Both are
+# derived -- the index from data/corpus/, the checkpoints from conversations --
+# and both are rebuilt. Committing either means shipping a stale index or, far
+# worse, other people's conversations.
+var/
+
+# Secrets
+.env
+.env.*
+!.env.example

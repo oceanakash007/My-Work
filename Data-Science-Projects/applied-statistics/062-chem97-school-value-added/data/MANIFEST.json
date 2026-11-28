@@ -1,0 +1,10 @@
+{
+  "rd:mlmRev/Chem97": {
+    "bytes": 1566999,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/mlmRev/Chem97.html",
+    "file": "raw/mlmRev__Chem97.csv",
+    "retrieved_utc": "2026-11-22T01:12:25Z",
+    "sha256": "3a8379992f43dab30bbb1631f63a7fc406f7356d4cb2f35c73c850704b484dcc",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/mlmRev/Chem97.csv"
+  }
+}

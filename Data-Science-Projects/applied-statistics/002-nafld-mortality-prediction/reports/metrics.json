@@ -1,0 +1,1195 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "subjects": "rd:survival/nafld1",
+        "labs": "rd:survival/nafld2",
+        "events": "rd:survival/nafld3",
+        "lab_window_days": 730
+      },
+      "cohort": {
+        "cvd_events": [
+          "MI",
+          "ang/isc",
+          "stroke",
+          "heart failure",
+          "afib",
+          "cardiac arrest"
+        ]
+      },
+      "analysis": {
+        "horizon_days": 3652,
+        "test_fraction": 0.3,
+        "n_imputations": 10,
+        "n_boot": 300,
+        "n_repeats": 20,
+        "rsf": {
+          "n_estimators": 200,
+          "min_samples_leaf": 40,
+          "max_features": "sqrt",
+          "max_samples": 0.5
+        }
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "association_seconds": 21.17,
+      "fit_seconds": 50.12,
+      "bootstrap_seconds": 306.31,
+      "repeated_split_seconds": 56.2,
+      "total_seconds": 484.0
+    },
+    "quality": {
+      "chol_equals_hdl_share": 1.0,
+      "chol_hdl_pairs": 159647,
+      "sbp_implausible": 16,
+      "sbp_records": 33430
+    }
+  },
+  "scalars": {
+    "chol_equals_hdl_pct": {
+      "value": 100.0,
+      "text": "100.0",
+      "note": ""
+    },
+    "chol_hdl_pairs": {
+      "value": 159647,
+      "text": "159,647",
+      "note": ""
+    },
+    "sbp_implausible": {
+      "value": 16,
+      "text": "16",
+      "note": ""
+    },
+    "sbp_records": {
+      "value": 33430,
+      "text": "33,430",
+      "note": ""
+    },
+    "n": {
+      "value": 17518,
+      "text": "17,518",
+      "note": ""
+    },
+    "n_nafld": {
+      "value": 3514,
+      "text": "3,514",
+      "note": ""
+    },
+    "n_controls": {
+      "value": 14004,
+      "text": "14,004",
+      "note": ""
+    },
+    "n_sets": {
+      "value": 3853,
+      "text": "3,853",
+      "note": ""
+    },
+    "deaths": {
+      "value": 1357,
+      "text": "1,357",
+      "note": ""
+    },
+    "bmi_missing_pct": {
+      "value": 28.308026030368765,
+      "text": "28.3",
+      "note": ""
+    },
+    "hdl_missing_pct": {
+      "value": 42.76743920538874,
+      "text": "42.8",
+      "note": ""
+    },
+    "median_fu_years": {
+      "value": 5.87542778918549,
+      "text": "5.9",
+      "note": ""
+    },
+    "hr_matched": {
+      "value": 1.6135004727488818,
+      "text": "1.61",
+      "note": ""
+    },
+    "hr_matched_lo": {
+      "value": 1.4147603659330965,
+      "text": "1.41",
+      "note": ""
+    },
+    "hr_matched_hi": {
+      "value": 1.840158827070208,
+      "text": "1.84",
+      "note": ""
+    },
+    "hr_matched_ci": {
+      "value": null,
+      "text": "1.61 (95% CI 1.41 to 1.84)",
+      "note": ""
+    },
+    "hr_bmi": {
+      "value": 1.5736521264953418,
+      "text": "1.57",
+      "note": ""
+    },
+    "hr_bmi_lo": {
+      "value": 1.3653019330119565,
+      "text": "1.37",
+      "note": ""
+    },
+    "hr_bmi_hi": {
+      "value": 1.8137973406074601,
+      "text": "1.81",
+      "note": ""
+    },
+    "hr_bmi_ci": {
+      "value": null,
+      "text": "1.57 (95% CI 1.37 to 1.81)",
+      "note": ""
+    },
+    "hr_full": {
+      "value": 1.3718475479529213,
+      "text": "1.37",
+      "note": ""
+    },
+    "hr_full_lo": {
+      "value": 1.180430436602202,
+      "text": "1.18",
+      "note": ""
+    },
+    "hr_full_hi": {
+      "value": 1.594304616747741,
+      "text": "1.59",
+      "note": ""
+    },
+    "hr_full_ci": {
+      "value": null,
+      "text": "1.37 (95% CI 1.18 to 1.59)",
+      "note": ""
+    },
+    "logrank_p": {
+      "value": 5.022675315326684e-09,
+      "text": "5.0e-09",
+      "note": ""
+    },
+    "km10_nafld": {
+      "value": 13.66614173691405,
+      "text": "13.7",
+      "note": ""
+    },
+    "km10_control": {
+      "value": 10.337141820164097,
+      "text": "10.3",
+      "note": ""
+    },
+    "n_train": {
+      "value": 12266,
+      "text": "12,266",
+      "note": ""
+    },
+    "n_test": {
+      "value": 5252,
+      "text": "5,252",
+      "note": ""
+    },
+    "deaths_test": {
+      "value": 464,
+      "text": "464",
+      "note": ""
+    },
+    "n_boot_ok": {
+      "value": 300,
+      "text": "300",
+      "note": ""
+    },
+    "m0_harrell_c": {
+      "value": 0.847070047208338,
+      "text": "0.847",
+      "note": ""
+    },
+    "m0_harrell_c_lo": {
+      "value": 0.8237272019582726,
+      "text": "0.824",
+      "note": ""
+    },
+    "m0_harrell_c_hi": {
+      "value": 0.8672277988782441,
+      "text": "0.867",
+      "note": ""
+    },
+    "m0_harrell_c_ci": {
+      "value": null,
+      "text": "0.847 (95% CI 0.824 to 0.867)",
+      "note": ""
+    },
+    "m0_uno_c": {
+      "value": 0.8471238641288985,
+      "text": "0.847",
+      "note": ""
+    },
+    "m0_uno_c_lo": {
+      "value": 0.8241312950703209,
+      "text": "0.824",
+      "note": ""
+    },
+    "m0_uno_c_hi": {
+      "value": 0.8695385704508823,
+      "text": "0.870",
+      "note": ""
+    },
+    "m0_uno_c_ci": {
+      "value": null,
+      "text": "0.847 (95% CI 0.824 to 0.870)",
+      "note": ""
+    },
+    "m0_auc_t": {
+      "value": 0.8726614357064411,
+      "text": "0.873",
+      "note": ""
+    },
+    "m0_auc_t_lo": {
+      "value": 0.8459666286642995,
+      "text": "0.846",
+      "note": ""
+    },
+    "m0_auc_t_hi": {
+      "value": 0.9001110892874692,
+      "text": "0.900",
+      "note": ""
+    },
+    "m0_auc_t_ci": {
+      "value": null,
+      "text": "0.873 (95% CI 0.846 to 0.900)",
+      "note": ""
+    },
+    "m0_brier_t": {
+      "value": 0.07994726126041649,
+      "text": "0.080",
+      "note": ""
+    },
+    "m0_brier_t_lo": {
+      "value": 0.06896946548323599,
+      "text": "0.069",
+      "note": ""
+    },
+    "m0_brier_t_hi": {
+      "value": 0.09132054084603454,
+      "text": "0.091",
+      "note": ""
+    },
+    "m0_brier_t_ci": {
+      "value": null,
+      "text": "0.080 (95% CI 0.069 to 0.091)",
+      "note": ""
+    },
+    "m0_oe_ratio": {
+      "value": 1.2331424159940787,
+      "text": "1.233",
+      "note": ""
+    },
+    "m0_oe_ratio_lo": {
+      "value": 1.1028376545351226,
+      "text": "1.103",
+      "note": ""
+    },
+    "m0_oe_ratio_hi": {
+      "value": 1.3737037906577116,
+      "text": "1.374",
+      "note": ""
+    },
+    "m0_oe_ratio_ci": {
+      "value": null,
+      "text": "1.233 (95% CI 1.103 to 1.374)",
+      "note": ""
+    },
+    "m0_cal_slope": {
+      "value": 1.0344441969981946,
+      "text": "1.034",
+      "note": ""
+    },
+    "m0_cal_slope_lo": {
+      "value": 0.9765960076696641,
+      "text": "0.977",
+      "note": ""
+    },
+    "m0_cal_slope_hi": {
+      "value": 1.0998614146179113,
+      "text": "1.100",
+      "note": ""
+    },
+    "m0_cal_slope_ci": {
+      "value": null,
+      "text": "1.034 (95% CI 0.977 to 1.100)",
+      "note": ""
+    },
+    "m1_harrell_c": {
+      "value": 0.8627180187565313,
+      "text": "0.863",
+      "note": ""
+    },
+    "m1_harrell_c_lo": {
+      "value": 0.8438022506281744,
+      "text": "0.844",
+      "note": ""
+    },
+    "m1_harrell_c_hi": {
+      "value": 0.8822587305081953,
+      "text": "0.882",
+      "note": ""
+    },
+    "m1_harrell_c_ci": {
+      "value": null,
+      "text": "0.863 (95% CI 0.844 to 0.882)",
+      "note": ""
+    },
+    "m1_uno_c": {
+      "value": 0.8620666256986308,
+      "text": "0.862",
+      "note": ""
+    },
+    "m1_uno_c_lo": {
+      "value": 0.8390683202545159,
+      "text": "0.839",
+      "note": ""
+    },
+    "m1_uno_c_hi": {
+      "value": 0.8852640588534012,
+      "text": "0.885",
+      "note": ""
+    },
+    "m1_uno_c_ci": {
+      "value": null,
+      "text": "0.862 (95% CI 0.839 to 0.885)",
+      "note": ""
+    },
+    "m1_auc_t": {
+      "value": 0.8878046779914625,
+      "text": "0.888",
+      "note": ""
+    },
+    "m1_auc_t_lo": {
+      "value": 0.8623088883104539,
+      "text": "0.862",
+      "note": ""
+    },
+    "m1_auc_t_hi": {
+      "value": 0.9132704895495795,
+      "text": "0.913",
+      "note": ""
+    },
+    "m1_auc_t_ci": {
+      "value": null,
+      "text": "0.888 (95% CI 0.862 to 0.913)",
+      "note": ""
+    },
+    "m1_brier_t": {
+      "value": 0.07518609277207984,
+      "text": "0.075",
+      "note": ""
+    },
+    "m1_brier_t_lo": {
+      "value": 0.06418022987906881,
+      "text": "0.064",
+      "note": ""
+    },
+    "m1_brier_t_hi": {
+      "value": 0.08635054452991014,
+      "text": "0.086",
+      "note": ""
+    },
+    "m1_brier_t_ci": {
+      "value": null,
+      "text": "0.075 (95% CI 0.064 to 0.086)",
+      "note": ""
+    },
+    "m1_oe_ratio": {
+      "value": 1.2476310440389462,
+      "text": "1.248",
+      "note": ""
+    },
+    "m1_oe_ratio_lo": {
+      "value": 1.1149600707899923,
+      "text": "1.115",
+      "note": ""
+    },
+    "m1_oe_ratio_hi": {
+      "value": 1.385862210799809,
+      "text": "1.386",
+      "note": ""
+    },
+    "m1_oe_ratio_ci": {
+      "value": null,
+      "text": "1.248 (95% CI 1.115 to 1.386)",
+      "note": ""
+    },
+    "m1_cal_slope": {
+      "value": 1.0117766870782654,
+      "text": "1.012",
+      "note": ""
+    },
+    "m1_cal_slope_lo": {
+      "value": 0.9624423324687732,
+      "text": "0.962",
+      "note": ""
+    },
+    "m1_cal_slope_hi": {
+      "value": 1.0758189522664285,
+      "text": "1.076",
+      "note": ""
+    },
+    "m1_cal_slope_ci": {
+      "value": null,
+      "text": "1.012 (95% CI 0.962 to 1.076)",
+      "note": ""
+    },
+    "m2_harrell_c": {
+      "value": 0.8665515983628873,
+      "text": "0.867",
+      "note": ""
+    },
+    "m2_harrell_c_lo": {
+      "value": 0.8477796829805037,
+      "text": "0.848",
+      "note": ""
+    },
+    "m2_harrell_c_hi": {
+      "value": 0.8857010908025453,
+      "text": "0.886",
+      "note": ""
+    },
+    "m2_harrell_c_ci": {
+      "value": null,
+      "text": "0.867 (95% CI 0.848 to 0.886)",
+      "note": ""
+    },
+    "m2_uno_c": {
+      "value": 0.8633122088059384,
+      "text": "0.863",
+      "note": ""
+    },
+    "m2_uno_c_lo": {
+      "value": 0.841621955020207,
+      "text": "0.842",
+      "note": ""
+    },
+    "m2_uno_c_hi": {
+      "value": 0.8869926914231167,
+      "text": "0.887",
+      "note": ""
+    },
+    "m2_uno_c_ci": {
+      "value": null,
+      "text": "0.863 (95% CI 0.842 to 0.887)",
+      "note": ""
+    },
+    "m2_auc_t": {
+      "value": 0.8880257210280755,
+      "text": "0.888",
+      "note": ""
+    },
+    "m2_auc_t_lo": {
+      "value": 0.8624017583109427,
+      "text": "0.862",
+      "note": ""
+    },
+    "m2_auc_t_hi": {
+      "value": 0.9137062872151235,
+      "text": "0.914",
+      "note": ""
+    },
+    "m2_auc_t_ci": {
+      "value": null,
+      "text": "0.888 (95% CI 0.862 to 0.914)",
+      "note": ""
+    },
+    "m2_brier_t": {
+      "value": 0.07506221257811439,
+      "text": "0.075",
+      "note": ""
+    },
+    "m2_brier_t_lo": {
+      "value": 0.06412277092072367,
+      "text": "0.064",
+      "note": ""
+    },
+    "m2_brier_t_hi": {
+      "value": 0.08592117408575753,
+      "text": "0.086",
+      "note": ""
+    },
+    "m2_brier_t_ci": {
+      "value": null,
+      "text": "0.075 (95% CI 0.064 to 0.086)",
+      "note": ""
+    },
+    "m2_oe_ratio": {
+      "value": 1.248645988355869,
+      "text": "1.249",
+      "note": ""
+    },
+    "m2_oe_ratio_lo": {
+      "value": 1.1168892901185516,
+      "text": "1.117",
+      "note": ""
+    },
+    "m2_oe_ratio_hi": {
+      "value": 1.3854469470312756,
+      "text": "1.385",
+      "note": ""
+    },
+    "m2_oe_ratio_ci": {
+      "value": null,
+      "text": "1.249 (95% CI 1.117 to 1.385)",
+      "note": ""
+    },
+    "m2_cal_slope": {
+      "value": 1.0115595858148136,
+      "text": "1.012",
+      "note": ""
+    },
+    "m2_cal_slope_lo": {
+      "value": 0.9585228610982877,
+      "text": "0.959",
+      "note": ""
+    },
+    "m2_cal_slope_hi": {
+      "value": 1.0767075626859755,
+      "text": "1.077",
+      "note": ""
+    },
+    "m2_cal_slope_ci": {
+      "value": null,
+      "text": "1.012 (95% CI 0.959 to 1.077)",
+      "note": ""
+    },
+    "rsf_harrell_c": {
+      "value": 0.8475157255456855,
+      "text": "0.848",
+      "note": ""
+    },
+    "rsf_harrell_c_lo": {
+      "value": 0.8238380378893478,
+      "text": "0.824",
+      "note": ""
+    },
+    "rsf_harrell_c_hi": {
+      "value": 0.8680327079247878,
+      "text": "0.868",
+      "note": ""
+    },
+    "rsf_harrell_c_ci": {
+      "value": null,
+      "text": "0.848 (95% CI 0.824 to 0.868)",
+      "note": ""
+    },
+    "rsf_uno_c": {
+      "value": 0.8467146601219535,
+      "text": "0.847",
+      "note": ""
+    },
+    "rsf_uno_c_lo": {
+      "value": 0.8214313670890167,
+      "text": "0.821",
+      "note": ""
+    },
+    "rsf_uno_c_hi": {
+      "value": 0.8685049896075893,
+      "text": "0.869",
+      "note": ""
+    },
+    "rsf_uno_c_ci": {
+      "value": null,
+      "text": "0.847 (95% CI 0.821 to 0.869)",
+      "note": ""
+    },
+    "rsf_auc_t": {
+      "value": 0.8738632350471135,
+      "text": "0.874",
+      "note": ""
+    },
+    "rsf_auc_t_lo": {
+      "value": 0.8476644229691077,
+      "text": "0.848",
+      "note": ""
+    },
+    "rsf_auc_t_hi": {
+      "value": 0.8980700290901028,
+      "text": "0.898",
+      "note": ""
+    },
+    "rsf_auc_t_ci": {
+      "value": null,
+      "text": "0.874 (95% CI 0.848 to 0.898)",
+      "note": ""
+    },
+    "rsf_brier_t": {
+      "value": 0.07709615560800868,
+      "text": "0.077",
+      "note": ""
+    },
+    "rsf_brier_t_lo": {
+      "value": 0.06625065880281439,
+      "text": "0.066",
+      "note": ""
+    },
+    "rsf_brier_t_hi": {
+      "value": 0.08901125892547873,
+      "text": "0.089",
+      "note": ""
+    },
+    "rsf_brier_t_ci": {
+      "value": null,
+      "text": "0.077 (95% CI 0.066 to 0.089)",
+      "note": ""
+    },
+    "rsf_oe_ratio": {
+      "value": 1.2431341273797896,
+      "text": "1.243",
+      "note": ""
+    },
+    "rsf_oe_ratio_lo": {
+      "value": 1.1093742663352002,
+      "text": "1.109",
+      "note": ""
+    },
+    "rsf_oe_ratio_hi": {
+      "value": 1.382705940115798,
+      "text": "1.383",
+      "note": ""
+    },
+    "rsf_oe_ratio_ci": {
+      "value": null,
+      "text": "1.243 (95% CI 1.109 to 1.383)",
+      "note": ""
+    },
+    "rsf_cal_slope": {
+      "value": 1.0988597011588526,
+      "text": "1.099",
+      "note": ""
+    },
+    "rsf_cal_slope_lo": {
+      "value": 1.0269924439310556,
+      "text": "1.027",
+      "note": ""
+    },
+    "rsf_cal_slope_hi": {
+      "value": 1.1795496705878992,
+      "text": "1.180",
+      "note": ""
+    },
+    "rsf_cal_slope_ci": {
+      "value": null,
+      "text": "1.099 (95% CI 1.027 to 1.180)",
+      "note": ""
+    },
+    "d_m1_vs_m0_uno_c": {
+      "value": 0.014942761569732288,
+      "text": "0.015",
+      "note": ""
+    },
+    "d_m1_vs_m0_uno_c_lo": {
+      "value": 0.0056734679535109635,
+      "text": "0.006",
+      "note": ""
+    },
+    "d_m1_vs_m0_uno_c_hi": {
+      "value": 0.025032597075068195,
+      "text": "0.025",
+      "note": ""
+    },
+    "d_m1_vs_m0_uno_c_ci": {
+      "value": null,
+      "text": "0.015 (95% CI 0.006 to 0.025)",
+      "note": ""
+    },
+    "d_m1_vs_m0_brier_t": {
+      "value": -0.004761168488336645,
+      "text": "-0.005",
+      "note": ""
+    },
+    "d_m1_vs_m0_brier_t_lo": {
+      "value": -0.0075336231904181376,
+      "text": "-0.008",
+      "note": ""
+    },
+    "d_m1_vs_m0_brier_t_hi": {
+      "value": -0.0019710591649046913,
+      "text": "-0.002",
+      "note": ""
+    },
+    "d_m1_vs_m0_brier_t_ci": {
+      "value": null,
+      "text": "-0.005 (95% CI -0.008 to -0.002)",
+      "note": ""
+    },
+    "d_m2_vs_m1_uno_c": {
+      "value": 0.0012455831073076018,
+      "text": "0.001",
+      "note": ""
+    },
+    "d_m2_vs_m1_uno_c_lo": {
+      "value": -0.0005389591649373997,
+      "text": "-0.001",
+      "note": ""
+    },
+    "d_m2_vs_m1_uno_c_hi": {
+      "value": 0.0032851131561736756,
+      "text": "0.003",
+      "note": ""
+    },
+    "d_m2_vs_m1_uno_c_ci": {
+      "value": null,
+      "text": "0.001 (95% CI -0.001 to 0.003)",
+      "note": ""
+    },
+    "d_m2_vs_m1_brier_t": {
+      "value": -0.0001238801939654477,
+      "text": "-0.000",
+      "note": ""
+    },
+    "d_m2_vs_m1_brier_t_lo": {
+      "value": -0.000555847496192775,
+      "text": "-0.001",
+      "note": ""
+    },
+    "d_m2_vs_m1_brier_t_hi": {
+      "value": 0.0004063526122528124,
+      "text": "0.000",
+      "note": ""
+    },
+    "d_m2_vs_m1_brier_t_ci": {
+      "value": null,
+      "text": "-0.000 (95% CI -0.001 to 0.000)",
+      "note": ""
+    },
+    "d_rsf_vs_m2_uno_c": {
+      "value": -0.016597548683984886,
+      "text": "-0.017",
+      "note": ""
+    },
+    "d_rsf_vs_m2_uno_c_lo": {
+      "value": -0.027760067235928422,
+      "text": "-0.028",
+      "note": ""
+    },
+    "d_rsf_vs_m2_uno_c_hi": {
+      "value": -0.006803972936994499,
+      "text": "-0.007",
+      "note": ""
+    },
+    "d_rsf_vs_m2_uno_c_ci": {
+      "value": null,
+      "text": "-0.017 (95% CI -0.028 to -0.007)",
+      "note": ""
+    },
+    "d_rsf_vs_m2_brier_t": {
+      "value": 0.0020339430298942918,
+      "text": "0.002",
+      "note": ""
+    },
+    "d_rsf_vs_m2_brier_t_lo": {
+      "value": -0.0003490128880431299,
+      "text": "-0.000",
+      "note": ""
+    },
+    "d_rsf_vs_m2_brier_t_hi": {
+      "value": 0.00448456687412451,
+      "text": "0.004",
+      "note": ""
+    },
+    "d_rsf_vs_m2_brier_t_ci": {
+      "value": null,
+      "text": "0.002 (95% CI -0.000 to 0.004)",
+      "note": ""
+    },
+    "km10_train": {
+      "value": 10.116897734518048,
+      "text": "10.1",
+      "note": ""
+    },
+    "km10_test": {
+      "value": 13.134139787810085,
+      "text": "13.1",
+      "note": ""
+    },
+    "pred10_train_m2": {
+      "value": 10.34732978178693,
+      "text": "10.3",
+      "note": ""
+    },
+    "n_repeats": {
+      "value": 20,
+      "text": "20",
+      "note": ""
+    },
+    "rep_oe_median": {
+      "value": 1.010697108133979,
+      "text": "1.01",
+      "note": ""
+    },
+    "rep_oe_min": {
+      "value": 0.921038884723015,
+      "text": "0.92",
+      "note": ""
+    },
+    "rep_oe_max": {
+      "value": 1.1015811302726803,
+      "text": "1.10",
+      "note": ""
+    },
+    "rep_dc_nafld_median": {
+      "value": 0.0017217781478204852,
+      "text": "0.0017",
+      "note": ""
+    },
+    "rep_dc_nafld_max": {
+      "value": 0.003337223694371061,
+      "text": "0.0033",
+      "note": ""
+    },
+    "rep_dc_m1_median": {
+      "value": 0.01786052387351572,
+      "text": "0.0179",
+      "note": ""
+    },
+    "rep_dc_m1_min": {
+      "value": 0.010378033920288021,
+      "text": "0.0104",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 8.066666666666666,
+      "text": "8.1",
+      "note": ""
+    }
+  },
+  "tables": {
+    "table1": {
+      "caption": "Baseline characteristics of people with NAFLD and their matched controls",
+      "rows": [
+        {
+          "Characteristic": "People",
+          "NAFLD": "3,514",
+          "Matched controls": "14,004"
+        },
+        {
+          "Characteristic": "Age, median (IQR)",
+          "NAFLD": "52 (41-62)",
+          "Matched controls": "53 (43-63)"
+        },
+        {
+          "Characteristic": "Male",
+          "NAFLD": "47.4%",
+          "Matched controls": "46.6%"
+        },
+        {
+          "Characteristic": "BMI, median (IQR)",
+          "NAFLD": "33.0 (29.1-38.3)",
+          "Matched controls": "27.7 (24.4-32.0)"
+        },
+        {
+          "Characteristic": "BMI missing",
+          "NAFLD": "14.9%",
+          "Matched controls": "31.7%"
+        },
+        {
+          "Characteristic": "HDL mg/dl, median (IQR)",
+          "NAFLD": "44 (37-53)",
+          "Matched controls": "51 (42-64)"
+        },
+        {
+          "Characteristic": "HDL missing",
+          "NAFLD": "18.0%",
+          "Matched controls": "49.0%"
+        },
+        {
+          "Characteristic": "Diabetes",
+          "NAFLD": "28.2%",
+          "Matched controls": "9.9%"
+        },
+        {
+          "Characteristic": "Hypertension",
+          "NAFLD": "44.3%",
+          "Matched controls": "24.7%"
+        },
+        {
+          "Characteristic": "Dyslipidaemia",
+          "NAFLD": "71.3%",
+          "Matched controls": "43.8%"
+        },
+        {
+          "Characteristic": "Cardiovascular disease",
+          "NAFLD": "23.8%",
+          "Matched controls": "14.8%"
+        },
+        {
+          "Characteristic": "Follow-up, years, median",
+          "NAFLD": "5.9",
+          "Matched controls": "5.9"
+        },
+        {
+          "Characteristic": "Deaths",
+          "NAFLD": "360 (10.2%)",
+          "Matched controls": "997 (7.1%)"
+        }
+      ]
+    },
+    "hazard_ratios": {
+      "caption": "Hazard ratio of death for NAFLD versus matched controls, stratified by matched set and pooled over 10 imputations",
+      "rows": [
+        {
+          "Model": "Matched (age, sex)",
+          "Hazard ratio": 1.6135004727,
+          "Lower 95%": 1.4147603659,
+          "Upper 95%": 1.8401588271
+        },
+        {
+          "Model": "+ BMI",
+          "Hazard ratio": 1.5736521265,
+          "Lower 95%": 1.365301933,
+          "Upper 95%": 1.8137973406
+        },
+        {
+          "Model": "+ BMI, HDL, comorbidities",
+          "Hazard ratio": 1.371847548,
+          "Lower 95%": 1.1804304366,
+          "Upper 95%": 1.5943046167
+        }
+      ]
+    },
+    "discrimination": {
+      "caption": "Discrimination for 10-year mortality on the held-out test set (95% intervals)",
+      "rows": [
+        {
+          "Model": "M0: age, sex",
+          "Harrell C": "0.847 (0.824-0.867)",
+          "Uno C (10 y)": "0.847 (0.824-0.870)",
+          "AUC (10 y)": "0.873 (0.846-0.900)"
+        },
+        {
+          "Model": "M1: + BMI, HDL, comorbidities",
+          "Harrell C": "0.863 (0.844-0.882)",
+          "Uno C (10 y)": "0.862 (0.839-0.885)",
+          "AUC (10 y)": "0.888 (0.862-0.913)"
+        },
+        {
+          "Model": "M2: + NAFLD",
+          "Harrell C": "0.867 (0.848-0.886)",
+          "Uno C (10 y)": "0.863 (0.842-0.887)",
+          "AUC (10 y)": "0.888 (0.862-0.914)"
+        },
+        {
+          "Model": "Random survival forest (M2 inputs)",
+          "Harrell C": "0.848 (0.824-0.868)",
+          "Uno C (10 y)": "0.847 (0.821-0.869)",
+          "AUC (10 y)": "0.874 (0.848-0.898)"
+        }
+      ]
+    },
+    "calibration_table": {
+      "caption": "Overall accuracy and calibration for 10-year mortality on the held-out test set (95% intervals)",
+      "rows": [
+        {
+          "Model": "M0: age, sex",
+          "Brier (10 y)": "0.080 (0.069-0.091)",
+          "O/E (10 y)": "1.233 (1.103-1.374)",
+          "Calibration slope": "1.034 (0.977-1.100)"
+        },
+        {
+          "Model": "M1: + BMI, HDL, comorbidities",
+          "Brier (10 y)": "0.075 (0.064-0.086)",
+          "O/E (10 y)": "1.248 (1.115-1.386)",
+          "Calibration slope": "1.012 (0.962-1.076)"
+        },
+        {
+          "Model": "M2: + NAFLD",
+          "Brier (10 y)": "0.075 (0.064-0.086)",
+          "O/E (10 y)": "1.249 (1.117-1.385)",
+          "Calibration slope": "1.012 (0.959-1.077)"
+        },
+        {
+          "Model": "Random survival forest (M2 inputs)",
+          "Brier (10 y)": "0.077 (0.066-0.089)",
+          "O/E (10 y)": "1.243 (1.109-1.383)",
+          "Calibration slope": "1.099 (1.027-1.180)"
+        }
+      ]
+    },
+    "increments": {
+      "caption": "Incremental value: paired cluster-bootstrap differences on the test set",
+      "rows": [
+        {
+          "Comparison": "M1 vs M0",
+          "Measure": "Uno C",
+          "Difference": 0.0149427616,
+          "Lower 95%": 0.005673468,
+          "Upper 95%": 0.0250325971
+        },
+        {
+          "Comparison": "M1 vs M0",
+          "Measure": "Brier",
+          "Difference": -0.0047611685,
+          "Lower 95%": -0.0075336232,
+          "Upper 95%": -0.0019710592
+        },
+        {
+          "Comparison": "M2 vs M1",
+          "Measure": "Uno C",
+          "Difference": 0.0012455831,
+          "Lower 95%": -0.0005389592,
+          "Upper 95%": 0.0032851132
+        },
+        {
+          "Comparison": "M2 vs M1",
+          "Measure": "Brier",
+          "Difference": -0.0001238802,
+          "Lower 95%": -0.0005558475,
+          "Upper 95%": 0.0004063526
+        },
+        {
+          "Comparison": "Random survival forest (M2 inputs) vs M2",
+          "Measure": "Uno C",
+          "Difference": -0.0165975487,
+          "Lower 95%": -0.0277600672,
+          "Upper 95%": -0.0068039729
+        },
+        {
+          "Comparison": "Random survival forest (M2 inputs) vs M2",
+          "Measure": "Brier",
+          "Difference": 0.002033943,
+          "Lower 95%": -0.0003490129,
+          "Upper 95%": 0.0044845669
+        }
+      ]
+    },
+    "repeated_splits": {
+      "caption": "Sensitivity to the train/test partition: 20 repeated splits by matched set",
+      "rows": [
+        {
+          "Quantity": "Uno C, M2",
+          "Median": 0.8416799154,
+          "Minimum": 0.823976225,
+          "Maximum": 0.8661041575
+        },
+        {
+          "Quantity": "Uno C gain, M1 over M0",
+          "Median": 0.0178605239,
+          "Minimum": 0.0103780339,
+          "Maximum": 0.0256998883
+        },
+        {
+          "Quantity": "Uno C gain, M2 (NAFLD) over M1",
+          "Median": 0.0017217781,
+          "Minimum": -0.0007155188,
+          "Maximum": 0.0033372237
+        },
+        {
+          "Quantity": "O/E, M2",
+          "Median": 1.0106971081,
+          "Minimum": 0.9210388847,
+          "Maximum": 1.1015811303
+        },
+        {
+          "Quantity": "Calibration slope, M2",
+          "Median": 0.9996656795,
+          "Minimum": 0.9358405453,
+          "Maximum": 1.0456038002
+        }
+      ]
+    },
+    "m2_coefficients": {
+      "caption": "Hazard ratios in prediction model M2 (training set, single imputation)",
+      "rows": [
+        {
+          "Term": "age10",
+          "HR": 1.9786421723,
+          "Lower 95%": 1.7925245629,
+          "Upper 95%": 2.1840843506
+        },
+        {
+          "Term": "age10_sq",
+          "HR": 1.0612103441,
+          "Lower 95%": 1.0320091178,
+          "Upper 95%": 1.0912378339
+        },
+        {
+          "Term": "male",
+          "HR": 1.2086508045,
+          "Lower 95%": 1.0454068071,
+          "Upper 95%": 1.3973859338
+        },
+        {
+          "Term": "bmi5",
+          "HR": 0.9002314491,
+          "Lower 95%": 0.8370724967,
+          "Upper 95%": 0.9681558828
+        },
+        {
+          "Term": "bmi5_sq",
+          "HR": 1.0509407709,
+          "Lower 95%": 1.0359354581,
+          "Upper 95%": 1.0661634325
+        },
+        {
+          "Term": "hdl10",
+          "HR": 0.9434504276,
+          "Lower 95%": 0.8896570219,
+          "Upper 95%": 1.0004964692
+        },
+        {
+          "Term": "diabetes",
+          "HR": 1.8041544018,
+          "Lower 95%": 1.5272110838,
+          "Upper 95%": 2.1313184144
+        },
+        {
+          "Term": "htn",
+          "HR": 1.0111468793,
+          "Lower 95%": 0.8578645966,
+          "Upper 95%": 1.191817468
+        },
+        {
+          "Term": "dyslipidemia",
+          "HR": 0.6740495106,
+          "Lower 95%": 0.5711064213,
+          "Upper 95%": 0.7955483002
+        },
+        {
+          "Term": "cvd",
+          "HR": 2.0109032369,
+          "Lower 95%": 1.7193500714,
+          "Upper 95%": 2.351895577
+        },
+        {
+          "Term": "nafld",
+          "HR": 1.3152295158,
+          "Lower 95%": 1.1169665265,
+          "Upper 95%": 1.5486844396
+        }
+      ]
+    }
+  },
+  "figures": {
+    "km": "reports/figures/km.pdf",
+    "hr_forest": "reports/figures/hr_forest.pdf",
+    "calibration": "reports/figures/calibration.pdf"
+  }
+}

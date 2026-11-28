@@ -1,0 +1,521 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:tsibbledata/global_economy"
+      },
+      "analysis": {
+        "first_origin": 1990,
+        "last_origin": 2016,
+        "min_history": 15,
+        "winsor": [
+          -15,
+          20
+        ],
+        "lightgbm": {
+          "n_estimators": 300,
+          "learning_rate": 0.03,
+          "num_leaves": 15,
+          "min_child_samples": 40,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "n_jobs": 2
+        }
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "rolling_seconds": 5.38,
+      "total_seconds": 7.1
+    }
+  },
+  "scalars": {
+    "n_entities": {
+      "value": 263,
+      "text": "263",
+      "note": ""
+    },
+    "n_countries": {
+      "value": 217,
+      "text": "217",
+      "note": ""
+    },
+    "n_aggregates": {
+      "value": 46,
+      "text": "46",
+      "note": ""
+    },
+    "pct_winsor": {
+      "value": 1.828798061033381,
+      "text": "1.8",
+      "note": ""
+    },
+    "n_forecasts": {
+      "value": 4358,
+      "text": "4,358",
+      "note": ""
+    },
+    "n_fc_countries": {
+      "value": 200,
+      "text": "200",
+      "note": ""
+    },
+    "first_target": {
+      "value": 1991,
+      "text": "1991",
+      "note": ""
+    },
+    "last_target": {
+      "value": 2017,
+      "text": "2017",
+      "note": ""
+    },
+    "mae_rw": {
+      "value": 3.085450037485025,
+      "text": "3.09",
+      "note": ""
+    },
+    "mae_rw_lo": {
+      "value": 2.8039932449653997,
+      "text": "2.80",
+      "note": ""
+    },
+    "mae_rw_hi": {
+      "value": 3.3865321757738025,
+      "text": "3.39",
+      "note": ""
+    },
+    "mae_rw_ci": {
+      "value": null,
+      "text": "3.09 (95% CI 2.80 to 3.39)",
+      "note": ""
+    },
+    "mdae_rw": {
+      "value": 1.7979469772017203,
+      "text": "1.80",
+      "note": ""
+    },
+    "mae_mean": {
+      "value": 3.145511260415522,
+      "text": "3.15",
+      "note": ""
+    },
+    "mae_mean_lo": {
+      "value": 2.924572960312314,
+      "text": "2.92",
+      "note": ""
+    },
+    "mae_mean_hi": {
+      "value": 3.3844639764971465,
+      "text": "3.38",
+      "note": ""
+    },
+    "mae_mean_ci": {
+      "value": null,
+      "text": "3.15 (95% CI 2.92 to 3.38)",
+      "note": ""
+    },
+    "mdae_mean": {
+      "value": 2.084880154773365,
+      "text": "2.08",
+      "note": ""
+    },
+    "mae_ar": {
+      "value": 2.845889694889616,
+      "text": "2.85",
+      "note": ""
+    },
+    "mae_ar_lo": {
+      "value": 2.615093778130562,
+      "text": "2.62",
+      "note": ""
+    },
+    "mae_ar_hi": {
+      "value": 3.1149638127968595,
+      "text": "3.11",
+      "note": ""
+    },
+    "mae_ar_ci": {
+      "value": null,
+      "text": "2.85 (95% CI 2.62 to 3.11)",
+      "note": ""
+    },
+    "mdae_ar": {
+      "value": 1.8367266251483299,
+      "text": "1.84",
+      "note": ""
+    },
+    "mae_pooled": {
+      "value": 2.8692604891102387,
+      "text": "2.87",
+      "note": ""
+    },
+    "mae_pooled_lo": {
+      "value": 2.624577533496551,
+      "text": "2.62",
+      "note": ""
+    },
+    "mae_pooled_hi": {
+      "value": 3.128644821310324,
+      "text": "3.13",
+      "note": ""
+    },
+    "mae_pooled_ci": {
+      "value": null,
+      "text": "2.87 (95% CI 2.62 to 3.13)",
+      "note": ""
+    },
+    "mdae_pooled": {
+      "value": 1.8741178462699337,
+      "text": "1.87",
+      "note": ""
+    },
+    "mae_gbm": {
+      "value": 2.685218487411319,
+      "text": "2.69",
+      "note": ""
+    },
+    "mae_gbm_lo": {
+      "value": 2.4420920673943254,
+      "text": "2.44",
+      "note": ""
+    },
+    "mae_gbm_hi": {
+      "value": 2.947582090134764,
+      "text": "2.95",
+      "note": ""
+    },
+    "mae_gbm_ci": {
+      "value": null,
+      "text": "2.69 (95% CI 2.44 to 2.95)",
+      "note": ""
+    },
+    "mdae_gbm": {
+      "value": 1.6633219591963342,
+      "text": "1.66",
+      "note": ""
+    },
+    "mae_comb": {
+      "value": 2.716964768949711,
+      "text": "2.72",
+      "note": ""
+    },
+    "mae_comb_lo": {
+      "value": 2.480619634645312,
+      "text": "2.48",
+      "note": ""
+    },
+    "mae_comb_hi": {
+      "value": 2.98228309438591,
+      "text": "2.98",
+      "note": ""
+    },
+    "mae_comb_ci": {
+      "value": null,
+      "text": "2.72 (95% CI 2.48 to 2.98)",
+      "note": ""
+    },
+    "mdae_comb": {
+      "value": 1.7236905000097147,
+      "text": "1.72",
+      "note": ""
+    },
+    "dm_rw": {
+      "value": -0.3672128894989253,
+      "text": "-0.37",
+      "note": ""
+    },
+    "dm_p_rw": {
+      "value": 0.7164322851995931,
+      "text": "0.716",
+      "note": ""
+    },
+    "diff_rw": {
+      "value": -0.06006122293049741,
+      "text": "-0.06",
+      "note": ""
+    },
+    "diff_rw_lo": {
+      "value": -0.24674876713760635,
+      "text": "-0.25",
+      "note": ""
+    },
+    "diff_rw_hi": {
+      "value": 0.14646578276789612,
+      "text": "+0.15",
+      "note": ""
+    },
+    "diff_rw_ci": {
+      "value": null,
+      "text": "-0.06 (95% CI -0.25 to +0.15)",
+      "note": ""
+    },
+    "dm_ar": {
+      "value": -6.075467583728804,
+      "text": "-6.08",
+      "note": ""
+    },
+    "dm_p_ar": {
+      "value": 2.027173883195996e-06,
+      "text": "0.000",
+      "note": ""
+    },
+    "diff_ar": {
+      "value": -0.2996215655259061,
+      "text": "-0.30",
+      "note": ""
+    },
+    "diff_ar_lo": {
+      "value": -0.39242289395822033,
+      "text": "-0.39",
+      "note": ""
+    },
+    "diff_ar_hi": {
+      "value": -0.20547550932570055,
+      "text": "-0.21",
+      "note": ""
+    },
+    "diff_ar_ci": {
+      "value": null,
+      "text": "-0.30 (95% CI -0.39 to -0.21)",
+      "note": ""
+    },
+    "dm_pooled": {
+      "value": -4.893009970552512,
+      "text": "-4.89",
+      "note": ""
+    },
+    "dm_p_pooled": {
+      "value": 4.456930721695029e-05,
+      "text": "0.000",
+      "note": ""
+    },
+    "diff_pooled": {
+      "value": -0.2762507713052832,
+      "text": "-0.28",
+      "note": ""
+    },
+    "diff_pooled_lo": {
+      "value": -0.3720939499100665,
+      "text": "-0.37",
+      "note": ""
+    },
+    "diff_pooled_hi": {
+      "value": -0.16209369417606434,
+      "text": "-0.16",
+      "note": ""
+    },
+    "diff_pooled_ci": {
+      "value": null,
+      "text": "-0.28 (95% CI -0.37 to -0.16)",
+      "note": ""
+    },
+    "dm_gbm": {
+      "value": -7.309835790676487,
+      "text": "-7.31",
+      "note": ""
+    },
+    "dm_p_gbm": {
+      "value": 9.198113191399903e-08,
+      "text": "0.000",
+      "note": ""
+    },
+    "diff_gbm": {
+      "value": -0.4602927730042029,
+      "text": "-0.46",
+      "note": ""
+    },
+    "diff_gbm_lo": {
+      "value": -0.559363142498782,
+      "text": "-0.56",
+      "note": ""
+    },
+    "diff_gbm_hi": {
+      "value": -0.34693307268259466,
+      "text": "-0.35",
+      "note": ""
+    },
+    "diff_gbm_ci": {
+      "value": null,
+      "text": "-0.46 (95% CI -0.56 to -0.35)",
+      "note": ""
+    },
+    "dm_comb": {
+      "value": -8.90766887738872,
+      "text": "-8.91",
+      "note": ""
+    },
+    "dm_p_comb": {
+      "value": 2.2256723043933193e-09,
+      "text": "0.000",
+      "note": ""
+    },
+    "diff_comb": {
+      "value": -0.42854649146581114,
+      "text": "-0.43",
+      "note": ""
+    },
+    "diff_comb_lo": {
+      "value": -0.5181917960235559,
+      "text": "-0.52",
+      "note": ""
+    },
+    "diff_comb_hi": {
+      "value": -0.3396336510231116,
+      "text": "-0.34",
+      "note": ""
+    },
+    "diff_comb_ci": {
+      "value": null,
+      "text": "-0.43 (95% CI -0.52 to -0.34)",
+      "note": ""
+    },
+    "best": {
+      "value": "Pooled LightGBM",
+      "text": "Pooled LightGBM",
+      "note": ""
+    },
+    "vol_low_comb": {
+      "value": 1.995034093967009,
+      "text": "2.00",
+      "note": ""
+    },
+    "vol_high_comb": {
+      "value": 3.090427732325508,
+      "text": "3.09",
+      "note": ""
+    },
+    "mae_2009_comb": {
+      "value": 4.466314087237742,
+      "text": "4.47",
+      "note": ""
+    },
+    "mae_2009_mean": {
+      "value": 4.883785268970743,
+      "text": "4.88",
+      "note": ""
+    },
+    "bias_2009": {
+      "value": 3.7033304326305947,
+      "text": "3.70",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.11833333333333333,
+      "text": "0.1",
+      "note": ""
+    }
+  },
+  "tables": {
+    "accuracy": {
+      "caption": "One-year-ahead GDP growth forecast accuracy (200 countries, 4,358 forecasts, 1991-2017)",
+      "rows": [
+        {
+          "Model": "Random walk (last year)",
+          "MAE (pp)": 3.0854500375,
+          "Lower 95%": 2.803993245,
+          "Upper 95%": 3.3865321758,
+          "Median AE (pp)": 1.7979469772,
+          "RMSE (pp)": 5.5242940862
+        },
+        {
+          "Model": "Country mean (expanding)",
+          "MAE (pp)": 3.1455112604,
+          "Lower 95%": 2.9245729603,
+          "Upper 95%": 3.3844639765,
+          "Median AE (pp)": 2.0848801548,
+          "RMSE (pp)": 5.4210042597
+        },
+        {
+          "Model": "Country AR(1)",
+          "MAE (pp)": 2.8458896949,
+          "Lower 95%": 2.6150937781,
+          "Upper 95%": 3.1149638128,
+          "Median AE (pp)": 1.8367266251,
+          "RMSE (pp)": 5.071552789
+        },
+        {
+          "Model": "Pooled panel AR",
+          "MAE (pp)": 2.8692604891,
+          "Lower 95%": 2.6245775335,
+          "Upper 95%": 3.1286448213,
+          "Median AE (pp)": 1.8741178463,
+          "RMSE (pp)": 5.1286923985
+        },
+        {
+          "Model": "Pooled LightGBM",
+          "MAE (pp)": 2.6852184874,
+          "Lower 95%": 2.4420920674,
+          "Upper 95%": 2.9475820901,
+          "Median AE (pp)": 1.6633219592,
+          "RMSE (pp)": 4.983737239
+        },
+        {
+          "Model": "Combination (mean of AR models and LightGBM)",
+          "MAE (pp)": 2.7169647689,
+          "Lower 95%": 2.4806196346,
+          "Upper 95%": 2.9822830944,
+          "Median AE (pp)": 1.7236905,
+          "RMSE (pp)": 4.9787849577
+        }
+      ]
+    },
+    "by_volatility": {
+      "caption": "MAE (pp) by pre-1990 growth volatility tercile",
+      "rows": [
+        {
+          "Group": "Low volatility",
+          "Countries": 55,
+          "Random walk (last year)": 2.3147047949,
+          "Country mean (expanding)": 2.3004560741,
+          "Country AR(1)": 2.0665835543,
+          "Pooled panel AR": 2.1249182964,
+          "Pooled LightGBM": 1.9971866973,
+          "Combination (mean of AR models and LightGBM)": 1.995034094
+        },
+        {
+          "Group": "Medium",
+          "Countries": 52,
+          "Random walk (last year)": 3.4500805962,
+          "Country mean (expanding)": 3.6272275845,
+          "Country AR(1)": 3.2156987254,
+          "Pooled panel AR": 3.2807342926,
+          "Pooled LightGBM": 3.0172999419,
+          "Combination (mean of AR models and LightGBM)": 3.0750623785
+        },
+        {
+          "Group": "High volatility",
+          "Countries": 55,
+          "Random walk (last year)": 3.4743728405,
+          "Country mean (expanding)": 3.477492792,
+          "Country AR(1)": 3.2432119819,
+          "Pooled panel AR": 3.1945371745,
+          "Pooled LightGBM": 3.0655106675,
+          "Combination (mean of AR models and LightGBM)": 3.0904277323
+        }
+      ]
+    }
+  },
+  "figures": {
+    "yearly": "reports/figures/yearly.pdf"
+  }
+}

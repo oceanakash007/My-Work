@@ -1,0 +1,548 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:AER/CPS1988"
+      },
+      "analysis": {
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          0.95
+        ],
+        "n_boot": 100,
+        "mm_grid": 49,
+        "mm_draws": 30000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "qr_seconds": 2.52,
+      "boot_seconds": 110.6,
+      "mm_seconds": 14.52,
+      "total_seconds": 129.3
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 28155,
+      "text": "28,155",
+      "note": ""
+    },
+    "pct_afam": {
+      "value": 7.927543953116675,
+      "text": "7.9",
+      "note": ""
+    },
+    "n_negexp": {
+      "value": 438,
+      "text": "438",
+      "note": ""
+    },
+    "median_wage": {
+      "value": 522.32,
+      "text": "522",
+      "note": ""
+    },
+    "p10_wage": {
+      "value": 182.1,
+      "text": "182",
+      "note": ""
+    },
+    "p90_wage": {
+      "value": 1068.38,
+      "text": "1068",
+      "note": ""
+    },
+    "ols_edu": {
+      "value": 8.424408125150448,
+      "text": "8.4",
+      "note": ""
+    },
+    "ols_edu_lo": {
+      "value": 8.179799297457993,
+      "text": "8.2",
+      "note": ""
+    },
+    "ols_edu_hi": {
+      "value": 8.669016952842904,
+      "text": "8.7",
+      "note": ""
+    },
+    "ols_edu_ci": {
+      "value": null,
+      "text": "8.4 (95% CI 8.2 to 8.7)",
+      "note": ""
+    },
+    "edu_ten": {
+      "value": 8.120109153970212,
+      "text": "8.1",
+      "note": ""
+    },
+    "edu_ten_lo": {
+      "value": 7.679633138970998,
+      "text": "7.7",
+      "note": ""
+    },
+    "edu_ten_hi": {
+      "value": 8.560585168969425,
+      "text": "8.6",
+      "note": ""
+    },
+    "edu_ten_ci": {
+      "value": null,
+      "text": "8.1 (95% CI 7.7 to 8.6)",
+      "note": ""
+    },
+    "aa_ten": {
+      "value": -21.129214676661114,
+      "text": "-21.1",
+      "note": ""
+    },
+    "aa_ten_lo": {
+      "value": -24.644852689659025,
+      "text": "-24.6",
+      "note": ""
+    },
+    "aa_ten_hi": {
+      "value": -17.449557202755862,
+      "text": "-17.4",
+      "note": ""
+    },
+    "aa_ten_ci": {
+      "value": null,
+      "text": "-21.1 (95% CI -24.6 to -17.4)",
+      "note": ""
+    },
+    "edu_fifty": {
+      "value": 8.915901390669855,
+      "text": "8.9",
+      "note": ""
+    },
+    "edu_fifty_lo": {
+      "value": 8.666961222923002,
+      "text": "8.7",
+      "note": ""
+    },
+    "edu_fifty_hi": {
+      "value": 9.16484155841671,
+      "text": "9.2",
+      "note": ""
+    },
+    "edu_fifty_ci": {
+      "value": null,
+      "text": "8.9 (95% CI 8.7 to 9.2)",
+      "note": ""
+    },
+    "aa_fifty": {
+      "value": -20.6703051019997,
+      "text": "-20.7",
+      "note": ""
+    },
+    "aa_fifty_lo": {
+      "value": -22.672692087921508,
+      "text": "-22.7",
+      "note": ""
+    },
+    "aa_fifty_hi": {
+      "value": -18.61606639965776,
+      "text": "-18.6",
+      "note": ""
+    },
+    "aa_fifty_ci": {
+      "value": null,
+      "text": "-20.7 (95% CI -22.7 to -18.6)",
+      "note": ""
+    },
+    "edu_ninety": {
+      "value": 8.712802673779086,
+      "text": "8.7",
+      "note": ""
+    },
+    "edu_ninety_lo": {
+      "value": 8.35824848480225,
+      "text": "8.4",
+      "note": ""
+    },
+    "edu_ninety_hi": {
+      "value": 9.06735686275592,
+      "text": "9.1",
+      "note": ""
+    },
+    "edu_ninety_ci": {
+      "value": null,
+      "text": "8.7 (95% CI 8.4 to 9.1)",
+      "note": ""
+    },
+    "aa_ninety": {
+      "value": -19.413951499790493,
+      "text": "-19.4",
+      "note": ""
+    },
+    "aa_ninety_lo": {
+      "value": -22.079292661863327,
+      "text": "-22.1",
+      "note": ""
+    },
+    "aa_ninety_hi": {
+      "value": -16.657440175729644,
+      "text": "-16.7",
+      "note": ""
+    },
+    "aa_ninety_ci": {
+      "value": null,
+      "text": "-19.4 (95% CI -22.1 to -16.7)",
+      "note": ""
+    },
+    "aa_ols": {
+      "value": -20.0325889494409,
+      "text": "-20.0",
+      "note": ""
+    },
+    "aa_ols_lo": {
+      "value": -21.898377781568822,
+      "text": "-21.9",
+      "note": ""
+    },
+    "aa_ols_hi": {
+      "value": -18.122227829731575,
+      "text": "-18.1",
+      "note": ""
+    },
+    "aa_ols_ci": {
+      "value": null,
+      "text": "-20.0 (95% CI -21.9 to -18.1)",
+      "note": ""
+    },
+    "edu_diff": {
+      "value": 0.5926935198088734,
+      "text": "0.6",
+      "note": ""
+    },
+    "edu_diff_lo": {
+      "value": 0.1382769236149703,
+      "text": "0.1",
+      "note": ""
+    },
+    "edu_diff_hi": {
+      "value": 1.1834782865974267,
+      "text": "1.2",
+      "note": ""
+    },
+    "edu_diff_ci": {
+      "value": null,
+      "text": "0.6 (95% CI 0.1 to 1.2)",
+      "note": ""
+    },
+    "edu_diff_p": {
+      "value": 0.01,
+      "text": "0.01",
+      "note": ""
+    },
+    "edu_diff_upper": {
+      "value": -0.20309871689077053,
+      "text": "-0.2",
+      "note": ""
+    },
+    "edu_diff_upper_lo": {
+      "value": -0.541869468758378,
+      "text": "-0.5",
+      "note": ""
+    },
+    "edu_diff_upper_hi": {
+      "value": 0.158702841809753,
+      "text": "0.2",
+      "note": ""
+    },
+    "edu_diff_upper_ci": {
+      "value": null,
+      "text": "-0.2 (95% CI -0.5 to 0.2)",
+      "note": ""
+    },
+    "sheep_hs": {
+      "value": 7.9693135332332465,
+      "text": "8.0",
+      "note": ""
+    },
+    "sheep_hs_lo": {
+      "value": 4.940664859287014,
+      "text": "4.9",
+      "note": ""
+    },
+    "sheep_hs_hi": {
+      "value": 11.08537077089018,
+      "text": "11.1",
+      "note": ""
+    },
+    "sheep_hs_ci": {
+      "value": null,
+      "text": "8.0 (95% CI 4.9 to 11.1)",
+      "note": ""
+    },
+    "sheep_col": {
+      "value": 11.221797938770939,
+      "text": "11.2",
+      "note": ""
+    },
+    "sheep_col_lo": {
+      "value": 8.292108418274768,
+      "text": "8.3",
+      "note": ""
+    },
+    "sheep_col_hi": {
+      "value": 14.230746057256116,
+      "text": "14.2",
+      "note": ""
+    },
+    "sheep_col_ci": {
+      "value": null,
+      "text": "11.2 (95% CI 8.3 to 14.2)",
+      "note": ""
+    },
+    "sheep_slope": {
+      "value": 7.092857891313997,
+      "text": "7.1",
+      "note": ""
+    },
+    "sheep_col_ols": {
+      "value": 14.649445207909917,
+      "text": "14.6",
+      "note": ""
+    },
+    "mm_gap_ten": {
+      "value": 0.3133005300543372,
+      "text": "0.313",
+      "note": ""
+    },
+    "mm_coef_ten": {
+      "value": 63.30735301303289,
+      "text": "63",
+      "note": ""
+    },
+    "mm_check_ten": {
+      "value": 0.2633196087035783,
+      "text": "0.263",
+      "note": ""
+    },
+    "mm_gap_fifty": {
+      "value": 0.3439351451054051,
+      "text": "0.344",
+      "note": ""
+    },
+    "mm_coef_fifty": {
+      "value": 77.20124672579699,
+      "text": "77",
+      "note": ""
+    },
+    "mm_check_fifty": {
+      "value": 0.34711827555399744,
+      "text": "0.347",
+      "note": ""
+    },
+    "mm_gap_ninety": {
+      "value": 0.3253822957264134,
+      "text": "0.325",
+      "note": ""
+    },
+    "mm_coef_ninety": {
+      "value": 68.3683132440028,
+      "text": "68",
+      "note": ""
+    },
+    "mm_check_ninety": {
+      "value": 0.28301473513168585,
+      "text": "0.283",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 2.1550000000000002,
+      "text": "2.2",
+      "note": ""
+    }
+  },
+  "tables": {
+    "quantile_coefs": {
+      "caption": "Return to a year of education and the African American wage gap across the conditional log-wage distribution",
+      "rows": [
+        {
+          "Quantile": 0.05,
+          "Education (log points x 100)": 7.3633309855,
+          "Lower 95%": 6.7523364697,
+          "Upper 95%": 7.9743255012,
+          "African American (% difference)": -20.6364586639,
+          "AA lower": -25.4364093039,
+          "AA upper": -15.5275163843
+        },
+        {
+          "Quantile": 0.1,
+          "Education (log points x 100)": 8.120109154,
+          "Lower 95%": 7.679633139,
+          "Upper 95%": 8.560585169,
+          "African American (% difference)": -21.1292146767,
+          "AA lower": -24.6448526897,
+          "AA upper": -17.4495572028
+        },
+        {
+          "Quantile": 0.2,
+          "Education (log points x 100)": 8.9718775344,
+          "Lower 95%": 8.645106964,
+          "Upper 95%": 9.2986481047,
+          "African American (% difference)": -20.6339333515,
+          "AA lower": -23.2383314691,
+          "AA upper": -17.9411722569
+        },
+        {
+          "Quantile": 0.3,
+          "Education (log points x 100)": 8.9719517797,
+          "Lower 95%": 8.6808086603,
+          "Upper 95%": 9.263094899,
+          "African American (% difference)": -20.8512019625,
+          "AA lower": -23.1647140822,
+          "AA upper": -18.4680299428
+        },
+        {
+          "Quantile": 0.4,
+          "Education (log points x 100)": 9.1294645364,
+          "Lower 95%": 8.8794735406,
+          "Upper 95%": 9.3794555322,
+          "African American (% difference)": -20.5487482928,
+          "AA lower": -22.5552677958,
+          "AA upper": -18.490241774
+        },
+        {
+          "Quantile": 0.5,
+          "Education (log points x 100)": 8.9159013907,
+          "Lower 95%": 8.6669612229,
+          "Upper 95%": 9.1648415584,
+          "African American (% difference)": -20.670305102,
+          "AA lower": -22.6726920879,
+          "AA upper": -18.6160663997
+        },
+        {
+          "Quantile": 0.6,
+          "Education (log points x 100)": 8.8705964993,
+          "Lower 95%": 8.6299175266,
+          "Upper 95%": 9.1112754721,
+          "African American (% difference)": -19.4420165058,
+          "AA lower": -21.4076410507,
+          "AA upper": -17.4272309496
+        },
+        {
+          "Quantile": 0.7,
+          "Education (log points x 100)": 8.8219432832,
+          "Lower 95%": 8.5688986625,
+          "Upper 95%": 9.0749879038,
+          "African American (% difference)": -18.7066694811,
+          "AA lower": -20.7751226179,
+          "AA upper": -16.5842118635
+        },
+        {
+          "Quantile": 0.8,
+          "Education (log points x 100)": 8.774268531,
+          "Lower 95%": 8.5064073704,
+          "Upper 95%": 9.0421296916,
+          "African American (% difference)": -18.9008903145,
+          "AA lower": -21.0369598706,
+          "AA upper": -16.707036849
+        },
+        {
+          "Quantile": 0.9,
+          "Education (log points x 100)": 8.7128026738,
+          "Lower 95%": 8.3582484848,
+          "Upper 95%": 9.0673568628,
+          "African American (% difference)": -19.4139514998,
+          "AA lower": -22.0792926619,
+          "AA upper": -16.6574401757
+        },
+        {
+          "Quantile": 0.95,
+          "Education (log points x 100)": 8.5333931382,
+          "Lower 95%": 8.0346058745,
+          "Upper 95%": 9.0321804019,
+          "African American (% difference)": -21.1955697425,
+          "AA lower": -24.690251095,
+          "AA upper": -17.5387208362
+        },
+        {
+          "Quantile": "OLS (mean)",
+          "Education (log points x 100)": 8.4244081252,
+          "Lower 95%": 8.1797992975,
+          "Upper 95%": 8.6690169528,
+          "African American (% difference)": -20.0325889494,
+          "AA lower": -21.8983777816,
+          "AA upper": -18.1222278297
+        }
+      ]
+    },
+    "decomposition": {
+      "caption": "Machado-Mata decomposition of the white minus African American log-wage gap",
+      "rows": [
+        {
+          "Quantile": 0.1,
+          "Total gap (log points)": 0.3133005301,
+          "Characteristics": 0.1149582575,
+          "Coefficients": 0.1983422726,
+          "Share due to coefficients": 0.6330735301
+        },
+        {
+          "Quantile": 0.25,
+          "Total gap (log points)": 0.3444120538,
+          "Characteristics": 0.0800370856,
+          "Coefficients": 0.2643749682,
+          "Share due to coefficients": 0.7676124144
+        },
+        {
+          "Quantile": 0.5,
+          "Total gap (log points)": 0.3439351451,
+          "Characteristics": 0.0784129252,
+          "Coefficients": 0.2655222199,
+          "Share due to coefficients": 0.7720124673
+        },
+        {
+          "Quantile": 0.75,
+          "Total gap (log points)": 0.3338861605,
+          "Characteristics": 0.0947060279,
+          "Coefficients": 0.2391801327,
+          "Share due to coefficients": 0.7163523409
+        },
+        {
+          "Quantile": 0.9,
+          "Total gap (log points)": 0.3253822957,
+          "Characteristics": 0.1029239085,
+          "Coefficients": 0.2224583872,
+          "Share due to coefficients": 0.6836831324
+        }
+      ]
+    }
+  },
+  "figures": {
+    "coefs": "reports/figures/coefs.pdf",
+    "decomposition": "reports/figures/decomposition.pdf"
+  }
+}

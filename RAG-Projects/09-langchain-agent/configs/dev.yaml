@@ -1,0 +1,11 @@
+# Local development: readable logs, no auth in the way, traces to the console
+# only if you ask for them.
+observability:
+  log_json: false
+  log_level: INFO
+auth:
+  require_auth: false
+tracing:
+  backend: none
+memory:
+  sqlite_path: var/checkpoints-dev.sqlite

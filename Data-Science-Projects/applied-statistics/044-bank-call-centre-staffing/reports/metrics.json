@@ -1,0 +1,426 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:fpp3/bank_calls"
+      },
+      "analysis": {
+        "test_days": 40,
+        "window_weeks": 8,
+        "aht_seconds": 240,
+        "answer_seconds": 20,
+        "target_sl": 0.8,
+        "quantiles": [
+          0.5,
+          0.75,
+          0.9
+        ],
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 461.96,
+      "total_seconds": 462.5
+    }
+  },
+  "scalars": {
+    "n_days": {
+      "value": 164,
+      "text": "164",
+      "note": ""
+    },
+    "n_slots": {
+      "value": 168,
+      "text": "168",
+      "note": ""
+    },
+    "first": {
+      "value": "03 March 2003",
+      "text": "03 March 2003",
+      "note": ""
+    },
+    "last": {
+      "value": "24 October 2003",
+      "text": "24 October 2003",
+      "note": ""
+    },
+    "mean_daily": {
+      "value": 32391.670731707316,
+      "text": "32,392",
+      "note": ""
+    },
+    "n_missing_days": {
+      "value": 6,
+      "text": "6",
+      "note": ""
+    },
+    "n_test": {
+      "value": 40,
+      "text": "40",
+      "note": ""
+    },
+    "glm_disp": {
+      "value": 2.16911749004041,
+      "text": "2.2",
+      "note": ""
+    },
+    "nb_alpha": {
+      "value": 0.0061912469040656766,
+      "text": "0.0062",
+      "note": ""
+    },
+    "cover_eighty": {
+      "value": 53.75,
+      "text": "54",
+      "note": ""
+    },
+    "rmse_lastweek": {
+      "value": 30.05048469093999,
+      "text": "30.1",
+      "note": ""
+    },
+    "mape_lastweek": {
+      "value": 10.182168764549226,
+      "text": "10.2",
+      "note": ""
+    },
+    "sl_lastweek": {
+      "value": 61.049403474723896,
+      "text": "61.0",
+      "note": ""
+    },
+    "meet_lastweek": {
+      "value": 52.05357142857143,
+      "text": "52",
+      "note": ""
+    },
+    "ah_lastweek": {
+      "value": 0.23842824576281174,
+      "text": "+0.2",
+      "note": ""
+    },
+    "rmse_avgfour": {
+      "value": 23.440947264319053,
+      "text": "23.4",
+      "note": ""
+    },
+    "mape_avgfour": {
+      "value": 7.98589293943566,
+      "text": "8.0",
+      "note": ""
+    },
+    "sl_avgfour": {
+      "value": 68.58737143778488,
+      "text": "68.6",
+      "note": ""
+    },
+    "meet_avgfour": {
+      "value": 61.517857142857146,
+      "text": "62",
+      "note": ""
+    },
+    "ah_avgfour": {
+      "value": 0.6205742101031975,
+      "text": "+0.6",
+      "note": ""
+    },
+    "rmse_profile": {
+      "value": 23.037371461155544,
+      "text": "23.0",
+      "note": ""
+    },
+    "mape_profile": {
+      "value": 8.177459983525727,
+      "text": "8.2",
+      "note": ""
+    },
+    "sl_profile": {
+      "value": 59.67300341273229,
+      "text": "59.7",
+      "note": ""
+    },
+    "meet_profile": {
+      "value": 48.92857142857142,
+      "text": "49",
+      "note": ""
+    },
+    "ah_profile": {
+      "value": 0.12885036837990693,
+      "text": "+0.1",
+      "note": ""
+    },
+    "rmse_glm": {
+      "value": 21.78580466840043,
+      "text": "21.8",
+      "note": ""
+    },
+    "mape_glm": {
+      "value": 7.239340761809984,
+      "text": "7.2",
+      "note": ""
+    },
+    "sl_glm": {
+      "value": 64.66700643076865,
+      "text": "64.7",
+      "note": ""
+    },
+    "meet_glm": {
+      "value": 54.01785714285714,
+      "text": "54",
+      "note": ""
+    },
+    "ah_glm": {
+      "value": -0.4763058489256955,
+      "text": "-0.5",
+      "note": ""
+    },
+    "best_rmse": {
+      "value": "Poisson GLM",
+      "text": "Poisson GLM",
+      "note": ""
+    },
+    "d_glm_avgfour": {
+      "value": -1.6551425959186177,
+      "text": "-1.7",
+      "note": ""
+    },
+    "d_glm_avgfour_lo": {
+      "value": -2.696531620577956,
+      "text": "-2.7",
+      "note": ""
+    },
+    "d_glm_avgfour_hi": {
+      "value": -0.6420836608498708,
+      "text": "-0.6",
+      "note": ""
+    },
+    "d_glm_avgfour_ci": {
+      "value": null,
+      "text": "-1.7 (95% CI -2.7 to -0.6)",
+      "note": ""
+    },
+    "d_glm_profile": {
+      "value": -1.2515667927551095,
+      "text": "-1.3",
+      "note": ""
+    },
+    "d_glm_profile_lo": {
+      "value": -4.1887523235305855,
+      "text": "-4.2",
+      "note": ""
+    },
+    "d_glm_profile_hi": {
+      "value": 1.5810065568680431,
+      "text": "+1.6",
+      "note": ""
+    },
+    "d_glm_profile_ci": {
+      "value": null,
+      "text": "-1.3 (95% CI -4.2 to +1.6)",
+      "note": ""
+    },
+    "qsl_mean": {
+      "value": 64.66700643076865,
+      "text": "64.7",
+      "note": ""
+    },
+    "qmeet_mean": {
+      "value": 54.01785714285714,
+      "text": "54",
+      "note": ""
+    },
+    "qlow_mean": {
+      "value": 30.0,
+      "text": "30.0",
+      "note": ""
+    },
+    "qah_mean": {
+      "value": -0.4763058489256955,
+      "text": "-0.5",
+      "note": ""
+    },
+    "qsl_q50": {
+      "value": 64.46180262569163,
+      "text": "64.5",
+      "note": ""
+    },
+    "qmeet_q50": {
+      "value": 53.75,
+      "text": "54",
+      "note": ""
+    },
+    "qlow_q50": {
+      "value": 30.178571428571427,
+      "text": "30.2",
+      "note": ""
+    },
+    "qah_q50": {
+      "value": -0.5198066143189073,
+      "text": "-0.5",
+      "note": ""
+    },
+    "qsl_q75": {
+      "value": 75.5219629515959,
+      "text": "75.5",
+      "note": ""
+    },
+    "qmeet_q75": {
+      "value": 68.125,
+      "text": "68",
+      "note": ""
+    },
+    "qlow_q75": {
+      "value": 19.642857142857142,
+      "text": "19.6",
+      "note": ""
+    },
+    "qah_q75": {
+      "value": 2.309945706639649,
+      "text": "+2.3",
+      "note": ""
+    },
+    "qsl_q90": {
+      "value": 82.62709093587206,
+      "text": "82.6",
+      "note": ""
+    },
+    "qmeet_q90": {
+      "value": 79.01785714285714,
+      "text": "79",
+      "note": ""
+    },
+    "qlow_q90": {
+      "value": 13.571428571428571,
+      "text": "13.6",
+      "note": ""
+    },
+    "qah_q90": {
+      "value": 4.879794720438757,
+      "text": "+4.9",
+      "note": ""
+    },
+    "typ_calls": {
+      "value": 1279.5,
+      "text": "1,280",
+      "note": ""
+    },
+    "typ_agents": {
+      "value": 180,
+      "text": "180",
+      "note": ""
+    },
+    "sl_minus_one": {
+      "value": 79.38492671506003,
+      "text": "79",
+      "note": ""
+    },
+    "sl_minus_three": {
+      "value": 69.45774900679888,
+      "text": "69",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 7.708333333333333,
+      "text": "7.7",
+      "note": ""
+    }
+  },
+  "tables": {
+    "accuracy": {
+      "caption": "Day-ahead forecast accuracy and staffing outcomes (40 test days, mean-based staffing)",
+      "rows": [
+        {
+          "Method": "Same weekday last week",
+          "RMSE (5-min)": 30.0504846909,
+          "MAPE half-hour (%)": 10.1821687645,
+          "Bias half-hour (%)": 1.3612402289,
+          "Mean service level (%)": 61.0494034747,
+          "Half-hours meeting target (%)": 52.0535714286,
+          "Agent-hours vs required (%)": 0.2384282458
+        },
+        {
+          "Method": "Mean of last 4 same weekdays",
+          "RMSE (5-min)": 23.4409472643,
+          "MAPE half-hour (%)": 7.9858929394,
+          "Bias half-hour (%)": 1.5731723401,
+          "Mean service level (%)": 68.5873714378,
+          "Half-hours meeting target (%)": 61.5178571429,
+          "Agent-hours vs required (%)": 0.6205742101
+        },
+        {
+          "Method": "Daily total x profile",
+          "RMSE (5-min)": 23.0373714612,
+          "MAPE half-hour (%)": 8.1774599835,
+          "Bias half-hour (%)": 0.8599233743,
+          "Mean service level (%)": 59.6730034127,
+          "Half-hours meeting target (%)": 48.9285714286,
+          "Agent-hours vs required (%)": 0.1288503684
+        },
+        {
+          "Method": "Poisson GLM",
+          "RMSE (5-min)": 21.7858046684,
+          "MAPE half-hour (%)": 7.2393407618,
+          "Bias half-hour (%)": 0.2841632873,
+          "Mean service level (%)": 64.6670064308,
+          "Half-hours meeting target (%)": 54.0178571429,
+          "Agent-hours vs required (%)": -0.4763058489
+        }
+      ]
+    },
+    "quantile": {
+      "caption": "Staffing from Poisson GLM forecasts: mean versus negative binomial quantiles",
+      "rows": [
+        {
+          "Staffing plan": "Forecast mean",
+          "Mean service level (%)": 64.6670064308,
+          "Half-hours meeting target (%)": 54.0178571429,
+          "Half-hours below 50% (%)": 30.0,
+          "Agent-hours vs required (%)": -0.4763058489
+        },
+        {
+          "Staffing plan": "50th percentile",
+          "Mean service level (%)": 64.4618026257,
+          "Half-hours meeting target (%)": 53.75,
+          "Half-hours below 50% (%)": 30.1785714286,
+          "Agent-hours vs required (%)": -0.5198066143
+        },
+        {
+          "Staffing plan": "75th percentile",
+          "Mean service level (%)": 75.5219629516,
+          "Half-hours meeting target (%)": 68.125,
+          "Half-hours below 50% (%)": 19.6428571429,
+          "Agent-hours vs required (%)": 2.3099457066
+        },
+        {
+          "Staffing plan": "90th percentile",
+          "Mean service level (%)": 82.6270909359,
+          "Half-hours meeting target (%)": 79.0178571429,
+          "Half-hours below 50% (%)": 13.5714285714,
+          "Agent-hours vs required (%)": 4.8797947204
+        }
+      ]
+    }
+  },
+  "figures": {
+    "profile_staffing": "reports/figures/profile_staffing.pdf"
+  }
+}

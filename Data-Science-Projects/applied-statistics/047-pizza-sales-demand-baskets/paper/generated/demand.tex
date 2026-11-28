@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{One-day-ahead forecasts of daily pizzas sold (56 test days)}\label{tab:demand}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Method & MAE (pizzas/day) & RMSE & MASE & MAPE (\%) \\
+\midrule
+Same weekday last week & 25.7 & 37.1 & 1.345 & 18.7 \\
+Mean of last 4 same weekdays & 24.2 & 33.4 & 1.265 & 18.1 \\
+Mean of last 28 days & 23.9 & 34.0 & 1.251 & 18.0 \\
+Poisson GLM (weekday, holiday, trend) & 19.9 & 28.8 & 1.040 & 15.1 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize MASE scales by the in-sample mean absolute difference between days one week apart (training period only, ignoring closures).\end{minipage}
+\end{table}

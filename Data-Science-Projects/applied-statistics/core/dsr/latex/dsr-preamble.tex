@@ -1,0 +1,25 @@
+% Shared manuscript preamble for the data science research portfolio.
+% Layout follows common journal submission requirements: 11pt serif text,
+% numbered sections, author-year citations, booktabs tables, line numbers off.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{threeparttable}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{authblk}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\bibliographystyle{plainnat}
+\graphicspath{{figures/}}
+\newcommand{\keywords}[1]{\par\medskip\noindent\textbf{Keywords:} #1\par}
+\newcommand{\highlights}[1]{\par\medskip\noindent\textbf{Highlights}\begin{itemize}\setlength{\itemsep}{0pt}#1\end{itemize}}

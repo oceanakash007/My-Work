@@ -1,0 +1,48 @@
+# Shared by every environment. Anything environment-specific belongs in the
+# file for that environment, not here behind a conditional.
+ingest:
+  corpus_dir: data/corpus
+  splitter: markdown_header
+  chunk_size: 900
+  chunk_overlap: 120
+
+retrieval:
+  top_k: 5
+  fetch_k: 12
+  dense_weight: 0.6
+  bm25_weight: 0.4
+  rerank: true
+  rerank_top_n: 5
+
+agent:
+  max_rewrites: 2
+  max_generations: 2
+  max_tool_calls: 4
+  min_relevant_fraction: 0.34
+  min_groundedness: 0.6
+  web_search_fallback: true
+
+llm:
+  provider: deterministic
+  temperature: 0.0
+
+embeddings:
+  provider: hashing
+  dim: 384
+
+memory:
+  checkpointer: sqlite
+  sqlite_path: var/checkpoints.sqlite
+  ttl_hours: 72
+
+tracing:
+  backend: otel
+  project: lcagent
+
+auth:
+  require_auth: true
+  rate_limit_per_minute: 60
+
+observability:
+  log_level: INFO
+  log_json: true

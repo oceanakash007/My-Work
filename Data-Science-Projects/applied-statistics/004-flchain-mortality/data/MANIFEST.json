@@ -1,0 +1,10 @@
+{
+  "rd:survival/flchain": {
+    "bytes": 336493,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/survival/flchain.html",
+    "file": "raw/survival__flchain.csv",
+    "retrieved_utc": "2026-11-21T17:39:33Z",
+    "sha256": "a96bcc58addb4c127e5012c5974aec8c7daf66123ddb104f309a78f158daa563",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/survival/flchain.csv"
+  }
+}

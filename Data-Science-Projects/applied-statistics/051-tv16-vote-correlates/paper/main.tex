@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Partisanship, racial attitudes and education in the 2016 US presidential vote among white respondents: nested models and predictive comparison using the CCES}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Explanations of vote choice in the 2016 US presidential election among white voters emphasise partisanship, education and racial attitudes. We quantify their associations with reported vote using a large survey and compare their explanatory and predictive contributions.
+
+\noindent\textbf{Methods.} We analysed \RNAnalysis{} white respondents to the 2016 Cooperative Congressional Election Study (CCES) who reported voting for a major-party or other candidate and had complete covariates. Logistic models with state fixed effects added blocks of demographics, religiosity, partisanship and ideology, and latent measures of cognitive and empathetic racism. We report cross-validated discrimination (AUC), odds ratios and average marginal effects (AMEs), track the education gap across models, and compare with gradient boosting.
+
+\noindent\textbf{Results.} Demographics alone gave a cross-validated AUC of \RAucDemo, religiosity raised it to \RAucRelig{}, partisanship and ideology to \RAucParty, and racial attitudes to \RAucRace{} (gain \RDaucRaceCi). In the full model, a one-standard-deviation difference in partisanship was associated with a \RAmePidSevenna{}-point higher probability of a reported Trump vote and in cognitive racism with \RAmeLcograc{} points. The college-degree gap of \RAmecolDemo{} points with demographics alone shrank to \RAmecolParty{} after partisanship and ideology and \RAmecolRace{} after racial attitudes. Gradient boosting barely outperformed the logistic model (AUC \RAucGbm).
+
+\noindent\textbf{Conclusions.} Among white respondents, partisanship dominated, but racial attitudes added predictive information beyond party and ideology and accounted for part of the education gap. These are cross-sectional associations in self-reported data and do not establish causal effects.
+\end{abstract}
+
+\keywords{voting behaviour; 2016 US presidential election; partisanship; racial attitudes; education; logistic regression; average marginal effects; CCES}
+
+\section{Introduction}
+
+Partisanship has long been the strongest predictor of vote choice in the United States \citep{campbell1960american}. Analyses of the 2016 election highlighted two further features among white voters: an unusually large educational divide and a strong association between vote choice and attitudes about race and other groups \citep{sides2018identity, schaffner2018understanding, mutz2018status}. Disentangling these associations is difficult because the variables are correlated: education is associated with racial attitudes, and both are associated with partisanship.
+
+We use the 2016 CCES teaching extract with latent measures of what \citet{desante2020racial} call cognitive and empathetic racism to (i) quantify each block's contribution to explanation and out-of-sample prediction, (ii) estimate associations on the probability scale, and (iii) examine how the education gap changes as attitudes are added. We frame all results as associations.
+
+\section{Methods}
+
+\subsection{Data}
+
+The CCES is a large online survey of US adults \citep{ansolabehere2017cces}. The extract contains \RNAll{} respondents; the vote indicator equals one for a reported Trump vote and zero for another reported vote, and is missing for \RPctVoteMissing\% (non-voters and non-respondents). We analysed white respondents with a reported vote (\RNWhiteVoters), excluding those with missing household income (\RPctMissingIncome\%), ideology (\RPctMissingIdeo\%) or seven-point party identification (\RPctMissingPid\%, including supporters of other parties), leaving \RNAnalysis{} respondents in \RNStates{} states (counting the District of Columbia); \RTrumpShare\% reported a Trump vote (\RTrumpShareExcluded\% among those excluded). Survey weights were not available in the extract, so estimates describe the sample rather than the population.
+
+Predictors were age, gender, college degree, household income (12 categories, treated as continuous), a latent religiosity score, party identification (1 = strong Democrat to 7 = strong Republican), ideology (1 = very liberal to 5 = very conservative), and two latent scores from graded response models supplied with the data: \emph{cognitive racism} (from beliefs that racism is rare and that white people do not have advantages) and \emph{empathetic racism} (from lack of anger that racism exists and fear of other races) \citep{desante2020racial}. Continuous predictors were standardised.
+
+\subsection{Analysis}
+
+Four nested logistic models with state fixed effects added, in turn, demographics; religiosity; partisanship and ideology; and the two racial-attitude scores. We report McFadden's $R^2$, AIC and five-fold cross-validated AUC and log loss. Because logit coefficients are not comparable across nested models, changes in the education association were assessed on the probability scale with AMEs \citep{mood2010logistic, karlson2012comparing}. The AUC gain from racial attitudes was given a 95\% bootstrap interval over respondents using out-of-fold predictions. A gradient-boosted classifier \citep{ke2017lightgbm} with all predictors and state as a categorical feature tested whether a flexible model found substantially more structure. Analyses used Python with statsmodels, scikit-learn and LightGBM.
+
+\section{Results}
+
+Table~\ref{tab:nested} summarises the nested models. Demographics and state alone discriminated modestly (cross-validated AUC \RAucDemo; McFadden $R^2$ \RRtwoDemo), and religiosity added substantially (\RAucRelig). Partisanship and ideology produced the largest gain (\RAucParty; $R^2$ \RRtwoParty). Adding the two racial-attitude scores raised the AUC to \RAucRace{} (gain \RDaucRaceCi) and $R^2$ to \RRtwoRace. Without partisanship and ideology, a model with demographics, religiosity and racial attitudes reached \RAucRaceNopid, indicating that racial attitudes overlap with, but are not reducible to, partisanship. Gradient boosting reached \RAucGbm, slightly above the full logistic model (difference \RDaucLogitGbmCi), so interactions and nonlinearities added little.
+
+\input{generated/nested.tex}
+
+Table~\ref{tab:effects} and Figure~\ref{fig:eff} (left) show associations in the full model. A one-SD difference toward Republican identification was associated with a \RAmePidSevenna-point higher probability of a reported Trump vote (odds ratio \ROrPidSevenna), conservative ideology with \RAmeIdeo{} points, cognitive racism with \RAmeLcograc{} points (odds ratio \ROrLcograc) and empathetic racism with \RAmeLemprac{} points. Holding these constant, a college degree was associated with a \RAmeCollegeed-point difference, age and religiosity with small positive differences, and income and gender with negligible ones.
+
+\input{generated/effects.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{effects}
+\caption{Left: average marginal effects from the full model (one-SD differences for continuous predictors). Right: average marginal effect of a college degree as blocks of variables are added.}
+\label{fig:eff}
+\end{figure}
+
+The education gap shrank as attitudes were added (Figure~\ref{fig:eff}, right). The raw difference in reported Trump vote between college graduates and others was \RRawCollegeGap{} points; with demographics and state it was \RAmecolDemo{} points, with religiosity \RAmecolRelig, with partisanship and ideology \RAmecolParty, and with racial attitudes \RAmecolRace.
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Partisanship and ideology were by far the strongest correlates of the reported vote among white respondents. Racial attitudes, measured by cognitive and empathetic racism scales, were associated with vote choice beyond party and ideology and improved out-of-sample discrimination. Most of the large education gap was accounted for by differences in partisanship and ideology, and a further part by racial attitudes.
+
+\subsection{Interpretation}
+
+These findings agree with studies reporting that attitudes about race were strongly associated with vote choice in 2016 \citep{schaffner2018understanding, sides2018identity}, and with arguments that group-related attitudes rather than economic hardship distinguished voters \citep{mutz2018status}; income was not associated with the vote after adjustment. However, the design cannot separate causes from consequences: partisanship and campaigns can shape expressed racial attitudes as well as reflect them, and the ordering of blocks affects how shared variance is attributed. The ``explained'' part of the education gap should therefore be read as statistical overlap, not mediation.
+
+\subsection{Strengths and limitations}
+
+Strengths: a large sample, state fixed effects, cross-validated predictive comparisons, probability-scale effects that are comparable across models, and a flexible benchmark. Limitations: unweighted data; self-reported vote (with possible over-reporting); complete-case analysis that excluded respondents with missing income and supporters of other parties, among whom the reported Trump share differed; latent scales supplied with the extract rather than re-estimated; and a cross-sectional design.
+
+\section{Conclusions}
+
+In the CCES, partisanship dominated the 2016 vote among white respondents, while racial attitudes were independently associated with the vote and accounted for part of the education divide. Analyses of such questions should report effects on the probability scale, compare nested models appropriately and avoid causal interpretation of cross-sectional associations.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{TV16} from the R \texttt{stevedata} package (extract of the 2016 CCES), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of anonymised public survey data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

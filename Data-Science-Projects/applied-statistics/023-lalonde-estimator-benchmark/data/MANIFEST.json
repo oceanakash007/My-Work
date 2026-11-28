@@ -1,0 +1,18 @@
+{
+  "rd:causaldata/cps_mixtape": {
+    "bytes": 1086556,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/causaldata/cps_mixtape.html",
+    "file": "raw/causaldata__cps_mixtape.csv",
+    "retrieved_utc": "2026-11-21T19:52:59Z",
+    "sha256": "e357e728bfefa729ff880377aca072aa01563a4b412d956dcf70f2539446cdf5",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/cps_mixtape.csv"
+  },
+  "rd:causaldata/nsw_mixtape": {
+    "bytes": 29171,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/causaldata/nsw_mixtape.html",
+    "file": "raw/causaldata__nsw_mixtape.csv",
+    "retrieved_utc": "2026-11-21T19:52:59Z",
+    "sha256": "72efd333a4b94a2bee55149d3542021d0adde03201d010ebe971e3e863360cd6",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/nsw_mixtape.csv"
+  }
+}

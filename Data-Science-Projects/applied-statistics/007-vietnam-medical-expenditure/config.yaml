@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:Ecdat/VietNamI
+analysis:
+  quadrature_nodes: 30      # Poisson-lognormal random-intercept model
+  max_count_plot: 6         # counts 0..5 and 6+ in the fit plot

@@ -1,0 +1,43 @@
+# All experiment settings live here. Every run copies this file into reports/.
+seed: 42
+
+data:
+  # Real data: download "PS_20174392719_1491204439457_log.csv" from
+  # https://www.kaggle.com/datasets/ealaxi/paysim1 and point raw_path at it.
+  raw_path: data/paysim_sample.csv
+  cache_parquet: true          # cache a typed parquet copy next to the CSV
+
+split:                         # chronological, on whole time steps (hours)
+  train_frac: 0.60
+  val_frac: 0.20               # remainder is the untouched test period
+
+cost:
+  # A missed fraud costs the full transaction amount. A false alert costs
+  # fp_review_cost (analyst time + customer friction), in the same currency.
+  # PLACEHOLDER: replace with the client's own figure. The pipeline also
+  # reports how the result moves across fp_cost_sensitivity.
+  fp_review_cost: 500.0
+  fp_cost_sensitivity: [50.0, 500.0, 5000.0]
+
+model:
+  lightgbm:
+    n_estimators: 2000
+    learning_rate: 0.05
+    num_leaves: 63
+    min_child_samples: 50
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 1.0
+    early_stopping_rounds: 100
+  logistic:
+    C: 1.0
+    max_iter: 500
+
+evaluation:
+  n_bootstrap: 200             # resamples for the 95% CI on PR-AUC
+  alert_budget: 0.005          # "review the top 0.5% of transactions"
+
+output:
+  reports_dir: reports
+  model_path: models/model.joblib

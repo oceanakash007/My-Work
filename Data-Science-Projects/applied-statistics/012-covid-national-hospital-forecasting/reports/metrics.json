@@ -1,0 +1,427 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "https://raw.githubusercontent.com/owid/covid-19-data/master/public/data/owid-covid-data.csv",
+        "min_daily_reports": 600,
+        "exclude": [
+          "England",
+          "Scotland",
+          "Wales",
+          "Northern Ireland"
+        ]
+      },
+      "analysis": {
+        "horizon_weeks": 2,
+        "first_origin": "2021-07-05",
+        "last_origin": "2023-03-27",
+        "origin_every_weeks": 4,
+        "quantiles": [
+          0.1,
+          0.9
+        ],
+        "lightgbm": {
+          "n_estimators": 400,
+          "learning_rate": 0.03,
+          "num_leaves": 15,
+          "min_child_samples": 20,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8
+        }
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "rolling_seconds": 15.03,
+      "total_seconds": 19.2
+    }
+  },
+  "scalars": {
+    "n_countries": {
+      "value": 31,
+      "text": "31",
+      "note": ""
+    },
+    "countries": {
+      "value": "Australia, Austria, Belgium, Canada, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Israel, Italy, Liechtenstein, Lithuania, Luxembourg, Malaysia, Netherlands, Norway, Poland, Portugal, Romania, Serbia, Slovakia, Slovenia, South Africa, Spain, Sweden, Switzerland, United Kingdom, United States",
+      "text": "Australia, Austria, Belgium, Canada, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Israel, Italy, Liechtenstein, Lithuania, Luxembourg, Malaysia, Netherlands, Norway, Poland, Portugal, Romania, Serbia, Slovakia, Slovenia, South Africa, Spain, Sweden, Switzerland, United Kingdom, United States",
+      "note": ""
+    },
+    "n_rows": {
+      "value": 5010,
+      "text": "5,010",
+      "note": ""
+    },
+    "n_forecasts": {
+      "value": 2586,
+      "text": "2,586",
+      "note": ""
+    },
+    "n_origins": {
+      "value": 23,
+      "text": "23",
+      "note": ""
+    },
+    "first_week": {
+      "value": "2021-07-05",
+      "text": "2021-07-05",
+      "note": ""
+    },
+    "last_week": {
+      "value": "2023-04-03",
+      "text": "2023-04-03",
+      "note": ""
+    },
+    "mae_naive": {
+      "value": 0.29882617449196786,
+      "text": "0.299",
+      "note": ""
+    },
+    "mae_naive_lo": {
+      "value": 0.28357103837044273,
+      "text": "0.284",
+      "note": ""
+    },
+    "mae_naive_hi": {
+      "value": 0.3137070951125036,
+      "text": "0.314",
+      "note": ""
+    },
+    "mae_naive_ci": {
+      "value": null,
+      "text": "0.299 (95% CI 0.284 to 0.314)",
+      "note": ""
+    },
+    "wape_naive": {
+      "value": 26.17974195975793,
+      "text": "26.2",
+      "note": ""
+    },
+    "mae_trend": {
+      "value": 0.24806173984081872,
+      "text": "0.248",
+      "note": ""
+    },
+    "mae_trend_lo": {
+      "value": 0.23215526637903666,
+      "text": "0.232",
+      "note": ""
+    },
+    "mae_trend_hi": {
+      "value": 0.2634020741284652,
+      "text": "0.263",
+      "note": ""
+    },
+    "mae_trend_ci": {
+      "value": null,
+      "text": "0.248 (95% CI 0.232 to 0.263)",
+      "note": ""
+    },
+    "wape_trend": {
+      "value": 22.231122301767144,
+      "text": "22.2",
+      "note": ""
+    },
+    "mae_ridge": {
+      "value": 0.21602331225765878,
+      "text": "0.216",
+      "note": ""
+    },
+    "mae_ridge_lo": {
+      "value": 0.20426304784029195,
+      "text": "0.204",
+      "note": ""
+    },
+    "mae_ridge_hi": {
+      "value": 0.2282465991026039,
+      "text": "0.228",
+      "note": ""
+    },
+    "mae_ridge_ci": {
+      "value": null,
+      "text": "0.216 (95% CI 0.204 to 0.228)",
+      "note": ""
+    },
+    "wape_ridge": {
+      "value": 18.452043645189047,
+      "text": "18.5",
+      "note": ""
+    },
+    "mae_gbm": {
+      "value": 0.18881628070605536,
+      "text": "0.189",
+      "note": ""
+    },
+    "mae_gbm_lo": {
+      "value": 0.17910551220270055,
+      "text": "0.179",
+      "note": ""
+    },
+    "mae_gbm_hi": {
+      "value": 0.20008579286943926,
+      "text": "0.200",
+      "note": ""
+    },
+    "mae_gbm_ci": {
+      "value": null,
+      "text": "0.189 (95% CI 0.179 to 0.200)",
+      "note": ""
+    },
+    "wape_gbm": {
+      "value": 15.029347546168983,
+      "text": "15.0",
+      "note": ""
+    },
+    "diff_gbm": {
+      "value": -0.11000989378591251,
+      "text": "-0.110",
+      "note": ""
+    },
+    "diff_gbm_lo": {
+      "value": -0.12370030249867106,
+      "text": "-0.124",
+      "note": ""
+    },
+    "diff_gbm_hi": {
+      "value": -0.0956434822078037,
+      "text": "-0.096",
+      "note": ""
+    },
+    "diff_gbm_ci": {
+      "value": null,
+      "text": "-0.110 (95% CI -0.124 to -0.096)",
+      "note": ""
+    },
+    "dm_gbm": {
+      "value": -10.525854622382989,
+      "text": "-10.53",
+      "note": ""
+    },
+    "dm_p_gbm": {
+      "value": 2.0453236074037704e-17,
+      "text": "0.000",
+      "note": ""
+    },
+    "diff_ridge": {
+      "value": -0.08280286223430909,
+      "text": "-0.083",
+      "note": ""
+    },
+    "diff_ridge_lo": {
+      "value": -0.09572980646139789,
+      "text": "-0.096",
+      "note": ""
+    },
+    "diff_ridge_hi": {
+      "value": -0.06773984677534739,
+      "text": "-0.068",
+      "note": ""
+    },
+    "diff_ridge_ci": {
+      "value": null,
+      "text": "-0.083 (95% CI -0.096 to -0.068)",
+      "note": ""
+    },
+    "dm_ridge": {
+      "value": -7.9449628343589,
+      "text": "-7.94",
+      "note": ""
+    },
+    "dm_p_ridge": {
+      "value": 4.978050084758279e-12,
+      "text": "0.000",
+      "note": ""
+    },
+    "diff_trend": {
+      "value": -0.050764434651149125,
+      "text": "-0.051",
+      "note": ""
+    },
+    "diff_trend_lo": {
+      "value": -0.06129128799447199,
+      "text": "-0.061",
+      "note": ""
+    },
+    "diff_trend_hi": {
+      "value": -0.03839492615632746,
+      "text": "-0.038",
+      "note": ""
+    },
+    "diff_trend_ci": {
+      "value": null,
+      "text": "-0.051 (95% CI -0.061 to -0.038)",
+      "note": ""
+    },
+    "dm_trend": {
+      "value": -6.172022345406689,
+      "text": "-6.17",
+      "note": ""
+    },
+    "dm_p_trend": {
+      "value": 1.8445952801887332e-08,
+      "text": "0.000",
+      "note": ""
+    },
+    "rising_naive": {
+      "value": 0.4921892797386723,
+      "text": "0.492",
+      "note": ""
+    },
+    "rising_gbm": {
+      "value": 0.22949858336087453,
+      "text": "0.229",
+      "note": ""
+    },
+    "stable_naive": {
+      "value": 0.09800098970639756,
+      "text": "0.098",
+      "note": ""
+    },
+    "stable_gbm": {
+      "value": 0.13976295104733238,
+      "text": "0.140",
+      "note": ""
+    },
+    "pct_rising": {
+      "value": 28.11291569992266,
+      "text": "28",
+      "note": ""
+    },
+    "coverage_80": {
+      "value": 71.1523588553751,
+      "text": "71.2",
+      "note": ""
+    },
+    "coverage_below": {
+      "value": 15.351894818252127,
+      "text": "15.4",
+      "note": ""
+    },
+    "coverage_above": {
+      "value": 13.495746326372776,
+      "text": "13.5",
+      "note": ""
+    },
+    "coverage_rising": {
+      "value": 65.74965612104539,
+      "text": "66",
+      "note": ""
+    },
+    "coverage_stable": {
+      "value": 79.64071856287424,
+      "text": "80",
+      "note": ""
+    },
+    "coverage_falling": {
+      "value": 62.46376811594203,
+      "text": "62",
+      "note": ""
+    },
+    "countries_gbm_better": {
+      "value": 31,
+      "text": "31",
+      "note": ""
+    },
+    "skill_median": {
+      "value": 40.04876216809673,
+      "text": "40",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.32,
+      "text": "0.3",
+      "note": ""
+    }
+  },
+  "tables": {
+    "accuracy": {
+      "caption": "Two-week-ahead forecast accuracy across 31 countries (2,586 forecasts)",
+      "rows": [
+        {
+          "Model": "Naive (last week)",
+          "MAE (log scale)": 0.2988261745,
+          "Lower 95%": 0.2835710384,
+          "Upper 95%": 0.3137070951,
+          "WAPE": 0.2617974196,
+          "Median relative error": 0.2302969468
+        },
+        {
+          "Model": "Damped trend",
+          "MAE (log scale)": 0.2480617398,
+          "Lower 95%": 0.2321552664,
+          "Upper 95%": 0.2634020741,
+          "WAPE": 0.222311223,
+          "Median relative error": 0.1687613891
+        },
+        {
+          "Model": "Ridge (global)",
+          "MAE (log scale)": 0.2160233123,
+          "Lower 95%": 0.2042630478,
+          "Upper 95%": 0.2282465991,
+          "WAPE": 0.1845204365,
+          "Median relative error": 0.1538815479
+        },
+        {
+          "Model": "LightGBM (global)",
+          "MAE (log scale)": 0.1888162807,
+          "Lower 95%": 0.1791055122,
+          "Upper 95%": 0.2000857929,
+          "WAPE": 0.1502934755,
+          "Median relative error": 0.1300400105
+        }
+      ]
+    },
+    "by_phase": {
+      "caption": "MAE (log scale) by epidemic phase at the forecast target",
+      "rows": [
+        {
+          "Phase": "Rising (> +22% in 2 weeks)",
+          "Forecasts": 727,
+          "Naive (last week)": 0.4921892797,
+          "Damped trend": 0.3802563061,
+          "Ridge (global)": 0.2567426774,
+          "LightGBM (global)": 0.2294985834
+        },
+        {
+          "Phase": "Stable",
+          "Forecasts": 1169,
+          "Naive (last week)": 0.0980009897,
+          "Damped trend": 0.1266820141,
+          "Ridge (global)": 0.1522351738,
+          "LightGBM (global)": 0.139762951
+        },
+        {
+          "Phase": "Falling (> -18% in 2 weeks)",
+          "Forecasts": 690,
+          "Naive (last week)": 0.4353329332,
+          "Damped trend": 0.3144203625,
+          "Ridge (global)": 0.281190494,
+          "LightGBM (global)": 0.2290587566
+        }
+      ]
+    }
+  },
+  "figures": {
+    "accuracy": "reports/figures/accuracy.pdf",
+    "examples": "reports/figures/examples.pdf"
+  }
+}

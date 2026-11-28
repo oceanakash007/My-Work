@@ -1,0 +1,156 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MG_ENV: test
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      - name: ruff
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: mypy --strict
+        run: mypy
+
+      - name: tests
+        run: pytest -q --cov=mgate --cov-report=term-missing
+
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      # The gate runs offline — no API key, no network, no spend — which is the only
+      # reason it can block a pull request. A gate that costs money or flakes on a
+      # network call is a gate somebody switches off in week two.
+      - name: the quality gate
+        run: |
+          set -o pipefail
+          mg eval --env test --json | tee eval_result.json
+
+      # The two demonstrations are assertions, not printouts.
+      #
+      # aa_demo exits non-zero if the corrected rule starts concluding things about
+      # identical models, or if the naive rule stops doing so — the second matters as
+      # much as the first, because the README's argument rests on the contrast.
+      - name: the A/A demonstration still shows the naive rule concluding from noise
+        run: python scripts/aa_demo.py
+
+      # ab_demo exits non-zero if the corrected rule stops catching a real regression,
+      # stops promoting a within-margin candidate, or if the guardrail stops being
+      # cheaper than the statistical test. A rule that only ever holds would pass the
+      # A/A test, so this is the half that keeps it honest.
+      - name: the A/B demonstration still shows the corrected rule deciding
+        run: python scripts/ab_demo.py
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-result
+          path: eval_result.json
+          if-no-files-found: ignore
+
+  packaging:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      # `registry/models.yaml` and the golden set live outside the package in a
+      # checkout and inside it in the wheel. This job runs the installed CLI from a
+      # directory that is not the repository, which is the only way that difference
+      # is visible before a user hits it.
+      - name: the wheel carries its data, run from elsewhere
+        run: pytest tests/integration/test_cli_and_packaging.py -q
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      - name: dependency vulnerability scan
+        run: pip-audit --strict
+
+      - name: the auth tests, on their own so a failure is unmissable
+        run: pytest tests/integration/test_gateway_and_api.py -q -k "token or scope or jwt or unauthenticated"
+
+      - name: prod refuses a development configuration
+        run: |
+          set +e
+          mg status --env prod
+          if [ $? -eq 0 ]; then
+            echo "prod started with the development signing secret; the guard is broken"
+            exit 1
+          fi
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: mgate:ci
+
+      # The container has to be able to do the thing the repository is about, not
+      # merely start. This runs a canary deployment inside it and fails unless the
+      # broken candidate was rolled back *without reading the registry* — which is
+      # also what catches a packaging mistake that leaves the registry or the configs
+      # outside the wheel.
+      - name: a rollback, decided inside the container
+        run: |
+          docker run --rm -e MG_ENV=test mgate:ci \
+            simulate -n 200 --canary fraud:v3-flaky --weight 0.5 --env test --json \
+            > out.json
+          python - <<'PY'
+          import json, sys
+          payload = json.load(open("out.json"))
+          rollbacks = payload["rollbacks"]
+          if not rollbacks:
+              sys.exit("the broken canary survived 200 requests inside the container")
+          if rollbacks[0]["used_registry"]:
+              sys.exit("the rollback read the registry, so it could not run during an outage")
+          if "fraud:v3-flaky" in payload["deployment"]:
+              sys.exit(f"still serving the broken candidate: {payload['deployment']}")
+          print("the container rolled back the broken canary from memory")
+          PY

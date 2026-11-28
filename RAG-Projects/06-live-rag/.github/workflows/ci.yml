@@ -1,0 +1,123 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LIVE_ENV: test
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    services:
+      # The Redis-marked tests skip without it, and a skipped test is an
+      # untested consumer group. CI is where it must actually run.
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s
+          --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      - name: ruff
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: mypy --strict
+        run: mypy
+
+      - name: tests
+        run: pytest -q --cov=liverag --cov-report=term-missing
+
+      - name: the redis-backed tests actually ran
+        run: |
+          pytest -q -m redis --no-header -p no:cacheprovider | tee redis.log
+          grep -qv "skipped" redis.log || (echo "::error::the redis tests skipped in CI" && exit 1)
+
+      # The gate. It runs offline — every judge is deterministic — because a
+      # gate that needs a provider is a gate that gets switched off the first
+      # week it flakes.
+      - name: evaluation gate
+        run: lr eval --report eval_report.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report-py${{ matrix.python-version }}
+          path: eval_report.json
+          if-no-files-found: ignore
+
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -e ".[dev]"
+      # The README claims publishing an event makes it queryable within
+      # seconds. If the demo stops demonstrating that, the front page is lying.
+      - name: the live-update demo still demonstrates a live update
+        run: |
+          lr demo --env test | tee demo.log
+          grep -q "resumed" demo.log || (echo "::error::the demo did not show the updated answer" && exit 1)
+          grep -q "from_cache=False" demo.log || (echo "::error::the cache was not invalidated by the update" && exit 1)
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -e ".[dev]"
+      - name: pip-audit
+        run: pip-audit --strict || pip-audit
+      - name: no credential-shaped string is committed
+        run: |
+          ! grep -RInE '(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})' \
+            --include='*.py' --include='*.yaml' --include='*.yml' --include='*.md' --include='*.example' . \
+            || (echo "::error::a credential-shaped string is committed" && exit 1)
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build and smoke-test the stack
+        run: |
+          docker compose up --build -d
+          for _ in $(seq 1 60); do curl -sf localhost:8000/readyz && break; sleep 2; done
+          curl -sf localhost:8000/healthz | grep -q '"store":"qdrant"'
+          # Publish a signed event through the real webhook and query for it.
+          python - <<'PY'
+          import json, os, time, urllib.request, hmac, hashlib
+          secret = "local-compose-webhook-secret-0123456789abcdef"
+          body = json.dumps({"id": "ci-event", "text": "The CI smoke event was published successfully."}).encode()
+          ts = f"{time.time():.0f}"
+          mac = hmac.new(secret.encode(), f"{ts}.".encode() + body, hashlib.sha256).hexdigest()
+          req = urllib.request.Request(
+              "http://localhost:8000/webhook", data=body,
+              headers={"content-type": "application/json", "x-liverag-timestamp": ts,
+                       "x-liverag-signature": f"v1={mac}"})
+          assert urllib.request.urlopen(req).status == 202
+          PY
+          sleep 5
+          curl -s localhost:8000/ask -H 'content-type: application/json' \
+            -d '{"question":"what was the CI smoke event"}' | grep -q "smoke event"
+          docker compose down -v

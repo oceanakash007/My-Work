@@ -1,0 +1,109 @@
+# The model registry. Data, not code: adding a *model* is a configuration change,
+# while adding a model *type* is a code change with a review, because
+# implementations are resolved through an allow-list (`predictors.py`) rather than
+# imported by name. A registry that imports whatever a version names turns a
+# configuration write into code execution in the serving process.
+
+models:
+  - name: fraud
+    version: v1
+    implementation: rules
+    description: >
+      The incumbent: a threshold on transaction amount. Kept as the baseline in the
+      shipped deployment because "is the model better than the rule it replaced" is
+      the question a gateway is usually asked, and a baseline that is itself a model
+      makes that impossible to demonstrate.
+    params: { field: amount, threshold: 220.0 }
+    tags: [incumbent, rules]
+
+  - name: fraud
+    version: v2
+    implementation: logistic
+    description: >
+      A logistic model over three features. The ordinary candidate.
+    params:
+      weights: { amount: 0.004, velocity_24h: 0.35, is_new_device: 0.9 }
+      bias: -1.6
+      threshold: 0.5
+    tags: [candidate]
+
+  - name: fraud
+    version: v2-retrain
+    implementation: logistic
+    description: >
+      The same architecture with slightly different weights — what a retrain
+      actually looks like. Distinct from v2 by fingerprint, so the gateway treats it
+      as a genuinely different model.
+    params:
+      weights: { amount: 0.0042, velocity_24h: 0.33, is_new_device: 0.95 }
+      bias: -1.62
+      threshold: 0.5
+    tags: [candidate, retrain]
+
+  - name: fraud
+    version: v2-copy
+    implementation: logistic
+    description: >
+      Byte-identical parameters to v2, and therefore the same fingerprint. It exists
+      so an A/A test can be constructed on purpose: deploying this against v2 is a
+      deployment in which the correct verdict is known in advance to be "no
+      difference", and that is the only way to find out whether a decision rule is
+      measuring anything at all. `scripts/aa_demo.py` uses it.
+    params:
+      weights: { amount: 0.004, velocity_24h: 0.35, is_new_device: 0.9 }
+      bias: -1.6
+      threshold: 0.5
+    tags: [aa-control]
+
+  - name: fraud
+    version: v3-flaky
+    implementation: flaky
+    description: >
+      Fails a quarter of requests, deterministically by request key. For the error
+      guardrail: a model that fails randomly would make the test protecting a safety
+      mechanism flaky, and a flaky test protecting a safety mechanism gets deleted.
+    params:
+      error_rate: 0.25
+      weights: { amount: 0.004, velocity_24h: 0.35, is_new_device: 0.9 }
+      bias: -1.6
+    tags: [broken, guardrail-fixture]
+
+  - name: fraud
+    version: v3-slow
+    implementation: slow
+    description: >
+      Sleeps 120ms. For the latency guardrail, and for proving that a slow *shadow*
+      adds nothing to the caller's latency. The sleep is real rather than a faked
+      timestamp, because a fake delay would pass that test without the property
+      holding.
+    params:
+      delay_ms: 120.0
+      weights: { amount: 0.004, velocity_24h: 0.35, is_new_device: 0.9 }
+      bias: -1.6
+    tags: [slow, guardrail-fixture]
+
+  - name: fraud
+    version: v4-drifted
+    implementation: drifted
+    description: >
+      Never errors, never slow, and systematically shifted by 0.25. The dangerous
+      kind of bad model: every guardrail passes and every latency histogram looks
+      healthy. Only a comparison of outputs notices, which is what replay is for.
+    params:
+      shift: 0.25
+      weights: { amount: 0.004, velocity_24h: 0.35, is_new_device: 0.9 }
+      bias: -1.6
+      threshold: 0.5
+    tags: [drifted, replay-fixture]
+
+deployment:
+  note: >
+    The incumbent rule serving everything, with the logistic model shadowed. A
+    shadow has no weight: it receives copies of traffic, and a weighted shadow is a
+    canary nobody declared.
+  variants:
+    - reference: fraud:v1
+      role: baseline
+      weight: 1.0
+    - reference: fraud:v2
+      role: shadow

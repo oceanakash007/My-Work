@@ -1,0 +1,14 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Ten-fold cross-validated prediction of 10-year mortality}\label{tab:prediction}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Model & Uno C (10 y) & Brier (10 y) & O/E (10 y) \\
+\midrule
+Age, sex, creatinine, MGUS & 0.787 & 0.1262 & 1.018 \\
++ FLC (spline) & 0.798 & 0.1225 & 1.018 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Change in Uno C +0.0113 (95\% CI +0.0085 to +0.0144); 500 bootstrap resamples of cross-validated predictions.\end{minipage}
+\end{table}

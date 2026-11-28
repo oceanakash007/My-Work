@@ -1,0 +1,890 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:Ecdat/VietNamI"
+      },
+      "analysis": {
+        "quadrature_nodes": 30,
+        "max_count_plot": 6
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 18.55,
+      "total_seconds": 19.7
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 27765,
+      "text": "27,765",
+      "note": ""
+    },
+    "n_communes": {
+      "value": 194,
+      "text": "194",
+      "note": ""
+    },
+    "median_commune_size": {
+      "value": 147.0,
+      "text": "147",
+      "note": ""
+    },
+    "pct_zero": {
+      "value": 74.43904195930128,
+      "text": "74.4",
+      "note": ""
+    },
+    "mean_y": {
+      "value": 0.511759409328291,
+      "text": "0.51",
+      "note": ""
+    },
+    "var_y": {
+      "value": 1.725090424753433,
+      "text": "1.73",
+      "note": ""
+    },
+    "pct_insured": {
+      "value": 16.257878624167116,
+      "text": "16.3",
+      "note": ""
+    },
+    "lnhhexp_min": {
+      "value": 0.0467014,
+      "text": "0.05",
+      "note": ""
+    },
+    "od_alpha": {
+      "value": 1.3222165136480863,
+      "text": "1.32",
+      "note": ""
+    },
+    "od_t": {
+      "value": 9.33294358367112,
+      "text": "9.3",
+      "note": ""
+    },
+    "nb_alpha": {
+      "value": 1.5272616325473092,
+      "text": "1.53",
+      "note": ""
+    },
+    "ri_sigma": {
+      "value": 0.6196531450027374,
+      "text": "0.62",
+      "note": ""
+    },
+    "ri_ratio_iqr": {
+      "value": 2.306917211138708,
+      "text": "2.31",
+      "note": ""
+    },
+    "se_ratio_median": {
+      "value": 2.9571460027019585,
+      "text": "2.96",
+      "note": ""
+    },
+    "se_ratio_max": {
+      "value": 4.412224501470697,
+      "text": "4.41",
+      "note": ""
+    },
+    "se_ratio_insurance": {
+      "value": 2.3639213375194785,
+      "text": "2.36",
+      "note": ""
+    },
+    "se_ratio_lnhhexp": {
+      "value": 3.385566248656789,
+      "text": "3.39",
+      "note": ""
+    },
+    "irr_ins_pool": {
+      "value": 0.7757042330257076,
+      "text": "0.78",
+      "note": ""
+    },
+    "irr_ins_pool_lo": {
+      "value": 0.6877945191517179,
+      "text": "0.69",
+      "note": ""
+    },
+    "irr_ins_pool_hi": {
+      "value": 0.8748500320649849,
+      "text": "0.87",
+      "note": ""
+    },
+    "irr_ins_pool_ci": {
+      "value": null,
+      "text": "0.78 (95% CI 0.69 to 0.87)",
+      "note": ""
+    },
+    "irr_ins_nb": {
+      "value": 0.8022756881226161,
+      "text": "0.80",
+      "note": ""
+    },
+    "irr_ins_nb_lo": {
+      "value": 0.7101628454661184,
+      "text": "0.71",
+      "note": ""
+    },
+    "irr_ins_nb_hi": {
+      "value": 0.9063361788945142,
+      "text": "0.91",
+      "note": ""
+    },
+    "irr_ins_nb_ci": {
+      "value": null,
+      "text": "0.80 (95% CI 0.71 to 0.91)",
+      "note": ""
+    },
+    "irr_ins_fe": {
+      "value": 0.8456238583470738,
+      "text": "0.85",
+      "note": ""
+    },
+    "irr_ins_fe_lo": {
+      "value": 0.7686622509865377,
+      "text": "0.77",
+      "note": ""
+    },
+    "irr_ins_fe_hi": {
+      "value": 0.9302911765057078,
+      "text": "0.93",
+      "note": ""
+    },
+    "irr_ins_fe_ci": {
+      "value": null,
+      "text": "0.85 (95% CI 0.77 to 0.93)",
+      "note": ""
+    },
+    "irr_ins_ri": {
+      "value": 0.8420140991615138,
+      "text": "0.84",
+      "note": ""
+    },
+    "irr_hhexp_pool": {
+      "value": 1.0806458979121072,
+      "text": "1.08",
+      "note": ""
+    },
+    "irr_hhexp_pool_lo": {
+      "value": 0.9859465469032656,
+      "text": "0.99",
+      "note": ""
+    },
+    "irr_hhexp_pool_hi": {
+      "value": 1.1844410433224435,
+      "text": "1.18",
+      "note": ""
+    },
+    "irr_hhexp_pool_ci": {
+      "value": null,
+      "text": "1.08 (95% CI 0.99 to 1.18)",
+      "note": ""
+    },
+    "irr_hhexp_nb": {
+      "value": 1.0904337618382656,
+      "text": "1.09",
+      "note": ""
+    },
+    "irr_hhexp_nb_lo": {
+      "value": 0.9939092361897562,
+      "text": "0.99",
+      "note": ""
+    },
+    "irr_hhexp_nb_hi": {
+      "value": 1.196332366841734,
+      "text": "1.20",
+      "note": ""
+    },
+    "irr_hhexp_nb_ci": {
+      "value": null,
+      "text": "1.09 (95% CI 0.99 to 1.20)",
+      "note": ""
+    },
+    "irr_hhexp_fe": {
+      "value": 0.8928763122179803,
+      "text": "0.89",
+      "note": ""
+    },
+    "irr_hhexp_fe_lo": {
+      "value": 0.8250544241323711,
+      "text": "0.83",
+      "note": ""
+    },
+    "irr_hhexp_fe_hi": {
+      "value": 0.9662733579767746,
+      "text": "0.97",
+      "note": ""
+    },
+    "irr_hhexp_fe_ci": {
+      "value": null,
+      "text": "0.89 (95% CI 0.83 to 0.97)",
+      "note": ""
+    },
+    "irr_hhexp_ri": {
+      "value": 0.8994014999276254,
+      "text": "0.90",
+      "note": ""
+    },
+    "irr_ill_pool": {
+      "value": 1.7509737244645984,
+      "text": "1.75",
+      "note": ""
+    },
+    "irr_ill_pool_lo": {
+      "value": 1.6553991939208588,
+      "text": "1.66",
+      "note": ""
+    },
+    "irr_ill_pool_hi": {
+      "value": 1.8520662538826889,
+      "text": "1.85",
+      "note": ""
+    },
+    "irr_ill_pool_ci": {
+      "value": null,
+      "text": "1.75 (95% CI 1.66 to 1.85)",
+      "note": ""
+    },
+    "irr_ill_nb": {
+      "value": 2.750551922032919,
+      "text": "2.75",
+      "note": ""
+    },
+    "irr_ill_nb_lo": {
+      "value": 2.530028925202801,
+      "text": "2.53",
+      "note": ""
+    },
+    "irr_ill_nb_hi": {
+      "value": 2.9902961979743172,
+      "text": "2.99",
+      "note": ""
+    },
+    "irr_ill_nb_ci": {
+      "value": null,
+      "text": "2.75 (95% CI 2.53 to 2.99)",
+      "note": ""
+    },
+    "irr_ill_fe": {
+      "value": 1.783747999103351,
+      "text": "1.78",
+      "note": ""
+    },
+    "irr_ill_fe_lo": {
+      "value": 1.7092384559897913,
+      "text": "1.71",
+      "note": ""
+    },
+    "irr_ill_fe_hi": {
+      "value": 1.861505580543884,
+      "text": "1.86",
+      "note": ""
+    },
+    "irr_ill_fe_ci": {
+      "value": null,
+      "text": "1.78 (95% CI 1.71 to 1.86)",
+      "note": ""
+    },
+    "irr_ill_ri": {
+      "value": 1.7804364740288852,
+      "text": "1.78",
+      "note": ""
+    },
+    "irr_educ_pool": {
+      "value": 0.950142766590405,
+      "text": "0.95",
+      "note": ""
+    },
+    "irr_educ_pool_lo": {
+      "value": 0.9217095549179658,
+      "text": "0.92",
+      "note": ""
+    },
+    "irr_educ_pool_hi": {
+      "value": 0.9794530957036867,
+      "text": "0.98",
+      "note": ""
+    },
+    "irr_educ_pool_ci": {
+      "value": null,
+      "text": "0.95 (95% CI 0.92 to 0.98)",
+      "note": ""
+    },
+    "irr_educ_nb": {
+      "value": 0.9611809954666204,
+      "text": "0.96",
+      "note": ""
+    },
+    "irr_educ_nb_lo": {
+      "value": 0.9352811918143801,
+      "text": "0.94",
+      "note": ""
+    },
+    "irr_educ_nb_hi": {
+      "value": 0.9877980163954353,
+      "text": "0.99",
+      "note": ""
+    },
+    "irr_educ_nb_ci": {
+      "value": null,
+      "text": "0.96 (95% CI 0.94 to 0.99)",
+      "note": ""
+    },
+    "irr_educ_fe": {
+      "value": 0.9745924666139753,
+      "text": "0.97",
+      "note": ""
+    },
+    "irr_educ_fe_lo": {
+      "value": 0.9535072883826198,
+      "text": "0.95",
+      "note": ""
+    },
+    "irr_educ_fe_hi": {
+      "value": 0.9961439073967184,
+      "text": "1.00",
+      "note": ""
+    },
+    "irr_educ_fe_ci": {
+      "value": null,
+      "text": "0.97 (95% CI 0.95 to 1.00)",
+      "note": ""
+    },
+    "irr_educ_ri": {
+      "value": 0.9742210870835804,
+      "text": "0.97",
+      "note": ""
+    },
+    "irr_female_pool": {
+      "value": 0.923403508963896,
+      "text": "0.92",
+      "note": ""
+    },
+    "irr_female_pool_lo": {
+      "value": 0.8662829721979031,
+      "text": "0.87",
+      "note": ""
+    },
+    "irr_female_pool_hi": {
+      "value": 0.9842904313396129,
+      "text": "0.98",
+      "note": ""
+    },
+    "irr_female_pool_ci": {
+      "value": null,
+      "text": "0.92 (95% CI 0.87 to 0.98)",
+      "note": ""
+    },
+    "irr_female_nb": {
+      "value": 0.895437915963389,
+      "text": "0.90",
+      "note": ""
+    },
+    "irr_female_nb_lo": {
+      "value": 0.8449567390325013,
+      "text": "0.84",
+      "note": ""
+    },
+    "irr_female_nb_hi": {
+      "value": 0.9489350451988234,
+      "text": "0.95",
+      "note": ""
+    },
+    "irr_female_nb_ci": {
+      "value": null,
+      "text": "0.90 (95% CI 0.84 to 0.95)",
+      "note": ""
+    },
+    "irr_female_fe": {
+      "value": 0.9099289547722051,
+      "text": "0.91",
+      "note": ""
+    },
+    "irr_female_fe_lo": {
+      "value": 0.8567138856792337,
+      "text": "0.86",
+      "note": ""
+    },
+    "irr_female_fe_hi": {
+      "value": 0.9664494956520902,
+      "text": "0.97",
+      "note": ""
+    },
+    "irr_female_fe_ci": {
+      "value": null,
+      "text": "0.91 (95% CI 0.86 to 0.97)",
+      "note": ""
+    },
+    "irr_female_ri": {
+      "value": 0.9089376387936301,
+      "text": "0.91",
+      "note": ""
+    },
+    "within_ins": {
+      "value": 0.8174536869298874,
+      "text": "0.82",
+      "note": ""
+    },
+    "within_ins_lo": {
+      "value": 0.7353222483265263,
+      "text": "0.74",
+      "note": ""
+    },
+    "within_ins_hi": {
+      "value": 0.9087587541326952,
+      "text": "0.91",
+      "note": ""
+    },
+    "within_ins_ci": {
+      "value": null,
+      "text": "0.82 (95% CI 0.74 to 0.91)",
+      "note": ""
+    },
+    "between_ins": {
+      "value": 0.48071421000268694,
+      "text": "0.48",
+      "note": ""
+    },
+    "between_ins_lo": {
+      "value": 0.21931951546982162,
+      "text": "0.22",
+      "note": ""
+    },
+    "between_ins_hi": {
+      "value": 1.0536506575964275,
+      "text": "1.05",
+      "note": ""
+    },
+    "between_ins_ci": {
+      "value": null,
+      "text": "0.48 (95% CI 0.22 to 1.05)",
+      "note": ""
+    },
+    "p_wb_ins": {
+      "value": 0.1861221528045257,
+      "text": "0.186",
+      "note": ""
+    },
+    "within_hhexp": {
+      "value": 0.8915796344577779,
+      "text": "0.89",
+      "note": ""
+    },
+    "within_hhexp_lo": {
+      "value": 0.8172036710509056,
+      "text": "0.82",
+      "note": ""
+    },
+    "within_hhexp_hi": {
+      "value": 0.97272475973783,
+      "text": "0.97",
+      "note": ""
+    },
+    "within_hhexp_ci": {
+      "value": null,
+      "text": "0.89 (95% CI 0.82 to 0.97)",
+      "note": ""
+    },
+    "between_hhexp": {
+      "value": 1.4204212651071322,
+      "text": "1.42",
+      "note": ""
+    },
+    "between_hhexp_lo": {
+      "value": 1.2005362052911623,
+      "text": "1.20",
+      "note": ""
+    },
+    "between_hhexp_hi": {
+      "value": 1.6805795289440895,
+      "text": "1.68",
+      "note": ""
+    },
+    "between_hhexp_ci": {
+      "value": null,
+      "text": "1.42 (95% CI 1.20 to 1.68)",
+      "note": ""
+    },
+    "p_wb_hhexp": {
+      "value": 2.726364543105893e-07,
+      "text": "0.000",
+      "note": ""
+    },
+    "within_ill": {
+      "value": 1.7150402386779933,
+      "text": "1.72",
+      "note": ""
+    },
+    "within_ill_lo": {
+      "value": 1.6291069774803308,
+      "text": "1.63",
+      "note": ""
+    },
+    "within_ill_hi": {
+      "value": 1.8055063669507736,
+      "text": "1.81",
+      "note": ""
+    },
+    "within_ill_ci": {
+      "value": null,
+      "text": "1.72 (95% CI 1.63 to 1.81)",
+      "note": ""
+    },
+    "between_ill": {
+      "value": 2.3687603066039817,
+      "text": "2.37",
+      "note": ""
+    },
+    "between_ill_lo": {
+      "value": 1.873293886548947,
+      "text": "1.87",
+      "note": ""
+    },
+    "between_ill_hi": {
+      "value": 2.9952723544512456,
+      "text": "3.00",
+      "note": ""
+    },
+    "between_ill_ci": {
+      "value": null,
+      "text": "2.37 (95% CI 1.87 to 3.00)",
+      "note": ""
+    },
+    "p_wb_ill": {
+      "value": 0.00787612640484026,
+      "text": "0.008",
+      "note": ""
+    },
+    "within_educ": {
+      "value": 0.9724247417763556,
+      "text": "0.97",
+      "note": ""
+    },
+    "within_educ_lo": {
+      "value": 0.9498462315308399,
+      "text": "0.95",
+      "note": ""
+    },
+    "within_educ_hi": {
+      "value": 0.995539959025578,
+      "text": "1.00",
+      "note": ""
+    },
+    "within_educ_ci": {
+      "value": null,
+      "text": "0.97 (95% CI 0.95 to 1.00)",
+      "note": ""
+    },
+    "between_educ": {
+      "value": 0.9443725085363762,
+      "text": "0.94",
+      "note": ""
+    },
+    "between_educ_lo": {
+      "value": 0.841466566086168,
+      "text": "0.84",
+      "note": ""
+    },
+    "between_educ_hi": {
+      "value": 1.0598631850905431,
+      "text": "1.06",
+      "note": ""
+    },
+    "between_educ_ci": {
+      "value": null,
+      "text": "0.94 (95% CI 0.84 to 1.06)",
+      "note": ""
+    },
+    "p_wb_educ": {
+      "value": 0.6311630990838054,
+      "text": "0.631",
+      "note": ""
+    },
+    "obs_zero": {
+      "value": 20668,
+      "text": "20,668",
+      "note": ""
+    },
+    "pois_zero": {
+      "value": 18545.21530041808,
+      "text": "18,545",
+      "note": ""
+    },
+    "nb_zero": {
+      "value": 21126.943320645638,
+      "text": "21,127",
+      "note": ""
+    },
+    "aic_pois": {
+      "value": 50571.932343328306,
+      "text": "50,572",
+      "note": ""
+    },
+    "aic_nb": {
+      "value": 43080.81838937395,
+      "text": "43,081",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.3283333333333333,
+      "text": "0.3",
+      "note": ""
+    }
+  },
+  "tables": {
+    "table1": {
+      "caption": "Characteristics of 27,765 individuals in 194 communes",
+      "rows": [
+        {
+          "Variable": "Pharmacy visits, mean (variance)",
+          "Value": "0.51 (1.73)"
+        },
+        {
+          "Variable": "Zero visits",
+          "Value": "74.4%"
+        },
+        {
+          "Variable": "Health insurance",
+          "Value": "16.3%"
+        },
+        {
+          "Variable": "Illnesses, mean",
+          "Value": "0.62"
+        },
+        {
+          "Variable": "Illness days, mean",
+          "Value": "2.8"
+        },
+        {
+          "Variable": "Age, years, median (IQR)",
+          "Value": "23 (12-41)"
+        },
+        {
+          "Variable": "Female",
+          "Value": "48.9%"
+        },
+        {
+          "Variable": "Married",
+          "Value": "39.9%"
+        },
+        {
+          "Variable": "Education level, mean",
+          "Value": "3.39"
+        }
+      ]
+    },
+    "irr": {
+      "caption": "Incidence rate ratios (95% CI) for pharmacy visits under five models",
+      "rows": [
+        {
+          "Covariate": "Health insurance",
+          "Poisson, naive SE": "0.78 (0.74-0.82)",
+          "Poisson, cluster SE": "0.78 (0.69-0.87)",
+          "Negative binomial": "0.80 (0.71-0.91)",
+          "Commune fixed effects": "0.85 (0.77-0.93)",
+          "Random intercept (point)": "0.84"
+        },
+        {
+          "Covariate": "Illnesses in past year (per 1)",
+          "Poisson, naive SE": "1.75 (1.73-1.77)",
+          "Poisson, cluster SE": "1.75 (1.66-1.85)",
+          "Negative binomial": "2.75 (2.53-2.99)",
+          "Commune fixed effects": "1.78 (1.71-1.86)",
+          "Random intercept (point)": "1.78"
+        },
+        {
+          "Covariate": "Injured",
+          "Poisson, naive SE": "1.18 (1.02-1.37)",
+          "Poisson, cluster SE": "1.18 (0.77-1.82)",
+          "Negative binomial": "1.57 (1.01-2.44)",
+          "Commune fixed effects": "1.15 (0.75-1.78)",
+          "Random intercept (point)": "1.16"
+        },
+        {
+          "Covariate": "Illness days (per 10)",
+          "Poisson, naive SE": "1.52 (1.49-1.56)",
+          "Poisson, cluster SE": "1.52 (1.42-1.64)",
+          "Negative binomial": "1.78 (1.63-1.94)",
+          "Commune fixed effects": "1.58 (1.48-1.68)",
+          "Random intercept (point)": "1.58"
+        },
+        {
+          "Covariate": "Limited-activity days (per 10)",
+          "Poisson, naive SE": "1.09 (0.99-1.21)",
+          "Poisson, cluster SE": "1.09 (0.75-1.59)",
+          "Negative binomial": "1.20 (0.84-1.70)",
+          "Commune fixed effects": "1.21 (0.83-1.77)",
+          "Random intercept (point)": "1.20"
+        },
+        {
+          "Covariate": "Log household expenditure",
+          "Poisson, naive SE": "1.08 (1.05-1.11)",
+          "Poisson, cluster SE": "1.08 (0.99-1.18)",
+          "Negative binomial": "1.09 (0.99-1.20)",
+          "Commune fixed effects": "0.89 (0.83-0.97)",
+          "Random intercept (point)": "0.90"
+        },
+        {
+          "Covariate": "Age (per 10 years from 40)",
+          "Poisson, naive SE": "1.02 (1.01-1.03)",
+          "Poisson, cluster SE": "1.02 (1.00-1.05)",
+          "Negative binomial": "1.04 (1.02-1.06)",
+          "Commune fixed effects": "1.01 (0.99-1.03)",
+          "Random intercept (point)": "1.01"
+        },
+        {
+          "Covariate": "Age squared",
+          "Poisson, naive SE": "1.00 (0.99-1.00)",
+          "Poisson, cluster SE": "1.00 (0.99-1.01)",
+          "Negative binomial": "1.00 (0.99-1.01)",
+          "Commune fixed effects": "1.00 (0.99-1.01)",
+          "Random intercept (point)": "1.00"
+        },
+        {
+          "Covariate": "Female",
+          "Poisson, naive SE": "0.92 (0.89-0.96)",
+          "Poisson, cluster SE": "0.92 (0.87-0.98)",
+          "Negative binomial": "0.90 (0.84-0.95)",
+          "Commune fixed effects": "0.91 (0.86-0.97)",
+          "Random intercept (point)": "0.91"
+        },
+        {
+          "Covariate": "Married",
+          "Poisson, naive SE": "1.10 (1.05-1.15)",
+          "Poisson, cluster SE": "1.10 (0.99-1.22)",
+          "Negative binomial": "1.13 (1.03-1.23)",
+          "Commune fixed effects": "1.14 (1.04-1.24)",
+          "Random intercept (point)": "1.14"
+        },
+        {
+          "Covariate": "Education level (per 1)",
+          "Poisson, naive SE": "0.95 (0.94-0.96)",
+          "Poisson, cluster SE": "0.95 (0.92-0.98)",
+          "Negative binomial": "0.96 (0.94-0.99)",
+          "Commune fixed effects": "0.97 (0.95-1.00)",
+          "Random intercept (point)": "0.97"
+        }
+      ]
+    },
+    "within_between": {
+      "caption": "Within- and between-commune incidence rate ratios (correlated random effects / Mundlak)",
+      "rows": [
+        {
+          "Covariate": "Health insurance",
+          "Within-commune IRR": 0.8174536869,
+          "W lower": 0.7353222483,
+          "W upper": 0.9087587541,
+          "Between-commune IRR": 0.48071421,
+          "B lower": 0.2193195155,
+          "B upper": 1.0536506576,
+          "p (within = between)": 0.1861221528
+        },
+        {
+          "Covariate": "Log household expenditure",
+          "Within-commune IRR": 0.8915796345,
+          "W lower": 0.8172036711,
+          "W upper": 0.9727247597,
+          "Between-commune IRR": 1.4204212651,
+          "B lower": 1.2005362053,
+          "B upper": 1.6805795289,
+          "p (within = between)": 2.726e-07
+        },
+        {
+          "Covariate": "Illnesses in past year (per 1)",
+          "Within-commune IRR": 1.7150402387,
+          "W lower": 1.6291069775,
+          "W upper": 1.805506367,
+          "Between-commune IRR": 2.3687603066,
+          "B lower": 1.8732938865,
+          "B upper": 2.9952723545,
+          "p (within = between)": 0.0078761264
+        },
+        {
+          "Covariate": "Education level (per 1)",
+          "Within-commune IRR": 0.9724247418,
+          "W lower": 0.9498462315,
+          "W upper": 0.995539959,
+          "Between-commune IRR": 0.9443725085,
+          "B lower": 0.8414665661,
+          "B upper": 1.0598631851,
+          "p (within = between)": 0.6311630991
+        }
+      ]
+    },
+    "count_fit": {
+      "caption": "Observed and expected frequencies of pharmacy visit counts",
+      "rows": [
+        {
+          "Visits": "0",
+          "Observed": 20668,
+          "Poisson expected": 18545.2153004181,
+          "NB expected": 21126.9433206456
+        },
+        {
+          "Visits": "1",
+          "Observed": 3829,
+          "Poisson expected": 6449.1623806568,
+          "NB expected": 3662.6931399942
+        },
+        {
+          "Visits": "2",
+          "Observed": 1716,
+          "Poisson expected": 1766.5895023571,
+          "NB expected": 1171.2433678285
+        },
+        {
+          "Visits": "3",
+          "Observed": 777,
+          "Poisson expected": 559.6795883586,
+          "NB expected": 541.8104391398
+        },
+        {
+          "Visits": "4",
+          "Observed": 359,
+          "Poisson expected": 215.8028963498,
+          "NB expected": 308.5273078413
+        },
+        {
+          "Visits": "5",
+          "Observed": 174,
+          "Poisson expected": 97.3612257944,
+          "NB expected": 197.4420050789
+        },
+        {
+          "Visits": "6+",
+          "Observed": 242,
+          "Poisson expected": 131.1891060652,
+          "NB expected": 756.3404194717
+        }
+      ]
+    }
+  },
+  "figures": {
+    "count_fit": "reports/figures/count_fit.pdf",
+    "within_between": "reports/figures/within_between.pdf"
+  }
+}

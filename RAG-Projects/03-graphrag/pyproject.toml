@@ -1,0 +1,161 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kgrag"
+version = "0.1.0"
+description = "Production-grade GraphRAG: knowledge-graph retrieval with local and global search modes."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "kgrag contributors" }]
+keywords = ["rag", "knowledge-graph", "graphrag", "leiden", "entity-resolution"]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+  "pydantic>=2.7",
+  "pydantic-settings>=2.2",
+  "numpy>=1.26",
+  "networkx>=3.2",
+  "rapidfuzz>=3.6",
+  "pyyaml>=6.0",
+  "typer>=0.12",
+  "rich>=13.7",
+  "structlog>=24.1",
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+  "httpx>=0.27",
+  "pyjwt>=2.8",
+  "tenacity>=8.2",
+  "prometheus-client>=0.20",
+  "opentelemetry-api>=1.24",
+  "opentelemetry-sdk>=1.24",
+]
+
+[project.optional-dependencies]
+neo4j = ["neo4j>=5.19"]
+igraph = ["python-igraph>=0.11"]
+openai = ["openai>=1.30"]
+anthropic = ["anthropic>=0.25"]
+otlp = ["opentelemetry-exporter-otlp-proto-http>=1.24"]
+dev = [
+  "pytest>=8.1",
+  "pytest-cov>=5.0",
+  "ruff>=0.4",
+  "mypy>=1.10",
+  "pre-commit>=3.7",
+  "pip-audit>=2.7",
+  "types-PyYAML>=6.0",
+]
+
+[project.scripts]
+kg = "kgrag.cli:app"
+
+[project.urls]
+Documentation = "https://github.com/example/kgrag/tree/main/docs"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kgrag = ["py.typed", "eval/golden/*.yaml", "extract/*.yaml"]
+
+# --------------------------------------------------------------------------- #
+# ruff
+# --------------------------------------------------------------------------- #
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E", "F", "W",      # pycodestyle / pyflakes
+  "I",                # isort
+  "B",                # bugbear
+  "UP",               # pyupgrade
+  "SIM",              # simplify
+  "C4",               # comprehensions
+  "RUF",              # ruff-specific
+  "PL",               # pylint subset
+  "ARG",              # unused arguments
+  "PTH",              # use pathlib
+  "RET",              # return simplification
+  "TID",              # tidy imports
+]
+ignore = [
+  "PLR0913",  # many arguments: pipeline constructors legitimately take many collaborators
+  "PLR2004",  # magic values: thresholds are named at the call site and explained in comments
+  "PLR0912",  # many branches: the pattern extractor is a rule table and reads better flat
+  "PLR0911",  # many returns: early-return classifiers are clearer than nested conditionals
+  "PLR0917",  # many positional arguments: same case as PLR0913, which is already allowed
+  "PLW0603",  # global statement: used only for one-time process configuration guards,
+              # where the alternative (a module-level singleton object) is strictly worse
+  "C405",     # frozenset("...".split()): the multi-line string form is far more readable
+              # for word lists than a flattened list literal, which is what the fix produces
+  "SIM905",   # same reason as C405 -- these are word lists, not code
+  "RUF001",   # typographic quotes and dashes appear in prose comments on purpose
+  "E501",     # line length handled by the formatter; long prose comments are deliberate
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR0915", "ARG001", "ARG002", "RUF059"]
+# The CLI and the API app are long by nature: each is a flat sequence of
+# independent command or route definitions, and splitting them to satisfy a
+# statement count would scatter one readable file across several.
+"src/kgrag/cli.py" = ["PLR0915"]
+"src/kgrag/api/app.py" = ["PLR0915"]
+"src/kgrag/eval/harness.py" = ["PLR0915"]
+# The corpus-wide typing pass is one long rule table; each cue is two lines
+# and splitting it would hide the ordering that makes the weights readable.
+"src/kgrag/extract/patterns.py" = ["PLR0915"]
+# One algorithm with several interacting cursors; splitting it would mean
+# threading five variables through helpers for no gain in clarity.
+"src/kgrag/ingest/chunker.py" = ["PLR0915"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["kgrag"]
+
+# --------------------------------------------------------------------------- #
+# mypy
+# --------------------------------------------------------------------------- #
+[tool.mypy]
+python_version = "3.11"
+files = ["src", "tests"]
+strict = true
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+warn_unused_ignores = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+# Optional backends and third-party libraries without shipped stubs. Each is
+# isolated to one adapter module so the untyped surface stays small.
+module = ["neo4j.*", "igraph.*", "rapidfuzz.*", "openai.*", "anthropic.*"]
+ignore_missing_imports = true
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+# --------------------------------------------------------------------------- #
+# pytest
+# --------------------------------------------------------------------------- #
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+  "slow: builds the full graph from the corpus (a few seconds)",
+  "neo4j: requires a live Neo4j at RAG_GRAPH__NEO4J_URI",
+]
+filterwarnings = ["error::DeprecationWarning:kgrag.*"]
+
+[tool.coverage.run]
+source = ["src/kgrag"]
+branch = true

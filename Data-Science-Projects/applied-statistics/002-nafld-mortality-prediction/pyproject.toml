@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p002"
+version = "1.0.0"
+description = "Mortality prediction in non-alcoholic fatty liver disease from routine data"
+requires-python = ">=3.10"
+dependencies = ["dsr", "pandas>=2.1", "numpy>=1.26", "pyyaml>=6", "lifelines>=0.27", "scikit-survival>=0.22", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

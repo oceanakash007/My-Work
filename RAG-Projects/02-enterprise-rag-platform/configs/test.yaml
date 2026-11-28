@@ -1,0 +1,25 @@
+# Tests: fully offline, deterministic, isolated paths, auth ON.
+# Auth stays on in tests precisely because it is the trust boundary -- testing
+# with it disabled would leave the most important code path unexercised.
+store:
+  path: "var/test/store/chunks.sqlite3"
+
+tenants_path: "var/test/tenants.json"
+
+embedding:
+  provider: hashing
+
+llm:
+  chain: ["extractive"]
+
+governance:
+  audit_path: "var/test/audit/audit.jsonl"
+  audit_fsync: false
+
+auth:
+  require_auth: true
+  rate_limit_per_minute: 100000
+
+observability:
+  log_level: WARNING
+  log_json: false

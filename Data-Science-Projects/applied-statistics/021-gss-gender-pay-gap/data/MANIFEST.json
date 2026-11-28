@@ -1,0 +1,10 @@
+{
+  "rd:stevedata/gss_wages": {
+    "bytes": 5140429,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/stevedata/gss_wages.html",
+    "file": "raw/stevedata__gss_wages.csv",
+    "retrieved_utc": "2026-11-21T19:47:30Z",
+    "sha256": "958f8f24bc84d34cda32cd8ecaac89191078b0d8af2c617397e93319880e8704",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/stevedata/gss_wages.csv"
+  }
+}

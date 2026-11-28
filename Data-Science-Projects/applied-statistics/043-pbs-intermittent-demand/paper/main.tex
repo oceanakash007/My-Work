@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{How intermittent is pharmaceutical demand? Croston-type methods, structural zeros and the zero-forecast trap in Australian PBS prescription series}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Croston's method and its successors are the standard recommendation for intermittent demand, and the Australian Pharmaceutical Benefits Scheme (PBS) prescription data are a common forecasting benchmark with many zeros. Whether those zeros represent intermittent demand, and whether intermittent-demand methods help, is rarely examined.
+
+\noindent\textbf{Methods.} We forecast \RNKeys{} monthly PBS prescription series (\RFirst--\RLast), defined by concession type, payment type and ATC level-2 class, 12 months ahead from three origins. Leading zeros (before a product group was dispensed) were removed and series with no demand in the last year were excluded. Series--origins were classified by the Syntetos--Boylan--Croston scheme on the last 36 months. We compared zero, naive, seasonal naive, 12-month mean, simple exponential smoothing (SES), damped seasonal exponential smoothing (ETS), Croston, the Syntetos--Boylan approximation (SBA) and the Teunter--Syntetos--Babai (TSB) method using MASE, RMSSE and scaled bias.
+
+\noindent\textbf{Results.} Of \RNCases{} eligible series--origins, only \RNIntermittent{} were intermittent and \RNLumpy{} lumpy (\RPctIl\%); \RExclLateStart{} series--origins had leading structural zeros and \RExclEnded{} had ended. Seasonal ETS was best overall (MASE \RMaseAllEts, RMSSE \RRmsseAllEts). On intermittent and lumpy series the naive method had the lowest mean MASE (\RMaseIlNaive) and RMSSE (\RRmsseIlNaive); Croston (\RRmsseIlCroston), SBA (\RRmsseIlSba) and TSB (\RRmsseIlTsb) were worse and strongly under-forecast. A zero forecast had the lowest MASE in \RZeroBestMasePct\% of intermittent or lumpy cases but the lowest RMSSE in only \RZeroBestRmssePct\%.
+
+\noindent\textbf{Conclusions.} Most zeros in the PBS data are structural (product groups starting, ending or seasonal safety-net effects) rather than intermittent demand. Croston-type methods did not help; seasonality and level shifts matter more. Absolute-error measures reward zero forecasts and should not be used alone to evaluate intermittent-demand methods.
+\end{abstract}
+
+\keywords{intermittent demand; Croston's method; SBA; TSB; demand classification; forecast evaluation; MASE; RMSSE; pharmaceutical demand}
+
+\section{Introduction}
+
+Intermittent demand, with many periods of zero demand, is common in spare parts, retail and healthcare supply chains. \citet{croston1972forecasting} proposed separately smoothing non-zero demand sizes and inter-demand intervals; \citet{syntetos2005accuracy} showed that the resulting estimator is biased and proposed a correction (SBA); and \citet{teunter2011intermittent} replaced interval smoothing by smoothing the demand probability every period (TSB), which allows forecasts to decay when items become obsolete. The classification of \citet{syntetos2005categorization}, based on the average inter-demand interval (ADI) and the squared coefficient of variation of demand sizes (CV$^2$), is widely used to decide when these methods are appropriate.
+
+Evaluation is complicated by zeros. Mean absolute error is minimised by the median, which is zero for a series that is zero more than half the time, so absolute-error measures can favour useless zero forecasts \citep{kolassa2016evaluating}; the M5 competition therefore used a squared-error measure, RMSSE \citep{makridakis2022m5}.
+
+The PBS data, distributed with the \texttt{tsibbledata} R package and used in a standard forecasting text \citep{hyndman2021forecasting}, contain many zero values. We ask three questions: (i) are these zeros intermittent demand; (ii) do Croston-type methods outperform standard methods on the intermittent series; and (iii) how much do conclusions depend on the error measure?
+
+\section{Methods}
+
+\subsection{Data}
+
+Monthly counts of PBS prescriptions from \RFirst{} to \RLast{} (\RNMonths{} months) were aggregated into \RNKeys{} series defined by concession (concessional or general), payment type (co-payments or safety net) and ATC level-2 class. Safety-net scripts follow an annual cycle: they rise through the calendar year as patients reach the safety-net threshold and collapse each January when the threshold resets.
+
+\subsection{Forecast design}
+
+Forecasts were made from origins June 2005, June 2006 and June 2007 for 12 months ahead. For each series--origin, leading zeros (before the first dispensing of the group) were removed, because they represent an item not yet being available rather than zero demand (\RExclLateStart{} series--origins). Series--origins with no demand in the final 12 training months were excluded as ended (\RExclEnded), as were \RExclNever{} with no demand at all, leaving \RNCases{} series--origins from \RNSeries{} series. Each was classified as smooth, erratic, intermittent or lumpy from its last 36 training months using ADI cut-off 1.32 and CV$^2$ cut-off 0.49 \citep{syntetos2005categorization}.
+
+\subsection{Methods}
+
+We compared a zero forecast; naive; seasonal naive; the mean of the last 12 months; SES with smoothing parameter chosen by in-sample one-step squared error from $\{0.05, 0.1, 0.2, 0.3, 0.5\}$; additive damped-trend exponential smoothing with additive monthly seasonality, estimated by maximum likelihood and truncated at zero \citep{gardner2006exponential}; Croston's method and SBA with $\alpha = 0.1$; and TSB with $\alpha = \beta = 0.1$. Smoothing parameters for the intermittent methods were fixed at commonly recommended values \citep{teunter2011intermittent, petropoulos2015forecast}.
+
+\subsection{Evaluation}
+
+For each series--origin, errors over the 12-month horizon were summarised by MASE, which scales mean absolute error by the in-sample mean absolute one-step naive error \citep{hyndman2006another}; RMSSE, which scales root mean squared error by the in-sample root mean squared one-step naive error \citep{makridakis2022m5}; and scaled bias, the mean of forecast minus actual divided by the MASE scale. Paired differences between methods were summarised with 95\% bootstrap intervals that resampled series (\num{1000} replicates), keeping each series' origins together. Analyses used Python with NumPy and statsmodels (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{How intermittent are the data?}
+
+Of the \RNCases{} eligible series--origins, \RNSmooth{} were smooth, \RNErratic{} erratic, \RNIntermittent{} intermittent and \RNLumpy{} lumpy; only \RPctIl\% were intermittent or lumpy once leading and trailing structural zeros were removed. \RPctIlSafety\% of the intermittent or lumpy cases were safety-net series (compared with \RPctSafetyAll\% of all cases), whose zeros are concentrated in the early months of each year by design of the scheme. The erratic class was also dominated by these strongly seasonal series.
+
+\subsection{Forecast accuracy}
+
+Table~\ref{tab:accuracy} reports accuracy over all cases and over intermittent and lumpy cases. Seasonal damped ETS was the most accurate method overall (MASE \RMaseAllEts, RMSSE \RRmsseAllEts), followed by seasonal naive (\RMaseAllSnaive, \RRmsseAllSnaive). Among smooth series, ETS improved on SES by \RDEtsSesRmsseSmoothCi{} in RMSSE.
+
+\input{generated/accuracy.tex}
+
+For intermittent and lumpy cases (Figure~\ref{fig:metrics}), the naive method had the lowest mean MASE (\RMaseIlNaive) and RMSSE (\RRmsseIlNaive), and SES and ETS followed. Croston (RMSSE \RRmsseIlCroston), SBA (\RRmsseIlSba) and TSB (\RRmsseIlTsb) were worse and under-forecast on average (scaled bias \RBiasIlCroston, \RBiasIlSba{} and \RBiasIlTsb), because demand in several of these series rose after the origin. TSB improved on SBA by \RDTsbSbaRmsseCi{} in RMSSE; SBA and Croston were indistinguishable (\RDSbaCrostonRmsseCi). Seasonal ETS against SBA gave \RDEtsSbaRmsseCi. Median MASE values were much smaller than means (for example \RMdmaseIlSba{} for SBA and \RMdmaseIlZero{} for the zero forecast), showing that the means are driven by a few series with large changes; by median MASE the best method was \RBestMdmaseIl.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{metrics}
+\caption{Mean MASE (left) and RMSSE (right) of each method for intermittent and lumpy series--origins, ordered by RMSSE. The zero forecast is highlighted.}
+\label{fig:metrics}
+\end{figure}
+
+\subsection{The zero-forecast trap}
+
+A forecast of zero for every month had the lowest MASE of all methods for \RZeroBestMasePct\% of intermittent or lumpy series--origins, but the lowest RMSSE for only \RZeroBestRmssePct\%. Its median MASE (\RMdmaseIlZero) was lower than that of all three Croston-type methods. Evaluating intermittent methods on absolute error alone would therefore partly reward forecasts that are useless for stock control.
+
+Table~\ref{tab:by_class} breaks accuracy down by class. Seasonal naive and ETS dominated the smooth and erratic classes, while among the small intermittent and lumpy classes ETS and SES respectively did best and SBA and TSB never did.
+
+\input{generated/by_class.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Genuine intermittent demand is rare in the PBS data once structural zeros are recognised. On the few intermittent and lumpy series, Croston-type methods did not outperform simple level or seasonal methods, and they under-forecast series whose demand increased. The choice of error measure changed which methods looked good, with absolute error favouring zero forecasts.
+
+\subsection{Interpretation}
+
+Croston-type methods assume a stationary process of sporadic demand. Zeros in the PBS data arise for other reasons: listing and delisting of medicines, changes in classification and the annual safety-net cycle. These are level shifts and seasonality, which seasonal and adaptive methods handle better. Under-forecasting by Croston-type methods with $\alpha = 0.1$ reflects their slow adaptation to rising demand; higher or optimised smoothing parameters, or combinations \citep{petropoulos2015forecast}, might reduce it. Our results support the recommendation to evaluate intermittent forecasts with squared-error or probabilistic measures \citep{kolassa2016evaluating} and to check the origin of zeros before choosing a method.
+
+\subsection{Strengths and limitations}
+
+Strengths include explicit treatment of structural zeros, standard classification, three error measures, and series-level bootstrap intervals. Limitations: the intermittent subset is small (\RNIntermittent{} intermittent and \RNLumpy{} lumpy series--origins), so differences among methods there are imprecise; smoothing parameters were fixed rather than optimised; only point forecasts were evaluated, whereas inventory decisions need quantiles; and the PBS categories are aggregates, so the results may not apply to item-level pharmacy demand, where intermittency is more common.
+
+\section{Conclusions}
+
+Before applying intermittent-demand methods, analysts should establish whether zeros are intermittent demand or structural features such as product life cycles and seasonal schemes. In the PBS data they are mostly the latter, seasonal exponential smoothing is the better default, and conclusions based on absolute error alone can be misleading.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{PBS} from the R \texttt{tsibbledata} package (Medicare Australia data), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public aggregate statistics; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

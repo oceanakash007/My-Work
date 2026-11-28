@@ -1,0 +1,269 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:bayesrules/pop_vs_soda"
+      },
+      "analysis": {
+        "k_clusters": 4,
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 1.4
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 374250,
+      "text": "374,250",
+      "note": ""
+    },
+    "n_states": {
+      "value": 51,
+      "text": "51",
+      "note": ""
+    },
+    "pct_pop": {
+      "value": 37.402004008016036,
+      "text": "37",
+      "note": ""
+    },
+    "pct_soda": {
+      "value": 42.65116900467602,
+      "text": "43",
+      "note": ""
+    },
+    "pct_coke": {
+      "value": 15.018837675350701,
+      "text": "15",
+      "note": ""
+    },
+    "pct_other": {
+      "value": 4.927989311957248,
+      "text": "5",
+      "note": ""
+    },
+    "n_min": {
+      "value": 574,
+      "text": "574",
+      "note": ""
+    },
+    "n_max": {
+      "value": 32017,
+      "text": "32,017",
+      "note": ""
+    },
+    "state_min": {
+      "value": "District Of Columbia",
+      "text": "District Of Columbia",
+      "note": ""
+    },
+    "state_max": {
+      "value": "Michigan",
+      "text": "Michigan",
+      "note": ""
+    },
+    "pop_midwest": {
+      "value": 64.47041958427523,
+      "text": "64",
+      "note": ""
+    },
+    "soda_midwest": {
+      "value": 29.873325246733195,
+      "text": "30",
+      "note": ""
+    },
+    "coke_midwest": {
+      "value": 3.310222197717373,
+      "text": "3",
+      "note": ""
+    },
+    "pop_northeast": {
+      "value": 27.339741928797224,
+      "text": "27",
+      "note": ""
+    },
+    "soda_northeast": {
+      "value": 66.04394465460952,
+      "text": "66",
+      "note": ""
+    },
+    "coke_northeast": {
+      "value": 1.949784940664352,
+      "text": "2",
+      "note": ""
+    },
+    "pop_south": {
+      "value": 7.922230602014108,
+      "text": "8",
+      "note": ""
+    },
+    "soda_south": {
+      "value": 34.13224790381971,
+      "text": "34",
+      "note": ""
+    },
+    "coke_south": {
+      "value": 49.37890954261125,
+      "text": "49",
+      "note": ""
+    },
+    "pop_west": {
+      "value": 29.427850231384095,
+      "text": "29",
+      "note": ""
+    },
+    "soda_west": {
+      "value": 55.86226982945536,
+      "text": "56",
+      "note": ""
+    },
+    "coke_west": {
+      "value": 8.70198375457105,
+      "text": "9",
+      "note": ""
+    },
+    "pct_region_pop": {
+      "value": 57.26783110813383,
+      "text": "57",
+      "note": ""
+    },
+    "prior_strength": {
+      "value": 1.497428672872362,
+      "text": "1",
+      "note": ""
+    },
+    "max_shrink": {
+      "value": 0.0814533102139546,
+      "text": "0.1",
+      "note": ""
+    },
+    "max_shrink_state": {
+      "value": "District Of Columbia",
+      "text": "District Of Columbia",
+      "note": ""
+    },
+    "ari": {
+      "value": 0.20401892405989366,
+      "text": "0.20",
+      "note": ""
+    },
+    "n_mismatch": {
+      "value": 22,
+      "text": "22",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.02333333333333333,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "regions": {
+      "caption": "Word for a fizzy cola drink by Census region (%)",
+      "rows": [
+        {
+          "Region": "Midwest",
+          "pop": 64.4704195843,
+          "soda": 29.8733252467,
+          "coke": 3.3102221977,
+          "other": 2.3460329713,
+          "Respondents": 145096
+        },
+        {
+          "Region": "Northeast",
+          "pop": 27.3397419288,
+          "soda": 66.0439446546,
+          "coke": 1.9497849407,
+          "other": 4.6665284759,
+          "Respondents": 77188
+        },
+        {
+          "Region": "South",
+          "pop": 7.922230602,
+          "soda": 34.1322479038,
+          "coke": 49.3789095426,
+          "other": 8.5666119516,
+          "Respondents": 90164
+        },
+        {
+          "Region": "West",
+          "pop": 29.4278502314,
+          "soda": 55.8622698295,
+          "coke": 8.7019837546,
+          "other": 6.0078961846,
+          "Respondents": 61802
+        }
+      ]
+    },
+    "clusters": {
+      "caption": "K-means clusters of states by term shares (k = 4)",
+      "rows": [
+        {
+          "Cluster": 1,
+          "pop": 65.7830097396,
+          "soda": 23.4991189031,
+          "coke": 6.0157050553,
+          "other": 4.702166302,
+          "States": 19,
+          "Dominant term": "pop",
+          "Example states": "Colorado, Idaho, Illinois, Indiana"
+        },
+        {
+          "Cluster": 2,
+          "pop": 19.307610233,
+          "soda": 60.2217925037,
+          "coke": 12.7773108416,
+          "other": 7.6932864217,
+          "States": 9,
+          "Dominant term": "soda",
+          "Example states": "Alaska, Arizona, Florida, Missouri"
+        },
+        {
+          "Cluster": 3,
+          "pop": 6.2488649302,
+          "soda": 19.8288341829,
+          "coke": 65.9043424938,
+          "other": 8.0179583931,
+          "States": 10,
+          "Dominant term": "coke",
+          "Example states": "Alabama, Arkansas, Georgia, Kentucky"
+        },
+        {
+          "Cluster": 4,
+          "pop": 3.2573226208,
+          "soda": 84.2813607597,
+          "coke": 5.1946263583,
+          "other": 7.2666902612,
+          "States": 13,
+          "Dominant term": "soda",
+          "Example states": "California, Connecticut, Delaware, District Of Columbia"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "states": "reports/figures/states.pdf"
+  }
+}

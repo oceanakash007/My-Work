@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Engel curves for food in Spanish households: parametric and semiparametric estimates, expenditure elasticities and equivalence scales}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Engel's law states that the share of the household budget spent on food falls as total expenditure rises. The shape of this relationship determines food expenditure elasticities, and its dependence on household size underlies the Engel method of constructing equivalence scales.
+
+\noindent\textbf{Methods.} Using \RN{} households from a 1980 Spanish household budget survey, we estimated food share Engel curves in Working--Leser (linear in log expenditure) and quadratic forms, controlling for household size, age and sex of the head and town size; a Robinson partially linear model with a nonparametric expenditure effect; expenditure elasticities along the distribution; and Engel equivalence scales.
+
+\noindent\textbf{Results.} The mean food share was \RMeanShare\%, falling from \RSharePOneZero\% in the poorest decile to about \RSharePNineZero\% in the richest. Each unit increase in log expenditure lowered the food share by \RBLnxCi{} percentage points, and each unit increase in log household size raised it by \RBSizeCi{} points; the semiparametric size effect was almost identical (\RRobSizeCi{}). The curve was mildly concave (quadratic term \RBLnxTwoCi{}), so the food expenditure elasticity declined from \RElPOneZero{} at the 10th percentile of expenditure to \RElPNineZero{} at the 90th (\RElWlCi{} at the mean in the linear model). The implied Engel scale indicated that a four-person household needs \RScaleFour{} times the expenditure of a couple, close to the OECD-modified scale.
+
+\noindent\textbf{Conclusions.} Spanish data confirm Engel's law with a near-linear but slightly concave relationship in log expenditure. Food is a necessity whose elasticity falls with affluence. Engel scales imply substantial economies of scale in larger households, although the Engel method has well-known conceptual limitations.
+\end{abstract}
+
+\keywords{Engel curve; food share; expenditure elasticity; Working--Leser; partially linear model; equivalence scales; Spain}
+
+\section{Introduction}
+
+Engel's law, that poorer households spend a larger share of their budgets on food, is one of the most robust empirical regularities in economics \citep{lewbel2008engel}. The Working--Leser specification, in which budget shares are linear in log total expenditure \citep{working1943statistical, leser1963forms}, underlies many demand systems, but later work found curvature in some Engel curves, motivating quadratic forms \citep{banks1997quadratic} and semiparametric approaches \citep{blundell1998semiparametric}.
+
+Because larger households at the same total expenditure spend more of it on food, the food share has also been used to compare welfare across household types: two households are deemed equally well off when their food shares are equal \citep{deaton1986demand, deaton1997analysis}. The resulting Engel equivalence scales are widely used despite their conceptual limitations.
+
+We estimate food Engel curves for Spanish households in parametric and semiparametric forms, derive expenditure elasticities across the distribution, and compute Engel equivalence scales.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data, distributed in the R \texttt{Ecdat} package, are a 1980 cross-section of \RNRaw{} Spanish households with the food share of total expenditure, total expenditure (pesetas), age and sex of the reference person, household size and town size (five categories). We excluded households with missing sex of the reference person or a food share of zero or one, leaving \RN{} households.
+
+\subsection{Models}
+
+The Working--Leser model was $w_i = \alpha + \beta \ln x_i + z_i'\delta + u_i$, where $w$ is the food share, $x$ total expenditure (centred at its median) and $z$ includes log household size, age, sex of the head and town size. A second model added $(\ln x)^2$. The food expenditure elasticity is $1 + (\partial w/\partial \ln x)/w$. In the partially linear model $w_i = g(\ln x_i) + z_i'\delta + u_i$ \citep{robinson1988root}, $\delta$ was estimated by regressing the residuals of $w$ on the residuals of $z$, each from a LOWESS smooth on $\ln x$ \citep{cleveland1979robust}, and $g$ was then estimated nonparametrically. Robust standard errors were used, and the elasticity at the mean share was bootstrapped (\num{200} resamples).
+
+\subsection{Engel equivalence scales}
+
+In the Working--Leser model, households of sizes $n$ and $n_0$ have equal food shares when $\beta \ln(x/x_0) + \delta_n \ln(n/n_0) = 0$, so the Engel scale relative to a two-person household is $S(n) = \exp\{-(\delta_n/\beta)(\ln n - \ln 2)\}$. It was compared with a per-capita scale and the OECD-modified scale \citep{oecd2013framework}, the latter treating every additional member as an adult (upper bound). Analyses used Python with statsmodels (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Engel curve}
+
+Figure~\ref{fig:engel} shows the food share against total expenditure. The relationship was close to linear in log expenditure, with slight flattening at the bottom of the distribution. In the Working--Leser model (Table~\ref{tab:coefficients}), each unit increase in log expenditure lowered the food share by \RBLnxCi{} percentage points ($R^2=\RRTwoWl{}$). Larger households had higher food shares at given total expenditure (\RBSizeCi{} points per unit of log size), as did households with older heads (\RBAgeCi{} points per 10 years); households with a female head had slightly lower shares (\RBWomanCi{}). The quadratic term was negative and significant (\RBLnxTwoCi{}, $p=\RPQuad{}$), but the maximum deviation of the nonparametric curve from a straight line over the central 90\% of expenditure was only \RNpDevLin{} percentage points (\RNpDevQuad{} from a quadratic). The semiparametric household-size effect (\RRobSizeCi{}) matched the parametric estimate.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{engel}
+\caption{Food share of the household budget against total expenditure: a random sample of 4,000 households, a LOWESS smooth of all households and the fitted line in log expenditure.}
+\label{fig:engel}
+\end{figure}
+
+\input{generated/coefficients.tex}
+
+\subsection{Elasticities}
+
+The food expenditure elasticity was \RElWlCi{} at the mean food share in the linear model. In the quadratic model it declined from \RElPOneZero{} at the 10th percentile of expenditure to \RElPFiveZero{} at the median and \RElPNineZero{} at the 90th (Table~\ref{tab:elasticities}).
+
+\input{generated/elasticities.tex}
+
+\subsection{Equivalence scales}
+
+The ratio $-\delta_n/\beta$ was \RScaleElast{}, implying that expenditure must rise by about 0.7\% for each 1\% increase in household size to keep the food share constant. A single person needed \RScaleOne{} and a four-person household \RScaleFour{} times the expenditure of a couple (Table~\ref{tab:scales}), between the per-capita scale and the OECD-modified scale.
+
+\input{generated/scales.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Spanish household data from 1980 show a clear Engel's law: the food share fell from over half of the budget among the poorest tenth of households to about a fifth among the richest. The relationship was close to linear in log expenditure, with mild concavity that makes food increasingly inelastic as households become better off. Engel scales indicated substantial economies of scale in household size.
+
+\subsection{Interpretation}
+
+Elasticities well below one confirm food as a necessity, and their decline with expenditure is consistent with saturation of food needs. The near-linearity supports the Working--Leser form for food, in contrast to the clearer curvature found for some other goods \citep{banks1997quadratic}. The Engel scales should be interpreted cautiously: equal food shares do not imply equal welfare, because larger households may benefit from economies of scale in food itself and because children's consumption patterns differ from adults' \citep{deaton1986demand, deaton1997analysis}.
+
+\subsection{Strengths and limitations}
+
+Strengths include a large national sample, parametric and semiparametric estimates that agree, elasticities along the distribution and explicit equivalence scales. Limitations: the data are from 1980; total expenditure is likely measured with error and is endogenous to the food share (both include food spending), which biases the slope; there are no prices, so regional price variation is absorbed into town size; household composition (adults versus children) is not observed; and the survey design is not available.
+
+\section{Conclusions}
+
+Food Engel curves for Spain are well described by a model linear in log expenditure, with a modest concavity. Food expenditure elasticities fall from about 0.8 for poorer households to below 0.3 for richer ones, and Engel scales imply that a family of four needs about 1.6 times the expenditure of a couple to reach the same food share.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{BudgetFood} from the R \texttt{Ecdat} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of public, de-identified survey data. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

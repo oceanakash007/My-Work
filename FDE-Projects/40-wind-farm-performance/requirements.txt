@@ -1,0 +1,36 @@
+# Wind Farm Performance & Curtailment -- locked dependency manifest
+# Target interpreter: CPython 3.11 - 3.13
+# Install: python -m pip install -r requirements.txt
+#
+# Direct dependencies
+fastapi==0.142.2
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+pydantic-settings==2.15.0
+#
+# Transitive dependencies (pinned for reproducible builds)
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.15.1
+click==8.5.0
+h11==0.16.0
+httptools==0.8.0
+idna==3.20
+opentelemetry-api==1.45.0
+pydantic_core==2.46.5
+python-dotenv==1.2.4
+PyYAML==6.0.3
+starlette==1.7.0
+typing-inspection==0.4.4
+typing_extensions==4.16.0
+uvloop==0.23.0 ; sys_platform != "win32" and platform_python_implementation == "CPython"
+watchfiles==1.3.0
+websockets==17.2
+#
+# Test client (used by FastAPI's TestClient for smoke tests)
+httpx==0.28.1
+httpcore==1.0.9
+certifi==2026.7.22
+#
+# IANA tz database (local night windows for noise and bat-protection rules)
+tzdata==2026.5

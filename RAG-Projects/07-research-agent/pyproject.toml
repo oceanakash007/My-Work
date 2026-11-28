@@ -1,0 +1,162 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "researchagent"
+version = "0.1.0"
+description = "An autonomous research agent that plans, reads real sources, reconciles what they say, and writes a cited report."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "RAG Playbook" }]
+keywords = ["rag", "research-agent", "citations", "literature-review", "agents"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "pydantic>=2.7",
+  "pydantic-settings>=2.2",
+  "pyyaml>=6.0",
+  "numpy>=1.26",
+  "typer>=0.12",
+  "rich>=13.7",
+  "structlog>=24.1",
+  "fastapi>=0.111",
+  "uvicorn>=0.30",
+  "httpx>=0.27",
+  "pyjwt>=2.8",
+  "pypdf>=4.2",
+  "prometheus-client>=0.20",
+  "opentelemetry-api>=1.25",
+  "opentelemetry-sdk>=1.25",
+]
+
+[project.optional-dependencies]
+otlp = ["opentelemetry-exporter-otlp-proto-http>=1.25"]
+dev = [
+  "pytest>=8.2",
+  "pytest-cov>=5.0",
+  "ruff>=0.5",
+  "mypy>=1.10",
+  "types-PyYAML>=6.0",
+  "pre-commit>=3.7",
+  "pip-audit>=2.7",
+]
+
+[project.scripts]
+ra = "researchagent.cli:app"
+
+[project.urls]
+Documentation = "https://github.com/example/researchagent/blob/main/docs/ARCHITECTURE.md"
+Source = "https://github.com/example/researchagent"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/researchagent"]
+# PEP 561: without this marker, a consumer running mypy sees this package as
+# untyped and every annotation in it is discarded.
+artifacts = ["src/researchagent/py.typed"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "configs", "data", "docs", "scripts", "README.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "ARG", "PTH", "RET", "PL", "S", "T20"]
+ignore = [
+  # FastAPI's dependency injection is function calls in defaults, by design.
+  "B008",
+  # Deferred imports are deliberate: optional extras and live-only providers
+  # must not be import-time requirements.
+  "PLC0415",
+  # Protocol implementations take arguments they do not all use; the shape is
+  # the contract.
+  "ARG002",
+  # A ternary is not always clearer than an if/else, and this codebase prefers
+  # the readable one.
+  "SIM108",
+  # In a text heuristic the number IS the meaning: "a block shorter than 25
+  # characters is not a paragraph", "a subject longer than six words is not a
+  # subject". Hoisting each to a named constant adds a level of indirection and
+  # no information, and moves the threshold away from the comment that explains
+  # how it was arrived at. Thresholds an operator is expected to change live in
+  # `settings.py`, where they are named, typed and documented.
+  "PLR2004",
+  # Constructors and pipeline stages here take the collaborators they need. A
+  # five-argument limit would be met by inventing parameter objects that exist
+  # only to satisfy the linter.
+  "PLR0913",
+  "PLR0917",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests assert, compare against literals, take unused fixtures, print, and run
+# the installed package in a subprocess with a temporary HOME. All of that is
+# what a test is.
+"tests/**" = ["S101", "S108", "S603", "ARG001", "PLR0915", "T201"]
+"scripts/**" = ["T201", "S101"]
+# The CLI prints; that is its job. Its command functions are long because a
+# command is a sequence of steps, and splitting them would scatter one
+# user-visible flow across four helpers.
+"src/researchagent/cli.py" = ["T201", "PLR0912", "PLR0915"]
+# The renderer is one long, flat sequence of `add(...)` calls in document
+# order. Breaking it into helpers to satisfy a statement count would make the
+# rendered document harder to follow, not easier.
+"src/researchagent/report/render.py" = ["PLR0912", "PLR0915"]
+# The research loop's inner function is the pipeline; its length is the number
+# of stages, and each stage is three lines.
+"src/researchagent/loop.py" = ["PLR0915"]
+# Jitter is scheduling, not cryptography.
+"src/researchagent/resilience.py" = ["S311"]
+# `configure_logging` and `configure_tracing` set one process-wide handle once
+# at startup, which is what the global is for.
+"src/researchagent/logging_setup.py" = ["PLW0603"]
+"src/researchagent/telemetry.py" = ["PLW0603"]
+# `TOKEN_BUDGET` is a StopReason, not a credential.
+"src/researchagent/models.py" = ["S105"]
+# `ApprovalRequired` is raised to mean "a person has to sign this first". It
+# is a workflow state, and `ApprovalRequiredError` reads as though the
+# approval itself went wrong.
+"src/researchagent/service.py" = ["N818"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["pypdf.*", "prometheus_client.*", "opentelemetry.*", "openai.*", "anthropic.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+  "slow: exercises a subprocess or a full research run",
+  "live: requires network access and real provider keys (never run in CI)",
+]
+filterwarnings = [
+  # Deprecations in this codebase are failures, not notes. This is how an
+  # upstream rename gets fixed on the day it lands rather than on the day it is
+  # removed.
+  "error::DeprecationWarning",
+  # …with named exceptions for deprecations inside dependencies, which this
+  # repository cannot fix and must not be blocked by. Each one is pinned to its
+  # exact message so it expires loudly when the dependency is updated.
+  "ignore:The anyio.abc.BlockingPortal alias is deprecated:DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["src/researchagent"]
+branch = true

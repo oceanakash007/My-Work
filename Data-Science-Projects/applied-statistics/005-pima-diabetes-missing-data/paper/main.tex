@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Impossible zeros: how the handling of missing measurements changes diabetes risk models in the Pima Indians data, with a plasmode simulation study}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} The Pima Indians diabetes data are among the most widely used datasets in statistics and machine learning teaching. In about half of the records, at least one physiological measurement is recorded as zero, a value that is impossible and denotes a missing measurement. Analyses often ignore this.
+
+\noindent\textbf{Methods.} We compared five strategies in \RN{} women (\RNCases{} with diabetes): treating zeros as measurements, complete-case analysis (n = \RNComplete{}), mean imputation, mean imputation with missingness indicators, and multiple imputation by chained equations. We examined the missingness mechanism, estimated odds ratios under each strategy, compared cross-validated predictive performance, and ran a plasmode simulation (\RSimReps{} replications) in which realistic missingness was imposed on resampled complete cases, so that bias and confidence-interval coverage could be measured against a known target.
+
+\noindent\textbf{Results.} Insulin was missing for \RInsulinMissingPct{}\% and skinfold thickness for \RSkinMissingPct{}\% of women; missing insulin was associated with age and other observed variables, so data were not missing completely at random. Point estimates for strong predictors such as glucose were similar across strategies, but estimates for weaker and heavily missing predictors differed, and complete-case intervals were \RWidthRatioCcMi{} times wider than multiple-imputation intervals on average. Predictive performance differed little (mean AUC gain of multiple imputation over zeros-as-values \RAucDiffMiZerosMean{}). In simulation, 95\% intervals for the insulin coefficient covered the target in only \RSimCoverInsulinZeros{}\% of replications when zeros were treated as values and \RSimCoverInsulinMean{}\% with mean imputation, against \RSimCoverInsulinMi{}\% with multiple imputation.
+
+\noindent\textbf{Conclusions.} Treating impossible zeros as data, or filling them with a mean, distorts inference for the affected variables while barely changing predictive accuracy, so poor handling can go unnoticed if only accuracy is checked. Multiple imputation gave near-nominal coverage and should be the default for association analyses of these data.
+\end{abstract}
+
+\keywords{missing data; multiple imputation; complete-case analysis; missing-indicator method; plasmode simulation; diabetes; Pima Indians}
+
+\section{Introduction}
+
+The Pima Indians diabetes data, originally analysed by \citet{smith1988adap}, record eight clinical measurements and diabetes status for 768 women of Pima heritage. They appear in countless tutorials on classification. Less often noted is that several measurements contain zeros that cannot be real: a plasma glucose, diastolic blood pressure, skinfold thickness, serum insulin or body mass index (BMI) of zero is physiologically impossible and indicates that the measurement was not taken.
+
+How such values are handled can matter. Treating zeros as measurements introduces a spurious cluster of extreme values. Complete-case analysis discards almost half of the data and can be biased when missingness depends on other variables \citep{little2019statistical}. Mean imputation understates variability, and the missing-indicator method can bias coefficients \citep{groenwold2012missing}. Multiple imputation, when the imputation model is appropriate, propagates uncertainty about the missing values and remains valid when data are missing at random \citep{rubin1987multiple, sterne2009multiple, white2011multiple}.
+
+We ask three questions about these data. What is the missingness mechanism? How much do odds ratios and their intervals depend on the strategy? And does the strategy matter for prediction as much as for association? Because a real dataset cannot reveal which strategy is closer to the truth, we complement the empirical comparison with a plasmode simulation \citep{franklin2014plasmode, morris2019using} in which the truth is known.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data were obtained from a public GitHub mirror of the UCI Machine Learning Repository version (768 women aged 21 or older; eight predictors; diabetes outcome), identified by its SHA-256 checksum in the accompanying repository. Zeros in glucose, diastolic blood pressure, skinfold thickness, insulin and BMI were recoded as missing; zero pregnancies are plausible and were retained.
+
+\subsection{Missingness mechanism}
+
+The probability that insulin, the most frequently missing variable, was missing was modelled by logistic regression on the fully or nearly fully observed variables (pregnancies, glucose, BMI, pedigree function, age) and on diabetes status. Associations with observed variables indicate that data are not missing completely at random; a missing-at-random mechanism cannot be distinguished from missing not at random using the observed data alone.
+
+\subsection{Strategies}
+
+The analysis model was a logistic regression of diabetes on all eight predictors, each scaled to a clinically interpretable unit. The five strategies were: (1) \emph{zeros as values}; (2) \emph{complete cases}, excluding any woman with a missing value; (3) \emph{mean imputation}; (4) \emph{mean imputation with missingness indicators} for each incomplete variable; and (5) \emph{multiple imputation} by chained equations with Bayesian regression imputation models, 20 imputations and the outcome included in the imputation model \citep{moons2006using, white2011multiple}, pooled with Rubin's rules and Barnard--Rubin degrees of freedom \citep{rubin1987multiple, barnard1999small}.
+
+\subsection{Predictive performance}
+
+Predictive performance was assessed with ten repeats of stratified five-fold cross-validation over all 768 women. Imputation models were fitted on the training folds only and never used the outcome, so that test-fold predictions mimic prediction for new patients. For multiple imputation, predictions were averaged over five imputations. Metrics were the area under the ROC curve (AUC), the Brier score, the calibration slope and the expected calibration error. Complete-case analysis was excluded from this comparison because it cannot produce predictions for women with missing values.
+
+\subsection{Plasmode simulation}
+
+The 392 complete cases were treated as a population, and the coefficients of the analysis model in this population were the estimands. In each of \RSimReps{} replications, a sample of 392 women was drawn with replacement from this population, and missingness was imposed: insulin was set missing with probabilities from the missingness model estimated on the real data (which depends on observed variables and diabetes status; average \RSimMissingInsulinPct{}\% missing), skinfold thickness was set missing among those with missing insulin at the rate observed in the real data, and blood pressure was set missing completely at random at its observed rate. Each strategy was applied, and bias, root mean squared error and the coverage of nominal 95\% confidence intervals were computed \citep{morris2019using}. With \RSimReps{} replications, the Monte Carlo standard error of a coverage near 95\% is about 1.5 percentage points.
+
+Analyses used Python with statsmodels and scikit-learn; all numbers are generated by the code (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Missing data}
+
+Overall, \RPctIncomplete{}\% of women had at least one missing measurement (Table~\ref{tab:missingness}). Missing insulin was more common among older women and less common among those with higher pedigree function, glucose or BMI (Table~\ref{tab:mechanism}); its association with diabetes was \RMechOrDiabetesCi{}. The data are therefore not missing completely at random. The prevalence of diabetes was \RPrevAll{}\% overall and \RPrevComplete{}\% among complete cases.
+
+\input{generated/missingness.tex}
+\input{generated/mechanism.tex}
+
+\subsection{Odds ratios}
+
+Table~\ref{tab:coefficients} and Figure~\ref{fig:coef} show odds ratios under each strategy. For glucose, BMI and pedigree function, the strongest predictors, all strategies agreed closely. Estimates differed for variables with substantial missingness or weaker effects. Treating zeros as values gave an apparent protective association for diastolic blood pressure (\ROrBpZerosCi{}) that weakened under multiple imputation (\ROrBpMiCi{}), because women with a recorded pressure of zero are an artificial low-value group. Complete-case analysis produced wider intervals throughout (on average \RWidthRatioCcMi{} times the width of multiple-imputation intervals) and some shifted estimates, such as for age.
+
+\input{generated/coefficients.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{coefficients}
+\caption{Odds ratios (95\% CI) for diabetes under five missing-data strategies. Each panel is one predictor; the dotted line marks an odds ratio of one.}
+\label{fig:coef}
+\end{figure}
+
+\subsection{Predictive performance}
+
+Differences in predictive performance were small (Table~\ref{tab:prediction}). Multiple imputation had the highest mean AUC (\RAucMi{}) and treating zeros as values the lowest (\RAucZeros{}); the gain of multiple imputation over zeros-as-values was \RAucDiffMiZerosMean{} on average across repeats (range \RAucDiffMiZerosMin{} to \RAucDiffMiZerosMax{}). The missing-indicator model had the worst calibration slope (\RSlopeIndicator{}).
+
+\input{generated/prediction.tex}
+
+\subsection{Simulation}
+
+Table~\ref{tab:simulation} and Figure~\ref{fig:sim} show the simulation results. For the insulin coefficient, the zeros-as-values, mean-imputation and missing-indicator strategies were biased and their intervals undercovered (\RSimCoverInsulinZeros{}\%, \RSimCoverInsulinMean{}\% and \RSimCoverInsulinIndicator{}\%); complete-case intervals were the widest yet also undercovered (\RSimCoverInsulinComplete{}\%). Multiple imputation had the smallest bias for insulin (\RSimBiasInsulinMi{} on the log-odds scale) and near-nominal coverage (\RSimCoverInsulinMi{}\%). For glucose and BMI, which were nearly complete, multiple imputation also had coverage close to 95\%, whereas the single-imputation strategies undercovered moderately, because errors in the imputed variables leak into the coefficients of correlated predictors.
+
+\input{generated/simulation.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{simulation_coverage}
+\caption{Coverage of nominal 95\% confidence intervals for four coefficients across \RSimReps{} plasmode replications. The dotted line marks 95\%.}
+\label{fig:sim}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Nearly half of the women in the Pima data have an impossible zero in at least one measurement, and missingness is related to observed characteristics. The handling of these values made little difference to predictive accuracy but a clear difference to inference about the affected variables: treating zeros as values or mean-imputing produced biased estimates with intervals that were too narrow, whereas multiple imputation achieved close to nominal coverage in a realistic simulation.
+
+\subsection{Interpretation}
+
+That accuracy barely changes is the dangerous part. A modeller who evaluates only AUC would conclude that the handling of zeros does not matter, and would then report coefficients, or feature importances, that are distorted for exactly the variables with the most missing data. Accuracy is dominated by glucose and BMI, which are nearly complete; association estimates for insulin and skinfold thickness are not.
+
+\subsection{Strengths and limitations}
+
+Strengths include an explicit check of the missingness mechanism, a comparison of commonly used strategies under identical conditions, separation of imputation for association (with the outcome) from imputation for prediction (without it), and a plasmode simulation with realistic, data-derived missingness and a known target. Limitations: the plasmode population consists of complete cases, which differ systematically from incomplete cases, so the simulation assesses the methods under realistic conditions rather than recovering the true population values; the simulated mechanism is missing at random by construction, and missing-not-at-random mechanisms, plausible for laboratory tests ordered on clinical suspicion, were not examined; the dataset is small and specific to one population; and the original data collection is documented only briefly.
+
+\section{Conclusions}
+
+Impossible zeros in the Pima data should be treated as missing. Treating them as values, or filling them with means, distorts inference while leaving predictive accuracy almost unchanged. Multiple imputation should be the default for association analyses of these and similar data, and tutorials that use the data should say so.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} The data are publicly available; the analysis code records the download URL and SHA-256 checksum.
+
+\noindent\textbf{Code availability.} All code, including the simulation, is provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of publicly available, de-identified data. [Confirm with your institution whether ethical review is required.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,10 @@
+{
+  "https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv": {
+    "bytes": 23278,
+    "documentation": null,
+    "file": "raw/pima-indians-diabetes.data.csv",
+    "retrieved_utc": "2026-11-21T17:44:25Z",
+    "sha256": "6bfe5d0f379d17a0e0819b996407e3c09bf80febd4287f2ed212190dfff154af",
+    "url": "https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv"
+  }
+}

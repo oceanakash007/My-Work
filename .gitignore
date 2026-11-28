@@ -1,4 +1,8 @@
-data/
+# Datasets stay out of the repo (each README names its public source)
+**/data/*
+!**/data/MANIFEST.json
+!**/data/.gitkeep
+!**/data/README.md
 *.csv
 *.npy
 *.h5
@@ -6,9 +10,25 @@ data/
 *.joblib
 *.pkl
 *.mat
+*.parquet
+*.sqlite
+*.sqlite3
+*.db
+
+# Secrets — never commit
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Tooling / caches
 .ipynb_checkpoints/
 __pycache__/
-.DS_Store
-.env
 .venv/
+node_modules/
+.next/
+.ruff_cache/
+.pytest_cache/
 lychee/
+.DS_Store

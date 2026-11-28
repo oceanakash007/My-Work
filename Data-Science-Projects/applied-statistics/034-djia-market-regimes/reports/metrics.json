@@ -1,0 +1,297 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:stevedata/DJIA"
+      },
+      "analysis": {
+        "train_end": "1979-12-31",
+        "states": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "n_starts": 8,
+        "max_iter": 500
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "em_seconds": 286.51,
+      "total_seconds": 287.4
+    }
+  },
+  "scalars": {
+    "n_weeks": {
+      "value": 7220,
+      "text": "7,220",
+      "note": ""
+    },
+    "first": {
+      "value": "1885-02-27",
+      "text": "1885-02-27",
+      "note": ""
+    },
+    "last": {
+      "value": "2023-11-24",
+      "text": "2023-11-24",
+      "note": ""
+    },
+    "mean_w": {
+      "value": 0.09720239044373524,
+      "text": "0.097",
+      "note": ""
+    },
+    "sd_w": {
+      "value": 2.414929427653323,
+      "text": "2.41",
+      "note": ""
+    },
+    "kurt": {
+      "value": 5.618788427565992,
+      "text": "5.6",
+      "note": ""
+    },
+    "n_train": {
+      "value": 4929,
+      "text": "4,929",
+      "note": ""
+    },
+    "n_test": {
+      "value": 2291,
+      "text": "2,291",
+      "note": ""
+    },
+    "k_bic": {
+      "value": 3,
+      "text": "3",
+      "note": ""
+    },
+    "k_oos": {
+      "value": 3,
+      "text": "3",
+      "note": ""
+    },
+    "oos_1": {
+      "value": -2.2640806528609256,
+      "text": "-2.2641",
+      "note": ""
+    },
+    "oos_2": {
+      "value": -2.151368690421568,
+      "text": "-2.1514",
+      "note": ""
+    },
+    "oos_3": {
+      "value": -2.1346279235432806,
+      "text": "-2.1346",
+      "note": ""
+    },
+    "oos_4": {
+      "value": -2.13518368287875,
+      "text": "-2.1352",
+      "note": ""
+    },
+    "oos_t": {
+      "value": -2.1833885979740484,
+      "text": "-2.1834",
+      "note": ""
+    },
+    "gain_vs_t": {
+      "value": 0.048760674430767446,
+      "text": "0.0488",
+      "note": ""
+    },
+    "gain_vs_t_z": {
+      "value": 7.055473412665279,
+      "text": "7.1",
+      "note": ""
+    },
+    "gain_vs_1": {
+      "value": 0.12945272931764487,
+      "text": "0.1295",
+      "note": ""
+    },
+    "mu_0": {
+      "value": 0.2528341687053068,
+      "text": "0.25",
+      "note": ""
+    },
+    "vol_0": {
+      "value": 10.108052238531977,
+      "text": "10",
+      "note": ""
+    },
+    "dur_0": {
+      "value": 40.069409376843936,
+      "text": "40",
+      "note": ""
+    },
+    "share_0": {
+      "value": 50.526315789473685,
+      "text": "51",
+      "note": ""
+    },
+    "mu_1": {
+      "value": 0.07094840522492758,
+      "text": "0.07",
+      "note": ""
+    },
+    "vol_1": {
+      "value": 17.521177502004825,
+      "text": "18",
+      "note": ""
+    },
+    "dur_1": {
+      "value": 23.810917948600114,
+      "text": "24",
+      "note": ""
+    },
+    "share_1": {
+      "value": 43.73961218836565,
+      "text": "44",
+      "note": ""
+    },
+    "mu_2": {
+      "value": -0.8277641483619956,
+      "text": "-0.83",
+      "note": ""
+    },
+    "vol_2": {
+      "value": 40.21064238584131,
+      "text": "40",
+      "note": ""
+    },
+    "dur_2": {
+      "value": 13.908241705840615,
+      "text": "14",
+      "note": ""
+    },
+    "share_2": {
+      "value": 5.734072022160665,
+      "text": "6",
+      "note": ""
+    },
+    "turb_1930s": {
+      "value": 42.226487523992326,
+      "text": "42",
+      "note": ""
+    },
+    "turb_1950s": {
+      "value": 0.0,
+      "text": "0",
+      "note": ""
+    },
+    "turb_2000s": {
+      "value": 9.021113243761997,
+      "text": "9",
+      "note": ""
+    },
+    "turb_peak_decade": {
+      "value": "1930s",
+      "text": "1930s",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 4.79,
+      "text": "4.8",
+      "note": ""
+    }
+  },
+  "tables": {
+    "selection": {
+      "caption": "Model comparison: Gaussian HMMs with 1-4 states (full sample) and out-of-sample predictive log score (1980-2023, trained to 1979)",
+      "rows": [
+        {
+          "States": 1,
+          "Parameters": 2,
+          "Log-likelihood (full)": -16610.3940730722,
+          "BIC (full)": 33238.5573666082,
+          "Out-of-sample log score per week": -2.2640806529
+        },
+        {
+          "States": 2,
+          "Parameters": 7,
+          "Log-likelihood (full)": -15614.6593683838,
+          "BIC (full)": 31291.5110083908,
+          "Out-of-sample log score per week": -2.1513686904
+        },
+        {
+          "States": 3,
+          "Parameters": 14,
+          "Log-likelihood (full)": -15472.8508661616,
+          "BIC (full)": 31070.0862755696,
+          "Out-of-sample log score per week": -2.1346279235
+        },
+        {
+          "States": 4,
+          "Parameters": 23,
+          "Log-likelihood (full)": -15435.5820070806,
+          "BIC (full)": 31075.5100494947,
+          "Out-of-sample log score per week": -2.1351836829
+        },
+        {
+          "States": "i.i.d. Student t",
+          "Parameters": 3,
+          "Log-likelihood (full)": -16006.0821816593,
+          "BIC (full)": 32038.8181940143,
+          "Out-of-sample log score per week": -2.183388598
+        }
+      ]
+    },
+    "regimes": {
+      "caption": "Parameters of the 3-state model (full sample)",
+      "rows": [
+        {
+          "Regime": "Calm",
+          "Mean weekly return (%)": 0.2528341687,
+          "SD (%)": 1.40173464,
+          "Annualised volatility (%)": 10.1080522385,
+          "P(stay)": 0.9750433057,
+          "Expected duration (weeks)": 40.0694093768,
+          "Share of weeks (Viterbi)": 0.5052631579
+        },
+        {
+          "Regime": "Normal",
+          "Mean weekly return (%)": 0.0709484052,
+          "SD (%)": 2.4297501496,
+          "Annualised volatility (%)": 17.521177502,
+          "P(stay)": 0.9580024591,
+          "Expected duration (weeks)": 23.8109179486,
+          "Share of weeks (Viterbi)": 0.4373961219
+        },
+        {
+          "Regime": "Turbulent",
+          "Mean weekly return (%)": -0.8277641484,
+          "SD (%)": 5.5762128054,
+          "Annualised volatility (%)": 40.2106423858,
+          "P(stay)": 0.9281001854,
+          "Expected duration (weeks)": 13.9082417058,
+          "Share of weeks (Viterbi)": 0.0573407202
+        }
+      ]
+    }
+  },
+  "figures": {
+    "regimes": "reports/figures/regimes.pdf"
+  }
+}

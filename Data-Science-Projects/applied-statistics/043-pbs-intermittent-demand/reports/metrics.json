@@ -1,0 +1,707 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:tsibbledata/PBS"
+      },
+      "analysis": {
+        "origins": [
+          "2005-06-01",
+          "2006-06-01",
+          "2007-06-01"
+        ],
+        "horizon": 12,
+        "croston_alpha": 0.1,
+        "tsb_alpha": 0.1,
+        "tsb_beta": 0.1,
+        "ses_grid": [
+          0.05,
+          0.1,
+          0.2,
+          0.3,
+          0.5
+        ],
+        "class_window": 36,
+        "adi_cut": 1.32,
+        "cv2_cut": 0.49,
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 71.34,
+      "total_seconds": 72.2
+    }
+  },
+  "scalars": {
+    "n_keys": {
+      "value": 336,
+      "text": "336",
+      "note": ""
+    },
+    "n_months": {
+      "value": 204,
+      "text": "204",
+      "note": ""
+    },
+    "first": {
+      "value": "Jul 1991",
+      "text": "Jul 1991",
+      "note": ""
+    },
+    "last": {
+      "value": "Jun 2008",
+      "text": "Jun 2008",
+      "note": ""
+    },
+    "excl_never": {
+      "value": 6,
+      "text": "6",
+      "note": ""
+    },
+    "excl_late_start": {
+      "value": 66,
+      "text": "66",
+      "note": ""
+    },
+    "excl_ended": {
+      "value": 95,
+      "text": "95",
+      "note": ""
+    },
+    "excl_short": {
+      "value": 0,
+      "text": "0",
+      "note": ""
+    },
+    "n_series": {
+      "value": 306,
+      "text": "306",
+      "note": ""
+    },
+    "n_cases": {
+      "value": 907,
+      "text": "907",
+      "note": ""
+    },
+    "n_smooth": {
+      "value": 426,
+      "text": "426",
+      "note": ""
+    },
+    "n_erratic": {
+      "value": 431,
+      "text": "431",
+      "note": ""
+    },
+    "n_intermittent": {
+      "value": 30,
+      "text": "30",
+      "note": ""
+    },
+    "n_lumpy": {
+      "value": 20,
+      "text": "20",
+      "note": ""
+    },
+    "pct_il": {
+      "value": 5.512679162072767,
+      "text": "6",
+      "note": ""
+    },
+    "pct_il_safety": {
+      "value": 62.0,
+      "text": "62",
+      "note": ""
+    },
+    "pct_safety_all": {
+      "value": 50.60639470782801,
+      "text": "51",
+      "note": ""
+    },
+    "mase_all_zero": {
+      "value": 7.170169849848796,
+      "text": "7.170",
+      "note": ""
+    },
+    "rmsse_all_zero": {
+      "value": 4.7717400439243995,
+      "text": "4.772",
+      "note": ""
+    },
+    "mase_il_zero": {
+      "value": 7.885151013916382,
+      "text": "7.885",
+      "note": ""
+    },
+    "mdmase_il_zero": {
+      "value": 0.26909218334590274,
+      "text": "0.269",
+      "note": ""
+    },
+    "rmsse_il_zero": {
+      "value": 2.0511411693278423,
+      "text": "2.051",
+      "note": ""
+    },
+    "bias_il_zero": {
+      "value": -7.885151013916382,
+      "text": "-7.885",
+      "note": ""
+    },
+    "mase_all_naive": {
+      "value": 2.1338695630747324,
+      "text": "2.134",
+      "note": ""
+    },
+    "rmsse_all_naive": {
+      "value": 1.553572269035237,
+      "text": "1.554",
+      "note": ""
+    },
+    "mase_il_naive": {
+      "value": 2.859213491514877,
+      "text": "2.859",
+      "note": ""
+    },
+    "mdmase_il_naive": {
+      "value": 0.30718143421752264,
+      "text": "0.307",
+      "note": ""
+    },
+    "rmsse_il_naive": {
+      "value": 1.0403114451549578,
+      "text": "1.040",
+      "note": ""
+    },
+    "bias_il_naive": {
+      "value": -1.9684069809111315,
+      "text": "-1.968",
+      "note": ""
+    },
+    "mase_all_snaive": {
+      "value": 1.2131287713873873,
+      "text": "1.213",
+      "note": ""
+    },
+    "rmsse_all_snaive": {
+      "value": 0.8160202486880578,
+      "text": "0.816",
+      "note": ""
+    },
+    "mase_il_snaive": {
+      "value": 5.263263012809424,
+      "text": "5.263",
+      "note": ""
+    },
+    "mdmase_il_snaive": {
+      "value": 0.2514240040614783,
+      "text": "0.251",
+      "note": ""
+    },
+    "rmsse_il_snaive": {
+      "value": 1.4444969467821382,
+      "text": "1.444",
+      "note": ""
+    },
+    "bias_il_snaive": {
+      "value": -4.490518778463919,
+      "text": "-4.491",
+      "note": ""
+    },
+    "mase_all_mean": {
+      "value": 2.2687542512599053,
+      "text": "2.269",
+      "note": ""
+    },
+    "rmsse_all_mean": {
+      "value": 1.456831914959328,
+      "text": "1.457",
+      "note": ""
+    },
+    "mase_il_mean": {
+      "value": 5.241307398220687,
+      "text": "5.241",
+      "note": ""
+    },
+    "mdmase_il_mean": {
+      "value": 0.30384860445965656,
+      "text": "0.304",
+      "note": ""
+    },
+    "rmsse_il_mean": {
+      "value": 1.364344142524668,
+      "text": "1.364",
+      "note": ""
+    },
+    "bias_il_mean": {
+      "value": -4.49051877846392,
+      "text": "-4.491",
+      "note": ""
+    },
+    "mase_all_ses": {
+      "value": 2.195277931135,
+      "text": "2.195",
+      "note": ""
+    },
+    "rmsse_all_ses": {
+      "value": 1.5842066678074866,
+      "text": "1.584",
+      "note": ""
+    },
+    "mase_il_ses": {
+      "value": 3.510939405977924,
+      "text": "3.511",
+      "note": ""
+    },
+    "mdmase_il_ses": {
+      "value": 0.3419966302355557,
+      "text": "0.342",
+      "note": ""
+    },
+    "rmsse_il_ses": {
+      "value": 1.1516249386970359,
+      "text": "1.152",
+      "note": ""
+    },
+    "bias_il_ses": {
+      "value": -2.8953631626735676,
+      "text": "-2.895",
+      "note": ""
+    },
+    "mase_all_ets": {
+      "value": 1.0307850263571858,
+      "text": "1.031",
+      "note": ""
+    },
+    "rmsse_all_ets": {
+      "value": 0.6989858852509085,
+      "text": "0.699",
+      "note": ""
+    },
+    "mase_il_ets": {
+      "value": 4.247799517430741,
+      "text": "4.248",
+      "note": ""
+    },
+    "mdmase_il_ets": {
+      "value": 0.2993564608742695,
+      "text": "0.299",
+      "note": ""
+    },
+    "rmsse_il_ets": {
+      "value": 1.1761531455654173,
+      "text": "1.176",
+      "note": ""
+    },
+    "bias_il_ets": {
+      "value": 1.1855723613876297,
+      "text": "+1.186",
+      "note": ""
+    },
+    "mase_all_croston": {
+      "value": 2.4065091424917084,
+      "text": "2.407",
+      "note": ""
+    },
+    "rmsse_all_croston": {
+      "value": 1.520463816687594,
+      "text": "1.520",
+      "note": ""
+    },
+    "mase_il_croston": {
+      "value": 7.107059865381387,
+      "text": "7.107",
+      "note": ""
+    },
+    "mdmase_il_croston": {
+      "value": 0.36923206396514624,
+      "text": "0.369",
+      "note": ""
+    },
+    "rmsse_il_croston": {
+      "value": 1.7747952865528922,
+      "text": "1.775",
+      "note": ""
+    },
+    "bias_il_croston": {
+      "value": -6.458499261216653,
+      "text": "-6.458",
+      "note": ""
+    },
+    "mase_all_sba": {
+      "value": 2.4694564795593075,
+      "text": "2.469",
+      "note": ""
+    },
+    "rmsse_all_sba": {
+      "value": 1.568523417016557,
+      "text": "1.569",
+      "note": ""
+    },
+    "mase_il_sba": {
+      "value": 7.138435534769087,
+      "text": "7.138",
+      "note": ""
+    },
+    "mdmase_il_sba": {
+      "value": 0.35611166481577616,
+      "text": "0.356",
+      "note": ""
+    },
+    "rmsse_il_sba": {
+      "value": 1.7828420174992377,
+      "text": "1.783",
+      "note": ""
+    },
+    "bias_il_sba": {
+      "value": -6.529831848851639,
+      "text": "-6.530",
+      "note": ""
+    },
+    "mase_all_tsb": {
+      "value": 2.355284641632022,
+      "text": "2.355",
+      "note": ""
+    },
+    "rmsse_all_tsb": {
+      "value": 1.5074845047685599,
+      "text": "1.507",
+      "note": ""
+    },
+    "mase_il_tsb": {
+      "value": 6.187738751749102,
+      "text": "6.188",
+      "note": ""
+    },
+    "mdmase_il_tsb": {
+      "value": 0.353844818380437,
+      "text": "0.354",
+      "note": ""
+    },
+    "rmsse_il_tsb": {
+      "value": 1.5462971781604518,
+      "text": "1.546",
+      "note": ""
+    },
+    "bias_il_tsb": {
+      "value": -5.482427364619084,
+      "text": "-5.482",
+      "note": ""
+    },
+    "best_mase_il": {
+      "value": "Naive",
+      "text": "Naive",
+      "note": ""
+    },
+    "best_mdmase_il": {
+      "value": "Seasonal naive",
+      "text": "Seasonal naive",
+      "note": ""
+    },
+    "best_rmsse_il": {
+      "value": "Naive",
+      "text": "Naive",
+      "note": ""
+    },
+    "best_mase_all": {
+      "value": "Damped ETS (seasonal)",
+      "text": "Damped ETS (seasonal)",
+      "note": ""
+    },
+    "best_rmsse_all": {
+      "value": "Damped ETS (seasonal)",
+      "text": "Damped ETS (seasonal)",
+      "note": ""
+    },
+    "d_tsb_sba_rmsse": {
+      "value": -0.2365448393387862,
+      "text": "-0.237",
+      "note": ""
+    },
+    "d_tsb_sba_rmsse_lo": {
+      "value": -0.6939233163878418,
+      "text": "-0.694",
+      "note": ""
+    },
+    "d_tsb_sba_rmsse_hi": {
+      "value": 0.004748974333647019,
+      "text": "+0.005",
+      "note": ""
+    },
+    "d_tsb_sba_rmsse_ci": {
+      "value": null,
+      "text": "-0.237 (95% CI -0.694 to +0.005)",
+      "note": ""
+    },
+    "d_sba_croston_rmsse": {
+      "value": 0.008046730946345407,
+      "text": "+0.008",
+      "note": ""
+    },
+    "d_sba_croston_rmsse_lo": {
+      "value": -0.0077951269411533535,
+      "text": "-0.008",
+      "note": ""
+    },
+    "d_sba_croston_rmsse_hi": {
+      "value": 0.03462256067859262,
+      "text": "+0.035",
+      "note": ""
+    },
+    "d_sba_croston_rmsse_ci": {
+      "value": null,
+      "text": "+0.008 (95% CI -0.008 to +0.035)",
+      "note": ""
+    },
+    "d_zero_sba_mase": {
+      "value": 0.7467154791472972,
+      "text": "+0.747",
+      "note": ""
+    },
+    "d_zero_sba_mase_lo": {
+      "value": -0.13024445890305178,
+      "text": "-0.130",
+      "note": ""
+    },
+    "d_zero_sba_mase_hi": {
+      "value": 2.4186852034035966,
+      "text": "+2.419",
+      "note": ""
+    },
+    "d_zero_sba_mase_ci": {
+      "value": null,
+      "text": "+0.747 (95% CI -0.130 to +2.419)",
+      "note": ""
+    },
+    "d_zero_sba_rmsse": {
+      "value": 0.2682991518286045,
+      "text": "+0.268",
+      "note": ""
+    },
+    "d_zero_sba_rmsse_lo": {
+      "value": -0.011198544350032627,
+      "text": "-0.011",
+      "note": ""
+    },
+    "d_zero_sba_rmsse_hi": {
+      "value": 0.7019618496230049,
+      "text": "+0.702",
+      "note": ""
+    },
+    "d_zero_sba_rmsse_ci": {
+      "value": null,
+      "text": "+0.268 (95% CI -0.011 to +0.702)",
+      "note": ""
+    },
+    "d_ets_sba_rmsse": {
+      "value": -0.6066888719338206,
+      "text": "-0.607",
+      "note": ""
+    },
+    "d_ets_sba_rmsse_lo": {
+      "value": -1.736468301908229,
+      "text": "-1.736",
+      "note": ""
+    },
+    "d_ets_sba_rmsse_hi": {
+      "value": 0.025786834438991796,
+      "text": "+0.026",
+      "note": ""
+    },
+    "d_ets_sba_rmsse_ci": {
+      "value": null,
+      "text": "-0.607 (95% CI -1.736 to +0.026)",
+      "note": ""
+    },
+    "d_ets_ses_rmsse_smooth": {
+      "value": -0.9382983198625854,
+      "text": "-0.938",
+      "note": ""
+    },
+    "d_ets_ses_rmsse_smooth_lo": {
+      "value": -1.0421836320665099,
+      "text": "-1.042",
+      "note": ""
+    },
+    "d_ets_ses_rmsse_smooth_hi": {
+      "value": -0.834913930711544,
+      "text": "-0.835",
+      "note": ""
+    },
+    "d_ets_ses_rmsse_smooth_ci": {
+      "value": null,
+      "text": "-0.938 (95% CI -1.042 to -0.835)",
+      "note": ""
+    },
+    "zero_best_mase_pct": {
+      "value": 34.0,
+      "text": "34",
+      "note": ""
+    },
+    "zero_best_rmsse_pct": {
+      "value": 14.000000000000002,
+      "text": "14",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 1.2033333333333334,
+      "text": "1.2",
+      "note": ""
+    }
+  },
+  "tables": {
+    "accuracy": {
+      "caption": "Accuracy of 12-month-ahead forecasts (907 series-origins; 50 intermittent or lumpy)",
+      "rows": [
+        {
+          "Method": "Zero",
+          "MASE (all)": 7.1701698498,
+          "RMSSE (all)": 4.7717400439,
+          "MASE (int./lumpy)": 7.8851510139,
+          "Median MASE (int./lumpy)": 0.2690921833,
+          "RMSSE (int./lumpy)": 2.0511411693,
+          "Scaled bias (int./lumpy)": -7.8851510139
+        },
+        {
+          "Method": "Naive",
+          "MASE (all)": 2.1338695631,
+          "RMSSE (all)": 1.553572269,
+          "MASE (int./lumpy)": 2.8592134915,
+          "Median MASE (int./lumpy)": 0.3071814342,
+          "RMSSE (int./lumpy)": 1.0403114452,
+          "Scaled bias (int./lumpy)": -1.9684069809
+        },
+        {
+          "Method": "Seasonal naive",
+          "MASE (all)": 1.2131287714,
+          "RMSSE (all)": 0.8160202487,
+          "MASE (int./lumpy)": 5.2632630128,
+          "Median MASE (int./lumpy)": 0.2514240041,
+          "RMSSE (int./lumpy)": 1.4444969468,
+          "Scaled bias (int./lumpy)": -4.4905187785
+        },
+        {
+          "Method": "Mean of last 12",
+          "MASE (all)": 2.2687542513,
+          "RMSSE (all)": 1.456831915,
+          "MASE (int./lumpy)": 5.2413073982,
+          "Median MASE (int./lumpy)": 0.3038486045,
+          "RMSSE (int./lumpy)": 1.3643441425,
+          "Scaled bias (int./lumpy)": -4.4905187785
+        },
+        {
+          "Method": "SES",
+          "MASE (all)": 2.1952779311,
+          "RMSSE (all)": 1.5842066678,
+          "MASE (int./lumpy)": 3.510939406,
+          "Median MASE (int./lumpy)": 0.3419966302,
+          "RMSSE (int./lumpy)": 1.1516249387,
+          "Scaled bias (int./lumpy)": -2.8953631627
+        },
+        {
+          "Method": "Damped ETS (seasonal)",
+          "MASE (all)": 1.0307850264,
+          "RMSSE (all)": 0.6989858853,
+          "MASE (int./lumpy)": 4.2477995174,
+          "Median MASE (int./lumpy)": 0.2993564609,
+          "RMSSE (int./lumpy)": 1.1761531456,
+          "Scaled bias (int./lumpy)": 1.1855723614
+        },
+        {
+          "Method": "Croston",
+          "MASE (all)": 2.4065091425,
+          "RMSSE (all)": 1.5204638167,
+          "MASE (int./lumpy)": 7.1070598654,
+          "Median MASE (int./lumpy)": 0.369232064,
+          "RMSSE (int./lumpy)": 1.7747952866,
+          "Scaled bias (int./lumpy)": -6.4584992612
+        },
+        {
+          "Method": "SBA",
+          "MASE (all)": 2.4694564796,
+          "RMSSE (all)": 1.568523417,
+          "MASE (int./lumpy)": 7.1384355348,
+          "Median MASE (int./lumpy)": 0.3561116648,
+          "RMSSE (int./lumpy)": 1.7828420175,
+          "Scaled bias (int./lumpy)": -6.5298318489
+        },
+        {
+          "Method": "TSB",
+          "MASE (all)": 2.3552846416,
+          "RMSSE (all)": 1.5074845048,
+          "MASE (int./lumpy)": 6.1877387517,
+          "Median MASE (int./lumpy)": 0.3538448184,
+          "RMSSE (int./lumpy)": 1.5462971782,
+          "Scaled bias (int./lumpy)": -5.4824273646
+        }
+      ]
+    },
+    "by_class": {
+      "caption": "Mean MASE / RMSSE by demand class (Syntetos-Boylan-Croston)",
+      "rows": [
+        {
+          "Class": "Smooth",
+          "N": 426,
+          "Zero": "11.65 / 8.03",
+          "Seasonal naive": "1.58 / 1.28",
+          "SES": "2.11 / 1.71",
+          "Damped ETS (seasonal)": "1.22 / 1.01",
+          "SBA": "2.36 / 1.85",
+          "TSB": "2.22 / 1.76"
+        },
+        {
+          "Class": "Erratic",
+          "N": 431,
+          "Zero": "2.66 / 1.87",
+          "Seasonal naive": "0.38 / 0.28",
+          "SES": "2.13 / 1.51",
+          "Damped ETS (seasonal)": "0.47 / 0.34",
+          "SBA": "2.04 / 1.26",
+          "TSB": "2.04 / 1.25"
+        },
+        {
+          "Class": "Intermittent",
+          "N": 30,
+          "Zero": "7.55 / 2.36",
+          "Seasonal naive": "3.85 / 1.45",
+          "SES": "3.44 / 1.23",
+          "Damped ETS (seasonal)": "3.34 / 1.15",
+          "SBA": "6.35 / 1.95",
+          "TSB": "4.93 / 1.58"
+        },
+        {
+          "Class": "Lumpy",
+          "N": 20,
+          "Zero": "8.38 / 1.58",
+          "Seasonal naive": "7.39 / 1.44",
+          "SES": "3.62 / 1.03",
+          "Damped ETS (seasonal)": "5.60 / 1.22",
+          "SBA": "8.32 / 1.53",
+          "TSB": "8.07 / 1.50"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "metrics": "reports/figures/metrics.pdf"
+  }
+}

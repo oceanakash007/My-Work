@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Did veterans' mortgage subsidies raise home ownership? Discontinuity and kink evidence at the Korean War service cutoff give different answers}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Veterans of the Second World War and the Korean War received subsidised mortgages through the GI Bills. Because eligibility depended on military service, which depended on birth date, men born just after the Korean War service cutoff were less likely to be veterans, providing a natural experiment for the effect of these subsidies on home ownership.
+
+\noindent\textbf{Methods.} We analysed \RN{} men by quarter of birth relative to the cutoff, using data from \citet{fetter2013mortgage}. We estimated a fuzzy regression discontinuity (RD) with local linear regression (triangular kernel, bandwidth 12 quarters, standard errors clustered by quarter of birth), together with bandwidth, polynomial, kernel and donut sensitivity analyses, placebo cutoffs, covariate and density checks, and an alternative regression kink design (RKD).
+
+\noindent\textbf{Results.} The veteran share fell from about \RVetLeft\% just before the cutoff to \RVetRight\% just after it. The local linear first stage was \RFsCi{} percentage points and home ownership fell by \RRfCi{} points, implying that veteran status raised home ownership by \RFzCi{} points. The estimate was stable for bandwidths of 12 quarters or more (\RBwBigMin{} to \RBwBigMax{}) but unstable at narrower bandwidths, where the first stage almost vanished. The veteran share changed mainly in slope at the cutoff, yet home ownership showed no corresponding change in slope (kink \RKinkOwnCi{} points per quarter), so the RKD implied an effect of \RRkd{} points (approximately \RRkdLo{} to \RRkdHi{}).
+
+\noindent\textbf{Conclusions.} The discontinuity estimate suggests a large effect of mortgage-subsidy eligibility on home ownership, but it rests on a weak and gradual first stage and is not supported by the kink design. These data alone cannot establish the effect firmly; the result illustrates the importance of examining first-stage shape and of using complementary designs.
+\end{abstract}
+
+\keywords{regression discontinuity; regression kink design; GI Bill; mortgage subsidies; home ownership; veterans; discrete running variable}
+
+\section{Introduction}
+
+Home ownership in the United States rose from 44\% in 1940 to 62\% in 1960 \citep{fetter2016historical}. Over the same period, millions of veterans became eligible for subsidised, low-down-payment mortgages under the GI Bills of 1944 and 1952. Whether these subsidies caused much of the increase is difficult to establish, because veterans differ from non-veterans in many ways \citep{bound2002did}.
+
+\citet{fetter2013mortgage} exploited the fact that eligibility for Korean War benefits required service during the war, so men born too late to serve were much less likely to be eligible veterans. Comparing cohorts born just before and just after the service cutoff gives a fuzzy regression discontinuity design \citep{imbens2008regression, lee2010regression}. The design is now a textbook example \citep{huntington2021effect}.
+
+We reanalyse the public extract of these data, with three aims: to estimate the effect of veteran status (and hence subsidy eligibility) on home ownership by fuzzy RD; to assess robustness to the choices that RD estimates often depend on; and to compare the RD with a regression kink design \citep{card2015inference}, which uses changes in slope rather than level and is suggested by the shape of the first stage.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data, distributed in the R \texttt{causaldata} package \citep{huntington2021effect}, contain \RN{} men with state of birth, quarter of birth, race (white or nonwhite), whether they were veterans of the Korean War or the Second World War, home ownership, and quarter of birth relative to the Korean War cutoff (the running variable, $x$, taking \RNQuarters{} values from \RXMin{} to \RXMax{} quarters). The extract does not identify the census year of observation. The package documentation describes $x\ge 0$ as eligible, but the veteran share falls sharply after zero, consistent with men born after the cutoff being too young to serve; we interpret $x\ge 0$ as cohorts born after the cutoff.
+
+\subsection{Fuzzy regression discontinuity}
+
+The first stage (veteran status) and reduced form (home ownership) were estimated by local linear regression with separate slopes on each side of the cutoff, a triangular kernel and a bandwidth of 12 quarters (\RNWindow{} men), and the effect of veteran status was their ratio. Because the running variable is discrete, standard errors were clustered by quarter of birth \citep{lee2008regression}, an approach with known limitations \citep{kolesar2018inference}; heteroskedasticity-robust standard errors gave similar results. The standard error of the ratio was obtained by the delta method from a stacked regression. Under monotonicity and continuity of potential outcomes, the ratio estimates a local average treatment effect for men whose veteran status depended on being born before the cutoff.
+
+\subsection{Robustness and validity checks}
+
+We varied the bandwidth from 4 to 24 quarters, used a quadratic specification \citep{gelman2019high}, a uniform kernel, a donut excluding the quarters adjacent to the cutoff, state-of-birth fixed effects and race, and estimated effects separately by race. We tested for discontinuities in the share of nonwhite men and in the log number of men per quarter (a density check analogous to \citet{mccrary2008manipulation}), and for jumps in home ownership at seven placebo cutoffs using only cohorts on one side of the true cutoff.
+
+\subsection{Regression kink design}
+
+Because the veteran share appeared to change in slope at the cutoff, we also estimated a fuzzy regression kink design \citep{card2015inference}: the change in the slope of home ownership at the cutoff divided by the change in the slope of the veteran share, each estimated by local linear regression with a continuous fit. The interval reported for the RKD ignores uncertainty in the first-stage kink and is therefore approximate. Analyses used Python with statsmodels (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Graphical evidence}
+
+Figure~\ref{fig:rd} shows the veteran share and home ownership by quarter of birth. The veteran share was about \RPctVetEarly\% among the earliest cohorts and fell to \RPctVetLate\% among the latest. Around the cutoff, it fell from about \RVetLeft\% to \RVetRight\% within two quarters and then continued to decline steeply. Home ownership declined smoothly with later birth, because younger men were observed at younger ages, with a small drop at the cutoff.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{rd_plots}
+\caption{Veteran share and home ownership by quarter of birth relative to the Korean War cutoff, with local linear fits (bandwidth 12 quarters, shaded).}
+\label{fig:rd}
+\end{figure}
+
+\subsection{Main estimates}
+
+The first stage was \RFsCi{} percentage points ($t=\RFsT{}$), and the reduced-form drop in home ownership was \RRfCi{} points. The implied effect of veteran status on home ownership was \RFzCi{} percentage points, and \RFzCovCi{} with state fixed effects and race (Table~\ref{tab:robustness}). There was no discontinuity in the share of nonwhite men (\RBalNonwhiteCi{} points) or in the log number of men per quarter (\RDensCi{}\%).
+
+\input{generated/robustness.tex}
+
+\subsection{Sensitivity}
+
+The estimate depended strongly on specification (Table~\ref{tab:robustness}, Figure~\ref{fig:bw}). For bandwidths of 12 quarters or more, it ranged from \RBwBigMin{} to \RBwBigMax{} points. At narrower bandwidths, the first stage shrank (to \RBwSmallFs{} points at four quarters) and the estimate became very large and imprecise (\RBwSmallEst{} points). A quadratic fit gave \RQuad{} points with a weak first stage, while the donut specification gave \RDonutEst{}. The estimate was \RWhiteEst{} points for white men and \RNonwhiteEst{} (\RNonwhiteLo{} to \RNonwhiteHi{}) for nonwhite men. At placebo cutoffs (Table~\ref{tab:placebo}), \RNPlaceboSig{} of \RNPlacebo{} jumps in home ownership had 95\% intervals that excluded zero, all of them no larger than \RPlaceboMaxAbs{} points in absolute value.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{bandwidth}
+\caption{Fuzzy RD estimate of the effect of veteran status on home ownership by bandwidth, with 95\% confidence intervals.}
+\label{fig:bw}
+\end{figure}
+
+\input{generated/placebo.tex}
+
+\subsection{Regression kink}
+
+The slope of the veteran share changed by \RKinkVet{} percentage points per quarter at the cutoff ($t=\RKinkVetT{}$). The slope of home ownership changed by only \RKinkOwnCi{} points per quarter. The implied RKD effect of veteran status was \RRkd{} percentage points, with an approximate interval of \RRkdLo{} to \RRkdHi{}, which includes zero and is much smaller than the RD estimate.
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Fuzzy RD estimates suggest that veteran status, and with it eligibility for subsidised mortgages, raised home ownership by about 16 to 19 percentage points among men whose service depended on being born before the Korean War cutoff. However, the first stage is mainly a change in slope, not a sharp jump; estimates at narrow bandwidths are unstable; and the regression kink design, which exploits exactly the feature that dominates the first stage, finds no corresponding change in the slope of home ownership.
+
+\subsection{Interpretation}
+
+The two designs rest on different assumptions. The RD assumes that, without the policy, home ownership would be continuous in birth cohort at the cutoff; the RKD assumes that its slope would be continuous. With a gradual first stage, the RD estimate is driven by a small level shift in veteran status combined with a small drop in ownership, and both could reflect curvature in the steep age gradient of home ownership instead of a causal effect. Equally, the RKD is imprecise and its own continuity assumption may fail. The safest reading is that these data are consistent with the positive effect reported by \citet{fetter2013mortgage}, but do not establish it on their own, because the public extract lacks the census year, age at observation and other variables used in the original study.
+
+\subsection{Strengths and limitations}
+
+Strengths include a large sample, transparent local estimation with extensive sensitivity analyses, validity checks and the use of a second design. Limitations: the extract does not record census year or age, so the age gradient in home ownership cannot be modelled directly; veteran status combines both wars; the running variable is coarse; clustered standard errors with a discrete running variable may be unreliable \citep{kolesar2018inference}; we did not use bias-corrected robust inference \citep{calonico2014robust}; and the RKD interval ignores first-stage uncertainty.
+
+\section{Conclusions}
+
+Regression discontinuity estimates from the public GI Bill extract suggest a large effect of veterans' mortgage subsidies on home ownership, but the evidence is fragile: the first stage is gradual and a regression kink design does not confirm it. Researchers should examine the shape of the first stage and, where it bends rather than jumps, report kink-based evidence alongside discontinuity estimates.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} Data from \citet{fetter2013mortgage} as distributed in the R \texttt{causaldata} package (\texttt{mortgages}), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of public, de-identified census-based data. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

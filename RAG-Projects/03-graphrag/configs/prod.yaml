@@ -1,0 +1,29 @@
+# Production. Startup refuses to proceed if a development or weak secret is
+# still in place -- see Settings.insecure_defaults.
+
+observability:
+  log_level: INFO
+  log_json: true
+  trace_exporter: otlp
+
+auth:
+  require_auth: true
+  rate_limit_per_minute: 60
+
+graph:
+  backend: memory
+  # Raising min_relation_support to 2 drops single-mention relations. It
+  # improves precision sharply and costs recall sharply, and is the right
+  # trade only once the corpus is large enough that a true relation is
+  # normally stated more than once. OPERATIONS.md explains how to decide.
+  min_relation_support: 1
+
+resolution:
+  # The judge is worth its cost in production: it sees only the pairs that
+  # survive the string and embedding checks, which is a fraction of a percent
+  # of candidates, and those are exactly the pairs where a wrong decision is
+  # unrecoverable.
+  use_llm_judge: true
+
+eval:
+  regression_tolerance: 0.02

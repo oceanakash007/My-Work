@@ -1,0 +1,58 @@
+# Bluetooth Device Volume Fatigue Utility -- locked runtime manifest
+# Target interpreter: CPython 3.11 - 3.13 (zoneinfo needs system tzdata or the tzdata wheel below)
+# Install: python -m pip install -r requirements.txt
+#
+# Direct dependencies
+fastapi==0.142.2
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+pydantic-settings==2.15.0
+#
+# Transitive dependencies (pinned for reproducible builds)
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.15.1
+click==8.5.0
+h11==0.16.0
+httptools==0.8.0
+idna==3.20
+opentelemetry-api==1.45.0
+pydantic_core==2.46.5
+python-dotenv==1.2.4
+PyYAML==6.0.3
+starlette==1.7.0
+typing-inspection==0.4.4
+typing_extensions==4.16.0
+uvloop==0.23.0 ; sys_platform != "win32" and platform_python_implementation == "CPython"
+watchfiles==1.3.0
+websockets==17.2
+#
+# Test client (used by FastAPI's TestClient for smoke tests)
+httpx==0.28.1
+httpcore==1.0.9
+certifi==2026.7.22
+#
+# IANA time-zone database for platforms without /usr/share/zoneinfo (Windows, slim containers)
+tzdata==2026.5
+#
+# --------------------------------------------------------------------------
+# Runtime environment variables (read by pydantic-settings, prefix BTVOL_)
+# --------------------------------------------------------------------------
+# BTVOL_API_KEYS='["<secret-1>","<secret-2>"]'   required in production
+# BTVOL_REQUIRE_API_KEY=true
+# BTVOL_PROFILES_PATH=./bluetooth_device_profiles.json
+# BTVOL_AUTO_GENERATE_DATASET=false              fail fast in production
+# BTVOL_RATE_LIMIT_PER_MINUTE=1200
+# BTVOL_DEBOUNCE_MS=4000                         reconnect-flap suppression window
+# BTVOL_STALE_EVENT_TOLERANCE_MS=500             out-of-order event tolerance
+# BTVOL_MAX_CLOCK_SKEW_MS=120000
+# BTVOL_ABSOLUTE_MAX_SPL_DBA=100
+# BTVOL_DOSE_WARNING_FRACTION=0.8
+# BTVOL_DOSE_EXCEEDED_CAP_DBA=75
+# BTVOL_AMBIENT_REFERENCE_DBA=55
+# BTVOL_AMBIENT_GAIN_SLOPE=0.5
+# BTVOL_AMBIENT_MAX_BOOST_DB=9
+# BTVOL_CALL_MEDIA_DUCK_DB=12
+# BTVOL_REJECT_UNREGISTERED=false
+# BTVOL_PHONE_SPEAKER_DEFAULTS='{"media":40,"notification":50,"in_call_voice":60,"system_alert":50}'
+# BTVOL_LOG_LEVEL=INFO

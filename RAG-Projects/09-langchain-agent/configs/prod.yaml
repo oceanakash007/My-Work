@@ -1,0 +1,21 @@
+# Production. `build_settings` refuses to start if any of the development
+# defaults survive into this environment -- the deterministic model, an
+# in-memory checkpointer, auth turned off, or the sample signing secret.
+llm:
+  provider: openai
+  model: gpt-4o-mini
+embeddings:
+  provider: openai
+tracing:
+  backend: langsmith
+  project: lcagent-prod
+  sample_ratio: 0.25
+memory:
+  checkpointer: postgres
+  ttl_hours: 168
+auth:
+  require_auth: true
+  rate_limit_per_minute: 120
+observability:
+  log_json: true
+  log_level: INFO

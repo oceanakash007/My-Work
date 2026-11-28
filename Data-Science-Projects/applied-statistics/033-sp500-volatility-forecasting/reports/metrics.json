@@ -1,0 +1,464 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:openintro/sp500_1950_2018"
+      },
+      "analysis": {
+        "test_start": "1990-01-01",
+        "refit_every": 250,
+        "hs_window": 500,
+        "ewma_lambda": 0.94,
+        "alphas": [
+          0.01,
+          0.05
+        ]
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "garch_seconds": 4.73,
+      "total_seconds": 5.9
+    }
+  },
+  "scalars": {
+    "n_days": {
+      "value": 17345,
+      "text": "17,345",
+      "note": ""
+    },
+    "n_test": {
+      "value": 7292,
+      "text": "7,292",
+      "note": ""
+    },
+    "first_test": {
+      "value": "1990-01-02",
+      "text": "1990-01-02",
+      "note": ""
+    },
+    "last_test": {
+      "value": "2018-12-07",
+      "text": "2018-12-07",
+      "note": ""
+    },
+    "ann_vol": {
+      "value": 15.320695644458732,
+      "text": "15.3",
+      "note": ""
+    },
+    "kurt": {
+      "value": 27.000412701768422,
+      "text": "27.0",
+      "note": ""
+    },
+    "min_ret": {
+      "value": -22.89972868039234,
+      "text": "-22.9",
+      "note": ""
+    },
+    "min_ret_date": {
+      "value": "1987-10-19",
+      "text": "1987-10-19",
+      "note": ""
+    },
+    "garch_persist": {
+      "value": 0.9944408781833616,
+      "text": "0.994",
+      "note": ""
+    },
+    "gjr_gamma": {
+      "value": 0.07873581776683508,
+      "text": "0.079",
+      "note": ""
+    },
+    "gjr_alpha": {
+      "value": 0.030418731864951726,
+      "text": "0.030",
+      "note": ""
+    },
+    "nu_median": {
+      "value": 6.756278465322347,
+      "text": "6.8",
+      "note": ""
+    },
+    "viol_hs_99": {
+      "value": 1.5496434448710916,
+      "text": "1.55",
+      "note": ""
+    },
+    "pk_hs_99": {
+      "value": 1.2690108265014054e-05,
+      "text": "0.000",
+      "note": ""
+    },
+    "pc_hs_99": {
+      "value": 6.541218492663363e-05,
+      "text": "0.000",
+      "note": ""
+    },
+    "tick_hs_99": {
+      "value": 41.31642533140712,
+      "text": "41.32",
+      "note": ""
+    },
+    "viol_hs_95": {
+      "value": 5.554031815688425,
+      "text": "5.55",
+      "note": ""
+    },
+    "pk_hs_95": {
+      "value": 0.03280562115858161,
+      "text": "0.033",
+      "note": ""
+    },
+    "pc_hs_95": {
+      "value": 1.5433813354262565e-05,
+      "text": "0.000",
+      "note": ""
+    },
+    "tick_hs_95": {
+      "value": 128.52805459704663,
+      "text": "128.53",
+      "note": ""
+    },
+    "qlike_hs": {
+      "value": 1.0419431378276005,
+      "text": "1.042",
+      "note": ""
+    },
+    "viol_ewma_99": {
+      "value": 2.084476138233681,
+      "text": "2.08",
+      "note": ""
+    },
+    "pk_ewma_99": {
+      "value": 4.502854652393599e-16,
+      "text": "0.000",
+      "note": ""
+    },
+    "pc_ewma_99": {
+      "value": 0.0015948743813665744,
+      "text": "0.002",
+      "note": ""
+    },
+    "tick_ewma_99": {
+      "value": 35.69835104116426,
+      "text": "35.70",
+      "note": ""
+    },
+    "viol_ewma_95": {
+      "value": 5.403181568842568,
+      "text": "5.40",
+      "note": ""
+    },
+    "pk_ewma_95": {
+      "value": 0.1187002091414084,
+      "text": "0.119",
+      "note": ""
+    },
+    "pc_ewma_95": {
+      "value": 0.3998148979395594,
+      "text": "0.400",
+      "note": ""
+    },
+    "tick_ewma_95": {
+      "value": 115.00945491423224,
+      "text": "115.01",
+      "note": ""
+    },
+    "qlike_ewma": {
+      "value": 0.8117691034610293,
+      "text": "0.812",
+      "note": ""
+    },
+    "viol_garch_99": {
+      "value": 1.5359297860669225,
+      "text": "1.54",
+      "note": ""
+    },
+    "pk_garch_99": {
+      "value": 2.0114872664163453e-05,
+      "text": "0.000",
+      "note": ""
+    },
+    "pc_garch_99": {
+      "value": 0.13053555173935796,
+      "text": "0.131",
+      "note": ""
+    },
+    "tick_garch_99": {
+      "value": 34.204745341907135,
+      "text": "34.20",
+      "note": ""
+    },
+    "viol_garch_95": {
+      "value": 6.15743280307186,
+      "text": "6.16",
+      "note": ""
+    },
+    "pk_garch_95": {
+      "value": 1.1673896261552279e-05,
+      "text": "0.000",
+      "note": ""
+    },
+    "pc_garch_95": {
+      "value": 0.2851856169814,
+      "text": "0.285",
+      "note": ""
+    },
+    "tick_garch_95": {
+      "value": 115.10263863223102,
+      "text": "115.10",
+      "note": ""
+    },
+    "qlike_garch": {
+      "value": 0.7890770281888227,
+      "text": "0.789",
+      "note": ""
+    },
+    "viol_gjr_99": {
+      "value": 1.3576522216127263,
+      "text": "1.36",
+      "note": ""
+    },
+    "pk_gjr_99": {
+      "value": 0.003602191997000793,
+      "text": "0.004",
+      "note": ""
+    },
+    "pc_gjr_99": {
+      "value": 0.21137500579282384,
+      "text": "0.211",
+      "note": ""
+    },
+    "tick_gjr_99": {
+      "value": 33.28124404746201,
+      "text": "33.28",
+      "note": ""
+    },
+    "viol_gjr_95": {
+      "value": 6.102578167855184,
+      "text": "6.10",
+      "note": ""
+    },
+    "pk_gjr_95": {
+      "value": 2.888070396447218e-05,
+      "text": "0.000",
+      "note": ""
+    },
+    "pc_gjr_95": {
+      "value": 0.9738617883870646,
+      "text": "0.974",
+      "note": ""
+    },
+    "tick_gjr_95": {
+      "value": 113.35440941667329,
+      "text": "113.35",
+      "note": ""
+    },
+    "qlike_gjr": {
+      "value": 0.7627255212066314,
+      "text": "0.763",
+      "note": ""
+    },
+    "viol_har_99": {
+      "value": 1.2205156335710368,
+      "text": "1.22",
+      "note": ""
+    },
+    "pk_har_99": {
+      "value": 0.06734755979554194,
+      "text": "0.067",
+      "note": ""
+    },
+    "pc_har_99": {
+      "value": 0.12514966615832102,
+      "text": "0.125",
+      "note": ""
+    },
+    "tick_har_99": {
+      "value": 33.339168470889454,
+      "text": "33.34",
+      "note": ""
+    },
+    "viol_har_95": {
+      "value": 5.320899616017553,
+      "text": "5.32",
+      "note": ""
+    },
+    "pk_har_95": {
+      "value": 0.21316404768470756,
+      "text": "0.213",
+      "note": ""
+    },
+    "pc_har_95": {
+      "value": 0.7460707160045478,
+      "text": "0.746",
+      "note": ""
+    },
+    "tick_har_95": {
+      "value": 112.74858145329985,
+      "text": "112.75",
+      "note": ""
+    },
+    "qlike_har": {
+      "value": 0.9753855354782537,
+      "text": "0.975",
+      "note": ""
+    },
+    "best_tick99": {
+      "value": "GJR-GARCH(1,1), Student t",
+      "text": "GJR-GARCH(1,1), Student t",
+      "note": ""
+    },
+    "best_qlike": {
+      "value": "GJR-GARCH(1,1), Student t",
+      "text": "GJR-GARCH(1,1), Student t",
+      "note": ""
+    },
+    "crisis_viol_hs": {
+      "value": 10.95890410958904,
+      "text": "11.0",
+      "note": ""
+    },
+    "crisis_viol_ewma": {
+      "value": 4.10958904109589,
+      "text": "4.1",
+      "note": ""
+    },
+    "crisis_viol_garch": {
+      "value": 2.73972602739726,
+      "text": "2.7",
+      "note": ""
+    },
+    "crisis_viol_gjr": {
+      "value": 2.054794520547945,
+      "text": "2.1",
+      "note": ""
+    },
+    "crisis_viol_har": {
+      "value": 3.4246575342465753,
+      "text": "3.4",
+      "note": ""
+    },
+    "n_crisis": {
+      "value": 146,
+      "text": "146",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.09833333333333334,
+      "text": "0.1",
+      "note": ""
+    }
+  },
+  "tables": {
+    "var99": {
+      "caption": "Backtest of one-day 99% VaR, 1990-2018 (7,292 days; expected violation rate 1%)",
+      "rows": [
+        {
+          "Model": "Historical simulation (500 days)",
+          "Violations 99% (%)": 1.5496434449,
+          "Kupiec p 99%": 1.26901e-05,
+          "Christoffersen p 99%": 6.54122e-05,
+          "Tick loss 99% (x1000)": 41.3164253314,
+          "QLIKE": 1.0419431378
+        },
+        {
+          "Model": "EWMA (RiskMetrics, normal)",
+          "Violations 99% (%)": 2.0844761382,
+          "Kupiec p 99%": 4.502854652e-16,
+          "Christoffersen p 99%": 0.0015948744,
+          "Tick loss 99% (x1000)": 35.6983510412,
+          "QLIKE": 0.8117691035
+        },
+        {
+          "Model": "GARCH(1,1), Student t",
+          "Violations 99% (%)": 1.5359297861,
+          "Kupiec p 99%": 2.01149e-05,
+          "Christoffersen p 99%": 0.1305355517,
+          "Tick loss 99% (x1000)": 34.2047453419,
+          "QLIKE": 0.7890770282
+        },
+        {
+          "Model": "GJR-GARCH(1,1), Student t",
+          "Violations 99% (%)": 1.3576522216,
+          "Kupiec p 99%": 0.003602192,
+          "Christoffersen p 99%": 0.2113750058,
+          "Tick loss 99% (x1000)": 33.2812440475,
+          "QLIKE": 0.7627255212
+        },
+        {
+          "Model": "HAR on range, filtered HS",
+          "Violations 99% (%)": 1.2205156336,
+          "Kupiec p 99%": 0.0673475598,
+          "Christoffersen p 99%": 0.1251496662,
+          "Tick loss 99% (x1000)": 33.3391684709,
+          "QLIKE": 0.9753855355
+        }
+      ]
+    },
+    "var95": {
+      "caption": "Backtest of one-day 95% VaR (expected violation rate 5%)",
+      "rows": [
+        {
+          "Model": "Historical simulation (500 days)",
+          "Violations 95% (%)": 5.5540318157,
+          "Kupiec p 95%": 0.0328056212,
+          "Christoffersen p 95%": 1.54338e-05,
+          "Tick loss 95% (x1000)": 128.528054597
+        },
+        {
+          "Model": "EWMA (RiskMetrics, normal)",
+          "Violations 95% (%)": 5.4031815688,
+          "Kupiec p 95%": 0.1187002091,
+          "Christoffersen p 95%": 0.3998148979,
+          "Tick loss 95% (x1000)": 115.0094549142
+        },
+        {
+          "Model": "GARCH(1,1), Student t",
+          "Violations 95% (%)": 6.1574328031,
+          "Kupiec p 95%": 1.16739e-05,
+          "Christoffersen p 95%": 0.285185617,
+          "Tick loss 95% (x1000)": 115.1026386322
+        },
+        {
+          "Model": "GJR-GARCH(1,1), Student t",
+          "Violations 95% (%)": 6.1025781679,
+          "Kupiec p 95%": 2.88807e-05,
+          "Christoffersen p 95%": 0.9738617884,
+          "Tick loss 95% (x1000)": 113.3544094167
+        },
+        {
+          "Model": "HAR on range, filtered HS",
+          "Violations 95% (%)": 5.320899616,
+          "Kupiec p 95%": 0.2131640477,
+          "Christoffersen p 95%": 0.746070716,
+          "Tick loss 95% (x1000)": 112.7485814533
+        }
+      ]
+    }
+  },
+  "figures": {
+    "var": "reports/figures/var.pdf"
+  }
+}

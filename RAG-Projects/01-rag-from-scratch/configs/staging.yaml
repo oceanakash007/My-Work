@@ -1,0 +1,23 @@
+# Staging overlay: production-shaped, but pointed at staging infrastructure and
+# with tracing on so a change can be inspected before it reaches production.
+embedding:
+  provider: openai
+  model: text-embedding-3-large
+  dimensions: 1024
+
+llm:
+  provider: openai
+  model: gpt-4o-mini
+
+retrieval:
+  rerank_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+
+observability:
+  log_level: INFO
+  log_json: true
+  otel_exporter: otlp
+  otel_endpoint: "http://otel-collector.staging.svc:4318/v1/traces"
+
+security:
+  require_auth: true
+  rate_limit_per_minute: 120

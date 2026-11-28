@@ -1,0 +1,5 @@
+seed: 2026
+data:
+  source: rd:mosaicData/Birthdays
+analysis:
+  fourier_k: 10

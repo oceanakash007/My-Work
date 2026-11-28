@@ -23,5 +23,5 @@ RUN if [ "$EXTRAS" = "1" ]; then pip install -r requirements-extra.txt; fi
 RUN useradd -m -u 1000 dev && chown -R dev /workspace
 USER dev
 
-EXPOSE 8888 8501
+EXPOSE 8888 8501 8000
 CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--ServerApp.token=", "--ServerApp.password="]

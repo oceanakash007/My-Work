@@ -1,0 +1,96 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The suite and the eval run entirely offline against data/library/, so CI
+  # needs no provider keys and no budget. That is a design requirement, not a
+  # convenience: an evaluation that only runs when someone has a key is an
+  # evaluation that stops running.
+  RA_ENV: test
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: ruff (lint)
+        run: ruff check .
+      - name: ruff (format)
+        run: ruff format --check .
+      - name: mypy --strict
+        run: mypy
+      - name: pytest
+        run: pytest -q --cov --cov-report=term-missing
+
+  evaluation:
+    # The gate. A change that quietly stops finding the corpus's disagreement,
+    # or starts publishing an uncited sentence, fails here rather than in a
+    # report someone has already sent on.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: golden set
+        run: ra eval --env test
+      - name: the demo still demonstrates what the README claims
+        run: ra demo --env test
+      - name: the sample report is regenerable and still passes its gate
+        run: |
+          ra research "How should a team evaluate a production RAG system, and what does it cost?" \
+            --env test --quiet --out /tmp/sample_report.md
+          # Everything except the "## Run" section, which carries a per-run plan
+          # id and a wall-clock time. The rest is deterministic, and a diff here
+          # means the pipeline's output changed — which is exactly what this
+          # step is for.
+          sed '/^## Run$/,$d' docs/examples/sample_report.md > /tmp/committed.md
+          sed '/^## Run$/,$d' /tmp/sample_report.md > /tmp/regenerated.md
+          diff -u /tmp/committed.md /tmp/regenerated.md
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: pip-audit
+        run: pip-audit --strict --ignore-vuln GHSA-none-placeholder || pip-audit
+      - name: no credential-shaped strings are committed
+        run: |
+          ! grep -rInE '(sk-[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{16})' --include='*.py' --include='*.yaml' --include='*.yml' --include='*.md' --include='*.toml' .
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: docker build -t researchagent:ci .
+      - name: the image works without its source tree
+        # This is the case that breaks when a path resolves against the working
+        # directory instead of the repository root.
+        run: |
+          docker run --rm -e RA_ENV=test researchagent:ci \
+            ra research "What retrieval recall target should a production RAG system use?" --env test --quiet

@@ -1,0 +1,43 @@
+# A local deployment. `docker compose up` starts the API; the `research`
+# profile runs a one-off question and exits.
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Overridden here rather than baked into the image: staging keeps the
+      # live providers but a smaller budget, so an experiment cannot spend a
+      # day's quota.
+      RA_ENV: staging
+      RA_JWT_SECRET: ${RA_JWT_SECRET:?set RA_JWT_SECRET to at least 32 random bytes}
+      RA_OPENAI_API_KEY: ${RA_OPENAI_API_KEY:-}
+      RA_TAVILY_API_KEY: ${RA_TAVILY_API_KEY:-}
+      RA_OBSERVABILITY__TRACE_EXPORTER: ${RA_TRACE_EXPORTER:-none}
+      RA_OBSERVABILITY__OTLP_ENDPOINT: ${RA_OTLP_ENDPOINT:-}
+    volumes:
+      # Stored runs outlive the container: they are the audit trail.
+      - runs:/app/var
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health').status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # `docker compose run --rm research "your question"`
+  research:
+    build: .
+    profiles: ["research"]
+    environment:
+      RA_ENV: ${RA_ENV:-dev}
+      RA_JWT_SECRET: ${RA_JWT_SECRET:-dev-only-insecure-change-me}
+      RA_OPENAI_API_KEY: ${RA_OPENAI_API_KEY:-}
+      RA_TAVILY_API_KEY: ${RA_TAVILY_API_KEY:-}
+    volumes:
+      - runs:/app/var
+    entrypoint: ["ra", "research"]
+    command: ["How should a team evaluate a production RAG system?"]
+
+volumes:
+  runs:

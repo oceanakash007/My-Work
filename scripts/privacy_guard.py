@@ -40,7 +40,10 @@ PATTERNS: dict[str, re.Pattern[str]] = {
     "local user path": re.compile(
         r"(?i)(?:\b[A-Z]:[\\/]+Users[\\/]+(?!Public\b)[A-Za-z][^\\/\s\"'`]*|/Users/(?!Shared\b)[A-Za-z0-9._-]+/|/home/(?!runner\b|jovyan\b|vscode\b)[a-z][a-z0-9._-]*/)"),
 }
-EMAIL_ALLOW = re.compile(r"(?i)(noreply|no-reply|example\.(com|org)|users\.noreply\.github\.com|@localhost)")
+EMAIL_ALLOW = re.compile(r"(?i)(noreply|no-reply|example\.(com|org)|\.example$|users\.noreply\.github\.com|@localhost"
+                         r"|^contact_event@perfectcorp\.com$)")   # public hackathon-organiser contact
+# Obvious placeholders / test fixtures are not secrets.
+SECRET_ALLOW = re.compile(r"(?i)(change-?me|not-the-default|ci-only|local-compose|example|dummy|placeholder|fake|your[-_]|abcdef)")
 
 
 def denylist() -> list[re.Pattern[str]]:
@@ -82,6 +85,10 @@ def scan_text(text: str, extra: list[re.Pattern[str]]):
         for m in pat.finditer(text):
             if name == "email address" and EMAIL_ALLOW.search(m.group()):
                 continue
+            if name in ("hard-coded secret", "OpenAI-style key") and SECRET_ALLOW.search(m.group()):
+                continue
+            if name == "hard-coded secret" and re.search(r"""["'][a-z_]+["']$""", m.group()):
+                continue  # a snake_case identifier, not a credential
             yield name, m.group()
     for pat in extra:
         for m in pat.finditer(text):

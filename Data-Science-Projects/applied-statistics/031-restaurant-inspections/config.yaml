@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:causaldata/restaurant_inspections
+analysis:
+  poor_threshold: 90
+  n_boot: 500

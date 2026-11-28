@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Is the income--happiness association the same at every level of happiness? Ordered and generalised ordered logit models in the General Social Survey, 1994--2006}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Self-rated happiness is usually analysed with ordered logit models, which assume that each characteristic shifts the odds of being above every threshold equally. If low income mainly increases the chance of being unhappy rather than reducing the chance of being very happy, this assumption hides an important asymmetry.
+
+\noindent\textbf{Methods.} We analysed \RN{} adults in the General Social Survey (1994--2006) with happiness recorded as not too happy, pretty happy or very happy. Ordered logit models included family income, marital status, unemployment, retirement, religious attendance, sex, race, education, children, family structure at age 16 and survey year. Cutpoint-specific logits (a generalised ordered logit) and a Brant-type Wald test with bootstrap covariance assessed proportional odds; average marginal effects were computed.
+
+\noindent\textbf{Results.} \RPctVery\% were very happy and \RPctNot\% not too happy. The proportional-odds assumption was rejected ($\chi^2_{\RBrantDf}=\RBrantStat{}$). Low family income (below \$10,000) had an ordered-logit odds ratio of \RPoIncltOneZeroCi{}; its odds ratio was \RLoIncltOneZero{} for being at least pretty happy but \RHiIncltOneZero{} for being very happy. Being married or widowed (\RPoEvermarriedCi{}), weekly religious attendance (\RPoAttendweeklyCi{}) and employment were associated with greater happiness, and unemployment with much lower happiness (\RPoUnemployednowCi{}).
+
+\noindent\textbf{Conclusions.} On the odds scale, low income is more strongly associated with unhappiness than with failing to reach the top category, and a single proportional-odds coefficient understates its association with unhappiness. Generalised ordered models should be routine for happiness scales, while interpretation must acknowledge that income in this extract is heavily top-coded.
+\end{abstract}
+
+\keywords{happiness; subjective well-being; ordered logit; proportional odds; generalised ordered logit; income; General Social Survey}
+
+\section{Introduction}
+
+The relationship between income and happiness has been debated since \citet{easterlin1974does}. Within countries, richer people report greater well-being \citep{stevenson2008economic}, but whether the association weakens at higher incomes, and whether it applies equally to positive and negative feelings, remains contested \citep{kahneman2010high, killingsworth2023income}.
+
+Happiness is typically measured on a short ordinal scale and analysed with the proportional-odds (ordered logit) model \citep{mccullagh1980regression}. The model assumes a single coefficient per characteristic across all thresholds. If income protects mainly against unhappiness, the assumption fails, and the single coefficient averages distinct effects \citep{brant1990assessing, williams2006generalized}. The ordinal nature of happiness scales also raises deeper identification concerns \citep{bond2019sad}.
+
+Using the General Social Survey (GSS) happiness extract popularised by \citet{wooldridge2016introductory}, we test whether associations with happiness differ across thresholds and quantify them on the probability scale.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data cover \RNRaw{} GSS respondents in seven survey years from 1994 to 2006 \citep{smith2019gss}. Happiness was coded as not too happy, pretty happy or very happy. Family income is reported in twelve nominal categories, with \RPctIncomeTop\% of respondents in the top category (\$25,000 or more); we used four groups (below \$10,000, \$10,000--19,999, \$20,000--24,999, and \$25,000 or more as reference). Marital status is available only indirectly: the item on ever having divorced appears to be asked of respondents who are currently married or widowed, so its presence identifies that group (reference: never married, or currently divorced or separated), and a ``yes'' identifies previously divorced respondents within it. Other covariates were current unemployment, retirement, religious attendance (weekly or more; never), sex, race (Black), years of education, children under 18, living with both parents at 16, and survey year. After excluding respondents with missing values, \RN{} remained.
+
+\subsection{Models}
+
+We fitted an ordered logit model and two binary logits for the cumulative events ``at least pretty happy'' and ``very happy'', equivalent to an unconstrained generalised ordered logit \citep{williams2006generalized}. For each covariate, the difference between its two cutpoint-specific log odds ratios was divided by its bootstrap standard error (\num{200} resamples), and a joint Wald statistic tested equality of all coefficients across cutpoints, analogous to the Brant test \citep{brant1990assessing}. Average marginal effects on the probabilities of being very happy and not too happy were computed from the ordered logit. Analyses used Python with statsmodels (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Descriptive patterns}
+
+Overall, \RPctVery\% of respondents were very happy, \RPctPretty\% pretty happy and \RPctNot\% not too happy. Among those with family income below \$10,000, \RNotLowInc\% were not too happy and \RVeryLowInc\% very happy, compared with \RNotHighInc\% and \RVeryHighInc\% among those with \$25,000 or more.
+
+\subsection{Ordered and cutpoint-specific models}
+
+Table~\ref{tab:ordinal} and Figure~\ref{fig:cut} show the estimates. In the ordered logit, low income (below \$10,000) had an odds ratio of \RPoIncltOneZeroCi{}, unemployment \RPoUnemployednowCi{}, Black race \RPoBlackCi{}, weekly religious attendance \RPoAttendweeklyCi{} and each additional year of education \RPoEduccCi{}. Respondents who were married or widowed were much happier than those who were never married or currently divorced or separated (\RPoEvermarriedCi{}), whereas a previous divorce among them made little difference (\RPoEverdivorcedCi{}).
+
+The proportional-odds assumption was rejected jointly ($\chi^2_{\RBrantDf}=\RBrantStat{}$, $p=\RBrantP{}$), and \RNNonprop{} covariates had $|z|>1.96$. The largest departure was for low income: its odds ratio was \RLoIncltOneZero{} for being at least pretty happy and \RHiIncltOneZero{} for being very happy ($z=\RZIncltOneZero{}$). Race showed a similar pattern (\RLoBlack{} vs \RHiBlack{}).
+
+\input{generated/ordinal.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{cutpoints}
+\caption{Odds ratios from the two cutpoint-specific logits and the ordered logit. Departures between the two cutpoints indicate violations of proportional odds.}
+\label{fig:cut}
+\end{figure}
+
+\subsection{Marginal effects}
+
+On the probability scale (Table~\ref{tab:ame}), low income was associated with a \RAmeVeryIncltOneZero{} percentage-point lower probability of being very happy and a \RAmeNotIncltOneZero{} point higher probability of being not too happy. Unemployment had effects of \RAmeVeryUnemployednow{} and \RAmeNotUnemployednow{} points, and weekly religious attendance \RAmeVeryAttendweekly{} and \RAmeNotAttendweekly{} points.
+
+\input{generated/ame.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Low income, unemployment, being unmarried and infrequent religious attendance were associated with lower happiness. The ordered logit's single coefficient masked an asymmetry: on the odds scale, low income was much more strongly associated with being not too happy than with failing to be very happy (on the probability scale both changes are large because of different base rates), consistent with income protecting against misery more than it produces elation \citep{kahneman2010high}.
+
+\subsection{Interpretation}
+
+For policy and interpretation, this matters: an ordered logit understates the association between poverty and unhappiness and overstates its association with the top category. The finding that unemployment is associated with large drops in happiness, beyond income, agrees with panel evidence \citep{winkelmann1998unemployed}. The marital association is large but its interpretation is limited by how marital status could be reconstructed. All associations are cross-sectional, and happiness scales may be used differently by different groups \citep{bond2019sad}.
+
+\subsection{Strengths and limitations}
+
+Strengths include a large national sample over 12 years, an explicit test of proportional odds with bootstrap inference, cutpoint-specific estimates and marginal effects. Limitations: income is nominal and top-coded at \$25,000 for most respondents, so the analysis contrasts low incomes with everyone else and cannot assess saturation at high incomes; marital status had to be inferred from the divorce item; survey weights were not used; and the design is cross-sectional.
+
+\section{Conclusions}
+
+Associations with happiness differ across the happiness scale. In particular, in odds terms low income is linked more strongly to unhappiness than to the absence of great happiness. Generalised or partial proportional odds models \citep{peterson1990partial} should be standard when analysing short ordinal well-being scales.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{happiness} from the R \texttt{wooldridge} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of public, de-identified survey data. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

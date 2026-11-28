@@ -1,0 +1,6 @@
+observability:
+  log_level: WARNING
+  log_json: false
+  persist_traces: false
+reflection:
+  provider: heuristic

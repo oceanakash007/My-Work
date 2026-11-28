@@ -1,0 +1,36 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Estimated effect of NSW on 1978 earnings (ATT, US\$) using CPS controls; experimental benchmark \$1,794}\label{tab:estimates}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Covariates & Common support trimming & Estimator & Estimate & Lower 95\% & Upper 95\% & Bias vs experiment \\
+\midrule
+LaLonde covariates & no & Difference in means & -8,498 & -9,505 & -7,212 & -10,292 \\
+LaLonde covariates & no & Regression adjustment & 699 & -329 & 2,176 & -1,095 \\
+LaLonde covariates & no & Propensity score matching (1:1, caliper) & 2,011 & -42 & 3,172 & +216 \\
+LaLonde covariates & no & Inverse probability weighting (ATT) & 503 & -603 & 2,061 & -1,291 \\
+LaLonde covariates & no & Doubly robust (AIPW, ATT) & 1,245 & 58 & 2,795 & -550 \\
+LaLonde covariates & no & Entropy balancing & 1,271 & 97 & 2,789 & -524 \\
+LaLonde covariates & yes & Difference in means & 1,457 & 24 & 2,931 & -338 \\
+LaLonde covariates & yes & Regression adjustment & 1,653 & 323 & 3,154 & -142 \\
+LaLonde covariates & yes & Propensity score matching (1:1, caliper) & 1,881 & -185 & 3,928 & +86 \\
+LaLonde covariates & yes & Inverse probability weighting (ATT) & 1,571 & 254 & 3,117 & -223 \\
+LaLonde covariates & yes & Doubly robust (AIPW, ATT) & 1,693 & 321 & 3,151 & -102 \\
+LaLonde covariates & yes & Entropy balancing & 1,681 & 362 & 3,192 & -113 \\
+Dehejia-Wahba covariates & no & Difference in means & -8,498 & -9,480 & -7,260 & -10,292 \\
+Dehejia-Wahba covariates & no & Regression adjustment & 1,402 & 100 & 2,867 & -393 \\
+Dehejia-Wahba covariates & no & Propensity score matching (1:1, caliper) & 1,932 & -64 & 3,657 & +138 \\
+Dehejia-Wahba covariates & no & Inverse probability weighting (ATT) & 1,009 & -528 & 2,770 & -786 \\
+Dehejia-Wahba covariates & no & Doubly robust (AIPW, ATT) & 1,423 & -62 & 3,154 & -372 \\
+Dehejia-Wahba covariates & no & Entropy balancing & 1,433 & -49 & 3,142 & -361 \\
+Dehejia-Wahba covariates & yes & Difference in means & 1,839 & -37 & 3,517 & +45 \\
+Dehejia-Wahba covariates & yes & Regression adjustment & 2,000 & 83 & 3,616 & +206 \\
+Dehejia-Wahba covariates & yes & Propensity score matching (1:1, caliper) & 2,845 & 37 & 4,907 & +1,050 \\
+Dehejia-Wahba covariates & yes & Inverse probability weighting (ATT) & 2,417 & 708 & 4,253 & +622 \\
+Dehejia-Wahba covariates & yes & Doubly robust (AIPW, ATT) & 2,017 & 352 & 4,175 & +222 \\
+Dehejia-Wahba covariates & yes & Entropy balancing & 2,027 & 305 & 4,163 & +232 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Trimming keeps observations with propensity score in [0.1, 0.9]. Percentile bootstrap (200 resamples, stratified by group, propensity score re-estimated).\end{minipage}
+\end{table}

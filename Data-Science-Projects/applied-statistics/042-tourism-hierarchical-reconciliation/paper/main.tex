@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Does forecast reconciliation pay off at every level? Hierarchical and grouped forecasting of Australian domestic overnight trips across \RNTotal{} series}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Forecasts of grouped time series made independently at each level do not add up. Reconciliation methods make them coherent and, in theory, can also improve accuracy; the minimum-trace (MinT) estimator is widely recommended. How the gains are distributed across levels is less often reported.
+
+\noindent\textbf{Methods.} Quarterly Australian domestic overnight trips (\RNQuarters{} quarters, 1998--2017) were organised as a grouped structure of \RNTotal{} series with \RNBottom{} region-by-purpose bottom series. Damped exponential smoothing base forecasts were produced for every series from three origins (2013~Q4, 2014~Q4, 2015~Q4), eight quarters ahead, and reconciled by bottom-up, top-down (historical proportions), OLS, structurally weighted least squares (WLS) and MinT with a shrinkage covariance. Accuracy was measured by the mean absolute scaled error (MASE) at each level.
+
+\noindent\textbf{Results.} Base forecasts were far from coherent: the national total forecast differed from the sum of the bottom-level forecasts by up to \RBaseIncoherence{} thousand trips per quarter (maximum over horizons, mean over origins). Averaged over the six levels, OLS was most accurate (MASE \RAvgOls{} vs \RAvgBase{} for base forecasts); MinT (\RAvgMint) and WLS (\RAvgWls) beat base forecasts at \RMintLevelsBetter{} of six levels, the disaggregated ones, but were worse at the national total (\RTotMint{} vs \RTotBase) and for the state and purpose aggregates. MinT gave the best bottom-level forecasts (\RBotMint{} vs \RBotBase). Bottom-up was worst overall (\RAvgBu; total \RTotBu).
+
+\noindent\textbf{Conclusions.} Reconciliation helped at the disaggregated levels but hurt aggregate forecasts in this application. The choice of method should depend on which levels matter for decisions, and accuracy should be reported level by level.
+\end{abstract}
+
+\keywords{hierarchical forecasting; forecast reconciliation; MinT; grouped time series; tourism demand; exponential smoothing}
+
+\section{Introduction}
+
+Tourism planners need forecasts at many levels: national totals for policy, state and purpose-of-travel aggregates for marketing, and regional series for local operators. When each series is forecast independently, the forecasts are incoherent: regional forecasts do not sum to the state forecasts. Traditional solutions use one level only, either summing bottom-level forecasts (bottom-up) or splitting a top-level forecast by proportions (top-down) \citep{gross1990disaggregation}. Reconciliation methods instead combine forecasts from all levels by projecting them onto the coherent subspace \citep{hyndman2011optimal}. The MinT estimator chooses the projection that minimises the trace of the reconciled error covariance under unbiasedness \citep{wickramasuriya2019optimal}, and is now a standard recommendation \citep{hyndman2021forecasting, athanasopoulos2024review}.
+
+Australian domestic tourism is the canonical application \citep{athanasopoulos2009hierarchical, wickramasuriya2019optimal}. Published comparisons usually report gains averaged over levels. We reproduce the comparison on the 1998--2017 overnight-trips data and report accuracy separately for each level, asking whether the improvement is shared across the hierarchy.
+
+\section{Methods}
+
+\subsection{Data}
+
+The \texttt{tourism} data from the R \texttt{tsibble} package record quarterly overnight trips (thousands) by \RNBottom{} region--purpose combinations from 1998~Q1 to 2017~Q4 (\RNQuarters{} quarters); \RPctZeroBottom\% of bottom-level values are zero. Regions nest within the eight states; purpose of travel (business, holiday, visiting friends and relatives, other) crosses the geographic hierarchy. The grouped structure therefore had six levels: total (1 series), state (8), purpose (4), state $\times$ purpose (32), region (76) and region $\times$ purpose (\RNBottom), giving \RNTotal{} series and a summing matrix $S$ of dimension \RNTotal{}$\times$\RNBottom.
+
+\subsection{Base forecasts}
+
+Every series was forecast independently with additive damped-trend exponential smoothing with additive quarterly seasonality, fitted to the square root of the series to stabilise variance and handle zeros. Forecasts were squared back to the original scale without bias adjustment.
+
+\subsection{Reconciliation}
+
+Given base forecasts $\hat{y}$, linear reconciliation gives $\tilde{y} = S(S^\top W^{-1} S)^{-1} S^\top W^{-1} \hat{y}$. We used $W = I$ (OLS); $W = \operatorname{diag}(S\mathbf{1})$ (WLS with structural scaling); and $W$ equal to the Sch\"afer--Strimmer shrinkage estimator of the one-step in-sample residual covariance \citep{schafer2005shrinkage} (MinT-shrink), with shrinkage intensities \RLambdaTwoZeroOneThreeQFour, \RLambdaTwoZeroOneFourQFour{} and \RLambdaTwoZeroOneFiveQFour{} at the three origins. Bottom-up summed the bottom-level base forecasts. Top-down disaggregated the total base forecast by each bottom series' average historical share.
+
+\subsection{Evaluation}
+
+Forecasts were made from three origins, 2013~Q4, 2014~Q4 and 2015~Q4, for horizons 1--8 quarters. For every series, absolute errors were scaled by the in-sample mean absolute seasonal-naive (lag-4) error \citep{hyndman2006another} and averaged over horizons, origins and the series in a level. The headline summary is the unweighted mean of the six level-specific MASE values. Analyses used Python with NumPy and statsmodels (run time about \RRuntimeMin{} minute).
+
+\section{Results}
+
+Base forecasts were strongly incoherent: the largest absolute gap over the eight horizons between the national total base forecast and the sum of the \RNBottom{} bottom-level base forecasts averaged \RBaseIncoherence{} thousand trips per quarter across origins. Table~\ref{tab:accuracy} reports accuracy by level and Figure~\ref{fig:rel} shows each method relative to the base forecasts.
+
+\input{generated/accuracy.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{relative}
+\caption{Percentage change in MASE relative to the incoherent base forecasts, by level of the grouped hierarchy. Negative values indicate improvement.}
+\label{fig:rel}
+\end{figure}
+
+Averaged over levels, OLS reconciliation was the most accurate method (\RAvgOls), slightly better than base forecasts (\RAvgBase); it improved on base forecasts at every level except the total (\RTotOls{} vs \RTotBase) and the bottom level (\RBotOls{} vs \RBotBase). MinT and WLS behaved similarly: they improved the state $\times$ purpose, regional and bottom-level forecasts (MinT bottom-level MASE \RBotMint, the best of any method) but degraded the total (MinT \RTotMint, WLS \RTotWls) and the purpose aggregates, so their level-averaged MASE (\RAvgMint{} and \RAvgWls) was worse than that of the base forecasts. Bottom-up was by far the worst at the aggregates (total \RTotBu), and top-down, which preserves the base total forecast, was poor at every lower level (average \RAvgTd).
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Reconciliation did not improve forecasts uniformly. Methods that weight bottom-level information heavily (bottom-up, WLS, MinT) gave the best disaggregated forecasts but propagated bottom-level errors into the aggregates; OLS, which weights all series equally and therefore gives relatively more influence to the few aggregates, gave the best compromise across levels.
+
+\subsection{Interpretation}
+
+Two features of this application probably explain why MinT did not dominate as in earlier studies \citep{wickramasuriya2019optimal}. First, base forecasts were made on the square-root scale and back-transformed without bias correction, so bottom-level forecasts estimate medians and their sum is biased downwards for the total. Bottom-up's very poor total (\RTotBu) is consistent with this, and methods that lean on bottom-level forecasts inherit part of the bias. Reconciliation assumes unbiased base forecasts \citep{panagiotelis2021forecast}; bias correction before reconciling is a natural remedy. Second, the shrinkage intensities were high (about 0.75), so MinT's covariance estimate was close to a diagonal of residual variances, which explains its similarity to WLS. Practically, the results argue for evaluating reconciliation at the levels that drive decisions rather than on an average.
+
+\subsection{Strengths and limitations}
+
+Strengths: a widely used benchmark with a full grouped structure, all major reconciliation methods implemented transparently, and level-specific reporting. Limitations: only three forecast origins, which makes the comparison noisy; a single base model family; no bias adjustment of back-transformed forecasts; no probabilistic evaluation; and no formal tests of differences, since errors across series in a hierarchy are strongly dependent.
+
+\section{Conclusions}
+
+Forecast reconciliation makes tourism forecasts coherent, but its accuracy gains were concentrated at the disaggregated levels; aggregate forecasts were worse after MinT or WLS reconciliation here. Analysts should report level-specific accuracy and correct base-forecast bias before reconciling.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{tourism} from the R \texttt{tsibble} package (Tourism Research Australia data), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public aggregate statistics; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

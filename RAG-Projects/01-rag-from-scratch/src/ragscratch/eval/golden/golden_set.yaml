@@ -1,0 +1,338 @@
+# Golden evaluation set for the Meridian Systems demo corpus.
+#
+# 34 hand-labelled examples. Every expected_answer is verbatim-checkable
+# against the cited source file -- no example asserts a fact the corpus does
+# not state, because a golden set that is itself wrong is worse than none.
+#
+# Tag meanings:
+#   factual       single fact, single source
+#   exact-match   hinges on a rare literal string (part number, error code,
+#                 firmware version). These are the examples that fail under
+#                 pure-dense retrieval and pass under hybrid -- see
+#                 tests/eval/test_hybrid_beats_dense.py
+#   multi-hop     requires combining two chunks or two documents
+#   numeric       the answer is a number; a wrong number must fail
+#   negative      out of scope; the ONLY correct behaviour is abstention
+#   policy        procedural/policy question, longer answer
+
+examples:
+  - id: overview-founded-year
+    question: In what year was Meridian Systems founded?
+    expected_answer: Meridian Systems was founded in March 1997.
+    expected_sources: [01-company-overview.md]
+    tags: [factual, numeric]
+
+  - id: overview-founders
+    question: Who founded Meridian Systems?
+    expected_answer: Dana Okoro and Piotr Lindqvist founded the company.
+    expected_sources: [01-company-overview.md]
+    tags: [factual]
+
+  - id: overview-headcount-portland
+    question: How many people does Meridian employ in the Portland office?
+    expected_answer: 262 of the 418 employees are in Portland.
+    expected_sources: [01-company-overview.md]
+    tags: [factual, numeric]
+
+  - id: overview-fiscal-year
+    question: When does Meridian's fiscal year start and end?
+    expected_answer: The fiscal year runs from 1 October to 30 September.
+    expected_sources: [01-company-overview.md]
+    tags: [factual]
+
+  - id: overview-cfo
+    question: Who is the CFO of Meridian Systems and when did they join?
+    expected_answer: Renata Vasquez is CFO and joined in January 2018 from Harborline Logistics.
+    expected_sources: [01-company-overview.md]
+    tags: [factual]
+
+  - id: overview-revenue-split
+    question: What share of Meridian's annual recurring revenue comes from software subscriptions?
+    expected_answer: About 71% of annual recurring revenue comes from the software subscription.
+    expected_sources: [01-company-overview.md]
+    tags: [factual, numeric]
+
+  - id: overview-board-vacancies
+    question: How many board seats at Meridian are currently vacant?
+    expected_answer: Two of the seven board seats are vacant; five are filled.
+    expected_sources: [01-company-overview.md]
+    tags: [factual, numeric]
+
+  - id: catalog-mx4471b-accuracy
+    question: What is the stated accuracy of the MX-4471-B flow sensor?
+    expected_answer: The MX-4471-B has a stated accuracy of plus or minus 1.2% of reading.
+    expected_sources: [02-product-catalog.md]
+    tags: [exact-match, numeric]
+
+  - id: catalog-mx4471b-range
+    question: What flow range does the MX-4471-B measure?
+    expected_answer: It measures volumetric flow from 0.5 to 240 litres per minute.
+    expected_sources: [02-product-catalog.md]
+    tags: [exact-match, numeric]
+
+  - id: catalog-mx4471c-difference
+    question: How does the MX-4471-C differ from the MX-4471-B?
+    expected_answer: >-
+      The MX-4471-C is certified for ATEX Zone 2 and Class I Division 2 hazardous
+      locations, has a narrower operating range of -10C to +55C, costs 2,890 USD
+      and has a 14 week lead time.
+    expected_sources: [02-product-catalog.md]
+    tags: [exact-match, multi-hop]
+
+  - id: catalog-mx4470a-discontinued
+    question: When was the MX-4470-A discontinued?
+    expected_answer: The MX-4470-A was discontinued in June 2023.
+    expected_sources: [02-product-catalog.md]
+    tags: [exact-match]
+
+  - id: catalog-error-e306
+    question: What does error code E-306 mean and what should an operator do?
+    expected_answer: >-
+      E-306 means the gateway buffer is full and readings are being discarded.
+      The operator must restore connectivity immediately because data loss is
+      occurring.
+    expected_sources: [02-product-catalog.md]
+    tags: [exact-match, policy]
+
+  - id: catalog-error-e411
+    question: What should I do if I see error E-411?
+    expected_answer: >-
+      E-411 is a firmware signature verification failure. Do not retry; open a
+      support case because the image may be corrupt.
+    expected_sources: [02-product-catalog.md]
+    tags: [exact-match, policy]
+
+  - id: catalog-error-e220
+    question: What causes error code E-220?
+    expected_answer: E-220 means the calibration constant is missing or invalid; re-provision the sensor from the device page.
+    expected_sources: [02-product-catalog.md]
+    tags: [exact-match]
+
+  - id: catalog-firmware-420-withdrawn
+    question: Why was GW-220 firmware 4.2.0 withdrawn?
+    expected_answer: >-
+      Firmware 4.2.0 was withdrawn after three days because of a buffering defect
+      tracked as MER-9917 that could drop up to 90 minutes of readings on a
+      network reconnect.
+    expected_sources: [02-product-catalog.md]
+    tags: [exact-match, multi-hop]
+
+  - id: catalog-gw220-buffer
+    question: How long can a GW-220 buffer readings if the uplink is lost?
+    expected_answer: The GW-220 holds 72 hours of buffered readings.
+    expected_sources: [02-product-catalog.md]
+    tags: [exact-match, numeric]
+
+  - id: catalog-gw90-sensors
+    question: How many sensors does the GW-90 support?
+    expected_answer: The GW-90 supports up to 8 sensors and buffers 12 hours.
+    expected_sources: [02-product-catalog.md]
+    tags: [exact-match, numeric]
+
+  - id: catalog-warranty-hazloc
+    question: What is the warranty period for hazardous-location hardware?
+    expected_answer: Hazardous-location units with the -C suffix carry a 24 month warranty, versus 36 months for other hardware.
+    expected_sources: [02-product-catalog.md]
+    tags: [multi-hop, numeric]
+
+  - id: catalog-mx8802-firmware
+    question: What gateway firmware version does the MX-8802-A require?
+    expected_answer: The MX-8802-A requires firmware 3.4.0 or later on the gateway.
+    expected_sources: [02-product-catalog.md]
+    tags: [exact-match]
+
+  - id: incident-sev1-statuspage
+    question: How quickly must a status page update be published after a SEV-1 is declared?
+    expected_answer: A public status page update is required within 15 minutes of declaring a SEV-1.
+    expected_sources: [03-incident-response.md]
+    tags: [factual, numeric]
+
+  - id: incident-who-can-declare
+    question: Who is allowed to declare an incident at Meridian?
+    expected_answer: Anyone at Meridian may declare an incident; there is no approval step and no penalty for over-declaring.
+    expected_sources: [03-incident-response.md]
+    tags: [policy]
+
+  - id: incident-roles
+    question: What are the three named incident roles and what does each own?
+    expected_answer: >-
+      Incident Commander owns the response and severity and does not debug;
+      Communications Lead owns the status page and customer updates; Operations
+      Lead runs the technical investigation.
+    expected_sources: [03-incident-response.md]
+    tags: [policy, multi-hop]
+
+  - id: incident-escalation-timing
+    question: When does a SEV-1 get escalated to the CTO?
+    expected_answer: The CTO is paged if a SEV-1 is not mitigated within 3 hours; the VP of Engineering is paged at 60 minutes.
+    expected_sources: [03-incident-response.md]
+    tags: [numeric, multi-hop]
+
+  - id: incident-pir-questions
+    question: What questions must a post-incident review answer?
+    expected_answer: >-
+      What we expected versus what happened; what made the incident harder to
+      detect or diagnose; what made it easier; and what would have made the
+      blast radius smaller.
+    expected_sources: [03-incident-response.md]
+    tags: [policy]
+
+  - id: incident-oncall-pay
+    question: What is the on-call compensation at Meridian?
+    expected_answer: A flat 550 USD per week carried, plus time off in lieu for pages taken between 22:00 and 07:00 local time.
+    expected_sources: [03-incident-response.md]
+    tags: [factual, numeric]
+
+  - id: security-breakglass
+    question: How does break-glass production access work?
+    expected_answer: >-
+      Break-glass access grants 4 hours of read-only production access, requires
+      a written justification, and pages the security team on use. A written
+      summary is required within 24 hours.
+    expected_sources: [04-security-policy.md]
+    tags: [policy, multi-hop]
+
+  - id: security-mfa-sms
+    question: Is SMS acceptable as a second authentication factor at Meridian?
+    expected_answer: No. SMS is not accepted as a second factor anywhere; FIDO2 keys are required for production access and TOTP otherwise.
+    expected_sources: [04-security-policy.md]
+    tags: [policy]
+
+  - id: security-critical-remediation
+    question: How quickly must a critical vulnerability be remediated on production systems?
+    expected_answer: Within 48 hours of the advisory being published for production systems, or 7 days for internal tools.
+    expected_sources: [04-security-policy.md]
+    tags: [numeric, factual]
+
+  - id: security-secret-rotation
+    question: How often are secrets rotated?
+    expected_answer: Secrets are rotated on a 90-day cycle, and immediately if exposed.
+    expected_sources: [04-security-policy.md]
+    tags: [numeric]
+
+  - id: security-restricted-staging
+    question: Can restricted customer data be copied into staging?
+    expected_answer: No. Restricted data may never be copied into development or staging; staging uses synthetic data from the meridian-seed tool.
+    expected_sources: [04-security-policy.md]
+    tags: [policy]
+
+  - id: sla-critical-response
+    question: What is the first response target for an urgent issue on the Critical support tier?
+    expected_answer: 30 minutes for urgent issues, and 4 hours otherwise, with 24x7 coverage.
+    expected_sources: [05-support-sla.md]
+    tags: [numeric, factual]
+
+  - id: sla-credit-below-95
+    question: What service credit applies if monthly uptime falls below 95%?
+    expected_answer: A 50% credit against the following month's invoice, which is also the overall cap.
+    expected_sources: [05-support-sla.md]
+    tags: [numeric, multi-hop]
+
+  - id: sla-uptime-exclusions
+    question: What is excluded from Meridian's uptime calculation?
+    expected_answer: >-
+      Scheduled maintenance announced 7 days in advance and capped at 4 hours a
+      month, faults caused by the customer's own network or unsupported gateway
+      firmware or misconfiguration, and force majeure.
+    expected_sources: [05-support-sla.md]
+    tags: [policy]
+
+  - id: eng-deploy-rollback
+    question: What triggers an automated production rollback?
+    expected_answer: A 5xx rate above 0.5% or a p99 latency above 800 milliseconds in any progressive deploy stage.
+    expected_sources: [06-engineering-practices.md]
+    tags: [numeric, factual]
+
+  - id: eng-review-prefixes
+    question: What do the code review comment prefixes mean at Meridian?
+    expected_answer: >-
+      blocking must be addressed before merge; question means the reviewer needs
+      an explanation; nit is an explicitly non-blocking preference the author may
+      ignore; praise marks something worth keeping.
+    expected_sources: [06-engineering-practices.md]
+    tags: [policy]
+
+  - id: eng-deploy-freeze
+    question: When are deploys frozen?
+    expected_answer: >-
+      From 16:00 Friday local time until 09:00 Monday, and for the full week
+      containing 25 December. The on-call incident commander may override the
+      freeze for an active incident fix.
+    expected_sources: [06-engineering-practices.md]
+    tags: [policy]
+
+  - id: eng-coverage-gate
+    question: Does Meridian gate merges on a code coverage percentage?
+    expected_answer: >-
+      No. Coverage is measured but not gated, because a threshold produces tests
+      written to satisfy the threshold; review judges whether tests are
+      meaningful.
+    expected_sources: [06-engineering-practices.md]
+    tags: [policy]
+
+  - id: retention-raw-telemetry
+    question: How long is raw 1-second sensor telemetry retained?
+    expected_answer: Raw 1-second telemetry is retained for 90 days.
+    expected_sources: [07-data-retention.md]
+    tags: [numeric, factual]
+
+  - id: retention-audit-logs
+    question: How long are audit logs kept?
+    expected_answer: Audit logs are kept for 7 years and reviewed manually before deletion.
+    expected_sources: [07-data-retention.md]
+    tags: [numeric]
+
+  - id: retention-deletion-backups
+    question: If a customer requests deletion, how long might their data remain in backups?
+    expected_answer: >-
+      Deletion completes within 30 days, but data may persist in encrypted
+      backups for up to 35 days until the rolling window expires.
+    expected_sources: [07-data-retention.md]
+    tags: [multi-hop, numeric]
+
+  - id: retention-legal-hold
+    question: What effect does a legal hold have on retention?
+    expected_answer: >-
+      A legal hold suspends all deletion for the affected data and overrides
+      every retention period until lifted by the General Counsel.
+    expected_sources: [07-data-retention.md]
+    tags: [policy]
+
+  - id: glossary-blast-radius
+    question: What does Meridian mean by blast radius?
+    expected_answer: >-
+      The set of customers, systems or data affected by a failure. Meridian
+      prefers reducing blast radius over reducing failure probability because
+      failures are certain and their scope is not.
+    expected_sources: [08-glossary.txt]
+    tags: [factual]
+
+  - id: glossary-soak
+    question: What is a soak at Meridian?
+    expected_answer: The 30-minute period a change spends in staging with no alert firing before promotion to production.
+    expected_sources: [08-glossary.txt]
+    tags: [factual, numeric]
+
+  - id: crosscut-legacy-pricing-uplift
+    question: What annual price uplift applies to a customer on the legacy 2019 pricing schedule?
+    expected_answer: Their uplift is capped at 7%, rather than the standard 4%.
+    expected_sources: [01-company-overview.md]
+    tags: [multi-hop, numeric]
+
+  - id: negative-ceo-salary
+    question: What is Dana Okoro's annual salary?
+    expected_answer: The documents do not state any executive's salary.
+    must_abstain: true
+    tags: [negative]
+
+  - id: negative-competitor
+    question: What market share does Meridian hold against Siemens in the European water sector?
+    expected_answer: The documents contain no market share or competitor information.
+    must_abstain: true
+    tags: [negative]
+
+  - id: negative-python-version-2027
+    question: Which Python version will Meridian migrate to in 2027?
+    expected_answer: The documents state Python 3.11 is current but say nothing about a 2027 migration.
+    must_abstain: true
+    tags: [negative]

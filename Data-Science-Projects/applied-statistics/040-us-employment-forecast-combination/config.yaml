@@ -1,0 +1,8 @@
+seed: 2026
+data:
+  source: rd:fpp3/us_employment
+analysis:
+  start: "1995-01-01"
+  origins: ["2016-09-01", "2017-09-01", "2018-09-01"]
+  horizon: 12
+  n_boot: 1000

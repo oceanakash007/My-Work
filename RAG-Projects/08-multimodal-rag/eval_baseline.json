@@ -1,0 +1,31 @@
+{
+  "examples": 32,
+  "failures": [],
+  "gate": "PASSED",
+  "known_gaps": [],
+  "metrics": {
+    "abstention": 1.0,
+    "answer_accuracy": 1.0,
+    "caption_association": 1.0,
+    "citation_integrity": 1.0,
+    "figure_citation_rate": 0.4062,
+    "figure_description": 1.0,
+    "layout_fidelity": 1.0,
+    "mean_seconds": 0.0043,
+    "modality_precision": 1.0,
+    "table_structure": 1.0,
+    "visual_grounding": 1.0
+  },
+  "passed": 32,
+  "regressions": [],
+  "scored": 32,
+  "seconds": 0.149,
+  "thresholds": {
+    "answer_accuracy": 0.9,
+    "citation_integrity": 1.0,
+    "layout_fidelity": 0.95,
+    "modality_precision": 0.85,
+    "table_structure": 1.0,
+    "visual_grounding": 0.9
+  }
+}

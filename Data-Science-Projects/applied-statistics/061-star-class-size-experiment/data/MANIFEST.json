@@ -1,0 +1,10 @@
+{
+  "rd:mlmRev/star": {
+    "bytes": 1997960,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/mlmRev/star.html",
+    "file": "raw/mlmRev__star.csv",
+    "retrieved_utc": "2026-11-22T01:10:57Z",
+    "sha256": "27f0eb3d2d260ba15d27d8bcc750323e1b4a94b98f5155e347d6c74e489a5875",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/mlmRev/star.csv"
+  }
+}

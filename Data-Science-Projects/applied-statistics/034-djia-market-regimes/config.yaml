@@ -1,0 +1,8 @@
+seed: 2026
+data:
+  source: rd:stevedata/DJIA
+analysis:
+  train_end: "1979-12-31"
+  states: [1, 2, 3, 4]
+  n_starts: 8
+  max_iter: 500

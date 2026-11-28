@@ -1,0 +1,45 @@
+# Production overlay.
+#
+# Differences from staging that are deliberate:
+#  - ef_search raised to 192: production corpora are larger, and recall loss at
+#    the ANN layer is invisible in metrics but visible in answer quality.
+#  - stricter eval thresholds: a regression that is tolerable in staging is not
+#    tolerable in a prod promotion gate.
+#  - tighter rate limit, auth required.
+embedding:
+  provider: openai
+  model: text-embedding-3-large
+  dimensions: 1024
+  batch_size: 96
+
+index:
+  hnsw_ef_search: 192
+
+llm:
+  provider: openai
+  model: gpt-4o-mini
+  max_context_tokens: 8000
+
+retrieval:
+  rerank_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  candidates_per_retriever: 60
+  rerank_pool: 30
+
+eval:
+  faithfulness_threshold: 0.85
+  context_precision_threshold: 0.70
+  context_recall_threshold: 0.70
+  answer_relevancy_threshold: 0.65
+  judge: llm
+
+observability:
+  log_level: INFO
+  log_json: true
+  otel_exporter: otlp
+  otel_endpoint: "http://otel-collector.prod.svc:4318/v1/traces"
+
+security:
+  require_auth: true
+  rate_limit_per_minute: 60
+  redact_pii_in_output: true
+  block_on_injection: true

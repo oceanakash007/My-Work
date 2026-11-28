@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{From arrival forecasts to service levels: day-ahead forecasting and Erlang C staffing for a bank call centre}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Call-centre staffing depends on forecasts of call arrivals in short intervals, but forecast accuracy is usually reported in statistical terms rather than in terms of the service level it delivers. We link the two for a large retail bank.
+
+\noindent\textbf{Methods.} Five-minute call arrivals (\RFirst{} to \RLast, \RNDays{} weekdays, \RNSlots{} intervals per day) were forecast one day ahead for the last \RNTest{} days with four methods: same weekday last week, mean of the last four same weekdays, a damped seasonal daily-total model multiplied by a weekday profile, and a Poisson regression with interval and weekday-by-half-hour effects. Half-hourly staffing was set by Erlang C for an assumed 240-second handling time and an 80/20 service target, and realised service levels were computed from actual volumes. Staffing to negative binomial quantiles was also evaluated.
+
+\noindent\textbf{Results.} The Poisson regression was most accurate (RMSE \RRmseGlm{} calls per 5 minutes; half-hourly MAPE \RMapeGlm\%), improving on the four-week mean by \RDGlmAvgfourCi. Yet staffing to any point forecast met the service target in only about half of half-hours (\RMeetGlm\% for the regression), with total agent-hours close to the oracle. Arrivals were overdispersed (Pearson dispersion \RGlmDisp), and nominal 80\% intervals covered only \RCoverEighty\%. Staffing to the 90th percentile raised the share of half-hours meeting the target to \RQmeetQNineZero\% for \RQahQNineZero\% agent-hours.
+
+\noindent\textbf{Conclusions.} Small improvements in point accuracy barely changed service outcomes. Because service level is a steep, asymmetric function of staffing, uncertainty, not the mean forecast, drives service; staffing plans should be set from calibrated quantiles.
+\end{abstract}
+
+\keywords{call centre; arrival forecasting; Erlang C; staffing; service level; Poisson regression; overdispersion; quantile forecasting}
+
+\section{Introduction}
+
+Staffing a call centre requires forecasts of call volumes for each short interval, which queueing models turn into agent requirements \citep{gans2003telephone, aksin2007modern}. Arrivals follow pronounced intraday and weekly patterns, and their variance exceeds that of a Poisson process because daily volume itself is random \citep{avramidis2004modeling, brown2005statistical}. A substantial literature compares forecasting methods for intraday arrivals \citep{taylor2008comparison, weinberg2007bayesian, shen2008interday, ibrahim2016modeling}, but most of it evaluates statistical accuracy. Managers care about the consequence: the share of calls answered promptly and the agent-hours paid.
+
+We use the public five-minute arrival series from a US bank call centre in 2003, distributed with \citet{hyndman2021forecasting}, to ask (i) how much day-ahead methods differ in accuracy, (ii) how those differences translate into service levels under Erlang C staffing, and (iii) how much staffing to forecast quantiles rather than means helps.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data record the number of calls arriving in each five-minute interval between 07:00 and 21:00 on weekdays from \RFirst{} to \RLast. The isolated 21:00 interval was dropped, leaving \RNSlots{} intervals per day. Days with incomplete records were removed, leaving \RNDays{} days; \RNMissingDays{} business days (holidays) were absent. The mean daily volume was \RMeanDaily{} calls. The data contain arrivals only; handling times and agent numbers are not available.
+
+\subsection{Forecasting methods}
+
+Forecasts for each of the last \RNTest{} days were made with data up to the previous day. (1) \emph{Same weekday last week}: the most recent day with the same weekday. (2) \emph{Mean of last four same weekdays}. (3) \emph{Daily total $\times$ profile}: damped-trend additive exponential smoothing with five-day seasonality on daily totals, multiplied by the mean intraday proportions for that weekday over the previous eight weeks. (4) \emph{Poisson GLM}: a Poisson regression fitted to the previous eight weeks with effects for each five-minute interval, each weekday-by-half-hour combination and a linear trend. A negative binomial (NB2) dispersion parameter was estimated by moments from the regression's in-sample residuals to obtain predictive quantiles of half-hourly volume.
+
+\subsection{Staffing and service level}
+
+For each half-hour, offered load was $A = \lambda \times \text{AHT}$, with $\lambda$ the arrival rate and an assumed average handling time (AHT) of 240 seconds. The number of agents was the smallest $N$ such that the Erlang C service level, $1 - C(N, A)\exp\{-(N - A)\,t/\text{AHT}\}$ with $t = 20$ seconds, was at least 80\% \citep{gans2003telephone}. Staffing was computed from each method's forecast mean and, for the Poisson GLM, from its 50th, 75th and 90th percentiles. The realised service level was evaluated with the actual half-hourly volume, and required agent-hours were those computed from actual volumes (an oracle). Accuracy was measured by root mean squared error (RMSE) per five-minute interval, mean absolute percentage error (MAPE) and percentage bias of half-hourly volumes. Paired RMSE differences between methods were given 95\% bootstrap intervals over days. Analyses used Python with statsmodels and SciPy (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+Arrivals rose steeply from 08:00, peaked mid-morning and declined through the afternoon, and Mondays were busiest (Figure~\ref{fig:fig}, left). At the typical half-hourly volume of \RTypCalls{} calls, \RTypAgents{} agents were needed; one agent fewer reduced the service level to \RSlMinusOne\%, and three fewer to \RSlMinusThree\%.
+
+Table~\ref{tab:accuracy} compares the methods. The Poisson GLM was most accurate (RMSE \RRmseGlm, MAPE \RMapeGlm\%), better than the four-week mean (\RRmseAvgfour; difference \RDGlmAvgfourCi) and similar to the daily-total-by-profile method (\RRmseProfile; difference \RDGlmProfileCi). Last week's values were least accurate (\RRmseLastweek). Despite these differences, staffing to any point forecast met the 80/20 target in only \RMeetProfile--\RMeetAvgfour\% of half-hours, with mean realised service levels of \RSlProfile--\RSlAvgfour\% and agent-hours within one percent of the oracle.
+
+\input{generated/accuracy.tex}
+
+Arrivals were overdispersed relative to a Poisson process: the in-sample Pearson dispersion of the GLM was \RGlmDisp, and the negative binomial 80\% intervals for half-hourly volumes covered only \RCoverEighty\% of outcomes, because day-to-day variation in volume was not captured by in-sample residuals. Table~\ref{tab:quantile} and Figure~\ref{fig:fig} (right) show the effect of staffing to quantiles. Moving from the mean to the 90th percentile raised the share of half-hours meeting the target from \RQmeetMean\% to \RQmeetQNineZero\% and the mean service level from \RQslMean\% to \RQslQNineZero\%, and reduced half-hours with a service level below 50\% from \RQlowMean\% to \RQlowQNineZero\%, at a cost of \RQahQNineZero\% agent-hours relative to the oracle.
+
+\input{generated/quantile.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{profile_staffing}
+\caption{Left: mean five-minute arrivals by weekday. Right: share of half-hours meeting the 80/20 service target against agent-hours relative to the oracle, for Poisson GLM staffing at the forecast mean and at the 75th and 90th percentiles.}
+\label{fig:fig}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Better point forecasts gave only small gains in service. With the most accurate method, staffing to the mean met the target in about half of half-hours, because the service level falls steeply when volume exceeds the forecast and rises only slowly when it falls short. Staffing to a high quantile was far more effective than further improving point accuracy, and it cost only a few percent more agent-hours.
+
+\subsection{Interpretation}
+
+In large call centres the service level is very sensitive to understaffing: at about 180 agents, a single missing agent cost about one percentage point, and errors of a few percent in volume correspond to several agents. Under-forecasting by a few percent is therefore expensive and over-forecasting is cheap, which favours quantile-based staffing \citep{gans2003telephone, ibrahim2016modeling}. The poor coverage of the intervals reflects the doubly stochastic nature of arrivals \citep{avramidis2004modeling, brown2005statistical}: models that capture day-level random effects or update intraday from early-morning arrivals \citep{weinberg2007bayesian, shen2008interday} should give better calibrated quantiles than in-sample dispersion estimates.
+
+\subsection{Strengths and limitations}
+
+Strengths: real high-frequency data; evaluation in operational terms; transparent Erlang C calculations; and comparison of quantile staffing plans. Limitations: handling time and service target were assumed rather than observed; Erlang C ignores abandonment and time-varying handling times; staffing was set per half-hour without shift constraints; only 40 test days and one centre were analysed; and the quantile plans used miscalibrated intervals, so better calibration might deliver the same service with fewer agent-hours.
+
+\section{Conclusions}
+
+For call-centre staffing, the uncertainty of the arrival forecast matters more than small gains in its accuracy. Forecasts should be evaluated by the service level and agent-hours they deliver, and staffing should be based on calibrated quantiles rather than point forecasts.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{bank\_calls} from the R \texttt{fpp3} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public aggregate counts; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

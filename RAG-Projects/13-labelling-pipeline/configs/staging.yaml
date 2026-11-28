@@ -1,0 +1,6 @@
+# Staging mirrors production, including the prod guard's constraints, so a misconfiguration is
+# found here. Tracing is on because staging is where a trace actually gets read.
+observability:
+  log_level: INFO
+  log_json: true
+  tracing: otlp

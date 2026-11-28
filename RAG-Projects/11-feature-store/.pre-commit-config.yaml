@@ -1,0 +1,57 @@
+# pre-commit install
+#
+# Fast on purpose. The quality gate, the packaging test and the leakage
+# demonstration are CI's job; a hook that takes a minute is a hook developers
+# bypass with --no-verify, and a bypassed hook protects nothing.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.3.1
+    hooks:
+      - id: mypy
+        args: [--strict]
+        additional_dependencies:
+          - pydantic>=2.7
+          - pydantic-settings>=2.3
+          - pandas-stubs
+          - types-PyYAML
+          - fastapi>=0.111
+          - structlog>=24.1
+          - pyjwt>=2.8
+        exclude: ^(tests|scripts)/
+
+  - repo: local
+    hooks:
+      - id: fast-unit-tests
+        name: unit tests (not the slow ones)
+        entry: pytest tests/unit -q -m "not slow"
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      # The parquet files are generated, not authored. A hand-edited table makes
+      # every expected value in the golden set quietly wrong.
+      - id: dataset-matches-its-generator
+        name: data/ matches scripts/make_dataset.py
+        entry: python scripts/make_dataset.py --check
+        language: system
+        pass_filenames: false
+        files: ^(data/|scripts/make_dataset\.py)

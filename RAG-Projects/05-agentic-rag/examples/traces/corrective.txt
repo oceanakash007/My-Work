@@ -1,0 +1,73 @@
+# corrective
+
+The corrective path: the first retrieval finds the contract's breach
+clause rather than the security policy's incident-response section,
+CRAG grades it AMBIGUOUS, and two rewrites later the right section is
+in hand. Eleven steps, three retrievals, two rewrites.
+
+question: how quickly must a breach be reported?
+answer:   A suspected security incident must be reported to the security team within one hour of discovery. [policy-security § Incident response] Either party may terminate for material breach if the breach is not cured within 30 days after written notice. [contract-northwind § 4. Termination]
+stop:     answered (degraded: retrieval was ambiguous and the retry budget was exhausted)
+
+------------------------------------------------------------------------------
+trace 74921cee5b9f  question: 'how quickly must a breach be reported?'
+
+[00] plan      → retrieve      0.3ms  retrieval needed; 0 tool(s) queued
+       ISRET: needed (0.90) — internal markers ['report']; corpus has a candidate match (1.00)
+[01] retrieve  → grade         0.2ms  attempt 1: 6 passage(s), 6 total
+       query: 'how quickly must a breach be reported?'
+       kept  contract-northwind § 4. Termination
+       kept  policy-security § Incident response
+       kept  policy-expenses § Approval thresholds
+       kept  report-q3-fy2025 § Outlook
+       kept  runbook-oncall § Escalation
+       kept  report-q3-fy2025 § Revenue
+[02] grade     → rewrite       0.5ms  AMBIGUOUS: rewriting the query and retrying
+       ISREL on contract-northwind § 4. Termination: relevant (0.33) — covers 33% of the query's content terms
+       ISREL on policy-security § Incident response: relevant (0.33) — covers 33% of the query's content terms
+       ISREL on policy-expenses § Approval thresholds: irrelevant (0.00) — covers 0% of the query's content terms
+       ISREL on report-q3-fy2025 § Outlook: irrelevant (0.00) — covers 0% of the query's content terms
+       ISREL on runbook-oncall § Escalation: irrelevant (0.00) — covers 0% of the query's content terms
+       ISREL on report-q3-fy2025 § Revenue: irrelevant (0.00) — covers 0% of the query's content terms
+       CRAG : ambiguous (0.33) — 2/6 relevant, best 0.33 — partial match, worth a rewrite
+       kept  contract-northwind § 4. Termination
+       kept  policy-security § Incident response
+[03] rewrite   → retrieve      0.3ms  add_vocabulary: added discriminating corpus terms ['termination', 'incident', 'response']
+       query: 'how quickly must a breach be reported? termination incident response'
+[04] retrieve  → grade         0.4ms  attempt 2: 6 passage(s), 7 total
+       query: 'how quickly must a breach be reported? termination incident response'
+       kept  policy-security § Incident response
+       kept  contract-northwind § 4. Termination
+       kept  policy-security § Data classification
+       kept  runbook-oncall § Escalation
+       kept  policy-expenses § Approval thresholds
+       kept  report-q3-fy2025 § Outlook
+[05] grade     → rewrite       0.2ms  AMBIGUOUS: rewriting the query and retrying
+       ISREL on policy-security § Incident response: relevant (0.33) — covers 33% of the query's content terms
+       ISREL on policy-security § Data classification: irrelevant (0.00) — covers 0% of the query's content terms
+       CRAG : ambiguous (0.33) — 2/7 relevant, best 0.33 — partial match, worth a rewrite
+       kept  contract-northwind § 4. Termination
+       kept  policy-security § Incident response
+[06] rewrite   → retrieve      0.2ms  narrow_to_entities: kept names, identifiers and content nouns only
+       query: 'quickly breach reported'
+[07] retrieve  → grade         0.3ms  attempt 3: 6 passage(s), 7 total
+       query: 'quickly breach reported'
+       kept  contract-northwind § 4. Termination
+       kept  policy-security § Incident response
+       kept  policy-expenses § Approval thresholds
+       kept  report-q3-fy2025 § Outlook
+       kept  runbook-oncall § Escalation
+       kept  report-q3-fy2025 § Revenue
+[08] grade     → generate      0.1ms  AMBIGUOUS but no retrieval budget left: answering with what was found
+       ISREL on report-q3-fy2025 § Revenue: irrelevant (0.00) — covers 0% of the query's content terms
+       CRAG : ambiguous (0.33) — 2/7 relevant, best 0.33 — partial match, worth a rewrite
+       kept  contract-northwind § 4. Termination
+       kept  policy-security § Incident response
+[09] generate  → critique      0.2ms  2 claim(s) from 2 passage(s) and 0 tool result(s)
+       kept  contract-northwind § 4. Termination
+       kept  policy-security § Incident response
+[10] critique  → finish        0.2ms  supported and useful; finishing
+       ISSUP: fully_supported (1.00) — 2/2 sentences traceable to a single passage
+       ISUSE: useful (0.67) — covers 67% of the question's content terms
+
+stop: answered  steps=11 retrievals=3 tools=0 tokens=180 cost=$0.0001 3ms

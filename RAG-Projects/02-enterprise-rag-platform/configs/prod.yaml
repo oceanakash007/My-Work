@@ -1,0 +1,39 @@
+# Production.
+#
+# Differences from staging that are deliberate:
+#  - attribution_threshold raised to 0.80 and block_on_attribution_failure ON:
+#    in a governed deployment an ungrounded answer is worse than no answer.
+#  - ef_search raised: production corpora are larger and ANN recall loss is
+#    invisible in metrics but visible in answer quality.
+#  - stricter eval promotion gate.
+store:
+  backend: milvus
+  uri: "http://milvus.prod.svc:19530"
+  hnsw_ef_search: 192
+
+embedding:
+  provider: openai
+  model: text-embedding-3-large
+  dimensions: 1024
+  batch_size: 96
+
+llm:
+  chain: ["openai", "anthropic", "extractive"]
+
+governance:
+  use_ner: true
+  audit_fsync: true
+  attribution_threshold: 0.80
+  block_on_attribution_failure: true
+
+eval:
+  groundedness_threshold: 0.85
+  precision_threshold: 0.70
+  max_regression: 0.01
+
+observability:
+  otel_exporter: otlp
+  otel_endpoint: "http://otel-collector.prod.svc:4318/v1/traces"
+
+auth:
+  rate_limit_per_minute: 60

@@ -1,0 +1,9 @@
+# Live providers, smaller limits so an experiment cannot spend a day's quota.
+observability:
+  log_json: true
+  trace_exporter: otlp
+auth:
+  require_auth: true
+  rate_limit_per_minute: 20
+generation:
+  max_images: 2

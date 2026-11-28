@@ -1,0 +1,453 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:stevedata/TV16"
+      },
+      "analysis": {
+        "race": "White",
+        "n_folds": 5,
+        "lightgbm": {
+          "n_estimators": 400,
+          "learning_rate": 0.03,
+          "num_leaves": 31,
+          "min_child_samples": 50,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "n_jobs": 2,
+          "verbose": -1
+        },
+        "n_boot": 500
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 9.72,
+      "total_seconds": 24.6
+    }
+  },
+  "scalars": {
+    "n_all": {
+      "value": 64600,
+      "text": "64,600",
+      "note": ""
+    },
+    "pct_vote_missing": {
+      "value": 30.44582043343653,
+      "text": "30",
+      "note": ""
+    },
+    "n_white_voters": {
+      "value": 34679,
+      "text": "34,679",
+      "note": ""
+    },
+    "pct_missing_attitudes": {
+      "value": 0.0,
+      "text": "0",
+      "note": ""
+    },
+    "pct_missing_income": {
+      "value": 10.79039187981199,
+      "text": "11",
+      "note": ""
+    },
+    "pct_missing_pid": {
+      "value": 1.286080913521151,
+      "text": "1",
+      "note": ""
+    },
+    "pct_missing_ideo": {
+      "value": 3.001816661380086,
+      "text": "3",
+      "note": ""
+    },
+    "trump_share_excluded": {
+      "value": 53.59786184210527,
+      "text": "54",
+      "note": ""
+    },
+    "n_analysis": {
+      "value": 29815,
+      "text": "29,815",
+      "note": ""
+    },
+    "trump_share": {
+      "value": 46.7180949186651,
+      "text": "47",
+      "note": ""
+    },
+    "n_states": {
+      "value": 51,
+      "text": "51",
+      "note": ""
+    },
+    "auc_demo": {
+      "value": 0.6573489633272359,
+      "text": "0.657",
+      "note": ""
+    },
+    "rtwo_demo": {
+      "value": 0.05930905674628684,
+      "text": "0.059",
+      "note": ""
+    },
+    "auc_relig": {
+      "value": 0.7478068756040135,
+      "text": "0.748",
+      "note": ""
+    },
+    "rtwo_relig": {
+      "value": 0.14726887189850424,
+      "text": "0.147",
+      "note": ""
+    },
+    "auc_party": {
+      "value": 0.9337720368473242,
+      "text": "0.934",
+      "note": ""
+    },
+    "rtwo_party": {
+      "value": 0.5303918466761148,
+      "text": "0.530",
+      "note": ""
+    },
+    "auc_race": {
+      "value": 0.9467242493895432,
+      "text": "0.947",
+      "note": ""
+    },
+    "rtwo_race": {
+      "value": 0.580496941655039,
+      "text": "0.580",
+      "note": ""
+    },
+    "auc_gbm": {
+      "value": 0.9548256170863174,
+      "text": "0.955",
+      "note": ""
+    },
+    "dauc_race": {
+      "value": 0.01295221254221901,
+      "text": "+0.013",
+      "note": ""
+    },
+    "dauc_race_lo": {
+      "value": 0.011630925752584434,
+      "text": "+0.012",
+      "note": ""
+    },
+    "dauc_race_hi": {
+      "value": 0.014115271941991006,
+      "text": "+0.014",
+      "note": ""
+    },
+    "dauc_race_ci": {
+      "value": null,
+      "text": "+0.013 (95% CI +0.012 to +0.014)",
+      "note": ""
+    },
+    "dauc_logit_gbm": {
+      "value": -0.008101367696774164,
+      "text": "-0.008",
+      "note": ""
+    },
+    "dauc_logit_gbm_lo": {
+      "value": -0.008971485882597524,
+      "text": "-0.009",
+      "note": ""
+    },
+    "dauc_logit_gbm_hi": {
+      "value": -0.007117329621905905,
+      "text": "-0.007",
+      "note": ""
+    },
+    "dauc_logit_gbm_ci": {
+      "value": null,
+      "text": "-0.008 (95% CI -0.009 to -0.007)",
+      "note": ""
+    },
+    "auc_race_nopid": {
+      "value": 0.8773586788819582,
+      "text": "0.877",
+      "note": ""
+    },
+    "or_age": {
+      "value": 1.2960761963721263,
+      "text": "1.30",
+      "note": ""
+    },
+    "ame_age": {
+      "value": 2.2736132341107425,
+      "text": "+2.3",
+      "note": ""
+    },
+    "or_female": {
+      "value": 0.9596626489672084,
+      "text": "0.96",
+      "note": ""
+    },
+    "ame_female": {
+      "value": -0.36349814791091517,
+      "text": "-0.4",
+      "note": ""
+    },
+    "or_collegeed": {
+      "value": 0.5023403189821136,
+      "text": "0.50",
+      "note": ""
+    },
+    "ame_collegeed": {
+      "value": -6.177156456064609,
+      "text": "-6.2",
+      "note": ""
+    },
+    "or_famincr": {
+      "value": 0.9722190223634449,
+      "text": "0.97",
+      "note": ""
+    },
+    "ame_famincr": {
+      "value": -0.24879357822827214,
+      "text": "-0.2",
+      "note": ""
+    },
+    "or_lrelig": {
+      "value": 1.31027454825032,
+      "text": "1.31",
+      "note": ""
+    },
+    "ame_lrelig": {
+      "value": 2.368521871515572,
+      "text": "+2.4",
+      "note": ""
+    },
+    "or_pid7na": {
+      "value": 4.879196677384026,
+      "text": "4.88",
+      "note": ""
+    },
+    "ame_pid7na": {
+      "value": 13.603395505504807,
+      "text": "+13.6",
+      "note": ""
+    },
+    "or_ideo": {
+      "value": 1.9568759207159951,
+      "text": "1.96",
+      "note": ""
+    },
+    "ame_ideo": {
+      "value": 5.834287472373525,
+      "text": "+5.8",
+      "note": ""
+    },
+    "or_lcograc": {
+      "value": 2.623419526293735,
+      "text": "2.62",
+      "note": ""
+    },
+    "ame_lcograc": {
+      "value": 8.33991859167271,
+      "text": "+8.3",
+      "note": ""
+    },
+    "or_lemprac": {
+      "value": 1.3987902584911234,
+      "text": "1.40",
+      "note": ""
+    },
+    "ame_lemprac": {
+      "value": 2.9370220853193834,
+      "text": "+2.9",
+      "note": ""
+    },
+    "orcol_demo": {
+      "value": 0.46209034393421927,
+      "text": "0.46",
+      "note": ""
+    },
+    "amecol_demo": {
+      "value": -18.0334391184443,
+      "text": "-18.0",
+      "note": ""
+    },
+    "orcol_relig": {
+      "value": 0.4417681785979221,
+      "text": "0.44",
+      "note": ""
+    },
+    "amecol_relig": {
+      "value": -16.828305963047278,
+      "text": "-16.8",
+      "note": ""
+    },
+    "orcol_party": {
+      "value": 0.46574878884474685,
+      "text": "0.47",
+      "note": ""
+    },
+    "amecol_party": {
+      "value": -7.728505759810816,
+      "text": "-7.7",
+      "note": ""
+    },
+    "orcol_race": {
+      "value": 0.5023403189821136,
+      "text": "0.50",
+      "note": ""
+    },
+    "amecol_race": {
+      "value": -6.177156456064609,
+      "text": "-6.2",
+      "note": ""
+    },
+    "raw_college_gap": {
+      "value": -19.42715070386415,
+      "text": "-19",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.41000000000000003,
+      "text": "0.4",
+      "note": ""
+    }
+  },
+  "tables": {
+    "nested": {
+      "caption": "Nested logistic models of reported Trump vote among white respondents (n = 29,815; all include state fixed effects)",
+      "rows": [
+        {
+          "Model": "Demographics",
+          "Parameters": 55.0,
+          "McFadden R2": 0.0593090567,
+          "CV AUC": 0.6573489633,
+          "CV log loss": 0.6520804294,
+          "AIC": 38870.0605091284
+        },
+        {
+          "Model": "+ Religiosity",
+          "Parameters": 56.0,
+          "McFadden R2": 0.1472688719,
+          "CV AUC": 0.7478068756,
+          "CV log loss": 0.591200861,
+          "AIC": 35247.7800989446
+        },
+        {
+          "Model": "+ Partisanship and ideology",
+          "Parameters": 58.0,
+          "McFadden R2": 0.5303918467,
+          "CV AUC": 0.9337720368,
+          "CV log loss": 0.3267195957,
+          "AIC": 19465.6499237631
+        },
+        {
+          "Model": "+ Racial attitudes",
+          "Parameters": 60.0,
+          "McFadden R2": 0.5804969417,
+          "CV AUC": 0.9467242494,
+          "CV log loss": 0.2922802819,
+          "AIC": 17405.1285981071
+        },
+        {
+          "Model": "LightGBM (all predictors)",
+          "Parameters": null,
+          "McFadden R2": null,
+          "CV AUC": 0.9548256171,
+          "CV log loss": 0.2687055853,
+          "AIC": null
+        }
+      ]
+    },
+    "effects": {
+      "caption": "Odds ratios and average marginal effects (AME, percentage points) from the full model",
+      "rows": [
+        {
+          "Predictor": "Age",
+          "Unit": "1 SD (15.85)",
+          "Odds ratio": 1.2960761964,
+          "95% CI": "1.24-1.35",
+          "AME (pp)": 2.2736132341
+        },
+        {
+          "Predictor": "Woman",
+          "Unit": "yes vs no",
+          "Odds ratio": 0.959662649,
+          "95% CI": "0.89-1.04",
+          "AME (pp)": -0.3634981479
+        },
+        {
+          "Predictor": "College degree",
+          "Unit": "yes vs no",
+          "Odds ratio": 0.502340319,
+          "95% CI": "0.46-0.55",
+          "AME (pp)": -6.1771564561
+        },
+        {
+          "Predictor": "Household income",
+          "Unit": "1 SD (3.10)",
+          "Odds ratio": 0.9722190224,
+          "95% CI": "0.93-1.01",
+          "AME (pp)": -0.2487935782
+        },
+        {
+          "Predictor": "Religiosity",
+          "Unit": "1 SD (0.95)",
+          "Odds ratio": 1.3102745483,
+          "95% CI": "1.25-1.37",
+          "AME (pp)": 2.3685218715
+        },
+        {
+          "Predictor": "Partisanship (Republican)",
+          "Unit": "1 SD (2.22)",
+          "Odds ratio": 4.8791966774,
+          "95% CI": "4.63-5.15",
+          "AME (pp)": 13.6033955055
+        },
+        {
+          "Predictor": "Ideology (conservative)",
+          "Unit": "1 SD (1.12)",
+          "Odds ratio": 1.9568759207,
+          "95% CI": "1.84-2.08",
+          "AME (pp)": 5.8342874724
+        },
+        {
+          "Predictor": "Cognitive racism (latent)",
+          "Unit": "1 SD (0.82)",
+          "Odds ratio": 2.6234195263,
+          "95% CI": "2.49-2.77",
+          "AME (pp)": 8.3399185917
+        },
+        {
+          "Predictor": "Empathetic racism (latent)",
+          "Unit": "1 SD (0.48)",
+          "Odds ratio": 1.3987902585,
+          "95% CI": "1.34-1.46",
+          "AME (pp)": 2.9370220853
+        }
+      ]
+    }
+  },
+  "figures": {
+    "effects": "reports/figures/effects.pdf"
+  }
+}

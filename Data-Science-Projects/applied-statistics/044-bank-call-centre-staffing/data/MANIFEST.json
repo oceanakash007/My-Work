@@ -1,0 +1,10 @@
+{
+  "rd:fpp3/bank_calls": {
+    "bytes": 843018,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/fpp3/bank_calls.html",
+    "file": "raw/fpp3__bank_calls.csv",
+    "retrieved_utc": "2026-11-21T21:14:34Z",
+    "sha256": "6e430180c3fa8a284e38b8367e9a7d6dae4921ca1b184cbaba7aae9b07a8f9a5",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/fpp3/bank_calls.csv"
+  }
+}

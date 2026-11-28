@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p005"
+version = "1.0.0"
+description = "Missing-data handling and its effect on diabetes risk models (Pima)"
+requires-python = ">=3.10"
+dependencies = ["dsr", "pandas>=2.1", "numpy>=1.26", "pyyaml>=6", "statsmodels>=0.14", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

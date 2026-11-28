@@ -1,0 +1,686 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:sampleSelection/RandHIE"
+      },
+      "analysis": {
+        "n_boot": 200
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "regression_seconds": 0.43,
+      "bootstrap_seconds": 150.03,
+      "total_seconds": 152.3
+    }
+  },
+  "scalars": {
+    "n_obs": {
+      "value": 20190,
+      "text": "20,190",
+      "note": ""
+    },
+    "n_persons": {
+      "value": 5912,
+      "text": "5,912",
+      "note": ""
+    },
+    "n_sites": {
+      "value": 6,
+      "text": "6",
+      "note": ""
+    },
+    "any_use_25": {
+      "value": -7.980261616156446,
+      "text": "-8.0",
+      "note": ""
+    },
+    "any_use_25_lo": {
+      "value": -9.789667658574679,
+      "text": "-9.8",
+      "note": ""
+    },
+    "any_use_25_hi": {
+      "value": -6.170855573738214,
+      "text": "-6.2",
+      "note": ""
+    },
+    "any_use_25_ci": {
+      "value": null,
+      "text": "-8.0 (95% CI -9.8 to -6.2)",
+      "note": ""
+    },
+    "any_use_50": {
+      "value": -11.672574667676232,
+      "text": "-11.7",
+      "note": ""
+    },
+    "any_use_50_lo": {
+      "value": -14.705964592506977,
+      "text": "-14.7",
+      "note": ""
+    },
+    "any_use_50_hi": {
+      "value": -8.639184742845488,
+      "text": "-8.6",
+      "note": ""
+    },
+    "any_use_50_ci": {
+      "value": null,
+      "text": "-11.7 (95% CI -14.7 to -8.6)",
+      "note": ""
+    },
+    "any_use_95": {
+      "value": -19.723918020700516,
+      "text": "-19.7",
+      "note": ""
+    },
+    "any_use_95_lo": {
+      "value": -22.239612726666994,
+      "text": "-22.2",
+      "note": ""
+    },
+    "any_use_95_hi": {
+      "value": -17.208223314734035,
+      "text": "-17.2",
+      "note": ""
+    },
+    "any_use_95_ci": {
+      "value": null,
+      "text": "-19.7 (95% CI -22.2 to -17.2)",
+      "note": ""
+    },
+    "any_use_idp": {
+      "value": -14.373702865043695,
+      "text": "-14.4",
+      "note": ""
+    },
+    "any_use_idp_lo": {
+      "value": -16.224874926785795,
+      "text": "-16.2",
+      "note": ""
+    },
+    "any_use_idp_hi": {
+      "value": -12.522530803301594,
+      "text": "-12.5",
+      "note": ""
+    },
+    "any_use_idp_ci": {
+      "value": null,
+      "text": "-14.4 (95% CI -16.2 to -12.5)",
+      "note": ""
+    },
+    "meddol_25": {
+      "value": -27.697162153772098,
+      "text": "-27.7",
+      "note": ""
+    },
+    "meddol_25_lo": {
+      "value": -56.351242330836996,
+      "text": "-56.4",
+      "note": ""
+    },
+    "meddol_25_hi": {
+      "value": 0.9569180232928005,
+      "text": "1.0",
+      "note": ""
+    },
+    "meddol_25_ci": {
+      "value": null,
+      "text": "-27.7 (95% CI -56.4 to 1.0)",
+      "note": ""
+    },
+    "meddol_50": {
+      "value": -24.594115649117484,
+      "text": "-24.6",
+      "note": ""
+    },
+    "meddol_50_lo": {
+      "value": -96.73883107456989,
+      "text": "-96.7",
+      "note": ""
+    },
+    "meddol_50_hi": {
+      "value": 47.55059977633492,
+      "text": "47.6",
+      "note": ""
+    },
+    "meddol_50_ci": {
+      "value": null,
+      "text": "-24.6 (95% CI -96.7 to 47.6)",
+      "note": ""
+    },
+    "meddol_95": {
+      "value": -56.882160401616126,
+      "text": "-56.9",
+      "note": ""
+    },
+    "meddol_95_lo": {
+      "value": -88.96252258208736,
+      "text": "-89.0",
+      "note": ""
+    },
+    "meddol_95_hi": {
+      "value": -24.8017982211449,
+      "text": "-24.8",
+      "note": ""
+    },
+    "meddol_95_ci": {
+      "value": null,
+      "text": "-56.9 (95% CI -89.0 to -24.8)",
+      "note": ""
+    },
+    "meddol_idp": {
+      "value": -42.38591957415136,
+      "text": "-42.4",
+      "note": ""
+    },
+    "meddol_idp_lo": {
+      "value": -68.211776650129,
+      "text": "-68.2",
+      "note": ""
+    },
+    "meddol_idp_hi": {
+      "value": -16.560062498173725,
+      "text": "-16.6",
+      "note": ""
+    },
+    "meddol_idp_ci": {
+      "value": null,
+      "text": "-42.4 (95% CI -68.2 to -16.6)",
+      "note": ""
+    },
+    "mdvis_25": {
+      "value": 0.7675537772249375,
+      "text": "0.77",
+      "note": ""
+    },
+    "mdvis_25_lo": {
+      "value": 0.7034925554827316,
+      "text": "0.70",
+      "note": ""
+    },
+    "mdvis_25_hi": {
+      "value": 0.8374485221496141,
+      "text": "0.84",
+      "note": ""
+    },
+    "mdvis_25_ci": {
+      "value": null,
+      "text": "0.77 (95% CI 0.70 to 0.84)",
+      "note": ""
+    },
+    "mdvis_50": {
+      "value": 0.6690809874463155,
+      "text": "0.67",
+      "note": ""
+    },
+    "mdvis_50_lo": {
+      "value": 0.5903251288343733,
+      "text": "0.59",
+      "note": ""
+    },
+    "mdvis_50_hi": {
+      "value": 0.7583437429575163,
+      "text": "0.76",
+      "note": ""
+    },
+    "mdvis_50_ci": {
+      "value": null,
+      "text": "0.67 (95% CI 0.59 to 0.76)",
+      "note": ""
+    },
+    "mdvis_95": {
+      "value": 0.6485819633832532,
+      "text": "0.65",
+      "note": ""
+    },
+    "mdvis_95_lo": {
+      "value": 0.5783620229011889,
+      "text": "0.58",
+      "note": ""
+    },
+    "mdvis_95_hi": {
+      "value": 0.7273274291350623,
+      "text": "0.73",
+      "note": ""
+    },
+    "mdvis_95_ci": {
+      "value": null,
+      "text": "0.65 (95% CI 0.58 to 0.73)",
+      "note": ""
+    },
+    "mdvis_idp": {
+      "value": 0.677255458169448,
+      "text": "0.68",
+      "note": ""
+    },
+    "mdvis_idp_lo": {
+      "value": 0.6232028521341975,
+      "text": "0.62",
+      "note": ""
+    },
+    "mdvis_idp_hi": {
+      "value": 0.7359962395062019,
+      "text": "0.74",
+      "note": ""
+    },
+    "mdvis_idp_ci": {
+      "value": null,
+      "text": "0.68 (95% CI 0.62 to 0.74)",
+      "note": ""
+    },
+    "any_inpatient_25": {
+      "value": -1.6654553817204223,
+      "text": "-1.7",
+      "note": ""
+    },
+    "any_inpatient_25_lo": {
+      "value": -2.939543730012126,
+      "text": "-2.9",
+      "note": ""
+    },
+    "any_inpatient_25_hi": {
+      "value": -0.39136703342871876,
+      "text": "-0.4",
+      "note": ""
+    },
+    "any_inpatient_25_ci": {
+      "value": null,
+      "text": "-1.7 (95% CI -2.9 to -0.4)",
+      "note": ""
+    },
+    "any_inpatient_50": {
+      "value": -2.641495603498683,
+      "text": "-2.6",
+      "note": ""
+    },
+    "any_inpatient_50_lo": {
+      "value": -4.320360455939211,
+      "text": "-4.3",
+      "note": ""
+    },
+    "any_inpatient_50_hi": {
+      "value": -0.9626307510581547,
+      "text": "-1.0",
+      "note": ""
+    },
+    "any_inpatient_50_ci": {
+      "value": null,
+      "text": "-2.6 (95% CI -4.3 to -1.0)",
+      "note": ""
+    },
+    "any_inpatient_95": {
+      "value": -2.4787628250349623,
+      "text": "-2.5",
+      "note": ""
+    },
+    "any_inpatient_95_lo": {
+      "value": -3.866458693084171,
+      "text": "-3.9",
+      "note": ""
+    },
+    "any_inpatient_95_hi": {
+      "value": -1.0910669569857534,
+      "text": "-1.1",
+      "note": ""
+    },
+    "any_inpatient_95_ci": {
+      "value": null,
+      "text": "-2.5 (95% CI -3.9 to -1.1)",
+      "note": ""
+    },
+    "any_inpatient_idp": {
+      "value": -0.9540474701951301,
+      "text": "-1.0",
+      "note": ""
+    },
+    "any_inpatient_idp_lo": {
+      "value": -2.135508375683688,
+      "text": "-2.1",
+      "note": ""
+    },
+    "any_inpatient_idp_hi": {
+      "value": 0.2274134352934276,
+      "text": "0.2",
+      "note": ""
+    },
+    "any_inpatient_idp_ci": {
+      "value": null,
+      "text": "-1.0 (95% CI -2.1 to 0.2)",
+      "note": ""
+    },
+    "meddol_95_noadj": {
+      "value": -61.7782313554149,
+      "text": "-61.8",
+      "note": ""
+    },
+    "meddol_95_noadj_lo": {
+      "value": -95.87733273146604,
+      "text": "-95.9",
+      "note": ""
+    },
+    "meddol_95_noadj_hi": {
+      "value": -27.679129979363765,
+      "text": "-27.7",
+      "note": ""
+    },
+    "meddol_95_noadj_ci": {
+      "value": null,
+      "text": "-61.8 (95% CI -95.9 to -27.7)",
+      "note": ""
+    },
+    "rel_95_free": {
+      "value": -34.96230420315687,
+      "text": "-35",
+      "note": ""
+    },
+    "rel_95_free_lo": {
+      "value": -45.77632581509597,
+      "text": "-46",
+      "note": ""
+    },
+    "rel_95_free_hi": {
+      "value": -25.371312891863667,
+      "text": "-25",
+      "note": ""
+    },
+    "rel_95_free_ci": {
+      "value": null,
+      "text": "-35 (95% CI -46 to -25)",
+      "note": ""
+    },
+    "pred_free": {
+      "value": 197.9399717041058,
+      "text": "198",
+      "note": ""
+    },
+    "pred_95": {
+      "value": 128.7355966572737,
+      "text": "129",
+      "note": ""
+    },
+    "pred_free_logols": {
+      "value": 197.4954215658406,
+      "text": "197",
+      "note": ""
+    },
+    "pred_95_logols": {
+      "value": 132.64135098656982,
+      "text": "133",
+      "note": ""
+    },
+    "arc_25_95": {
+      "value": -0.20048120614927542,
+      "text": "-0.20",
+      "note": ""
+    },
+    "arc_25_95_lo": {
+      "value": -0.37595566926605334,
+      "text": "-0.38",
+      "note": ""
+    },
+    "arc_25_95_hi": {
+      "value": -0.04302215901197726,
+      "text": "-0.04",
+      "note": ""
+    },
+    "arc_25_95_ci": {
+      "value": null,
+      "text": "-0.20 (95% CI -0.38 to -0.04)",
+      "note": ""
+    },
+    "n_boot": {
+      "value": 200,
+      "text": "200",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 2.5383333333333336,
+      "text": "2.5",
+      "note": ""
+    }
+  },
+  "tables": {
+    "raw_means": {
+      "caption": "Participants and unadjusted annual outcomes by plan",
+      "rows": [
+        {
+          "Plan": "Free",
+          "People": 1980,
+          "Person-years": 6822,
+          "Mean years observed": 3.4454545455,
+          "Any use": 0.8673409557,
+          "Spending ($)": 198.0362404085,
+          "Physician visits": 3.5545294635,
+          "Any inpatient": 0.101729698
+        },
+        {
+          "Plan": "25%",
+          "People": 1162,
+          "Person-years": 4065,
+          "Mean years observed": 3.4982788296,
+          "Any use": 0.7872078721,
+          "Spending ($)": 167.5942077098,
+          "Physician visits": 2.7874538745,
+          "Any inpatient": 0.0831488315
+        },
+        {
+          "Plan": "50%",
+          "People": 385,
+          "Person-years": 1401,
+          "Mean years observed": 3.638961039,
+          "Any use": 0.7723054961,
+          "Spending ($)": 178.1945340384,
+          "Physician visits": 2.5610278373,
+          "Any inpatient": 0.0720913633
+        },
+        {
+          "Plan": "95%",
+          "People": 824,
+          "Person-years": 2653,
+          "Mean years observed": 3.2196601942,
+          "Any use": 0.6517150396,
+          "Spending ($)": 129.8583197069,
+          "Physician visits": 2.1115718055,
+          "Any inpatient": 0.0757632868
+        },
+        {
+          "Plan": "Individual deductible",
+          "People": 1561,
+          "Person-years": 5249,
+          "Mean years observed": 3.3625880846,
+          "Any use": 0.7256620309,
+          "Spending ($)": 159.5575336564,
+          "Physician visits": 2.4732329968,
+          "Any inpatient": 0.093160602
+        }
+      ]
+    },
+    "plan_effects": {
+      "caption": "Effects of each plan relative to free care (site and year fixed effects, baseline covariates)",
+      "rows": [
+        {
+          "Outcome": "Any use (percentage points)",
+          "Plan vs Free": "25%",
+          "Estimate": -7.9802616162,
+          "Lower 95%": -9.7896676586,
+          "Upper 95%": -6.1708555737
+        },
+        {
+          "Outcome": "Any use (percentage points)",
+          "Plan vs Free": "50%",
+          "Estimate": -11.6725746677,
+          "Lower 95%": -14.7059645925,
+          "Upper 95%": -8.6391847428
+        },
+        {
+          "Outcome": "Any use (percentage points)",
+          "Plan vs Free": "95%",
+          "Estimate": -19.7239180207,
+          "Lower 95%": -22.2396127267,
+          "Upper 95%": -17.2082233147
+        },
+        {
+          "Outcome": "Any use (percentage points)",
+          "Plan vs Free": "Individual deductible",
+          "Estimate": -14.373702865,
+          "Lower 95%": -16.2248749268,
+          "Upper 95%": -12.5225308033
+        },
+        {
+          "Outcome": "Spending ($)",
+          "Plan vs Free": "25%",
+          "Estimate": -27.6971621538,
+          "Lower 95%": -56.3512423308,
+          "Upper 95%": 0.9569180233
+        },
+        {
+          "Outcome": "Spending ($)",
+          "Plan vs Free": "50%",
+          "Estimate": -24.5941156491,
+          "Lower 95%": -96.7388310746,
+          "Upper 95%": 47.5505997763
+        },
+        {
+          "Outcome": "Spending ($)",
+          "Plan vs Free": "95%",
+          "Estimate": -56.8821604016,
+          "Lower 95%": -88.9625225821,
+          "Upper 95%": -24.8017982211
+        },
+        {
+          "Outcome": "Spending ($)",
+          "Plan vs Free": "Individual deductible",
+          "Estimate": -42.3859195742,
+          "Lower 95%": -68.2117766501,
+          "Upper 95%": -16.5600624982
+        },
+        {
+          "Outcome": "Physician visits (rate ratio)",
+          "Plan vs Free": "25%",
+          "Estimate": 0.7675537772,
+          "Lower 95%": 0.7034925555,
+          "Upper 95%": 0.8374485221
+        },
+        {
+          "Outcome": "Physician visits (rate ratio)",
+          "Plan vs Free": "50%",
+          "Estimate": 0.6690809874,
+          "Lower 95%": 0.5903251288,
+          "Upper 95%": 0.758343743
+        },
+        {
+          "Outcome": "Physician visits (rate ratio)",
+          "Plan vs Free": "95%",
+          "Estimate": 0.6485819634,
+          "Lower 95%": 0.5783620229,
+          "Upper 95%": 0.7273274291
+        },
+        {
+          "Outcome": "Physician visits (rate ratio)",
+          "Plan vs Free": "Individual deductible",
+          "Estimate": 0.6772554582,
+          "Lower 95%": 0.6232028521,
+          "Upper 95%": 0.7359962395
+        },
+        {
+          "Outcome": "Any inpatient (pp)",
+          "Plan vs Free": "25%",
+          "Estimate": -1.6654553817,
+          "Lower 95%": -2.93954373,
+          "Upper 95%": -0.3913670334
+        },
+        {
+          "Outcome": "Any inpatient (pp)",
+          "Plan vs Free": "50%",
+          "Estimate": -2.6414956035,
+          "Lower 95%": -4.3203604559,
+          "Upper 95%": -0.9626307511
+        },
+        {
+          "Outcome": "Any inpatient (pp)",
+          "Plan vs Free": "95%",
+          "Estimate": -2.478762825,
+          "Lower 95%": -3.8664586931,
+          "Upper 95%": -1.091066957
+        },
+        {
+          "Outcome": "Any inpatient (pp)",
+          "Plan vs Free": "Individual deductible",
+          "Estimate": -0.9540474702,
+          "Lower 95%": -2.1355083757,
+          "Upper 95%": 0.2274134353
+        }
+      ]
+    },
+    "two_part": {
+      "caption": "Predicted mean annual spending per person under each plan (two-part models, sample-averaged)",
+      "rows": [
+        {
+          "Plan": "Free",
+          "Two-part, gamma GLM": 197.9399717041,
+          "Lower 95%": 183.8418001409,
+          "Upper 95%": 216.8485730554,
+          "Two-part, log-OLS + smearing": 197.4954215658,
+          "Relative to Free (gamma)": 0.0
+        },
+        {
+          "Plan": "25%",
+          "Two-part, gamma GLM": 162.8338802249,
+          "Lower 95%": 140.1378139774,
+          "Upper 95%": 187.2488752779,
+          "Two-part, log-OLS + smearing": 161.6317797715,
+          "Relative to Free (gamma)": -0.1773572623
+        },
+        {
+          "Plan": "50%",
+          "Two-part, gamma GLM": 204.3350060231,
+          "Lower 95%": 140.9098667804,
+          "Upper 95%": 283.9247512162,
+          "Two-part, log-OLS + smearing": 191.5009836551,
+          "Relative to Free (gamma)": 0.032307948
+        },
+        {
+          "Plan": "95%",
+          "Two-part, gamma GLM": 128.7355966573,
+          "Lower 95%": 109.4786970084,
+          "Upper 95%": 143.0331221606,
+          "Two-part, log-OLS + smearing": 132.6413509866,
+          "Relative to Free (gamma)": -0.349623042
+        },
+        {
+          "Plan": "Individual deductible",
+          "Two-part, gamma GLM": 158.7502215129,
+          "Lower 95%": 144.6194607017,
+          "Upper 95%": 178.3364917581,
+          "Two-part, log-OLS + smearing": 158.7988094233,
+          "Relative to Free (gamma)": -0.1979880559
+        }
+      ]
+    }
+  },
+  "figures": {
+    "plan_effects": "reports/figures/plan_effects.pdf",
+    "spending": "reports/figures/spending.pdf"
+  }
+}

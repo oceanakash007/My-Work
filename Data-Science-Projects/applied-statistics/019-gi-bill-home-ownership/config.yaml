@@ -1,0 +1,8 @@
+seed: 2026
+data:
+  source: rd:causaldata/mortgages
+analysis:
+  bandwidth: 12            # quarters either side of the cutoff (main specification)
+  bandwidths: [4, 6, 8, 10, 12, 16, 20, 24]
+  placebo_cutoffs: [-24, -20, -16, -12, -8, 8, 12]
+  donut: 1                 # drop |running| < donut quarters

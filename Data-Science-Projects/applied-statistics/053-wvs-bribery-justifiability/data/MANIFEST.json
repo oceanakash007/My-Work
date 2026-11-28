@@ -1,0 +1,10 @@
+{
+  "rd:stevedata/wvs_justifbribe": {
+    "bytes": 12092192,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/stevedata/wvs_justifbribe.html",
+    "file": "raw/stevedata__wvs_justifbribe.csv",
+    "retrieved_utc": "2026-11-21T22:19:45Z",
+    "sha256": "d372827ab375d8a3ec1316371a20c1d0e4f31b3c366a542875c1fa71070674af",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/stevedata/wvs_justifbribe.csv"
+  }
+}

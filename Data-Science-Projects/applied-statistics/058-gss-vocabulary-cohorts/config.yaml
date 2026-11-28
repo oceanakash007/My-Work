@@ -1,0 +1,5 @@
+seed: 2026
+data:
+  source: rd:carData/GSSvocab
+analysis:
+  cohort_width: 5

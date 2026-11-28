@@ -1,0 +1,10 @@
+seed: 2026
+data:
+  source: rd:survival/flchain
+analysis:
+  n_imputations: 10          # creatinine is missing for 17%
+  spline_df: 4               # natural cubic spline for log2(FLC) and age
+  periods_years: [0, 2, 5, 15]
+  horizon_days: 3652         # 10-year mortality for the prediction analysis
+  cv_folds: 10
+  n_boot: 500

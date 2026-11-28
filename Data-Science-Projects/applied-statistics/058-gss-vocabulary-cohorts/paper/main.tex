@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Rising education, flat vocabulary: period and cohort patterns in General Social Survey vocabulary scores, 1978--2016}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Americans have become much more educated, yet average vocabulary scores in the General Social Survey (GSS) have barely changed. Whether this reflects period, cohort or compositional change is complicated by the linear dependence of age, period and cohort.
+
+\noindent\textbf{Methods.} We analysed \RN{} respondents to \RNYears{} GSS surveys (1978--2016) who completed the ten-item WORDSUM vocabulary test. We estimated period trends with and without adjustment for education and demographics, compared two-factor age--period--cohort models under explicit assumptions, and traced education-adjusted scores across birth cohorts at ages 30--49.
+
+\noindent\textbf{Results.} Mean schooling rose from \REducFirst{} to \REducLast{} years between 1978--89 and 2010--16 while mean vocabulary moved from \RVocabFirst{} to \RVocabLast. The raw period trend was \RTrendRaw{} points per decade (\RTrendciRaw); holding education constant it was \RTrendEduc{} (\RTrendciEduc). Among two-factor models, age plus cohort fitted best (AIC lower by \RDaicApAc{} than age plus period). At ages 30--49, education-adjusted scores fell from \RCohortAdjFirst{} for the \RCohortFirst{} cohort to \RCohortAdjLast{} for the \RCohortLast{} cohort.
+
+\noindent\textbf{Conclusions.} At each level of education, vocabulary scores have declined, mainly across birth cohorts; rising educational attainment has masked the decline. Any separation of period from cohort effects rests on untestable assumptions.
+\end{abstract}
+
+\keywords{age-period-cohort analysis; verbal ability; vocabulary; education; General Social Survey; identification}
+
+\section{Introduction}
+
+The GSS vocabulary test is a long-running measure of verbal ability. Earlier work found that later-born cohorts scored lower than earlier cohorts with the same education \citep{alwin1991family, glenn1994television}, and it became a test case for age--period--cohort (APC) methods \citep{yang2006mixed}. Because cohort equals period minus age, the three linear effects cannot be separated without additional assumptions \citep{mason1973some}, and hierarchical APC models do not escape the problem \citep{bell2014another}. We update the descriptive evidence to 2016 using the extract in \citet{fox2019r}, stating the assumptions behind each comparison.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data contain survey year, sex, nativity, age, years of education and the WORDSUM score (0--10 words correct) for respondents from 1978 to 2016; \RN{} had complete data, born between \RCohortMin{} and \RCohortMax. The score averaged \RMeanVocab{} (SD \RSdVocab).
+
+\subsection{Analysis}
+
+Linear period trends per decade were estimated by OLS with robust standard errors, raw, adjusted for age (spline), sex and nativity, and additionally for education (single years as categories). Three two-factor models (age + period, age + cohort, period + cohort), each adjusting for sex, nativity and education, were compared by AIC; each assumes that the omitted dimension has no effect. Cohort profiles were estimated among respondents aged 30--49, where age varies little, with five-year birth cohorts, adjusting for age, sex, nativity and education; in this window period and cohort remain confounded. We verified numerically that birth year is an exact linear function of survey year and age (maximum residual \RDepCheck). Analyses used Python with statsmodels.
+
+\section{Results}
+
+\input{generated/periods.tex}
+
+Education rose steadily, but vocabulary scores changed little (Table~\ref{tab:periods}). The raw trend was \RTrendRaw{} points per decade and \RTrendDemo{} after adjusting for age, sex and nativity. Adjusting for education reversed the sign: comparing people with the same schooling, scores fell by \RTrendEduc{} points per decade (Table~\ref{tab:models}; Figure~\ref{fig:pc}, left). Education explained most of the variance that the models captured ($R^2$ \RRtwoEduc).
+
+\input{generated/models.tex}
+
+Of the two-factor models, age plus cohort fitted best (\RBestTwo), but the differences were modest (age plus period: AIC \RDaicApAc{} higher; period plus cohort: \RDaicPcAc{} higher), so the data alone weakly favour a cohort interpretation. Among respondents aged 30--49, education-adjusted scores declined across cohorts born from the 1920s to the 1980s (Figure~\ref{fig:pc}, right), from \RCohortAdjFirst{} to \RCohortAdjLast; the earliest cohort is represented only in the first survey years and is imprecise.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{period_cohort}
+\caption{Left: mean vocabulary score by survey year, raw and adjusted to a 45-year-old native-born man with 12 years of education. Right: raw and education-adjusted scores by five-year birth cohort among respondents aged 30--49.}
+\label{fig:pc}
+\end{figure}
+
+\section{Discussion}
+
+The flat raw trend in vocabulary is the sum of two opposing changes: expanding education and declining vocabulary at each level of education. This is consistent with earlier analyses \citep{alwin1991family, glenn1994television} and with the expansion of education to people who would previously have stopped earlier, which changes what a given number of years of schooling represents. Whether the decline is a cohort or period phenomenon cannot be settled without assumptions; the better fit of the age--cohort model and the smooth cohort gradient point toward cohort change but do not prove it \citep{bell2014another}.
+
+Limitations: the ten-item test is coarse; question wording and administration changed little, but survey mode and response rates did; years of education may have become a weaker proxy for skills; survey weights were not used; and the cohort comparisons confound period changes.
+
+\section{Conclusions}
+
+Comparing like with like in education, vocabulary scores in the GSS have fallen, a decline hidden in raw averages by educational expansion. APC analyses should report the assumptions that identify them.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{GSSvocab} from the R \texttt{carData} package (General Social Survey extract), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of anonymised public survey data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

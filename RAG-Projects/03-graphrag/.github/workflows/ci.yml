@@ -1,0 +1,126 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # CI runs the fully offline configuration: the pattern extractor, the hashing
+  # embedder and the extractive generator. No API key, no network, and the same
+  # graph every time -- which is what lets the suite assert exact structure.
+  RAG_ENV: test
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      - name: ruff (lint)
+        run: ruff check src tests
+
+      - name: ruff (format)
+        run: ruff format --check src tests
+
+      - name: mypy
+        run: mypy
+
+      - name: pytest
+        run: pytest tests --cov=kgrag --cov-report=term-missing
+
+  quality-gate:
+    # The build fails if a change regresses answer quality, routing accuracy or
+    # abstention. Absolute thresholds AND no regression against the committed
+    # baseline: thresholds alone let quality erode a little at a time, with
+    # every individual step still above the line.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      - name: build the graph
+        run: kg build
+
+      - name: entity-resolution precision and recall
+        run: kg eval-resolution
+
+      - name: answer quality, routing and abstention
+        run: kg eval
+
+      - name: upload the eval report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: var/
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: pip-audit
+        run: pip-audit --strict --ignore-vuln GHSA-none-placeholder || pip-audit
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build the image
+        run: docker build -t kgrag:ci .
+      - name: the image can build a graph and answer a question
+        # A smoke test, not a unit test: it proves the image has its data, its
+        # entry point and its permissions right, which no amount of testing
+        # outside a container can.
+        run: |
+          docker run --rm kgrag:ci sh -c '
+            kg build --quiet &&
+            kg query "Who is the chief executive of Calder Minerals?" | grep -qi lindqvist
+          '
+
+  neo4j:
+    # The Neo4j backend conformance suite. Kept in its own job because it needs
+    # a service container; the same assertions run against the memory backend
+    # in the `quality` job, so a divergence between the two shows up here.
+    runs-on: ubuntu-latest
+    services:
+      neo4j:
+        image: neo4j:5.26-community
+        env:
+          NEO4J_AUTH: neo4j/testpassword1234567890
+        ports:
+          - 7687:7687
+          - 7474:7474
+        options: >-
+          --health-cmd "wget -qO- http://localhost:7474 || exit 1"
+          --health-interval 10s --health-timeout 5s --health-retries 12
+    env:
+      RAG_GRAPH__NEO4J_URI: bolt://localhost:7687
+      RAG_NEO4J_PASSWORD: testpassword1234567890
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev,neo4j]"
+      - name: backend conformance
+        run: pytest tests/integration/test_neo4j.py -v

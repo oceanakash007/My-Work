@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Do simple forecast combinations beat the best individual method? Evidence from \RNSeries{} US employment series}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Averaging forecasts from several methods is often more accurate than any single method, a finding known as the forecast combination puzzle. Whether combinations beat the best individual method, as opposed to a typical one, depends on how different and how accurate the components are.
+
+\noindent\textbf{Methods.} We forecast \RNSeries{} monthly US employment series (Bureau of Labor Statistics, \RFirst{} to \RLast) 12 months ahead from three origins (September 2016, 2017 and 2018) on the log scale, using seasonal naive, damped-trend exponential smoothing (ETS), an airline seasonal ARIMA model and the Theta method. We evaluated equal-weight mean and median combinations of the three non-naive methods and an ex-ante selection rule choosing each series' best method at the previous origin. Accuracy was measured by the mean absolute scaled error (MASE).
+
+\noindent\textbf{Results.} The airline SARIMA model was the most accurate single method (MASE \RMaseSarima), followed by ETS (\RMaseEts) and Theta (\RMaseTheta); seasonal naive was \RMaseSnaive. The mean combination (\RMaseMean) beat ETS and Theta and outperformed the worst of its components in \RPctCombBeatsWorst\% of series--origins, but was worse than SARIMA (difference \RCombVsBestCi) and beat it in only \RPctCombBeatsBest\% of cases. Selecting the previous origin's best method achieved \RMaseSelect.
+
+\noindent\textbf{Conclusions.} Combination is a robust insurance against choosing a poor method, but when one component is consistently superior, an equal-weight average dilutes it. For these employment series a well-chosen single model was better; combinations remain the safer default when the best method is unknown.
+\end{abstract}
+
+\keywords{forecast combination; exponential smoothing; ARIMA; Theta method; MASE; employment; time series}
+
+\section{Introduction}
+
+Since \citet{bates1969combination}, many studies have found that combined forecasts outperform individual ones \citep{clemen1989combining, wang2023forecast}, and simple averages of statistical methods performed strongly in the M4 competition \citep{makridakis2020m4}. The ``forecast combination puzzle'' refers to equal weights often beating estimated optimal weights, because weight estimation adds noise \citep{smith2009simple}.
+
+Combination reliably protects against choosing a bad method. Whether it beats the best single method depends on whether the components' errors are diverse and their accuracies similar. We test this on US employment series, which are smooth, strongly seasonal and trending, using standard methods \citep{hyndman2021forecasting}.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data are monthly employment counts for US industries from the Bureau of Labor Statistics, distributed in the R \texttt{fpp3} package \citep{hyndman2021forecasting}. We used January 1995 to September 2019 and the \RNSeries{} series with complete positive data over that period. Forecasts were made on the log scale.
+
+\subsection{Methods}
+
+Four individual methods were applied to each series: seasonal naive; additive damped-trend exponential smoothing with additive seasonality \citep{gardner1985exponential}; the airline model SARIMA$(0,1,1)(0,1,1)_{12}$ \citep{box2015time}; and the Theta method with seasonal adjustment \citep{assimakopoulos2000theta}. Combinations were the mean and median of ETS, SARIMA and Theta. An ex-ante selection rule used, for each series, the method with the lowest error at the previous origin (ETS at the first origin).
+
+\subsection{Evaluation}
+
+Forecasts were made from September 2016, 2017 and 2018 for the next 12 months (\RNForecasts{} series--origin forecasts). Accuracy was measured by MASE, scaling absolute errors by the in-sample mean absolute seasonal naive error \citep{hyndman2006another}, averaged over horizons, with bootstrap intervals over series--origins and mean ranks. Analyses used Python with statsmodels (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+Table~\ref{tab:accuracy} and Figure~\ref{fig:hz} show the results. All three model-based methods were far more accurate than seasonal naive (\RMaseSnaive). SARIMA had the lowest mean MASE (\RMaseSarima; median \RMdmaseSarima), followed by ETS (\RMaseEts) and Theta (\RMaseTheta). The mean combination (\RMaseMean) was better than ETS and Theta and never worse than the worst component (\RPctCombBeatsWorst\% of cases). However, it was \RCombVsBestCi{} MASE units worse than SARIMA and beat it in only \RPctCombBeatsBest\% of series--origins. The median combination (\RMaseMedian) was slightly worse than the mean. Selecting each series' best previous method (\RMaseSelect) was better than either combination but still worse than always using SARIMA. Errors grew with horizon for all methods, and the ranking was stable across horizons.
+
+\input{generated/accuracy.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{horizon}
+\caption{Mean MASE by forecast horizon for individual methods and the mean combination.}
+\label{fig:hz}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+For US employment series, an equal-weight combination of three standard methods improved on two of them but not on the best one, the airline SARIMA model. The combination's value lay in robustness: it was never the worst choice.
+
+\subsection{Interpretation}
+
+Combination helps most when component errors are weakly correlated and of similar size \citep{wang2023forecast}. Here Theta was clearly weaker, and including it in an equal-weight average diluted SARIMA's advantage. The success of the simple airline model reflects the smooth, multiplicative seasonal structure of employment series. Because the best method is generally unknown in advance, and per-series selection based on one past origin was noisy, combination remains a reasonable default; a combination excluding clearly inferior methods, or with weights based on longer track records, would likely do better.
+
+\subsection{Strengths and limitations}
+
+Strengths include many related series, multiple origins, standard methods and a scale-free metric with uncertainty intervals. Limitations: three origins in a stable pre-pandemic period; fixed model specifications rather than automatic selection; no prediction intervals; and series are hierarchically related, so the bootstrap over series overstates independence.
+
+\section{Conclusions}
+
+Simple combinations are a robust choice but did not beat the best individual method for US employment series. Practitioners should combine methods of comparable quality and consider excluding consistently weak components.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{us\_employment} from the R \texttt{fpp3} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public aggregate statistics; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

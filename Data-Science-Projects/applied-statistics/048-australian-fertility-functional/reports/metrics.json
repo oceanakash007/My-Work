@@ -1,0 +1,553 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:fpp3/aus_fertility"
+      },
+      "analysis": {
+        "origins": [
+          1995,
+          1996,
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012
+        ],
+        "max_h": 10,
+        "n_components": 4,
+        "smooth_bandwidth": 1.0,
+        "floor": 0.05,
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 5.71,
+      "total_seconds": 6.6
+    }
+  },
+  "scalars": {
+    "n_regions": {
+      "value": 9,
+      "text": "9",
+      "note": ""
+    },
+    "first_year": {
+      "value": 1975,
+      "text": "1975",
+      "note": ""
+    },
+    "last_year": {
+      "value": 2022,
+      "text": "2022",
+      "note": ""
+    },
+    "age_min": {
+      "value": 15,
+      "text": "15",
+      "note": ""
+    },
+    "age_max": {
+      "value": 49,
+      "text": "49",
+      "note": ""
+    },
+    "tfr_1975": {
+      "value": 2.1477999999999997,
+      "text": "2.15",
+      "note": ""
+    },
+    "tfr_2001": {
+      "value": 1.7431999999999999,
+      "text": "1.74",
+      "note": ""
+    },
+    "tfr_2008": {
+      "value": 2.0231000000000003,
+      "text": "2.02",
+      "note": ""
+    },
+    "tfr_2022": {
+      "value": 1.6309999999999998,
+      "text": "1.63",
+      "note": ""
+    },
+    "tfr_min_year": {
+      "value": 2020,
+      "text": "2020",
+      "note": ""
+    },
+    "mab_first": {
+      "value": 26.176319955303104,
+      "text": "26.2",
+      "note": ""
+    },
+    "mab_last": {
+      "value": 30.887737584304112,
+      "text": "30.9",
+      "note": ""
+    },
+    "var_pc_one": {
+      "value": 88.7956392106104,
+      "text": "88.8",
+      "note": ""
+    },
+    "var_pc_k": {
+      "value": 99.45886756028224,
+      "text": "99.5",
+      "note": ""
+    },
+    "n_forecasts": {
+      "value": 1620,
+      "text": "1,620",
+      "note": ""
+    },
+    "mae_naive": {
+      "value": 6.167968253968254,
+      "text": "6.17",
+      "note": ""
+    },
+    "maeone_naive": {
+      "value": 3.1684567901234573,
+      "text": "3.17",
+      "note": ""
+    },
+    "maeten_naive": {
+      "value": 8.976675485008817,
+      "text": "8.98",
+      "note": ""
+    },
+    "tfr_naive": {
+      "value": 0.12632882716049387,
+      "text": "0.126",
+      "note": ""
+    },
+    "tfrbias_naive": {
+      "value": 0.007779938271604976,
+      "text": "+0.008",
+      "note": ""
+    },
+    "mae_agerwd": {
+      "value": 6.185621010170512,
+      "text": "6.19",
+      "note": ""
+    },
+    "maeone_agerwd": {
+      "value": 3.1531877681666716,
+      "text": "3.15",
+      "note": ""
+    },
+    "maeten_agerwd": {
+      "value": 9.322093887762003,
+      "text": "9.32",
+      "note": ""
+    },
+    "tfr_agerwd": {
+      "value": 0.14502568194620274,
+      "text": "0.145",
+      "note": ""
+    },
+    "tfrbias_agerwd": {
+      "value": 0.026124334329664763,
+      "text": "+0.026",
+      "note": ""
+    },
+    "mae_lc": {
+      "value": 8.51380771470166,
+      "text": "8.51",
+      "note": ""
+    },
+    "maeone_lc": {
+      "value": 6.040210230871829,
+      "text": "6.04",
+      "note": ""
+    },
+    "maeten_lc": {
+      "value": 11.156487085684589,
+      "text": "11.16",
+      "note": ""
+    },
+    "tfr_lc": {
+      "value": 0.13736530129706992,
+      "text": "0.137",
+      "note": ""
+    },
+    "tfrbias_lc": {
+      "value": 0.02991768099602292,
+      "text": "+0.030",
+      "note": ""
+    },
+    "mae_fdmrwd": {
+      "value": 5.755493655908607,
+      "text": "5.76",
+      "note": ""
+    },
+    "maeone_fdmrwd": {
+      "value": 3.495324534335465,
+      "text": "3.50",
+      "note": ""
+    },
+    "maeten_fdmrwd": {
+      "value": 8.321992274692823,
+      "text": "8.32",
+      "note": ""
+    },
+    "tfr_fdmrwd": {
+      "value": 0.12644027908252206,
+      "text": "0.126",
+      "note": ""
+    },
+    "tfrbias_fdmrwd": {
+      "value": 0.005553711478572714,
+      "text": "+0.006",
+      "note": ""
+    },
+    "mae_fdmdamp": {
+      "value": 6.709368453376474,
+      "text": "6.71",
+      "note": ""
+    },
+    "maeone_fdmdamp": {
+      "value": 3.946357320575783,
+      "text": "3.95",
+      "note": ""
+    },
+    "maeten_fdmdamp": {
+      "value": 9.686714616467226,
+      "text": "9.69",
+      "note": ""
+    },
+    "tfr_fdmdamp": {
+      "value": 0.14023506873431552,
+      "text": "0.140",
+      "note": ""
+    },
+    "tfrbias_fdmdamp": {
+      "value": 0.03160487104689889,
+      "text": "+0.032",
+      "note": ""
+    },
+    "best_mae": {
+      "value": "FDM (random walk with drift)",
+      "text": "FDM (random walk with drift)",
+      "note": ""
+    },
+    "best_tfr": {
+      "value": "Naive (last year's curve)",
+      "text": "Naive (last year's curve)",
+      "note": ""
+    },
+    "maeearly_naive": {
+      "value": 6.439513227513227,
+      "text": "6.44",
+      "note": ""
+    },
+    "maelate_naive": {
+      "value": 5.896423280423281,
+      "text": "5.90",
+      "note": ""
+    },
+    "maeearly_agerwd": {
+      "value": 5.469350157630724,
+      "text": "5.47",
+      "note": ""
+    },
+    "maelate_agerwd": {
+      "value": 6.9018918627103005,
+      "text": "6.90",
+      "note": ""
+    },
+    "maeearly_lc": {
+      "value": 8.596222190797231,
+      "text": "8.60",
+      "note": ""
+    },
+    "maelate_lc": {
+      "value": 8.431393238606088,
+      "text": "8.43",
+      "note": ""
+    },
+    "maeearly_fdmrwd": {
+      "value": 5.467671590078731,
+      "text": "5.47",
+      "note": ""
+    },
+    "maelate_fdmrwd": {
+      "value": 6.043315721738484,
+      "text": "6.04",
+      "note": ""
+    },
+    "maeearly_fdmdamp": {
+      "value": 5.756600873361052,
+      "text": "5.76",
+      "note": ""
+    },
+    "maelate_fdmdamp": {
+      "value": 7.662136033391895,
+      "text": "7.66",
+      "note": ""
+    },
+    "n_regions_fdmdamp_best": {
+      "value": 0,
+      "text": "0",
+      "note": ""
+    },
+    "n_regions_naive_best": {
+      "value": 1,
+      "text": "1",
+      "note": ""
+    },
+    "d_rwd_naive": {
+      "value": -0.41247459805964615,
+      "text": "-0.41",
+      "note": ""
+    },
+    "d_rwd_naive_lo": {
+      "value": -0.638996110885819,
+      "text": "-0.64",
+      "note": ""
+    },
+    "d_rwd_naive_hi": {
+      "value": -0.19396285207984135,
+      "text": "-0.19",
+      "note": ""
+    },
+    "d_rwd_naive_ci": {
+      "value": null,
+      "text": "-0.41 (95% CI -0.64 to -0.19)",
+      "note": ""
+    },
+    "d_damp_rwd": {
+      "value": 0.9538747974678651,
+      "text": "+0.95",
+      "note": ""
+    },
+    "d_damp_rwd_lo": {
+      "value": 0.6789037986713123,
+      "text": "+0.68",
+      "note": ""
+    },
+    "d_damp_rwd_hi": {
+      "value": 1.2172762752243584,
+      "text": "+1.22",
+      "note": ""
+    },
+    "d_damp_rwd_ci": {
+      "value": null,
+      "text": "+0.95 (95% CI +0.68 to +1.22)",
+      "note": ""
+    },
+    "d_lc_naive": {
+      "value": 2.3458394607334045,
+      "text": "+2.35",
+      "note": ""
+    },
+    "d_lc_naive_lo": {
+      "value": 1.8292389418561894,
+      "text": "+1.83",
+      "note": ""
+    },
+    "d_lc_naive_hi": {
+      "value": 2.869991519909845,
+      "text": "+2.87",
+      "note": ""
+    },
+    "d_lc_naive_ci": {
+      "value": null,
+      "text": "+2.35 (95% CI +1.83 to +2.87)",
+      "note": ""
+    },
+    "d_tfr_rwd_naive": {
+      "value": 0.00011145192202818796,
+      "text": "+0.000",
+      "note": ""
+    },
+    "d_tfr_rwd_naive_lo": {
+      "value": -0.006772245733837043,
+      "text": "-0.007",
+      "note": ""
+    },
+    "d_tfr_rwd_naive_hi": {
+      "value": 0.006928488572160407,
+      "text": "+0.007",
+      "note": ""
+    },
+    "d_tfr_rwd_naive_ci": {
+      "value": null,
+      "text": "+0.000 (95% CI -0.007 to +0.007)",
+      "note": ""
+    },
+    "n_regions_fdmrwd_best": {
+      "value": 7,
+      "text": "7",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.11,
+      "text": "0.1",
+      "note": ""
+    }
+  },
+  "tables": {
+    "accuracy": {
+      "caption": "Accuracy of age-specific fertility forecasts (9 regions, 18 origins 1995-2012, horizons 1-10 years)",
+      "rows": [
+        {
+          "Method": "Naive (last year's curve)",
+          "MAE h=1": 3.1684567901,
+          "MAE h=5": 5.8816843034,
+          "MAE h=10": 8.976675485,
+          "MAE (all h)": 6.167968254,
+          "TFR abs. error (all h)": 0.1263288272,
+          "TFR bias (all h)": 0.0077799383
+        },
+        {
+          "Method": "Age-wise random walk with drift",
+          "MAE h=1": 3.1531877682,
+          "MAE h=5": 5.7766476389,
+          "MAE h=10": 9.3220938878,
+          "MAE (all h)": 6.1856210102,
+          "TFR abs. error (all h)": 0.1450256819,
+          "TFR bias (all h)": 0.0261243343
+        },
+        {
+          "Method": "Lee-Carter",
+          "MAE h=1": 6.0402102309,
+          "MAE h=5": 8.1475696722,
+          "MAE h=10": 11.1564870857,
+          "MAE (all h)": 8.5138077147,
+          "TFR abs. error (all h)": 0.1373653013,
+          "TFR bias (all h)": 0.029917681
+        },
+        {
+          "Method": "FDM (random walk with drift)",
+          "MAE h=1": 3.4953245343,
+          "MAE h=5": 5.3962212862,
+          "MAE h=10": 8.3219922747,
+          "MAE (all h)": 5.7554936559,
+          "TFR abs. error (all h)": 0.1264402791,
+          "TFR bias (all h)": 0.0055537115
+        },
+        {
+          "Method": "FDM (damped trend)",
+          "MAE h=1": 3.9463573206,
+          "MAE h=5": 6.3039586642,
+          "MAE h=10": 9.6867146165,
+          "MAE (all h)": 6.7093684534,
+          "TFR abs. error (all h)": 0.1402350687,
+          "TFR bias (all h)": 0.031604871
+        }
+      ]
+    },
+    "by_region": {
+      "caption": "Mean absolute error (births per 1000 women) by region, all horizons",
+      "rows": [
+        {
+          "Region": "Australia",
+          "Naive (last year's curve)": 5.1180793651,
+          "Age-wise random walk with drift": 4.8489449774,
+          "Lee-Carter": 6.1021680847,
+          "FDM (random walk with drift)": 4.6036904663,
+          "FDM (damped trend)": 4.9494721524
+        },
+        {
+          "Region": "Australian Capital Territory",
+          "Naive (last year's curve)": 7.0370952381,
+          "Age-wise random walk with drift": 6.4805593675,
+          "Lee-Carter": 11.1672327893,
+          "FDM (random walk with drift)": 5.9480226904,
+          "FDM (damped trend)": 7.8229327338
+        },
+        {
+          "Region": "New South Wales",
+          "Naive (last year's curve)": 5.6038730159,
+          "Age-wise random walk with drift": 4.842781283,
+          "Lee-Carter": 6.0658821666,
+          "FDM (random walk with drift)": 4.5963611077,
+          "FDM (damped trend)": 4.8969779957
+        },
+        {
+          "Region": "Northern Territory",
+          "Naive (last year's curve)": 8.4892063492,
+          "Age-wise random walk with drift": 8.3638448995,
+          "Lee-Carter": 14.8863827015,
+          "FDM (random walk with drift)": 8.6276928245,
+          "FDM (damped trend)": 10.4785409263
+        },
+        {
+          "Region": "Queensland",
+          "Naive (last year's curve)": 5.872015873,
+          "Age-wise random walk with drift": 6.0153463641,
+          "Lee-Carter": 7.2479984206,
+          "FDM (random walk with drift)": 5.4218132981,
+          "FDM (damped trend)": 6.8929531605
+        },
+        {
+          "Region": "South Australia",
+          "Naive (last year's curve)": 5.0833015873,
+          "Age-wise random walk with drift": 6.1449007656,
+          "Lee-Carter": 6.0779307309,
+          "FDM (random walk with drift)": 5.0845065036,
+          "FDM (damped trend)": 5.6200586276
+        },
+        {
+          "Region": "Tasmania",
+          "Naive (last year's curve)": 7.6402222222,
+          "Age-wise random walk with drift": 8.407766452,
+          "Lee-Carter": 11.6772076201,
+          "FDM (random walk with drift)": 7.4438456825,
+          "FDM (damped trend)": 8.2104184366
+        },
+        {
+          "Region": "Victoria",
+          "Naive (last year's curve)": 5.3403333333,
+          "Age-wise random walk with drift": 5.1243413012,
+          "Lee-Carter": 7.3087614649,
+          "FDM (random walk with drift)": 5.0314014979,
+          "FDM (damped trend)": 5.5791664961
+        },
+        {
+          "Region": "Western Australia",
+          "Naive (last year's curve)": 5.3275873016,
+          "Age-wise random walk with drift": 5.4421036813,
+          "Lee-Carter": 6.0907054537,
+          "FDM (random walk with drift)": 5.0421088322,
+          "FDM (damped trend)": 5.9337955514
+        }
+      ]
+    }
+  },
+  "figures": {
+    "curves_horizon": "reports/figures/curves_horizon.pdf"
+  }
+}

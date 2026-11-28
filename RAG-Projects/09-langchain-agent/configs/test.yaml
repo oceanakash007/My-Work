@@ -1,0 +1,13 @@
+# The suite and the eval: offline, deterministic, quiet, and with every
+# conversation in memory so no test can see another test's checkpoints.
+observability:
+  log_json: false
+  log_level: WARNING
+auth:
+  require_auth: false
+tracing:
+  backend: none
+memory:
+  checkpointer: memory
+ingest:
+  persist_dir: var/chroma-test

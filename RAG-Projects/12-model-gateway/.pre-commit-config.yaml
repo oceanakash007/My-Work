@@ -1,0 +1,60 @@
+# pre-commit install
+#
+# Fast on purpose. The quality gate, the packaging test and the two demonstration
+# scripts are CI's job; a hook that takes a minute is a hook developers bypass with
+# --no-verify, and a bypassed hook protects nothing.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: [--maxkb=512]
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Pinned to the version pyproject pins. A formatter release nobody chose can turn
+    # an untouched branch red, and a hook that disagrees with CI is worse than none.
+    rev: v0.16.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.3.1
+    hooks:
+      - id: mypy
+        args: [--strict]
+        additional_dependencies:
+          - pydantic>=2.7
+          - pydantic-settings>=2.3
+          - types-PyYAML
+          - fastapi>=0.111
+          - structlog>=24.1
+          - pyjwt>=2.8
+          - numpy>=1.26
+        exclude: ^(tests|scripts)/
+
+  - repo: local
+    hooks:
+      - id: fast-unit-tests
+        name: unit tests (not the slow ones)
+        entry: pytest tests/unit -q -m "not slow"
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      # The committed baseline is the previous run's scores. A golden set edited
+      # without re-running the gate leaves a regression check comparing today's
+      # metrics against yesterday's different set of cases -- which still passes.
+      - id: baseline-matches-the-golden-set
+        name: eval_baseline.json matches the golden set
+        entry: python scripts/check_baseline.py
+        language: system
+        pass_filenames: false
+        files: ^(src/mgate/eval/golden/|eval_baseline\.json)

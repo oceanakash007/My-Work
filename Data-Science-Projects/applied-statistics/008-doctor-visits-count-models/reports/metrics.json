@@ -1,0 +1,611 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:Ecdat/DoctorContacts"
+      },
+      "analysis": {
+        "cv_folds": 5,
+        "n_boot": 300,
+        "n_boot_policy": 100
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 106.11,
+      "cv_seconds": 497.46,
+      "policy_bootstrap_seconds": 440.02,
+      "total_seconds": 1046.6
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 20186,
+      "text": "20,186",
+      "note": ""
+    },
+    "n_persons": {
+      "value": 7160,
+      "text": "7,160",
+      "note": ""
+    },
+    "pct_size_3_5": {
+      "value": 62.27653631284916,
+      "text": "62",
+      "note": ""
+    },
+    "pct_zero": {
+      "value": 31.249380758941843,
+      "text": "31.2",
+      "note": ""
+    },
+    "mean_y": {
+      "value": 2.8606955315565243,
+      "text": "2.86",
+      "note": ""
+    },
+    "var_y": {
+      "value": 20.292904425798216,
+      "text": "20.3",
+      "note": ""
+    },
+    "max_y": {
+      "value": 77,
+      "text": "77",
+      "note": ""
+    },
+    "best_bic": {
+      "value": "Latent class NB2 (2 classes)",
+      "text": "Latent class NB2 (2 classes)",
+      "note": ""
+    },
+    "lc_pi_low": {
+      "value": 47.69723441402355,
+      "text": "48",
+      "note": ""
+    },
+    "lc_mean_low": {
+      "value": 1.6102800644039506,
+      "text": "1.61",
+      "note": ""
+    },
+    "lc_mean_high": {
+      "value": 4.01992175977039,
+      "text": "4.02",
+      "note": ""
+    },
+    "best_cv": {
+      "value": "Latent class NB2 (2 classes)",
+      "text": "Latent class NB2 (2 classes)",
+      "note": ""
+    },
+    "cvdiff_pois": {
+      "value": -0.8620933807080665,
+      "text": "-0.8621",
+      "note": ""
+    },
+    "cvdiff_pois_lo": {
+      "value": -0.9500541887230239,
+      "text": "-0.9501",
+      "note": ""
+    },
+    "cvdiff_pois_hi": {
+      "value": -0.785605080786494,
+      "text": "-0.7856",
+      "note": ""
+    },
+    "cvdiff_pois_ci": {
+      "value": null,
+      "text": "-0.8621 (95% CI -0.9501 to -0.7856)",
+      "note": ""
+    },
+    "bic_pois": {
+      "value": 120119.30533209357,
+      "text": "120,119",
+      "note": ""
+    },
+    "cv_pois": {
+      "value": -2.9823789230948274,
+      "text": "-2.9824",
+      "note": ""
+    },
+    "cvdiff_nb": {
+      "value": 0.0,
+      "text": "+0.0000",
+      "note": ""
+    },
+    "cvdiff_nb_lo": {
+      "value": 0.0,
+      "text": "+0.0000",
+      "note": ""
+    },
+    "cvdiff_nb_hi": {
+      "value": 0.0,
+      "text": "+0.0000",
+      "note": ""
+    },
+    "cvdiff_nb_ci": {
+      "value": null,
+      "text": "+0.0000 (95% CI +0.0000 to +0.0000)",
+      "note": ""
+    },
+    "bic_nb": {
+      "value": 85699.62317990807,
+      "text": "85,700",
+      "note": ""
+    },
+    "cv_nb": {
+      "value": -2.120285542386761,
+      "text": "-2.1203",
+      "note": ""
+    },
+    "cvdiff_zip": {
+      "value": -0.5453955353795239,
+      "text": "-0.5454",
+      "note": ""
+    },
+    "cvdiff_zip_lo": {
+      "value": -0.6193894515465643,
+      "text": "-0.6194",
+      "note": ""
+    },
+    "cvdiff_zip_hi": {
+      "value": -0.4785670743121229,
+      "text": "-0.4786",
+      "note": ""
+    },
+    "cvdiff_zip_ci": {
+      "value": null,
+      "text": "-0.5454 (95% CI -0.6194 to -0.4786)",
+      "note": ""
+    },
+    "bic_zip": {
+      "value": 107452.34940228939,
+      "text": "107,452",
+      "note": ""
+    },
+    "cv_zip": {
+      "value": -2.6656810777662847,
+      "text": "-2.6657",
+      "note": ""
+    },
+    "cvdiff_zinb": {
+      "value": 0.012680138478086368,
+      "text": "+0.0127",
+      "note": ""
+    },
+    "cvdiff_zinb_lo": {
+      "value": 0.009831004123066887,
+      "text": "+0.0098",
+      "note": ""
+    },
+    "cvdiff_zinb_hi": {
+      "value": 0.015971113198433615,
+      "text": "+0.0160",
+      "note": ""
+    },
+    "cvdiff_zinb_ci": {
+      "value": null,
+      "text": "+0.0127 (95% CI +0.0098 to +0.0160)",
+      "note": ""
+    },
+    "bic_zinb": {
+      "value": 85284.19323882954,
+      "text": "85,284",
+      "note": ""
+    },
+    "cv_zinb": {
+      "value": -2.1076054039086745,
+      "text": "-2.1076",
+      "note": ""
+    },
+    "cvdiff_hnb": {
+      "value": 0.02302311083930221,
+      "text": "+0.0230",
+      "note": ""
+    },
+    "cvdiff_hnb_lo": {
+      "value": 0.01939277336064584,
+      "text": "+0.0194",
+      "note": ""
+    },
+    "cvdiff_hnb_hi": {
+      "value": 0.027044068558751914,
+      "text": "+0.0270",
+      "note": ""
+    },
+    "cvdiff_hnb_ci": {
+      "value": null,
+      "text": "+0.0230 (95% CI +0.0194 to +0.0270)",
+      "note": ""
+    },
+    "bic_hnb": {
+      "value": 84885.91314256837,
+      "text": "84,886",
+      "note": ""
+    },
+    "cv_hnb": {
+      "value": -2.0972624315474584,
+      "text": "-2.0973",
+      "note": ""
+    },
+    "cvdiff_lcnb": {
+      "value": 0.024913684694918965,
+      "text": "+0.0249",
+      "note": ""
+    },
+    "cvdiff_lcnb_lo": {
+      "value": 0.020548598565412714,
+      "text": "+0.0205",
+      "note": ""
+    },
+    "cvdiff_lcnb_hi": {
+      "value": 0.029325310659315772,
+      "text": "+0.0293",
+      "note": ""
+    },
+    "cvdiff_lcnb_ci": {
+      "value": null,
+      "text": "+0.0249 (95% CI +0.0205 to +0.0293)",
+      "note": ""
+    },
+    "bic_lcnb": {
+      "value": 84811.65941206558,
+      "text": "84,812",
+      "note": ""
+    },
+    "cv_lcnb": {
+      "value": -2.0953718576918416,
+      "text": "-2.0954",
+      "note": ""
+    },
+    "vuong_hnb_zinb": {
+      "value": 6.815758487936338,
+      "text": "6.82",
+      "note": ""
+    },
+    "vuong_lc_hnb": {
+      "value": 1.577545592190681,
+      "text": "1.58",
+      "note": ""
+    },
+    "obs_zero": {
+      "value": 6308,
+      "text": "6,308",
+      "note": ""
+    },
+    "pois_zero": {
+      "value": 2162.0143900205107,
+      "text": "2,162",
+      "note": ""
+    },
+    "policy_min": {
+      "value": -22.97935800763836,
+      "text": "-23.0",
+      "note": ""
+    },
+    "policy_max": {
+      "value": -16.448041097916587,
+      "text": "-16.4",
+      "note": ""
+    },
+    "policy_pois": {
+      "value": -19.248591697307262,
+      "text": "-19.2",
+      "note": ""
+    },
+    "policy_pois_lo": {
+      "value": -33.090709071726124,
+      "text": "-33.1",
+      "note": ""
+    },
+    "policy_pois_hi": {
+      "value": -4.289063266611644,
+      "text": "-4.3",
+      "note": ""
+    },
+    "policy_pois_ci": {
+      "value": null,
+      "text": "-19.2 (95% CI -33.1 to -4.3)",
+      "note": ""
+    },
+    "policy_nb": {
+      "value": -22.97935800763836,
+      "text": "-23.0",
+      "note": ""
+    },
+    "policy_nb_lo": {
+      "value": -34.54647032544978,
+      "text": "-34.5",
+      "note": ""
+    },
+    "policy_nb_hi": {
+      "value": -7.554933609857875,
+      "text": "-7.6",
+      "note": ""
+    },
+    "policy_nb_ci": {
+      "value": null,
+      "text": "-23.0 (95% CI -34.5 to -7.6)",
+      "note": ""
+    },
+    "policy_hnb": {
+      "value": -17.569427333619814,
+      "text": "-17.6",
+      "note": ""
+    },
+    "policy_hnb_lo": {
+      "value": -30.373898409477125,
+      "text": "-30.4",
+      "note": ""
+    },
+    "policy_hnb_hi": {
+      "value": -1.618364844906825,
+      "text": "-1.6",
+      "note": ""
+    },
+    "policy_hnb_ci": {
+      "value": null,
+      "text": "-17.6 (95% CI -30.4 to -1.6)",
+      "note": ""
+    },
+    "n_boot_policy": {
+      "value": 100,
+      "text": "100",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 17.44333333333333,
+      "text": "17.4",
+      "note": ""
+    }
+  },
+  "tables": {
+    "model_fit": {
+      "caption": "Fit of six count models: in-sample information criteria and person-grouped cross-validated log score",
+      "rows": [
+        {
+          "Model": "Poisson",
+          "Parameters": 18,
+          "Log-likelihood": -59970.4379648826,
+          "AIC": 119976.8759297652,
+          "BIC": 120119.3053320936,
+          "CV log score per obs": -2.9823789231,
+          "CV score vs NB2": "-0.8621 (-0.9501 to -0.7856)"
+        },
+        {
+          "Model": "Negative binomial (NB2)",
+          "Parameters": 19,
+          "Log-likelihood": -42755.640516503,
+          "AIC": 85549.2810330059,
+          "BIC": 85699.6231799081,
+          "CV log score per obs": -2.1202855424,
+          "CV score vs NB2": "+0.0000 (+0.0000 to +0.0000)"
+        },
+        {
+          "Model": "Zero-inflated Poisson",
+          "Parameters": 36,
+          "Log-likelihood": -53547.7452988163,
+          "AIC": 107167.4905976326,
+          "BIC": 107452.3494022894,
+          "CV log score per obs": -2.6656810778,
+          "CV score vs NB2": "-0.5454 (-0.6194 to -0.4786)"
+        },
+        {
+          "Model": "Zero-inflated NB2",
+          "Parameters": 37,
+          "Log-likelihood": -42458.7108447995,
+          "AIC": 84991.421689599,
+          "BIC": 85284.1932388295,
+          "CV log score per obs": -2.1076054039,
+          "CV score vs NB2": "+0.0127 (+0.0098 to +0.0160)"
+        },
+        {
+          "Model": "Hurdle NB2",
+          "Parameters": 37,
+          "Log-likelihood": -42259.5707966689,
+          "AIC": 84593.1415933378,
+          "BIC": 84885.9131425684,
+          "CV log score per obs": -2.0972624315,
+          "CV score vs NB2": "+0.0230 (+0.0194 to +0.0270)"
+        },
+        {
+          "Model": "Latent class NB2 (2 classes)",
+          "Parameters": 39,
+          "Log-likelihood": -42212.5311868437,
+          "AIC": 84503.0623736874,
+          "BIC": 84811.6594120656,
+          "CV log score per obs": -2.0953718577,
+          "CV score vs NB2": "+0.0249 (+0.0205 to +0.0293)"
+        }
+      ]
+    },
+    "frequencies": {
+      "caption": "Observed and expected frequencies of physician visits",
+      "rows": [
+        {
+          "Visits": "0",
+          "Observed": 6308,
+          "Poisson": 2162.0143900205,
+          "Negative binomial (NB2)": 6419.0499673399,
+          "Zero-inflated Poisson": 6306.4133755582,
+          "Zero-inflated NB2": 6651.3158260191,
+          "Hurdle NB2": 6309.3288752082,
+          "Latent class NB2 (2 classes)": 6303.3462044019
+        },
+        {
+          "Visits": "1",
+          "Observed": 3815,
+          "Poisson": 3901.3318405949,
+          "Negative binomial (NB2)": 3857.0915416206,
+          "Zero-inflated Poisson": 1307.0253142368,
+          "Zero-inflated NB2": 3451.6162615562,
+          "Hurdle NB2": 4067.9074069127,
+          "Latent class NB2 (2 classes)": 4043.1552269841
+        },
+        {
+          "Visits": "2",
+          "Observed": 2795,
+          "Poisson": 4231.2206550591,
+          "Negative binomial (NB2)": 2579.7920192368,
+          "Zero-inflated Poisson": 2230.3046194619,
+          "Zero-inflated NB2": 2503.7800731288,
+          "Hurdle NB2": 2575.1222518784,
+          "Latent class NB2 (2 classes)": 2693.768688219
+        },
+        {
+          "Visits": "3",
+          "Observed": 1884,
+          "Poisson": 3545.1536365212,
+          "Negative binomial (NB2)": 1804.4700527447,
+          "Zero-inflated Poisson": 2648.3179665057,
+          "Zero-inflated NB2": 1836.5436484126,
+          "Hurdle NB2": 1771.7250575282,
+          "Latent class NB2 (2 classes)": 1829.5161184827
+        },
+        {
+          "Visits": "4",
+          "Observed": 1345,
+          "Poisson": 2519.1612257731,
+          "Negative binomial (NB2)": 1298.0209954438,
+          "Zero-inflated Poisson": 2465.7688091921,
+          "Zero-inflated NB2": 1359.1866820984,
+          "Hurdle NB2": 1270.4897547011,
+          "Latent class NB2 (2 classes)": 1270.969380403
+        },
+        {
+          "Visits": "5",
+          "Observed": 968,
+          "Poisson": 1599.9130388013,
+          "Negative binomial (NB2)": 952.9537005818,
+          "Zero-inflated Poisson": 1926.8957512649,
+          "Zero-inflated NB2": 1013.844671287,
+          "Hurdle NB2": 934.7885036922,
+          "Latent class NB2 (2 classes)": 906.2642957821
+        },
+        {
+          "Visits": "6-7",
+          "Observed": 1220,
+          "Poisson": 1478.7460018063,
+          "Negative binomial (NB2)": 1248.4201554386,
+          "Zero-inflated Poisson": 2153.7799969408,
+          "Zero-inflated NB2": 1337.9456324673,
+          "Hurdle NB2": 1232.4402478611,
+          "Latent class NB2 (2 classes)": 1159.721749975
+        },
+        {
+          "Visits": "8-10",
+          "Observed": 901,
+          "Poisson": 571.3057955483,
+          "Negative binomial (NB2)": 975.697557775,
+          "Zero-inflated Poisson": 926.5753541269,
+          "Zero-inflated NB2": 1033.890119815,
+          "Hurdle NB2": 973.807623388,
+          "Latent class NB2 (2 classes)": 906.3409863584
+        },
+        {
+          "Visits": "11-15",
+          "Observed": 558,
+          "Poisson": 152.3388381434,
+          "Negative binomial (NB2)": 648.4272617536,
+          "Zero-inflated Poisson": 202.9733063672,
+          "Zero-inflated NB2": 654.0553596759,
+          "Hurdle NB2": 653.5860878053,
+          "Latent class NB2 (2 classes)": 633.1718423652
+        },
+        {
+          "Visits": "16-20",
+          "Observed": 187,
+          "Poisson": 19.5651137878,
+          "Negative binomial (NB2)": 225.77769165,
+          "Zero-inflated Poisson": 16.0486234266,
+          "Zero-inflated NB2": 208.0150595244,
+          "Hurdle NB2": 227.2253261695,
+          "Latent class NB2 (2 classes)": 238.7180740059
+        },
+        {
+          "Visits": "21+",
+          "Observed": 205,
+          "Poisson": 5.249463944,
+          "Negative binomial (NB2)": 176.2990564151,
+          "Zero-inflated Poisson": 1.8968829189,
+          "Zero-inflated NB2": 135.8066660154,
+          "Hurdle NB2": 169.5788648553,
+          "Latent class NB2 (2 classes)": 201.0274330224
+        }
+      ]
+    },
+    "policy": {
+      "caption": "Predicted annual physician visits under free care and 95% coinsurance, averaged over the sample",
+      "rows": [
+        {
+          "Model": "Poisson",
+          "Mean visits, free care": 3.1593610474,
+          "Mean visits, 95% coinsurance": 2.5512285392,
+          "Change (%)": -19.2485916973,
+          "95% CI (%)": "-33.1 to -4.3"
+        },
+        {
+          "Model": "Negative binomial (NB2)",
+          "Mean visits, free care": 3.2525461135,
+          "Mean visits, 95% coinsurance": 2.5051318977,
+          "Change (%)": -22.9793580076,
+          "95% CI (%)": "-34.5 to -7.6"
+        },
+        {
+          "Model": "Zero-inflated Poisson",
+          "Mean visits, free care": 3.1306157428,
+          "Mean visits, 95% coinsurance": 2.5662148625,
+          "Change (%)": -18.0284303987,
+          "95% CI (%)": "not computed"
+        },
+        {
+          "Model": "Zero-inflated NB2",
+          "Mean visits, free care": 3.0625387986,
+          "Mean visits, 95% coinsurance": 2.5588111584,
+          "Change (%)": -16.4480410979,
+          "95% CI (%)": "not computed"
+        },
+        {
+          "Model": "Hurdle NB2",
+          "Mean visits, free care": 3.1287025096,
+          "Mean visits, 95% coinsurance": 2.5790073957,
+          "Change (%)": -17.5694273336,
+          "95% CI (%)": "-30.4 to -1.6"
+        },
+        {
+          "Model": "Latent class NB2 (2 classes)",
+          "Mean visits, free care": 3.20809906,
+          "Mean visits, 95% coinsurance": 2.5158786464,
+          "Change (%)": -21.5772767837,
+          "95% CI (%)": "not computed"
+        }
+      ]
+    },
+    "hurdle_coefs": {
+      "caption": "Selected coefficients of the hurdle NB2 model (zero part and truncated count part)",
+      "rows": []
+    }
+  },
+  "figures": {
+    "frequencies": "reports/figures/frequencies.pdf"
+  }
+}

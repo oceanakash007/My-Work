@@ -1,0 +1,5 @@
+seed: 2026
+data:
+  source: rd:wooldridge/countymurders
+analysis:
+  n_wild: 999

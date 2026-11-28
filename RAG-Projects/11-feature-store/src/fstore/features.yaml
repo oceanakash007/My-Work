@@ -1,0 +1,105 @@
+# The feature registry. Data, not code: it can be diffed, reviewed, and read by
+# a process that has not imported a line of the transformation logic.
+#
+# Every `ttl` here is an assertion about how long a value stays true, and every
+# omitted `ttl` is an assertion that the attribute is static. Both are read by
+# the join, so both are wrong loudly rather than quietly.
+
+entities:
+  - name: customer
+    join_key: customer_id
+    description: >
+      One end user. The unit predictions are made about and the unit the online
+      store is keyed by.
+
+  - name: merchant
+    join_key: merchant_id
+    description: >
+      One seller. Features about a merchant are computed by batch jobs, which is
+      why every merchant view in this file has a created_at column and a latency
+      worth reasoning about.
+
+feature_views:
+  - name: customer_profile
+    entity: customer
+    source: customer_profile.parquet
+    owner: identity-team
+    tags: [profile, slowly_changing]
+    # Written in-stream, so anything more than an hour old means the writer has
+    # stopped. Tight on purpose: this is the view where a stale value is a signal
+    # rather than the normal state.
+    freshness_sla: 1h
+    description: >
+      Attributes that change rarely and are written in-stream, so event_time and
+      created_at coincide. No TTL: a customer's home region does not expire, and
+      a TTL here would turn a long-standing customer into a null.
+    features:
+      - name: tenure_days
+        dtype: int
+        description: Days between signup and this row's event_time.
+      - name: plan
+        dtype: string
+        description: The subscription tier in force at event_time.
+      - name: home_region
+        dtype: string
+        description: Billing region.
+        # Derived from a postal address: the value itself is coarse, but it is
+        # computed from personal data, so it is withheld from exports and from
+        # callers without the pii scope. Declared, not inferred -- inferring this
+        # wrongly in the permissive direction is a breach.
+        pii_derived: true
+
+  - name: customer_txn_7d
+    entity: customer
+    source: customer_txn_7d.parquet
+    owner: risk-team
+    tags: [aggregate, nightly]
+    # 30 hours: the nightly job lands at 02:00, so a value is at most ~26 hours old
+    # when the next run is due, and 30 leaves a little slack without hiding a run
+    # that failed entirely.
+    freshness_sla: 30h
+    # Eight days, for a seven-day aggregate computed nightly. Exactly seven would
+    # make every value expire in the hours between the window closing and the job
+    # landing, so a correct pipeline would produce nulls; eight leaves one day of
+    # slack and no more. A month would hide a pipeline that had stopped.
+    ttl: 8d
+    description: >
+      A rolling seven-day transaction aggregate, recomputed nightly at 02:00. The
+      two-hour gap between event_time and created_at is the reason this store
+      reads both: a training row timestamped at midday on the 14th must not see
+      the aggregate for the 14th, which did not exist until 02:00 on the 15th.
+    features:
+      - name: txn_count_7d
+        dtype: int
+        description: Transactions in the seven days ending at event_time.
+      - name: txn_amount_7d
+        dtype: float
+        description: Total value, in account currency, over the same window.
+
+  - name: merchant_risk
+    entity: merchant
+    source: merchant_risk.parquet
+    owner: risk-team
+    tags: [score, batch, high_latency]
+    # Four days, and it has to be. This score is three days behind by design, so a
+    # global twelve-hour window would flag every correctly-served value as stale --
+    # and a freshness flag that is always on is a freshness flag nobody reads.
+    freshness_sla: 4d
+    # Ten days: the score is produced daily but lands three days late, so a
+    # window shorter than four days would report every value as expired. Ten
+    # tolerates a weekend plus a failed run, and no more.
+    ttl: 10d
+    description: >
+      A merchant risk score. The row for day N describes day N and is written by a
+      job that runs on day N+3 -- so for three days the honest answer to "what is
+      this merchant's risk today" is last week's number. A join that ignores
+      created_at answers with today's number instead, produces a visibly better
+      offline metric, and fails in production. That is the failure this
+      repository exists to make impossible.
+    features:
+      - name: risk_score
+        dtype: float
+        description: Probability-like score in [0, 1]. Not calibrated.
+      - name: chargeback_rate_30d
+        dtype: float
+        description: Chargebacks over the trailing thirty days.

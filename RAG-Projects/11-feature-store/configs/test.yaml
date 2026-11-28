@@ -1,0 +1,10 @@
+# Test: quiet, isolated state, and a *shorter* staleness window than production.
+#
+# Shorter on purpose. The freshness cases in the golden set are written against
+# this window, and a test environment that inherited production's 26 hours would
+# need synthetic data spanning two days to exercise a single stale read.
+observability:
+  log_level: WARNING
+online:
+  sqlite_path: var/online-test.sqlite
+  stale_after: PT12H

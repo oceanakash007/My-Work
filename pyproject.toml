@@ -7,7 +7,7 @@ license = { text = "MIT" }
 
 [tool.ruff]
 line-length = 120
-target-version = "py311"
+target-version = "py312"
 extend-include = ["*.ipynb"]
 # Known pre-existing issues (indented cells / joined lines from an export) — tracked in CHANGELOG "Known issues".
 extend-exclude = [

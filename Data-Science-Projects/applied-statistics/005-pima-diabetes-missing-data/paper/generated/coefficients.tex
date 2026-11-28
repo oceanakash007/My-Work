@@ -1,0 +1,20 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Odds ratios (95\% CI) for diabetes under five missing-data strategies}\label{tab:coefficients}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Predictor & Zeros as values & Complete cases & Mean imputation & Mean + missing indicator & Multiple imputation \\
+\midrule
+Pregnancies (per 1) & 1.13 (1.06-1.20) & 1.09 (0.97-1.21) & 1.13 (1.06-1.21) & 1.13 (1.06-1.21) & 1.13 (1.06-1.21) \\
+Glucose (per 10 mg/dl) & 1.42 (1.32-1.53) & 1.47 (1.31-1.64) & 1.45 (1.35-1.57) & 1.46 (1.35-1.58) & 1.45 (1.33-1.58) \\
+Diastolic BP (per 10 mmHg) & 0.88 (0.79-0.97) & 0.99 (0.78-1.24) & 0.92 (0.77-1.08) & 0.90 (0.76-1.07) & 0.92 (0.78-1.09) \\
+Skinfold (per 10 mm) & 1.01 (0.88-1.15) & 1.12 (0.80-1.56) & 1.04 (0.80-1.34) & 1.04 (0.80-1.35) & 1.04 (0.80-1.35) \\
+Insulin (per 50 uU/ml) & 0.94 (0.86-1.03) & 0.96 (0.84-1.09) & 0.96 (0.86-1.08) & 0.97 (0.86-1.09) & 0.99 (0.86-1.13) \\
+BMI (per 5 kg/m2) & 1.57 (1.35-1.82) & 1.42 (1.09-1.86) & 1.59 (1.34-1.90) & 1.62 (1.35-1.93) & 1.57 (1.28-1.93) \\
+Pedigree function (per 0.5) & 1.60 (1.20-2.15) & 1.77 (1.16-2.69) & 1.54 (1.15-2.06) & 1.63 (1.21-2.20) & 1.55 (1.16-2.07) \\
+Age (per 10 years) & 1.16 (0.97-1.39) & 1.40 (0.98-2.01) & 1.14 (0.95-1.37) & 1.13 (0.94-1.36) & 1.14 (0.94-1.38) \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Multiple imputation: 20 imputations by chained equations including the outcome, pooled with Rubin's rules. Complete cases: n = 392.\end{minipage}
+\end{table}

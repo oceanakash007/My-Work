@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Four decades of the US gender income gap: Oaxaca--Blinder decompositions by period in the General Social Survey, 1974--2018}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} The gender gap in pay in the United States has narrowed since the 1970s, while women's education has overtaken men's. We ask how much of the gap is explained by measured characteristics in each decade and whether the narrowing came from changes in characteristics or in the unexplained component.
+
+\noindent\textbf{Methods.} We analysed \RN{} full-time workers aged 25--64 in the General Social Survey (GSS), 1974--2018. The outcome was log annual personal income in constant dollars. For five periods we performed twofold Oaxaca--Blinder decompositions with pooled reference coefficients, controlling for age, education, marital status, children and survey year, with and without occupation group and occupational prestige, and estimated detailed contributions with bootstrap standard errors.
+
+\noindent\textbf{Results.} The male--female gap in log income fell from \RGapFirstCi{} log points in 1974--1979 (about \RPctgapFirst\% lower income for women) to \RGapLastCi{} in 2010--2018 (about \RPctgapLast\%), a change of \RChgGapOccCi{}. Measured characteristics explained little of the gap at any time: \RShareFirstOcc\% in the 1970s with occupation controls and \RShareLastOcc\% in 2010--2018. The unexplained component fell by \RChgUnexplainedOccCi{} points, accounting for most of the narrowing. Education moved from widening to narrowing the gap as women's attainment rose (\RBaWomenLast\% of women vs \RBaMenLast\% of men with a degree in 2010--2018), and the contribution of occupation shrank from \RDetOccupationFirst{} to \RDetOccupationLast{} log points.
+
+\noindent\textbf{Conclusions.} The gender income gap among full-time GSS workers halved between the 1970s and 2010s, mostly through a fall in the part not explained by education, age, family or broad occupation. Women's educational advantage now works to narrow the gap, so the remaining gap is not explained by these characteristics.
+\end{abstract}
+
+\keywords{gender pay gap; Oaxaca--Blinder decomposition; General Social Survey; income inequality; occupational segregation; education}
+
+\section{Introduction}
+
+Women's pay relative to men's rose substantially in the United States from the late 1970s, with the fastest convergence in the 1980s and slower progress since \citep{blau2017gender, oneill1993gender}. Over the same period women's education overtook men's and their labour market attachment increased \citep{goldin2006quiet, goldin2016female}. The remaining gap has been attributed increasingly to occupation, hours and the structure of pay in high-earning jobs \citep{goldin2014grand}.
+
+The Oaxaca--Blinder decomposition \citep{oaxaca1973male, blinder1973wage} splits a mean gap into a part explained by differences in characteristics and an unexplained part reflecting differences in returns, unmeasured characteristics and possibly discrimination \citep{fortin2011decomposition}. Applied period by period, it shows whether convergence came from women acquiring characteristics associated with higher pay or from changes in the unexplained component.
+
+We apply this approach to the General Social Survey (GSS), a long-running survey with consistent occupational measures \citep{smith2019gss}, to describe the gender income gap over 1974--2018 and the role of education, family and occupation.
+
+\section{Methods}
+
+\subsection{Data}
+
+The extract, distributed in the R \texttt{stevedata} package, contains \RNRaw{} GSS respondents interviewed in \RNYears{} survey years with personal income in constant 1986 dollars, age, education category, marital status, number of children, work status, occupation (11 groups) and occupational prestige. We restricted the sample to full-time workers aged 25--64 with complete data (\RN{} people; \RPctFemale\% women). Income in the GSS is collected in brackets and converted to dollar values, so it takes only \RNIncomeValues{} distinct values, and the top bracket is open-ended (\RPctTopValue\% of respondents are at the highest value of their survey year). The outcome is annual income, so it reflects hours and weeks worked as well as pay rates.
+
+\subsection{Decomposition}
+
+For each period (1974--1979, 1980--1989, 1990--1999, 2000--2009 and 2010--2018), the gap in mean log income between men and women was decomposed as
+\[
+\bar y_m - \bar y_f = (\bar x_m - \bar x_f)'\beta^* + \left[(\bar y_m - \bar x_m'\beta^*) - (\bar y_f - \bar x_f'\beta^*)\right],
+\]
+where $\beta^*$ are coefficients from a pooled regression of men and women that includes a female indicator \citep{neumark1988employers, oaxaca1994identification, jann2008blinder}. The first term is the explained part, and the second the unexplained part. Covariates were age and its square, education (five categories), marital status (five categories), number of children and survey-year indicators, and in a second specification occupation group and occupational prestige. Because occupation may itself result from discrimination or constrained choices, we report both specifications. Detailed explained contributions were computed for groups of variables. Standard errors came from 200 bootstrap resamples of individuals within each period. We also estimated the raw and fully adjusted gap in every survey year. Analyses used Python with statsmodels (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Trends in the gap}
+
+The raw gap in log income was \RRawFirstYear{} log points in the first survey year and \RRawLastYear{} in the last (Figure~\ref{fig:trend}), narrowing by about \RTrendRaw{} points per decade; the adjusted gap narrowed by \RTrendAdj{} points per decade. Convergence was fastest from the 1970s to the 1990s and slower afterwards.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{trend}
+\caption{Raw and adjusted male minus female gap in log annual income by survey year, full-time workers aged 25--64. Bars show 95\% confidence intervals for the adjusted gap.}
+\label{fig:trend}
+\end{figure}
+
+\subsection{Decompositions by period}
+
+Table~\ref{tab:decomposition} gives the decompositions. In 1974--1979 the gap was \RGapFirstCi{} log points, of which only \RShareFirstNoocc\% was explained without occupation and \RShareFirstOcc\% with occupation. In 2010--2018 the gap was \RGapLastCi{}; the explained part was negative (\RShareLastNoocc\% and \RShareLastOcc\% of the gap), meaning that on these characteristics women would be expected to earn slightly more than men. Between the first and last periods the gap fell by \RChgGapOccCi{} log points: the explained part fell by \RChgExplainedOccCi{} and the unexplained part by \RChgUnexplainedOccCi{} (with occupation controls).
+
+\input{generated/decomposition.tex}
+
+\subsection{Detailed contributions}
+
+Detailed contributions are shown in Table~\ref{tab:detail} and Figure~\ref{fig:detail}. Education widened the gap slightly in the 1970s (\RDetEducationFirst{} log points) but narrowed it by 2010--2018 (\RDetEducationLast{}), as the share with a bachelor's or graduate degree rose from \RBaWomenFirst\% to \RBaWomenLast\% among women and from \RBaMenFirst\% to \RBaMenLast\% among men. Occupation contributed \RDetOccupationFirst{} log points in the 1970s and \RDetOccupationLast{} in 2010--2018. Age and family characteristics contributed little throughout.
+
+\input{generated/detail.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{detail}
+\caption{Decomposition of the gender gap in log annual income by period: explained contributions by variable group and the unexplained part (with occupation controls).}
+\label{fig:detail}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Among full-time workers in the GSS, the gender gap in annual income roughly halved between the 1970s and the 2010s. At no time did education, age, family and broad occupation explain much of it, and most of the narrowing came from the unexplained component. Women's educational gains reversed the role of education, which now narrows the gap.
+
+\subsection{Interpretation}
+
+These findings agree with the broad picture of convergence followed by slower progress \citep{blau2017gender}. The small explained share differs from studies using detailed occupation, industry and actual work experience, which explain more of the gap \citep{blau2017gender}; our 11 occupational groups cannot capture segregation within broad groups, and the GSS lacks work experience and hours. Because the outcome is annual income, part of the unexplained gap reflects longer hours among full-time men \citep{goldin2014grand}. The unexplained part should therefore not be read as a measure of discrimination.
+
+\subsection{Strengths and limitations}
+
+Strengths include four decades of consistent survey data, period-specific decompositions with pooled reference coefficients, a specification with and without occupation, detailed contributions and bootstrap inference. Limitations: income is bracketed and top-coded, which compresses the upper tail; annual income mixes pay rates and hours; occupation is coarse and experience is unmeasured; the GSS samples are modest for any single year; survey weights were not used; and detailed decompositions for categorical variables depend on the reference category.
+
+\section{Conclusions}
+
+The gender income gap among full-time US workers has narrowed substantially, mainly because the unexplained component fell. Women's educational advantage now offsets part of the remaining gap, which is largely unexplained by the characteristics the GSS measures.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} GSS extract (\texttt{gss\_wages}) from the R \texttt{stevedata} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of public, de-identified survey data. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Paired bootstrap differences against the full Cox model on GBSG}\label{tab:paired}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Model & Measure & Difference vs full Cox & Lower 95\% & Upper 95\% \\
+\midrule
+Nodes only (Cox) & Uno C & -0.044 & -0.064 & -0.026 \\
+Nodes only (Cox) & IBS & +0.007 & +0.003 & +0.011 \\
+Ridge Cox & Uno C & -0.000 & -0.002 & +0.002 \\
+Ridge Cox & IBS & +0.001 & -0.000 & +0.001 \\
+Random survival forest & Uno C & -0.006 & -0.018 & +0.008 \\
+Random survival forest & IBS & -0.002 & -0.005 & +0.002 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Positive differences in Uno C favour the comparator; negative differences in IBS favour the comparator.\end{minipage}
+\end{table}

@@ -1,0 +1,10 @@
+{
+  "rd:AER/CPS1988": {
+    "bytes": 1048570,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/CPS1988.html",
+    "file": "raw/AER__CPS1988.csv",
+    "retrieved_utc": "2026-11-21T19:07:15Z",
+    "sha256": "ef5ee9cbf3674f9cf242549517cf7801bffc5e98c1006055c9fdefebaf386251",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/AER/CPS1988.csv"
+  }
+}

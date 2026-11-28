@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{How predictable are county-level COVID-19 cases? A rolling-origin evaluation of global machine learning and simple baselines across \RNCounties{} US counties}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Local public health decisions need case forecasts for individual counties, where counts are small, noisy and affected by reporting artefacts. Whether machine learning improves on simple baselines at this scale, and where forecasts fail, is not well established.
+
+\noindent\textbf{Methods.} From \RNRaw{} daily cumulative county reports compiled by The New York Times, we constructed weekly case counts for \RNCounties{} counties in \RNStates{} states and territories. At \RNOrigins{} rolling origins from October 2020 to April 2022 we trained a single global LightGBM model on all counties and forecast log weekly cases two weeks ahead, with quantile models for 80\% intervals. It was compared with a naive forecast, a four-week mean and a trend that applied half the state's current growth rate to the county. Evaluation used \RNForecasts{} out-of-sample forecasts, a bootstrap over forecast weeks, and analyses by county size, reporting regularity, pandemic period and bottom-up state aggregation.
+
+\noindent\textbf{Results.} Errors were large for all methods: the naive forecast had a mean absolute log error of \RMaeNaiveCi{}. LightGBM reduced this only slightly (difference \RDiffGbmCi{}; Diebold--Mariano $p=\RDmPGbm{}$) and was no better than the simple state-growth trend (difference \RDiffGbmVsTrendCi{}). Errors were largest in the smallest counties (\RMaeGbmSmall{} vs \RMaeGbmLarge{} in the largest), in counties with intermittent reporting (\RMaeGbmIrregular{} vs \RMaeGbmRegular{}) and during Omicron (\ROmicronGbm{}). Interval coverage was \RCoverageEightZero\% overall and \ROmicronCov\% during Omicron. Summed to states, the state-growth trend was the most accurate method.
+
+\noindent\textbf{Conclusions.} At the county level, two-week case forecasts are dominated by noise and reporting artefacts. A global machine-learning model offers little over a trend borrowed from the state, and its intervals are too narrow. Effort is better spent on data quality and honest uncertainty than on model complexity.
+\end{abstract}
+
+\keywords{COVID-19; forecasting; county level; global models; LightGBM; hierarchical forecasting; reporting artefacts; prediction intervals}
+
+\section{Introduction}
+
+During the COVID-19 pandemic, US counties and local health departments made decisions about testing sites, staffing and restrictions using local case trends. Collaborative forecast hubs collected county-level case forecasts but found case forecasting much harder than forecasting deaths or hospitalisations, with many models failing to beat a baseline \citep{lopez2022challenges, cramer2022evaluation, reich2022collaborative}.
+
+Global models trained across many series have become a standard approach to forecasting large collections of related time series \citep{montero2021principles, makridakis2022m5}. With more than three thousand counties, a single model can learn patterns from many epidemics, and hierarchical information from the state and nation can be added as features \citep{hyndman2011optimal, wickramasuriya2019optimal}. Whether this is useful depends on how much of the week-to-week variation in county counts is predictable at all.
+
+We assess (i) how accurately weekly county cases can be forecast two weeks ahead using only public case data, (ii) whether a global gradient-boosting model improves on simple baselines, and (iii) where forecasts fail, by county size, reporting regularity, period and state.
+
+\section{Methods}
+
+\subsection{Data}
+
+We used the county-level file of cumulative confirmed cases compiled by The New York Times \citep{nyt2021covid}, covering \RNRaw{} county-days up to May 2022. Records with unknown county were excluded; New York City and the Kansas City and Joplin (Missouri) units are reported as their own geographies. For each county, the cumulative count at the last report of each Monday-starting week was differenced to give weekly new cases; negative weekly changes, which reflect data corrections, were set to zero. Counties with at least 60 reported weeks were retained, giving \RNCounties{} counties in \RNStates{} states and territories and \RTotalCasesM{} million cases.
+
+\subsection{Target and features}
+
+The target was $\log(1+\text{weekly cases})$ two weeks after the forecast week. Features known at the forecast week were: the county's current and three lagged log weekly counts, one- and two-week growth, eight-week mean log count, the number of zero-case weeks in the previous eight (a marker of intermittent reporting), the state's current log weekly count and growth, the national log weekly count and growth, and seasonal terms. County population was not available in the source, so the model works on counts.
+
+\subsection{Models}
+
+The \emph{naive} forecast was the current week's log count. The \emph{four-week mean} forecast was the log of the mean of the last four weeks, which is robust to reporting dumps. The \emph{state-growth trend} applied half of the state's current one-week log growth, capped at $\pm 1$ to suppress reporting artefacts, to the county for two weeks. The \emph{global LightGBM} model \citep{ke2017lightgbm} used 250 trees, learning rate 0.05 and 31 leaves, fixed in advance. Quantile LightGBM models gave 10th and 90th percentiles.
+
+\subsection{Rolling-origin evaluation}
+
+Origins were placed every eight weeks from 5 October 2020 to April 2022 (\RNOrigins{} origins). At each origin, models were trained on all county-weeks whose target had been observed and forecasts were made for the following eight weeks \citep{tashman2000out}. This produced \RNForecasts{} forecasts.
+
+\subsection{Metrics and inference}
+
+The primary metric was mean absolute error (MAE) of log weekly cases, which treats counties of different sizes comparably; we also report the weighted absolute percentage error (WAPE) of counts, which is dominated by large counties. Confidence intervals came from a bootstrap that resampled forecast weeks (300 resamples), so that the strong correlation between counties in the same week is respected. LightGBM was compared with the naive forecast using the Diebold--Mariano test on weekly mean errors \citep{diebold1995comparing, harvey1997testing}. Errors were analysed by quintile of the county's recent eight-week mean, by reporting regularity (two or more zero weeks in the previous eight), and by pandemic period. State totals were obtained by summing county forecasts on the count scale (bottom-up aggregation) and compared with observed state totals. Interval coverage was assessed empirically \citep{bracher2021evaluating, gneiting2007strictly}. Analyses used Python with LightGBM (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Overall accuracy}
+
+Table~\ref{tab:accuracy} and Figure~\ref{fig:acc} show that two-week county forecasts were inaccurate for every method: an MAE of about 0.65 on the log scale corresponds to a typical error of roughly 90\%. LightGBM was \RDiffGbm{} better than the naive forecast (95\% CI \RDiffGbmLo{} to \RDiffGbmHi{}), and the Diebold--Mariano test did not show a significant difference ($\text{DM}=\RDmGbm{}$, $p=\RDmPGbm{}$). The state-growth trend achieved the same improvement (\RDiffStgrowthCi{}), and LightGBM was not better than it (\RDiffGbmVsTrendCi{}). The four-week mean was clearly worse than the naive forecast (\RDiffMeanfourCi{}), because it lags behind changing epidemics.
+
+\input{generated/accuracy.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{accuracy}
+\caption{County-level mean absolute error of log weekly cases two weeks ahead, with 95\% confidence intervals from a bootstrap over forecast weeks.}
+\label{fig:acc}
+\end{figure}
+
+LightGBM relied almost entirely on the county's own recent counts: the current week and the previous week accounted for most of the gain (Figure~\ref{fig:imp}). State and national features contributed little.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{importance}
+\caption{LightGBM feature importance (share of total split gain, averaged over origins); top eight features.}
+\label{fig:imp}
+\end{figure}
+
+\subsection{Where forecasts fail}
+
+Errors were largest in small counties (Table~\ref{tab:by_size}, Figure~\ref{fig:size}): \RMaeGbmSmall{} in the smallest quintile, where the median count was three cases per week, compared with \RMaeGbmLarge{} in the largest. LightGBM improved on the naive forecast by similar absolute amounts across quintiles. In the \RPctIrregular\% of forecasts made for counties with intermittent reporting, the LightGBM error was \RMaeGbmIrregular{}, compared with \RMaeGbmRegular{} for counties reporting regularly.
+
+\input{generated/by_size.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{by_size}
+\caption{Mean absolute error of log weekly cases by county size quintile. Labels give the median weekly count.}
+\label{fig:size}
+\end{figure}
+
+By period (Table~\ref{tab:by_period}), the Omicron wave was the hardest to forecast for all methods (LightGBM \ROmicronGbm{}), with explosive growth followed by rapid decline, declining testing and increasingly irregular reporting. LightGBM's advantage over the naive forecast was concentrated in spring 2021, when cases fell steadily during vaccine roll-out, and in the Omicron wave; in autumn--winter 2020/21 it was no better than the naive forecast.
+
+\input{generated/by_period.tex}
+
+\subsection{Intervals}
+
+The 80\% intervals covered \RCoverageEightZero\% of outcomes overall (\RCoverageBelow\% fell below and \RCoverageAbove\% above), and only \ROmicronCov\% during Omicron.
+
+\subsection{State totals}
+
+When county forecasts were summed to states (Table~\ref{tab:state_level}), errors were smaller for all methods because county noise partly cancels. The state-growth trend was the most accurate (\RStateMaeStgrowth{} vs \RStateMaeGbm{} for LightGBM and \RStateMaeNaive{} for naive). LightGBM improved on the naive forecast in \RStatesGbmBetter{} of \RNStatesEval{} states and territories. It performed worst relative to naive in \RWorstState{} (skill \RWorstStateSkill\%), a state that moved from daily to less frequent reporting in 2021.
+
+\input{generated/state_level.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Two-week-ahead forecasts of weekly COVID-19 cases in US counties had typical errors near 90\%, and a global LightGBM model trained on all counties improved only marginally on a naive forecast, by the same amount as a one-line rule that borrows the state's growth rate. Forecast failure concentrated in small counties, counties with intermittent reporting, and the Omicron wave, and prediction intervals were too narrow.
+
+\subsection{Interpretation}
+
+At county level, the signal that a model can exploit is mostly the county's own recent count, which the naive forecast already uses. Beyond that, week-to-week variation is dominated by Poisson noise in small counts and by reporting artefacts, including batch reporting, weekend effects, data corrections and changes in reporting cadence. These features are not forecastable from case data alone. This agrees with the forecast hub experience, in which few case models consistently beat the baseline \citep{lopez2022challenges}. The good performance of the state-growth trend suggests that pooling information hierarchically, so that noisy counties borrow the more stable state trend, is the most useful structure, consistent with the forecast reconciliation literature \citep{hyndman2011optimal, wickramasuriya2019optimal}.
+
+\subsection{Strengths and limitations}
+
+Strengths include complete coverage of US counties, a strict rolling-origin design, week-clustered inference, prespecified hyperparameters, transparent baselines and analyses that locate failures. Limitations: the data are a single revised snapshot, not real-time vintages; county population and testing volume were unavailable, so rates and test positivity could not be used; we did not tune hyperparameters or try reconciliation methods beyond bottom-up summation; and reported cases are an increasingly incomplete measure of infection after 2021.
+
+\section{Conclusions}
+
+County-level COVID-19 case counts are only weakly predictable two weeks ahead. Machine learning added little over simple baselines, and a state-growth trend matched it. Forecasting systems at this level should prioritise data quality, hierarchical pooling and well-calibrated uncertainty, and should always report a naive benchmark.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} The New York Times COVID-19 data repository (\texttt{us-counties.csv}); download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of publicly available aggregate data. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

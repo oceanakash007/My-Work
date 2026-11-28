@@ -1,0 +1,10 @@
+{
+  "rd:stevedata/mm_nhis": {
+    "bytes": 788092,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/stevedata/mm_nhis.html",
+    "file": "raw/stevedata__mm_nhis.csv",
+    "retrieved_utc": "2026-11-21T18:49:42Z",
+    "sha256": "1ce036e4294d46ed31f75645c6b0945550604fe4ea36fb86141f8c4fac8fe080",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/stevedata/mm_nhis.csv"
+  }
+}

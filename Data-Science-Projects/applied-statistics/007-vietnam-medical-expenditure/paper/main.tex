@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Pharmacy use in Vietnam: overdispersion, commune clustering, and opposite within- and between-commune associations with household resources}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Health-care utilisation surveys sample people within communities, and community-level differences in access can both inflate the uncertainty of individual-level estimates and confound them. Count models for utilisation must also handle excess zeros and overdispersion.
+
+\noindent\textbf{Methods.} Using the 1997 Vietnam Living Standards Survey (\RN{} individuals in \RNCommunes{} communes), we modelled the number of direct pharmacy visits with Poisson and negative binomial regressions, cluster-robust inference by commune, commune fixed effects, a Poisson random-intercept model and a correlated random-effects (Mundlak) decomposition into within- and between-commune associations. Covariates included health insurance, illness burden, household expenditure and demographics.
+
+\noindent\textbf{Results.} Visits were overdispersed (mean \RMeanY{}, variance \RVarY{}; \RPctZero{}\% zeros). Ignoring clustering understated standard errors by a median factor of \RSeRatioMedian{}. Rates of pharmacy use varied substantially between communes (random-intercept SD \RRiSigma{}; the 75th-percentile commune had \RRiRatioIqr{} times the rate of the 25th). Insurance was associated with fewer visits (fixed-effects incidence rate ratio \RIrrInsFeCi{}). Household expenditure showed opposite associations at the two levels: within communes, higher expenditure was associated with fewer visits (\RWithinHhexpCi{}), whereas between communes it was associated with more (\RBetweenHhexpCi{}); the pooled estimate (\RIrrHhexpPoolCi{}) mixed the two.
+
+\noindent\textbf{Conclusions.} In clustered utilisation data, pooled regressions can give misleading point estimates as well as overconfident intervals. Separating within- from between-community associations reveals that wealthier households use pharmacies less, while wealthier communes use them more, consistent with substitution towards formal care within communities and better access between them.
+\end{abstract}
+
+\keywords{health-care utilisation; count data; negative binomial; cluster-robust inference; fixed effects; Mundlak; Vietnam}
+
+\section{Introduction}
+
+In many low- and middle-income countries, pharmacies are a first point of contact for illness, offering advice and medicines without a consultation. Understanding who uses them, and how use relates to insurance and household resources, informs policy on drug regulation and health financing.
+
+Household surveys are the main source of such evidence, and their design shapes the analysis. People are sampled within communes, which differ in the availability of pharmacies and clinics, prices and local practices. Two consequences follow. First, outcomes are correlated within communes, so standard errors that assume independence are too small \citep{cameron2015practitioner}. Second, and less often examined, a covariate such as household expenditure varies both within and between communes, and the two components can relate to the outcome differently. A pooled regression returns a weighted mixture of the two, which may describe neither \citep{mundlak1978pooling, robinson1950ecological}.
+
+Utilisation counts also have features that the Poisson model does not accommodate: most people make no visits and a few make many, producing overdispersion \citep{cameron1990regression, cameron2005microeconometrics}. We analyse pharmacy visits in the 1997 Vietnam Living Standards Survey, a dataset used in the econometric literature on count models \citep{cameron2005microeconometrics}, to quantify each of these issues and to show how conclusions change when they are addressed.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data are an individual-level cross-section of \RN{} people from the 1997 Vietnam Living Standards Survey of the World Bank, distributed in the R \texttt{Ecdat} package. The outcome is the number of direct pharmacy visits. Covariates are health insurance coverage, number of illnesses in the past year, injury during the survey period, illness days, days of limited activity, the logarithm of household expenditure, age, sex, marital status, education level and commune of residence. In the distributed file, the expenditure variable is labelled as log medical expenditure, but it is positive for every individual (minimum \RLnhhexpMin{}), which is inconsistent with medical spending and consistent with total household expenditure; we therefore interpret it as a measure of household resources. Age is stored on a logarithmic scale and was back-transformed to years.
+
+\subsection{Models}
+
+All models share the same covariates, with age entered as a quadratic centred at 40 years.
+\begin{enumerate}
+\item \emph{Pooled Poisson regression}, with model-based standard errors and with standard errors clustered by commune.
+\item \emph{Negative binomial (NB2) regression} by maximum likelihood, clustered by commune.
+\item \emph{Commune fixed-effects Poisson regression}, including a dummy for every commune. For the Poisson model, fixed-effect estimates are consistent even with many groups, and with cluster-robust errors remain valid under misspecification of the variance \citep{hausman1984econometric, wooldridge1999distribution}.
+\item \emph{Poisson random-intercept model}, $\log E(y_{ij}\mid b_j)=x_{ij}^\top\beta+b_j$ with $b_j\sim N(0,\sigma^2)$, fitted by maximum likelihood with 30-point Gauss--Hermite quadrature \citep{pinheiro1995approximations}, to quantify between-commune variation.
+\item \emph{Correlated random-effects (Mundlak) model}: the pooled Poisson model augmented with commune means of insurance, household expenditure, illness count and education \citep{mundlak1978pooling}. The coefficient on each covariate is its within-commune association; the sum of that coefficient and the coefficient on its commune mean is the between-commune association. A Wald test of the commune-mean coefficient tests their equality.
+\end{enumerate}
+Overdispersion was tested with the regression-based test of \citet{cameron1990regression}. The fit of the count distribution was assessed by comparing observed and expected frequencies of each count, displayed as a rootogram \citep{kleiber2016visualizing}. Analyses used Python with statsmodels \citep{seabold2010statsmodels}; the pipeline runs in under a minute and generates every number reported.
+
+\section{Results}
+
+\subsection{Descriptive statistics}
+
+Table~\ref{tab:table1} summarises the sample. Most people made no pharmacy visit; the variance of visits (\RVarY{}) was more than three times the mean (\RMeanY{}). \RPctInsured{}\% had health insurance. Communes contained a median of \RMedianCommuneSize{} sampled individuals.
+
+\input{generated/table1.tex}
+
+\subsection{Overdispersion and distributional fit}
+
+The overdispersion test strongly rejected the Poisson variance assumption (estimated $\alpha=\ROdAlpha{}$, $t=\ROdT{}$), and the negative binomial dispersion parameter was \RNbAlpha{}. The Poisson model underpredicted zeros (\RPoisZero{} expected against \RObsZero{} observed) and overpredicted single visits; the negative binomial reproduced zeros closely (\RNbZero{} expected) but overpredicted the upper tail (Table~\ref{tab:count_fit}, Figure~\ref{fig:counts}). The negative binomial had a much lower AIC (\RAicNb{} against \RAicPois{}).
+
+\input{generated/count_fit.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{count_fit}
+\caption{Hanging comparison of observed and expected frequencies of pharmacy visits on the square-root scale: bars are observed counts, lines the frequencies expected under the Poisson and negative binomial models.}
+\label{fig:counts}
+\end{figure}
+
+\subsection{Clustering}
+
+Clustering by commune increased standard errors of the Poisson coefficients by a median factor of \RSeRatioMedian{} (maximum \RSeRatioMax{}); for insurance the factor was \RSeRatioInsurance{} and for household expenditure \RSeRatioLnhhexp{}. Several associations that appeared clearly non-null with naive standard errors, including injury and marital status, were compatible with no association once clustering was accounted for (Table~\ref{tab:irr}). The random-intercept model estimated a between-commune standard deviation of \RRiSigma{} on the log scale, so that a commune at the 75th percentile had \RRiRatioIqr{} times the visit rate of a commune at the 25th percentile with the same individual characteristics.
+
+\input{generated/irr.tex}
+
+\subsection{Associations}
+
+Illness burden was the dominant correlate of pharmacy use: each additional illness was associated with an incidence rate ratio of \RIrrIllFeCi{} within communes. Insurance was associated with fewer visits in every model (pooled \RIrrInsPoolCi{}; fixed effects \RIrrInsFeCi{}), consistent with insured people substituting formal consultations for pharmacy visits. Women made fewer visits, and more education was associated with slightly fewer visits.
+
+The negative binomial model gave a markedly larger association for illness count (\RIrrIllNbCi{}) than the Poisson models. Because the negative binomial weights observations differently, its estimates are efficient only if its variance function is correct; given the poor fit in the upper tail, the Poisson estimates with robust errors are the more defensible summary of the conditional mean.
+
+\subsection{Within- versus between-commune associations}
+
+Table~\ref{tab:within_between} and Figure~\ref{fig:wb} decompose four associations. For household expenditure, the two levels pointed in opposite directions: within a commune, people in households with higher expenditure made fewer pharmacy visits (\RWithinHhexpCi{}), whereas communes with higher average expenditure had more visits (\RBetweenHhexpCi{}; test of equality $P<0.001$). The pooled Poisson estimate (\RIrrHhexpPoolCi{}) reflected mainly the between-commune component, and the fixed-effects estimate (\RIrrHhexpFeCi{}) the within-commune one. For illness, the between-commune association (\RBetweenIllCi{}) was stronger than the within-commune association (\RWithinIllCi{}; $P=\RPWbIll{}$). For insurance, the between-commune estimate (\RBetweenInsCi{}) was imprecise and not distinguishable from the within-commune estimate (\RWithinInsCi{}; $P=\RPWbIns{}$).
+
+\input{generated/within_between.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{within_between}
+\caption{Within- and between-commune incidence rate ratios from the correlated random-effects (Mundlak) Poisson model, with cluster-robust 95\% confidence intervals.}
+\label{fig:wb}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Pharmacy visits in Vietnam were strongly overdispersed and clustered within communes. Accounting for clustering roughly tripled standard errors. Most importantly, the association with household resources reversed sign between levels: richer households used pharmacies less than their neighbours, while richer communes used them more than poorer communes.
+
+\subsection{Interpretation}
+
+A plausible reading of the within-commune association is substitution: when illness occurs, households with more resources are more able to pay for a consultation at a clinic or hospital, bypassing the pharmacy. The between-commune association more plausibly reflects supply: wealthier communes are likely to have more pharmacies, so that visits are more accessible. The two mechanisms imply different policies, and a pooled regression that blends them supports neither. This is the familiar ecological problem \citep{robinson1950ecological}, here appearing within a single individual-level regression because the covariate varies at two levels. The negative association of insurance with pharmacy visits, robust across models, is consistent with the same substitution mechanism. These interpretations are hypotheses: the data are cross-sectional and contain no information on the supply of facilities.
+
+\subsection{Strengths and limitations}
+
+Strengths are a large, nationally representative survey, a range of models that address overdispersion and clustering in complementary ways, an explicit within--between decomposition, and a reproducible pipeline. Limitations: the analysis ignores sampling weights and survey strata, which were not available in the distributed data, so estimates describe the sample rather than the Vietnamese population; the expenditure variable's documentation is inconsistent with its values, and our interpretation of it as household expenditure should be confirmed against the original survey; the data are from 1997, before major reforms of the Vietnamese health insurance system; and causal conclusions cannot be drawn from these associations. Neither count distribution fitted the upper tail well, so conclusions rest on conditional-mean estimates with robust inference rather than on a fully specified distribution.
+
+\section{Conclusions}
+
+Analyses of clustered utilisation data should use cluster-robust inference and should separate within- from between-community associations. In Vietnamese pharmacy use, household resources were associated with fewer visits within communes and more visits between them, a contrast that pooled models hide.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} The data are publicly available in the R \texttt{Ecdat} package (\texttt{VietNamI}) and through the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of publicly available, de-identified survey data. [Confirm with your institution whether ethical review is required.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

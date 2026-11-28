@@ -1,0 +1,212 @@
+{
+  "version": "1.0.0",
+  "data_dir": "data/tlc_sample",
+  "synthetic_sample": true,
+  "ingest": {
+    "files": 6,
+    "first_month": "2024-01",
+    "last_month": "2024-06",
+    "rows_read": 1280413,
+    "rows_dropped": 6354,
+    "trips_in_panel": 1270882,
+    "zones_found": 40,
+    "zones_kept": 40
+  },
+  "n_zones": 40,
+  "n_hours": 4368,
+  "horizon_hours": 24,
+  "test_days": 14,
+  "folds": [
+    {
+      "fold": 1,
+      "test_from": "2024-05-20",
+      "test_to": "2024-06-02",
+      "train_rows": 106560,
+      "trees": 912,
+      "metrics": {
+        "Same hour yesterday": {
+          "wape": 0.495368274946441,
+          "mae": 3.6645089285714287,
+          "rmse": 6.5476447510318,
+          "bias": 0.0004324954990293506
+        },
+        "Same hour last week": {
+          "wape": 0.45688623356768554,
+          "mae": 3.3798363095238093,
+          "rmse": 5.958318764550953,
+          "bias": 0.02050833308188249
+        },
+        "Same hour, mean of 4 weeks": {
+          "wape": 0.37060086700260503,
+          "mae": 2.7415364583333335,
+          "rmse": 4.734366405382738,
+          "bias": 0.011252426500910184
+        },
+        "LightGBM (global, day-ahead)": {
+          "wape": 0.3292833978248459,
+          "mae": 2.4358886355609863,
+          "rmse": 4.197650903708521,
+          "bias": -0.016373774078717873
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "test_from": "2024-06-03",
+      "test_to": "2024-06-16",
+      "train_rows": 120000,
+      "trees": 1052,
+      "metrics": {
+        "Same hour yesterday": {
+          "wape": 0.5006428412617089,
+          "mae": 3.853422619047619,
+          "rmse": 7.100993391269784,
+          "bias": -0.0006380078687636681
+        },
+        "Same hour last week": {
+          "wape": 0.44068943516970044,
+          "mae": 3.3919642857142858,
+          "rmse": 6.122156774489573,
+          "bias": -0.029058358386420124
+        },
+        "Same hour, mean of 4 weeks": {
+          "wape": 0.35118466461086356,
+          "mae": 2.7030505952380954,
+          "rmse": 4.829986205060158,
+          "bias": -0.02862335302135388
+        },
+        "LightGBM (global, day-ahead)": {
+          "wape": 0.322969686237602,
+          "mae": 2.48588133424265,
+          "rmse": 4.521248081497995,
+          "bias": -0.02902905798626587
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "test_from": "2024-06-17",
+      "test_to": "2024-06-30",
+      "train_rows": 133440,
+      "trees": 1223,
+      "metrics": {
+        "Same hour yesterday": {
+          "wape": 0.5289347731497963,
+          "mae": 3.979761904761905,
+          "rmse": 7.166161388610994,
+          "bias": -0.00017799928800288356
+        },
+        "Same hour last week": {
+          "wape": 0.4659032474981211,
+          "mae": 3.505505952380952,
+          "rmse": 6.206539370082249,
+          "bias": -0.007970412562794182
+        },
+        "Same hour, mean of 4 weeks": {
+          "wape": 0.36909388473557214,
+          "mae": 2.7771019345238095,
+          "rmse": 4.879751481004853,
+          "bias": -0.0021434080930342603
+        },
+        "LightGBM (global, day-ahead)": {
+          "wape": 0.3313854140843695,
+          "mae": 2.4933793611508768,
+          "rmse": 4.294037443477633,
+          "bias": -0.018500866113619896
+        }
+      }
+    }
+  ],
+  "summary": {
+    "Same hour yesterday": {
+      "wape": 0.5083152964526487,
+      "mae": 3.832564484126984,
+      "rmse": 6.938266510304192,
+      "bias": -0.00012783721924573369
+    },
+    "Same hour last week": {
+      "wape": 0.4544929720785023,
+      "mae": 3.4257688492063494,
+      "rmse": 6.0956716363742585,
+      "bias": -0.005506812622443939
+    },
+    "Same hour, mean of 4 weeks": {
+      "wape": 0.3636264721163469,
+      "mae": 2.740562996031746,
+      "rmse": 4.814701363815916,
+      "bias": -0.006504778204492652
+    },
+    "LightGBM (global, day-ahead)": {
+      "wape": 0.32787949938227245,
+      "mae": 2.4717164436515042,
+      "rmse": 4.337645476228049,
+      "bias": -0.021301232726201214
+    }
+  },
+  "change_vs_same_hour_last_week": {
+    "Same hour yesterday": {
+      "change": 0.11874580383300781,
+      "ci95": [
+        0.046065387129783635,
+        0.197139573097229
+      ],
+      "days": 42
+    },
+    "Same hour, mean of 4 weeks": {
+      "change": -0.20001518726348877,
+      "ci95": [
+        -0.2182716205716133,
+        -0.1828552231192589
+      ],
+      "days": 42
+    },
+    "LightGBM (global, day-ahead)": {
+      "change": -0.278492930360982,
+      "ci95": [
+        -0.3008336415890274,
+        -0.25775460910718906
+      ],
+      "days": 42
+    }
+  },
+  "lightgbm_vs_best_baseline": {
+    "baseline": "Same hour, mean of 4 weeks",
+    "change": -0.09809902299984485,
+    "ci95": [
+      -0.13151237540099953,
+      -0.07438131863385826
+    ],
+    "days": 42
+  },
+  "by_zone_size": {
+    "Quiet third": {
+      "zones": 13,
+      "mean_pickups_per_hour": 1.6536935567855835,
+      "LightGBM (global, day-ahead)": 0.6224016053808231,
+      "Same hour, mean of 4 weeks": 0.6820835471153259
+    },
+    "Middle third": {
+      "zones": 13,
+      "mean_pickups_per_hour": 4.657738208770752,
+      "LightGBM (global, day-ahead)": 0.40295062231594436,
+      "Same hour, mean of 4 weeks": 0.4504587650299072
+    },
+    "Busy third": {
+      "zones": 14,
+      "mean_pickups_per_hour": 15.680910110473633,
+      "LightGBM (global, day-ahead)": 0.27826992298023195,
+      "Same hour, mean of 4 weeks": 0.3083072304725647
+    }
+  },
+  "interval": {
+    "nominal": 0.8,
+    "fold": 3,
+    "inside": 0.770610119047619,
+    "below": 0.11302083333333333,
+    "above": 0.11636904761904762,
+    "mean_width": 7.624206177855597
+  },
+  "final_model_trees": 1062,
+  "forecast_file": "reports/forecast_next_24h.csv",
+  "runtime_seconds": 71.9
+}

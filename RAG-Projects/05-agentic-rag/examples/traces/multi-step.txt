@@ -1,0 +1,114 @@
+# multi-step
+
+Retrieval feeding a tool: the figures come from the retrieved reports
+and the arithmetic from the calculator, so the number in the answer is
+computed rather than recalled.
+
+question: Retrieve last quarter's revenue figures and calculate the QoQ growth rate
+answer:   calculator: (4830000.0 - 4410000.0) / 4410000.0 * 100 = 9.523809524. [tool:1]
+stop:     answered (degraded: accepted with fully_supported/not_useful: refinement budget exhausted)
+
+------------------------------------------------------------------------------
+trace c9037cd5aa8a  question: "Retrieve last quarter's revenue figures and calculate the QoQ growth rate"
+
+[00] plan      → retrieve      0.4ms  retrieval needed; 1 tool(s) queued
+       ISRET: needed (0.90) — internal markers ['quarter']; corpus has a candidate match (0.94)
+[01] retrieve  → grade         0.3ms  attempt 1: 6 passage(s), 6 total
+       query: "Retrieve last quarter's revenue figures and calculate the QoQ growth rate"
+       kept  report-q2-fy2025 § Revenue
+       kept  report-q3-fy2025 § Regional performance
+       kept  report-q3-fy2025 § Revenue
+       kept  runbook-oncall § Paging thresholds
+       kept  report-q3-fy2025 § Outlook
+       kept  report-q2-fy2025 § Costs
+[02] grade     → tool          0.4ms  CORRECT: 6 relevant passage(s) kept
+       ISREL on report-q2-fy2025 § Revenue: relevant (0.46) — covers 46% of the query's content terms
+       ISREL on report-q3-fy2025 § Regional performance: relevant (0.46) — covers 46% of the query's content terms
+       ISREL on report-q3-fy2025 § Revenue: relevant (0.46) — covers 46% of the query's content terms
+       ISREL on runbook-oncall § Paging thresholds: relevant (0.54) — covers 54% of the query's content terms
+       ISREL on report-q3-fy2025 § Outlook: relevant (0.46) — covers 46% of the query's content terms
+       ISREL on report-q2-fy2025 § Costs: relevant (0.46) — covers 46% of the query's content terms
+       CRAG : correct (1.00) — 6/6 relevant, best 0.54
+       kept  report-q2-fy2025 § Revenue
+       kept  report-q3-fy2025 § Regional performance
+       kept  report-q3-fy2025 § Revenue
+       kept  runbook-oncall § Paging thresholds
+       kept  report-q3-fy2025 § Outlook
+       kept  report-q2-fy2025 § Costs
+[03] tool      → generate      0.6ms  calculator(expression='(4830000.0 - 4410000.0) / 4410000.0 * 100') -> ok: (4830000.0 - 4410000.0) / 4410000.0 * 100 = 9.523809524
+       tool  calculator(expression='(4830000.0 - 4410000.0) / 4410000.0 * 100') -> ok: (4830000.0 - 4410000.0) / 4410000.0 * 100 = 9.523809524
+[04] generate  → critique      0.4ms  1 claim(s) from 6 passage(s) and 1 tool result(s)
+       kept  report-q2-fy2025 § Revenue
+       kept  report-q3-fy2025 § Regional performance
+       kept  report-q3-fy2025 § Revenue
+       kept  runbook-oncall § Paging thresholds
+       kept  report-q3-fy2025 § Outlook
+       kept  report-q2-fy2025 § Costs
+[05] critique  → refine        0.4ms  fully_supported/not_useful; refining
+       ISSUP: fully_supported (1.00) — 1/1 sentences traceable to a single passage
+       ISUSE: not_useful (0.00) — covers 0% of the question's content terms
+[06] refine    → retrieve      0.2ms  refinement 1: re-retrieving with add_vocabulary
+       query: "Retrieve last quarter's revenue figures and calculate the QoQ growth rate paging thresholds regional"
+[07] retrieve  → grade         0.4ms  attempt 2: 6 passage(s), 8 total
+       query: "Retrieve last quarter's revenue figures and calculate the QoQ growth rate paging thresholds regional"
+       kept  runbook-oncall § Paging thresholds
+       kept  report-q3-fy2025 § Regional performance
+       kept  policy-security § Access control
+       kept  report-q2-fy2025 § Revenue
+       kept  report-q3-fy2025 § Revenue
+       kept  report-q2-fy2025 § Regional performance
+[08] grade     → generate      0.3ms  CORRECT: 6 relevant passage(s) kept
+       ISREL on runbook-oncall § Paging thresholds: relevant (0.54) — covers 54% of the query's content terms
+       ISREL on policy-security § Access control: irrelevant (0.21) — covers 21% of the query's content terms
+       ISREL on report-q2-fy2025 § Regional performance: irrelevant (0.21) — covers 21% of the query's content terms
+       CRAG : correct (0.75) — 6/8 relevant, best 0.54
+       kept  runbook-oncall § Paging thresholds
+       kept  report-q2-fy2025 § Revenue
+       kept  report-q3-fy2025 § Regional performance
+       kept  report-q3-fy2025 § Revenue
+       kept  report-q3-fy2025 § Outlook
+       kept  report-q2-fy2025 § Costs
+[09] generate  → critique      0.3ms  1 claim(s) from 6 passage(s) and 1 tool result(s)
+       kept  runbook-oncall § Paging thresholds
+       kept  report-q2-fy2025 § Revenue
+       kept  report-q3-fy2025 § Regional performance
+       kept  report-q3-fy2025 § Revenue
+       kept  report-q3-fy2025 § Outlook
+       kept  report-q2-fy2025 § Costs
+[10] critique  → refine        0.3ms  fully_supported/not_useful; refining
+       ISSUP: fully_supported (1.00) — 1/1 sentences traceable to a single passage
+       ISUSE: not_useful (0.00) — covers 0% of the question's content terms
+[11] refine    → retrieve      0.2ms  refinement 2: re-retrieving with narrow_to_entities
+       query: 'QoQ retrieve last quarter revenue figures calculate growth'
+[12] retrieve  → grade         0.3ms  attempt 3: 6 passage(s), 9 total
+       query: 'QoQ retrieve last quarter revenue figures calculate growth'
+       kept  report-q2-fy2025 § Revenue
+       kept  report-q3-fy2025 § Revenue
+       kept  report-q3-fy2025 § Regional performance
+       kept  report-q3-fy2025 § Outlook
+       kept  report-q2-fy2025 § Costs
+       kept  report-q3-fy2025 § Costs
+[13] grade     → generate      0.1ms  CORRECT: 7 relevant passage(s) kept
+       ISREL on report-q3-fy2025 § Outlook: relevant (0.46) — covers 46% of the query's content terms
+       ISREL on report-q3-fy2025 § Costs: relevant (0.46) — covers 46% of the query's content terms
+       CRAG : correct (0.78) — 7/9 relevant, best 0.54
+       kept  runbook-oncall § Paging thresholds
+       kept  report-q2-fy2025 § Revenue
+       kept  report-q3-fy2025 § Regional performance
+       kept  report-q3-fy2025 § Revenue
+       kept  report-q3-fy2025 § Outlook
+       kept  report-q2-fy2025 § Costs
+       kept  report-q3-fy2025 § Costs
+[14] generate  → critique      0.3ms  1 claim(s) from 7 passage(s) and 1 tool result(s)
+       kept  runbook-oncall § Paging thresholds
+       kept  report-q2-fy2025 § Revenue
+       kept  report-q3-fy2025 § Regional performance
+       kept  report-q3-fy2025 § Revenue
+       kept  report-q3-fy2025 § Outlook
+       kept  report-q2-fy2025 § Costs
+       kept  report-q3-fy2025 § Costs
+[15] critique  → finish        0.4ms  fully_supported/not_useful but no refinement budget left; accepting
+       ISSUP: fully_supported (1.00) — 1/1 sentences traceable to a single passage
+       ISUSE: not_useful (0.00) — covers 0% of the question's content terms
+
+stop: answered  steps=16 retrievals=3 tools=1 tokens=913 cost=$0.0002 6ms

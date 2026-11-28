@@ -1,0 +1,1322 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:MedDataSets/edgar_df"
+      },
+      "audit": {
+        "template_min_diseases": 5,
+        "template_min_genes": 50
+      },
+      "evaluation": {
+        "min_degree": 5,
+        "holdout_fraction": 0.2,
+        "top_k": 50,
+        "n_boot": 1000
+      },
+      "models": {
+        "knn_neighbours": 50,
+        "svd_rank": 64
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "raw_pop_seconds": 2.85,
+      "raw_knn_seconds": 4.1,
+      "raw_genecos_seconds": 4.97,
+      "raw_ra_seconds": 20.38,
+      "raw_svd_seconds": 3.24,
+      "clean_pop_seconds": 1.23,
+      "clean_knn_seconds": 1.73,
+      "clean_genecos_seconds": 2.19,
+      "clean_ra_seconds": 3.38,
+      "clean_svd_seconds": 1.94,
+      "dedup_pop_seconds": 0.26,
+      "dedup_knn_seconds": 0.52,
+      "dedup_genecos_seconds": 0.73,
+      "dedup_ra_seconds": 0.7,
+      "dedup_svd_seconds": 0.49,
+      "total_seconds": 54.8
+    }
+  },
+  "scalars": {
+    "n_rows": {
+      "value": 1038340,
+      "text": "1,038,340",
+      "note": ""
+    },
+    "n_edges": {
+      "value": 1018047,
+      "text": "1,018,047",
+      "note": ""
+    },
+    "n_dup": {
+      "value": 20293,
+      "text": "20,293",
+      "note": ""
+    },
+    "n_genes": {
+      "value": 3659,
+      "text": "3,659",
+      "note": ""
+    },
+    "n_diseases": {
+      "value": 8250,
+      "text": "8,250",
+      "note": ""
+    },
+    "deg_median": {
+      "value": 16.0,
+      "text": "16",
+      "note": ""
+    },
+    "n_dis_over_thousand": {
+      "value": 113,
+      "text": "113",
+      "note": ""
+    },
+    "max_dis_degree": {
+      "value": 3470,
+      "text": "3,470",
+      "note": ""
+    },
+    "max_dis_name": {
+      "value": "Hemoglobin E Trait",
+      "text": "Hemoglobin E Trait",
+      "note": ""
+    },
+    "pct_genes_max": {
+      "value": 94.8346542771249,
+      "text": "95",
+      "note": ""
+    },
+    "n_templates": {
+      "value": 69,
+      "text": "69",
+      "note": ""
+    },
+    "n_templated": {
+      "value": 2365,
+      "text": "2,365",
+      "note": ""
+    },
+    "pct_templated": {
+      "value": 28.666666666666668,
+      "text": "28.7",
+      "note": ""
+    },
+    "pct_edges_templated": {
+      "value": 86.30073071282564,
+      "text": "86.3",
+      "note": ""
+    },
+    "median_deg_templated": {
+      "value": 249.0,
+      "text": "249",
+      "note": ""
+    },
+    "median_deg_other": {
+      "value": 7.0,
+      "text": "7",
+      "note": ""
+    },
+    "top_template_word": {
+      "value": "OF",
+      "text": "OF",
+      "note": ""
+    },
+    "top_template_n": {
+      "value": 476,
+      "text": "476",
+      "note": ""
+    },
+    "top_template_genes": {
+      "value": 249,
+      "text": "249",
+      "note": ""
+    },
+    "syndrome_n": {
+      "value": 499,
+      "text": "499",
+      "note": ""
+    },
+    "syndrome_genes": {
+      "value": 801,
+      "text": "801",
+      "note": ""
+    },
+    "n_unique_sets": {
+      "value": 1516,
+      "text": "1,516",
+      "note": ""
+    },
+    "pct_in_dup": {
+      "value": 93.44242424242424,
+      "text": "93.4",
+      "note": ""
+    },
+    "pct_elig_in_dup": {
+      "value": 97.14960364311014,
+      "text": "97.1",
+      "note": ""
+    },
+    "n_elig": {
+      "value": 5929,
+      "text": "5,929",
+      "note": ""
+    },
+    "pct_twin_exact": {
+      "value": 97.14960364311014,
+      "text": "97.1",
+      "note": ""
+    },
+    "pct_twin_08": {
+      "value": 97.65559116208466,
+      "text": "97.7",
+      "note": ""
+    },
+    "dedup_median_nn_jaccard": {
+      "value": 0.4375,
+      "text": "0.44",
+      "note": ""
+    },
+    "dedup_pct_nn_08": {
+      "value": 16.874135546334717,
+      "text": "16.9",
+      "note": ""
+    },
+    "canon_present": {
+      "value": 10,
+      "text": "10",
+      "note": ""
+    },
+    "canon_total": {
+      "value": 10,
+      "text": "10",
+      "note": ""
+    },
+    "canon_gene_linked": {
+      "value": 10,
+      "text": "10",
+      "note": ""
+    },
+    "canon_median_genes": {
+      "value": 138.0,
+      "text": "138",
+      "note": ""
+    },
+    "n_test_dd": {
+      "value": 723,
+      "text": "723",
+      "note": ""
+    },
+    "n_diseases_dd": {
+      "value": 1516,
+      "text": "1,516",
+      "note": ""
+    },
+    "n_edges_dd": {
+      "value": 70482,
+      "text": "70,482",
+      "note": ""
+    },
+    "n_test_raw": {
+      "value": 5929,
+      "text": "5,929",
+      "note": ""
+    },
+    "n_test_clean": {
+      "value": 3564,
+      "text": "3,564",
+      "note": ""
+    },
+    "n_edges_clean": {
+      "value": 139465,
+      "text": "139,465",
+      "note": ""
+    },
+    "n_diseases_clean": {
+      "value": 5885,
+      "text": "5,885",
+      "note": ""
+    },
+    "rec_raw_pop": {
+      "value": 0.08067363134746806,
+      "text": "0.081",
+      "note": ""
+    },
+    "rec_raw_pop_lo": {
+      "value": 0.07699451689629253,
+      "text": "0.077",
+      "note": ""
+    },
+    "rec_raw_pop_hi": {
+      "value": 0.08451667256385445,
+      "text": "0.085",
+      "note": ""
+    },
+    "rec_raw_pop_ci": {
+      "value": null,
+      "text": "0.081 (95% CI 0.077 to 0.085)",
+      "note": ""
+    },
+    "rec_rawt_pop": {
+      "value": 0.11633033338636287,
+      "text": "0.116",
+      "note": ""
+    },
+    "rec_rawt_pop_lo": {
+      "value": 0.11193732227004902,
+      "text": "0.112",
+      "note": ""
+    },
+    "rec_rawt_pop_hi": {
+      "value": 0.12106358050117903,
+      "text": "0.121",
+      "note": ""
+    },
+    "rec_rawt_pop_ci": {
+      "value": null,
+      "text": "0.116 (95% CI 0.112 to 0.121)",
+      "note": ""
+    },
+    "rec_rawn_pop": {
+      "value": 0.0570125482043743,
+      "text": "0.057",
+      "note": ""
+    },
+    "rec_rawn_pop_lo": {
+      "value": 0.05209791486688194,
+      "text": "0.052",
+      "note": ""
+    },
+    "rec_rawn_pop_hi": {
+      "value": 0.06281705488284571,
+      "text": "0.063",
+      "note": ""
+    },
+    "rec_rawn_pop_ci": {
+      "value": null,
+      "text": "0.057 (95% CI 0.052 to 0.063)",
+      "note": ""
+    },
+    "rec_clean_pop": {
+      "value": 0.08852118082365876,
+      "text": "0.089",
+      "note": ""
+    },
+    "rec_clean_pop_lo": {
+      "value": 0.08214634900194062,
+      "text": "0.082",
+      "note": ""
+    },
+    "rec_clean_pop_hi": {
+      "value": 0.09478280118169588,
+      "text": "0.095",
+      "note": ""
+    },
+    "rec_clean_pop_ci": {
+      "value": null,
+      "text": "0.089 (95% CI 0.082 to 0.095)",
+      "note": ""
+    },
+    "rec_dd_pop": {
+      "value": 0.059539156542414554,
+      "text": "0.060",
+      "note": ""
+    },
+    "rec_dd_pop_lo": {
+      "value": 0.04893490883172318,
+      "text": "0.049",
+      "note": ""
+    },
+    "rec_dd_pop_hi": {
+      "value": 0.07164340777095801,
+      "text": "0.072",
+      "note": ""
+    },
+    "rec_dd_pop_ci": {
+      "value": null,
+      "text": "0.060 (95% CI 0.049 to 0.072)",
+      "note": ""
+    },
+    "auc_dd_pop": {
+      "value": 0.6604551512435894,
+      "text": "0.660",
+      "note": ""
+    },
+    "ap_dd_pop": {
+      "value": 0.027429465281315724,
+      "text": "0.027",
+      "note": ""
+    },
+    "auc_raw_pop": {
+      "value": 0.684233104718508,
+      "text": "0.684",
+      "note": ""
+    },
+    "auc_rawt_pop": {
+      "value": 0.7694736099906028,
+      "text": "0.769",
+      "note": ""
+    },
+    "auc_clean_pop": {
+      "value": 0.7638851467449241,
+      "text": "0.764",
+      "note": ""
+    },
+    "ap_clean_pop": {
+      "value": 0.01902885522833121,
+      "text": "0.019",
+      "note": ""
+    },
+    "mrr_clean_pop": {
+      "value": 0.043694092293308104,
+      "text": "0.044",
+      "note": ""
+    },
+    "rec_raw_knn": {
+      "value": 0.8876010941070474,
+      "text": "0.888",
+      "note": ""
+    },
+    "rec_raw_knn_lo": {
+      "value": 0.8813948524067797,
+      "text": "0.881",
+      "note": ""
+    },
+    "rec_raw_knn_hi": {
+      "value": 0.8937177687048189,
+      "text": "0.894",
+      "note": ""
+    },
+    "rec_raw_knn_ci": {
+      "value": null,
+      "text": "0.888 (95% CI 0.881 to 0.894)",
+      "note": ""
+    },
+    "rec_rawt_knn": {
+      "value": 0.7898611577571798,
+      "text": "0.790",
+      "note": ""
+    },
+    "rec_rawt_knn_lo": {
+      "value": 0.7787068277448361,
+      "text": "0.779",
+      "note": ""
+    },
+    "rec_rawt_knn_hi": {
+      "value": 0.8014829707339768,
+      "text": "0.801",
+      "note": ""
+    },
+    "rec_rawt_knn_ci": {
+      "value": null,
+      "text": "0.790 (95% CI 0.779 to 0.801)",
+      "note": ""
+    },
+    "rec_rawn_knn": {
+      "value": 0.9524593852034102,
+      "text": "0.952",
+      "note": ""
+    },
+    "rec_rawn_knn_lo": {
+      "value": 0.9463935793817894,
+      "text": "0.946",
+      "note": ""
+    },
+    "rec_rawn_knn_hi": {
+      "value": 0.9581298944115131,
+      "text": "0.958",
+      "note": ""
+    },
+    "rec_rawn_knn_ci": {
+      "value": null,
+      "text": "0.952 (95% CI 0.946 to 0.958)",
+      "note": ""
+    },
+    "rec_clean_knn": {
+      "value": 0.9697258127585908,
+      "text": "0.970",
+      "note": ""
+    },
+    "rec_clean_knn_lo": {
+      "value": 0.9645017172367197,
+      "text": "0.965",
+      "note": ""
+    },
+    "rec_clean_knn_hi": {
+      "value": 0.974418269914837,
+      "text": "0.974",
+      "note": ""
+    },
+    "rec_clean_knn_ci": {
+      "value": null,
+      "text": "0.970 (95% CI 0.965 to 0.974)",
+      "note": ""
+    },
+    "rec_dd_knn": {
+      "value": 0.6871095776796043,
+      "text": "0.687",
+      "note": ""
+    },
+    "rec_dd_knn_lo": {
+      "value": 0.6595669361104116,
+      "text": "0.660",
+      "note": ""
+    },
+    "rec_dd_knn_hi": {
+      "value": 0.7121779707863167,
+      "text": "0.712",
+      "note": ""
+    },
+    "rec_dd_knn_ci": {
+      "value": null,
+      "text": "0.687 (95% CI 0.660 to 0.712)",
+      "note": ""
+    },
+    "auc_dd_knn": {
+      "value": 0.9327552719900467,
+      "text": "0.933",
+      "note": ""
+    },
+    "ap_dd_knn": {
+      "value": 0.48161088132257757,
+      "text": "0.482",
+      "note": ""
+    },
+    "auc_raw_knn": {
+      "value": 0.9949433593092253,
+      "text": "0.995",
+      "note": ""
+    },
+    "auc_rawt_knn": {
+      "value": 0.9981302907859272,
+      "text": "0.998",
+      "note": ""
+    },
+    "auc_clean_knn": {
+      "value": 0.9927009569981995,
+      "text": "0.993",
+      "note": ""
+    },
+    "ap_clean_knn": {
+      "value": 0.8761662880500387,
+      "text": "0.876",
+      "note": ""
+    },
+    "mrr_clean_knn": {
+      "value": 0.911815601700502,
+      "text": "0.912",
+      "note": ""
+    },
+    "rec_raw_genecos": {
+      "value": 0.6055730314834408,
+      "text": "0.606",
+      "note": ""
+    },
+    "rec_raw_genecos_lo": {
+      "value": 0.5970533168965445,
+      "text": "0.597",
+      "note": ""
+    },
+    "rec_raw_genecos_hi": {
+      "value": 0.6137523692394409,
+      "text": "0.614",
+      "note": ""
+    },
+    "rec_raw_genecos_ci": {
+      "value": null,
+      "text": "0.606 (95% CI 0.597 to 0.614)",
+      "note": ""
+    },
+    "rec_rawt_genecos": {
+      "value": 0.6697408989994784,
+      "text": "0.670",
+      "note": ""
+    },
+    "rec_rawt_genecos_lo": {
+      "value": 0.6590764247267873,
+      "text": "0.659",
+      "note": ""
+    },
+    "rec_rawt_genecos_hi": {
+      "value": 0.6811947658767208,
+      "text": "0.681",
+      "note": ""
+    },
+    "rec_rawt_genecos_ci": {
+      "value": null,
+      "text": "0.670 (95% CI 0.659 to 0.681)",
+      "note": ""
+    },
+    "rec_rawn_genecos": {
+      "value": 0.5629925021132305,
+      "text": "0.563",
+      "note": ""
+    },
+    "rec_rawn_genecos_lo": {
+      "value": 0.5508630458559408,
+      "text": "0.551",
+      "note": ""
+    },
+    "rec_rawn_genecos_hi": {
+      "value": 0.5748436972156961,
+      "text": "0.575",
+      "note": ""
+    },
+    "rec_rawn_genecos_ci": {
+      "value": null,
+      "text": "0.563 (95% CI 0.551 to 0.575)",
+      "note": ""
+    },
+    "rec_clean_genecos": {
+      "value": 0.6954269994807158,
+      "text": "0.695",
+      "note": ""
+    },
+    "rec_clean_genecos_lo": {
+      "value": 0.6837805758186322,
+      "text": "0.684",
+      "note": ""
+    },
+    "rec_clean_genecos_hi": {
+      "value": 0.7070612952827389,
+      "text": "0.707",
+      "note": ""
+    },
+    "rec_clean_genecos_ci": {
+      "value": null,
+      "text": "0.695 (95% CI 0.684 to 0.707)",
+      "note": ""
+    },
+    "rec_dd_genecos": {
+      "value": 0.4423006994300134,
+      "text": "0.442",
+      "note": ""
+    },
+    "rec_dd_genecos_lo": {
+      "value": 0.4138609438821479,
+      "text": "0.414",
+      "note": ""
+    },
+    "rec_dd_genecos_hi": {
+      "value": 0.4723943326568348,
+      "text": "0.472",
+      "note": ""
+    },
+    "rec_dd_genecos_ci": {
+      "value": null,
+      "text": "0.442 (95% CI 0.414 to 0.472)",
+      "note": ""
+    },
+    "auc_dd_genecos": {
+      "value": 0.843231050173437,
+      "text": "0.843",
+      "note": ""
+    },
+    "ap_dd_genecos": {
+      "value": 0.2792422011030416,
+      "text": "0.279",
+      "note": ""
+    },
+    "auc_raw_genecos": {
+      "value": 0.9365944050176108,
+      "text": "0.937",
+      "note": ""
+    },
+    "auc_rawt_genecos": {
+      "value": 0.9729713285299024,
+      "text": "0.973",
+      "note": ""
+    },
+    "auc_clean_genecos": {
+      "value": 0.9310371395857051,
+      "text": "0.931",
+      "note": ""
+    },
+    "ap_clean_genecos": {
+      "value": 0.5805744772703196,
+      "text": "0.581",
+      "note": ""
+    },
+    "mrr_clean_genecos": {
+      "value": 0.7703079813738243,
+      "text": "0.770",
+      "note": ""
+    },
+    "rec_raw_ra": {
+      "value": 0.871592443505854,
+      "text": "0.872",
+      "note": ""
+    },
+    "rec_raw_ra_lo": {
+      "value": 0.865527898505256,
+      "text": "0.866",
+      "note": ""
+    },
+    "rec_raw_ra_hi": {
+      "value": 0.8783638618415157,
+      "text": "0.878",
+      "note": ""
+    },
+    "rec_raw_ra_ci": {
+      "value": null,
+      "text": "0.872 (95% CI 0.866 to 0.878)",
+      "note": ""
+    },
+    "rec_rawt_ra": {
+      "value": 0.7485897286235713,
+      "text": "0.749",
+      "note": ""
+    },
+    "rec_rawt_ra_lo": {
+      "value": 0.7365548919798722,
+      "text": "0.737",
+      "note": ""
+    },
+    "rec_rawt_ra_hi": {
+      "value": 0.7612924311215594,
+      "text": "0.761",
+      "note": ""
+    },
+    "rec_rawt_ra_ci": {
+      "value": null,
+      "text": "0.749 (95% CI 0.737 to 0.761)",
+      "note": ""
+    },
+    "rec_rawn_ra": {
+      "value": 0.95321461541848,
+      "text": "0.953",
+      "note": ""
+    },
+    "rec_rawn_ra_lo": {
+      "value": 0.9475784489681249,
+      "text": "0.948",
+      "note": ""
+    },
+    "rec_rawn_ra_hi": {
+      "value": 0.9588276385806666,
+      "text": "0.959",
+      "note": ""
+    },
+    "rec_rawn_ra_ci": {
+      "value": null,
+      "text": "0.953 (95% CI 0.948 to 0.959)",
+      "note": ""
+    },
+    "rec_clean_ra": {
+      "value": 0.9696915592435115,
+      "text": "0.970",
+      "note": ""
+    },
+    "rec_clean_ra_lo": {
+      "value": 0.9650009680769063,
+      "text": "0.965",
+      "note": ""
+    },
+    "rec_clean_ra_hi": {
+      "value": 0.97436596056059,
+      "text": "0.974",
+      "note": ""
+    },
+    "rec_clean_ra_ci": {
+      "value": null,
+      "text": "0.970 (95% CI 0.965 to 0.974)",
+      "note": ""
+    },
+    "rec_dd_ra": {
+      "value": 0.7150590987934898,
+      "text": "0.715",
+      "note": ""
+    },
+    "rec_dd_ra_lo": {
+      "value": 0.68860455900955,
+      "text": "0.689",
+      "note": ""
+    },
+    "rec_dd_ra_hi": {
+      "value": 0.7419613522188693,
+      "text": "0.742",
+      "note": ""
+    },
+    "rec_dd_ra_ci": {
+      "value": null,
+      "text": "0.715 (95% CI 0.689 to 0.742)",
+      "note": ""
+    },
+    "auc_dd_ra": {
+      "value": 0.9453122182409673,
+      "text": "0.945",
+      "note": ""
+    },
+    "ap_dd_ra": {
+      "value": 0.5258894336632802,
+      "text": "0.526",
+      "note": ""
+    },
+    "auc_raw_ra": {
+      "value": 0.9921403056052487,
+      "text": "0.992",
+      "note": ""
+    },
+    "auc_rawt_ra": {
+      "value": 0.9899986069881871,
+      "text": "0.990",
+      "note": ""
+    },
+    "auc_clean_ra": {
+      "value": 0.9944893889908787,
+      "text": "0.994",
+      "note": ""
+    },
+    "ap_clean_ra": {
+      "value": 0.9037000642772569,
+      "text": "0.904",
+      "note": ""
+    },
+    "mrr_clean_ra": {
+      "value": 0.9432722132977597,
+      "text": "0.943",
+      "note": ""
+    },
+    "rec_raw_svd": {
+      "value": 0.6859139769374755,
+      "text": "0.686",
+      "note": ""
+    },
+    "rec_raw_svd_lo": {
+      "value": 0.6765003514629654,
+      "text": "0.677",
+      "note": ""
+    },
+    "rec_raw_svd_hi": {
+      "value": 0.6946109596143873,
+      "text": "0.695",
+      "note": ""
+    },
+    "rec_raw_svd_ci": {
+      "value": null,
+      "text": "0.686 (95% CI 0.677 to 0.695)",
+      "note": ""
+    },
+    "rec_rawt_svd": {
+      "value": 0.7787421847767745,
+      "text": "0.779",
+      "note": ""
+    },
+    "rec_rawt_svd_lo": {
+      "value": 0.7672138097357302,
+      "text": "0.767",
+      "note": ""
+    },
+    "rec_rawt_svd_hi": {
+      "value": 0.7904045834446115,
+      "text": "0.790",
+      "note": ""
+    },
+    "rec_rawt_svd_ci": {
+      "value": null,
+      "text": "0.779 (95% CI 0.767 to 0.790)",
+      "note": ""
+    },
+    "rec_rawn_svd": {
+      "value": 0.6243150118589283,
+      "text": "0.624",
+      "note": ""
+    },
+    "rec_rawn_svd_lo": {
+      "value": 0.6111663144199303,
+      "text": "0.611",
+      "note": ""
+    },
+    "rec_rawn_svd_hi": {
+      "value": 0.6363724941330958,
+      "text": "0.636",
+      "note": ""
+    },
+    "rec_rawn_svd_ci": {
+      "value": null,
+      "text": "0.624 (95% CI 0.611 to 0.636)",
+      "note": ""
+    },
+    "rec_clean_svd": {
+      "value": 0.660549091357523,
+      "text": "0.661",
+      "note": ""
+    },
+    "rec_clean_svd_lo": {
+      "value": 0.6474410382305069,
+      "text": "0.647",
+      "note": ""
+    },
+    "rec_clean_svd_hi": {
+      "value": 0.6731903786417768,
+      "text": "0.673",
+      "note": ""
+    },
+    "rec_clean_svd_ci": {
+      "value": null,
+      "text": "0.661 (95% CI 0.647 to 0.673)",
+      "note": ""
+    },
+    "rec_dd_svd": {
+      "value": 0.5590622768742456,
+      "text": "0.559",
+      "note": ""
+    },
+    "rec_dd_svd_lo": {
+      "value": 0.5304510736735865,
+      "text": "0.530",
+      "note": ""
+    },
+    "rec_dd_svd_hi": {
+      "value": 0.5853214048825289,
+      "text": "0.585",
+      "note": ""
+    },
+    "rec_dd_svd_ci": {
+      "value": null,
+      "text": "0.559 (95% CI 0.530 to 0.585)",
+      "note": ""
+    },
+    "auc_dd_svd": {
+      "value": 0.9136640387091292,
+      "text": "0.914",
+      "note": ""
+    },
+    "ap_dd_svd": {
+      "value": 0.32148536372795883,
+      "text": "0.321",
+      "note": ""
+    },
+    "auc_raw_svd": {
+      "value": 0.9661720130927943,
+      "text": "0.966",
+      "note": ""
+    },
+    "auc_rawt_svd": {
+      "value": 0.9975502154817238,
+      "text": "0.998",
+      "note": ""
+    },
+    "auc_clean_svd": {
+      "value": 0.9503292053470488,
+      "text": "0.950",
+      "note": ""
+    },
+    "ap_clean_svd": {
+      "value": 0.41058131267253967,
+      "text": "0.411",
+      "note": ""
+    },
+    "mrr_clean_svd": {
+      "value": 0.5134797242534118,
+      "text": "0.513",
+      "note": ""
+    },
+    "best_dd": {
+      "value": "Resource allocation",
+      "text": "Resource allocation",
+      "note": ""
+    },
+    "diff_best_pop_dd": {
+      "value": 0.6555199422510753,
+      "text": "+0.656",
+      "note": ""
+    },
+    "diff_best_pop_dd_lo": {
+      "value": 0.6267955001649113,
+      "text": "+0.627",
+      "note": ""
+    },
+    "diff_best_pop_dd_hi": {
+      "value": 0.6853160374501334,
+      "text": "+0.685",
+      "note": ""
+    },
+    "diff_best_pop_dd_ci": {
+      "value": null,
+      "text": "+0.656 (95% CI +0.627 to +0.685)",
+      "note": ""
+    },
+    "best_clean": {
+      "value": "Disease kNN (cosine)",
+      "text": "Disease kNN (cosine)",
+      "note": ""
+    },
+    "diff_best_pop_clean": {
+      "value": 0.881204631934932,
+      "text": "+0.881",
+      "note": ""
+    },
+    "diff_best_pop_clean_lo": {
+      "value": 0.8734508218442564,
+      "text": "+0.873",
+      "note": ""
+    },
+    "diff_best_pop_clean_hi": {
+      "value": 0.8893231381075787,
+      "text": "+0.889",
+      "note": ""
+    },
+    "diff_best_pop_clean_ci": {
+      "value": null,
+      "text": "+0.881 (95% CI +0.873 to +0.889)",
+      "note": ""
+    },
+    "best_raw": {
+      "value": "Disease kNN (cosine)",
+      "text": "Disease kNN (cosine)",
+      "note": ""
+    },
+    "pct_test_templated": {
+      "value": 39.888682745825605,
+      "text": "40",
+      "note": ""
+    },
+    "rec_small_best": {
+      "value": 0.7261029411764706,
+      "text": "0.726",
+      "note": ""
+    },
+    "rec_large_best": {
+      "value": 0.1974235525140963,
+      "text": "0.197",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.9133333333333333,
+      "text": "0.9",
+      "note": ""
+    }
+  },
+  "tables": {
+    "templates": {
+      "caption": "The twelve largest extraction templates: groups of diseases with identical gene sets (69 templates in total)",
+      "rows": [
+        {
+          "Shared word": "OF",
+          "Share of names with word": 1.0,
+          "Diseases": 476,
+          "Genes (identical set)": 249,
+          "Examples": "'Bulging' Of The Costochondral Junction; Abnormality Of Aortic Arch"
+        },
+        {
+          "Shared word": "SYNDROME",
+          "Share of names with word": 1.0,
+          "Diseases": 428,
+          "Genes (identical set)": 801,
+          "Examples": "3C Syndrome; Aarskog Syndrome"
+        },
+        {
+          "Shared word": "DISEASE",
+          "Share of names with word": 1.0,
+          "Diseases": 115,
+          "Genes (identical set)": 290,
+          "Examples": "Addison Disease; Airway Disease"
+        },
+        {
+          "Shared word": "CELL",
+          "Share of names with word": 1.0,
+          "Diseases": 92,
+          "Genes (identical set)": 62,
+          "Examples": "Acinar Cell Carcinoma; Basal Cell Cancer"
+        },
+        {
+          "Shared word": "SYNDROME",
+          "Share of names with word": 1.0,
+          "Diseases": 71,
+          "Genes (identical set)": 102,
+          "Examples": "Acth Syndrome, Ectopic; Alport Syndrome, Autosomal Dominant"
+        },
+        {
+          "Shared word": "AUTOSOMAL",
+          "Share of names with word": 1.0,
+          "Diseases": 67,
+          "Genes (identical set)": 334,
+          "Examples": "Bestrophinopathy, Autosomal Recessive; Cataract, Autosomal Dominant"
+        },
+        {
+          "Shared word": "DEFICIENCY",
+          "Share of names with word": 1.0,
+          "Diseases": 62,
+          "Genes (identical set)": 439,
+          "Examples": "11-Beta-Hydroxylase Deficiency; 5-Oxoprolinase Deficiency"
+        },
+        {
+          "Shared word": "DYSPLASIA",
+          "Share of names with word": 1.0,
+          "Diseases": 51,
+          "Genes (identical set)": 154,
+          "Examples": "Acrocapitofemoral Dysplasia; Acromicric Dysplasia"
+        },
+        {
+          "Shared word": "DISORDER",
+          "Share of names with word": 1.0,
+          "Diseases": 49,
+          "Genes (identical set)": 117,
+          "Examples": "Amnestic Disorder; Ataxia-Telangiectasia-Like Disorder"
+        },
+        {
+          "Shared word": "DISEASE",
+          "Share of names with word": 1.0,
+          "Diseases": 48,
+          "Genes (identical set)": 51,
+          "Examples": "Alzheimer Disease, Early Onset; Alzheimer Disease, Late Onset"
+        },
+        {
+          "Shared word": "TYPE",
+          "Share of names with word": 1.0,
+          "Diseases": 48,
+          "Genes (identical set)": 339,
+          "Examples": "Abnormal Type Ii Collagen; Achondrogenesis Type 2"
+        },
+        {
+          "Shared word": "AND",
+          "Share of names with word": 1.0,
+          "Diseases": 43,
+          "Genes (identical set)": 321,
+          "Examples": "Acute And Chronic Colitis; Adenomas And Adenocarcinomas"
+        }
+      ]
+    },
+    "canonical": {
+      "caption": "Face validity: canonical single-gene disorders in the network",
+      "rows": [
+        {
+          "Disease": "Pulmonary Cystic Fibrosis",
+          "Expected gene": "CFTR",
+          "In dataset": "yes",
+          "Genes linked": 16,
+          "Expected gene linked": "yes",
+          "Identical twins": 9
+        },
+        {
+          "Disease": "Huntington Disease",
+          "Expected gene": "HTT",
+          "In dataset": "yes",
+          "Genes linked": 290,
+          "Expected gene linked": "yes",
+          "Identical twins": 114
+        },
+        {
+          "Disease": "Marfan Syndrome",
+          "Expected gene": "FBN1",
+          "In dataset": "yes",
+          "Genes linked": 801,
+          "Expected gene linked": "yes",
+          "Identical twins": 427
+        },
+        {
+          "Disease": "Muscular Dystrophy, Duchenne",
+          "Expected gene": "DMD",
+          "In dataset": "yes",
+          "Genes linked": 88,
+          "Expected gene linked": "yes",
+          "Identical twins": 30
+        },
+        {
+          "Disease": "Anemia, Sickle Cell",
+          "Expected gene": "HBB",
+          "In dataset": "yes",
+          "Genes linked": 1,
+          "Expected gene linked": "yes",
+          "Identical twins": 0
+        },
+        {
+          "Disease": "Classical Phenylketonuria",
+          "Expected gene": "PAH",
+          "In dataset": "yes",
+          "Genes linked": 1,
+          "Expected gene linked": "yes",
+          "Identical twins": 1
+        },
+        {
+          "Disease": "Hemophilia A",
+          "Expected gene": "F8",
+          "In dataset": "yes",
+          "Genes linked": 3381,
+          "Expected gene linked": "yes",
+          "Identical twins": 7
+        },
+        {
+          "Disease": "Familial Retinoblastoma",
+          "Expected gene": "RB1",
+          "In dataset": "yes",
+          "Genes linked": 1,
+          "Expected gene linked": "yes",
+          "Identical twins": 4
+        },
+        {
+          "Disease": "Hypercholesterolemia, Familial",
+          "Expected gene": "LDLR",
+          "In dataset": "yes",
+          "Genes linked": 188,
+          "Expected gene linked": "yes",
+          "Identical twins": 35
+        },
+        {
+          "Disease": "Tay-Sachs Disease",
+          "Expected gene": "HEXA",
+          "In dataset": "yes",
+          "Genes linked": 290,
+          "Expected gene linked": "yes",
+          "Identical twins": 114
+        }
+      ]
+    },
+    "recall": {
+      "caption": "Mean recall@50 of held-out disease genes, raw versus cleaned network",
+      "rows": [
+        {
+          "Model": "Gene popularity",
+          "Raw: all": 0.0806736313,
+          "Raw: templated": 0.1163303334,
+          "Raw: not templated": 0.0570125482,
+          "Templates removed": 0.0885211808,
+          "Deduplicated": 0.0595391565
+        },
+        {
+          "Model": "Disease kNN (cosine)",
+          "Raw: all": 0.8876010941,
+          "Raw: templated": 0.7898611578,
+          "Raw: not templated": 0.9524593852,
+          "Templates removed": 0.9697258128,
+          "Deduplicated": 0.6871095777
+        },
+        {
+          "Model": "Gene cosine",
+          "Raw: all": 0.6055730315,
+          "Raw: templated": 0.669740899,
+          "Raw: not templated": 0.5629925021,
+          "Templates removed": 0.6954269995,
+          "Deduplicated": 0.4423006994
+        },
+        {
+          "Model": "Resource allocation",
+          "Raw: all": 0.8715924435,
+          "Raw: templated": 0.7485897286,
+          "Raw: not templated": 0.9532146154,
+          "Templates removed": 0.9696915592,
+          "Deduplicated": 0.7150590988
+        },
+        {
+          "Model": "Truncated SVD",
+          "Raw: all": 0.6859139769,
+          "Raw: templated": 0.7787421848,
+          "Raw: not templated": 0.6243150119,
+          "Templates removed": 0.6605490914,
+          "Deduplicated": 0.5590622769
+        }
+      ]
+    },
+    "ranking": {
+      "caption": "Ranking metrics for held-out genes on the raw and deduplicated networks",
+      "rows": [
+        {
+          "Model": "Gene popularity",
+          "AUC raw": 0.6842331047,
+          "AUC deduplicated": 0.6604551512,
+          "AP raw": 0.0761400963,
+          "AP deduplicated": 0.0274294653,
+          "MRR raw": 0.2033118502,
+          "MRR deduplicated": 0.065212843
+        },
+        {
+          "Model": "Disease kNN (cosine)",
+          "AUC raw": 0.9949433593,
+          "AUC deduplicated": 0.932755272,
+          "AP raw": 0.9171884558,
+          "AP deduplicated": 0.4816108813,
+          "MRR raw": 0.9507990789,
+          "MRR deduplicated": 0.6838618113
+        },
+        {
+          "Model": "Gene cosine",
+          "AUC raw": 0.936594405,
+          "AUC deduplicated": 0.8432310502,
+          "AP raw": 0.5723857839,
+          "AP deduplicated": 0.2792422011,
+          "MRR raw": 0.7784505684,
+          "MRR deduplicated": 0.458285683
+        },
+        {
+          "Model": "Resource allocation",
+          "AUC raw": 0.9921403056,
+          "AUC deduplicated": 0.9453122182,
+          "AP raw": 0.874306327,
+          "AP deduplicated": 0.5258894337,
+          "MRR raw": 0.9412131712,
+          "MRR deduplicated": 0.7079798458
+        },
+        {
+          "Model": "Truncated SVD",
+          "AUC raw": 0.9661720131,
+          "AUC deduplicated": 0.9136640387,
+          "AP raw": 0.6208513115,
+          "AP deduplicated": 0.3214853637,
+          "MRR raw": 0.7306664124,
+          "MRR deduplicated": 0.4977336393
+        }
+      ]
+    },
+    "by_degree": {
+      "caption": "Recall@50 by number of known genes per disease (deduplicated network)",
+      "rows": [
+        {
+          "Genes per disease": "5-10",
+          "Diseases": 272,
+          "Resource allocation": 0.7261029412,
+          "Gene popularity": 0.0569852941
+        },
+        {
+          "Genes per disease": "11-30",
+          "Diseases": 271,
+          "Resource allocation": 0.7616236162,
+          "Gene popularity": 0.0616236162
+        },
+        {
+          "Genes per disease": "31-100",
+          "Diseases": 113,
+          "Resource allocation": 0.7667530991,
+          "Gene popularity": 0.0582086284
+        },
+        {
+          "Genes per disease": "101-300",
+          "Diseases": 31,
+          "Resource allocation": 0.6237864626,
+          "Gene popularity": 0.0539268231
+        },
+        {
+          "Genes per disease": ">300",
+          "Diseases": 36,
+          "Resource allocation": 0.1974235525,
+          "Gene popularity": 0.0721528793
+        }
+      ]
+    }
+  },
+  "figures": {
+    "degree": "reports/figures/degree.pdf",
+    "recall": "reports/figures/recall.pdf"
+  }
+}

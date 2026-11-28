@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Brand choice models (household-clustered standard errors)}\label{tab:models}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Parameters & Log-likelihood & AIC & Price coefficient & Price SE & Loyalty coefficient & Holdout log score & Holdout hit rate & Notes \\
+\midrule
+MNL: price only & 5 & -11,146 & 22,303 & -5.70 & 0.23 &  & -1.491 & 44.8\% &  \\
+MNL: price + loyalty & 6 & -6,184 & 12,380 & -6.59 & 0.21 & 2.99 & -1.095 & 56.2\% &  \\
+Nested logit (water/oil): price + loyalty & 8 & -6,164 & 12,344 & -6.13 & 0.21 & 2.79 & -1.087 & 56.6\% & lambda water = 0.82, oil = 1.00 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Price in dollars per can. Holdout: last purchase of households with at least three purchases. Constants for each brand are included (reference: StarKist water).\end{minipage}
+\end{table}

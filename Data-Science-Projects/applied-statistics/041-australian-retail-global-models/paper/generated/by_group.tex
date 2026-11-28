@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Mean MASE by series size and volatility tercile}\label{tab:by_group}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Grouping & Group & Damped ETS (local) & Airline SARIMA (local) & LightGBM (global) & Global better (\%) \\
+\midrule
+Turnover size & Small & 0.673 & 0.649 & 0.730 & 41 \\
+Turnover size & Medium & 0.564 & 0.550 & 0.630 & 35 \\
+Turnover size & Large & 0.422 & 0.435 & 0.545 & 27 \\
+Month-to-month volatility & Smooth & 0.443 & 0.462 & 0.512 & 35 \\
+Month-to-month volatility & Medium noise & 0.571 & 0.539 & 0.613 & 39 \\
+Month-to-month volatility & Noisy & 0.650 & 0.637 & 0.784 & 29 \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

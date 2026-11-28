@@ -1,0 +1,18 @@
+{
+  "rd:survival/gbsg": {
+    "bytes": 24052,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/survival/gbsg.html",
+    "file": "raw/survival__gbsg.csv",
+    "retrieved_utc": "2026-11-21T16:57:48Z",
+    "sha256": "9fa0fef0575d04d3273869be28405307f1b02993751498e8a0c844541cccd5d9",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/survival/gbsg.csv"
+  },
+  "rd:survival/rotterdam": {
+    "bytes": 156609,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/survival/rotterdam.html",
+    "file": "raw/survival__rotterdam.csv",
+    "retrieved_utc": "2026-11-21T16:57:48Z",
+    "sha256": "62703670d3be5d49c5476fb7131b020bdca9f1c25bb4522fd6abe8f9dab61f1b",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/survival/rotterdam.csv"
+  }
+}

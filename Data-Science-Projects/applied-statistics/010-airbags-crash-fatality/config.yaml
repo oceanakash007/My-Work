@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:DAAG/nassCDS
+analysis:
+  trim_quantile: 0.99      # sensitivity analysis: cap survey weights at this quantile
+  n_boot: 300              # PSU-cluster bootstrap for the doubly robust risk difference

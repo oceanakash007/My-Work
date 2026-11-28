@@ -1,0 +1,9 @@
+extraction:
+  provider: openai
+  model: gpt-4o-mini
+observability:
+  trace_exporter: otlp
+auth:
+  require_auth: true
+redaction:
+  redact_exports: true

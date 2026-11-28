@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Returns to schooling and the Black--white wage gap across the wage distribution: quantile regression and Machado--Mata decomposition in the March 1988 Current Population Survey}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Mean regressions summarise the return to education and racial wage gaps with a single number, which may hide differences across the wage distribution. We examine whether returns to schooling were larger at the top of the distribution in 1988, and how the Black--white wage gap varies by quantile.
+
+\noindent\textbf{Methods.} Using \RN{} men aged 18--70 from the March 1988 Current Population Survey, we estimated Mincer earnings equations for log weekly wages by ordinary least squares and quantile regression at eleven quantiles, controlling for potential experience, metropolitan residence, part-time work and region. Differences between quantiles were tested by pairs bootstrap. Credential (``sheepskin'') effects were estimated at the median. The Black--white gap was decomposed into characteristics and coefficients components at each quantile with the Machado--Mata method.
+
+\noindent\textbf{Results.} The OLS return to a year of schooling was \ROlsEduCi{} log points. Quantile returns rose from \REduTenCi{} at the 10th percentile to \REduFiftyCi{} at the median and were \REduNinetyCi{} at the 90th; the 90--10 difference was \REduDiffCi{}, while the 90--50 difference was \REduDiffUpperCi{}. At the median, high-school and college completion carried premiums of \RSheepHsCi{}\% and \RSheepColCi{}\% beyond years of schooling. African American men earned about 20\% less than comparable white men at every quantile (\RAaTenCi{}\% at the 10th, \RAaNinetyCi{}\% at the 90th). In the decomposition, differences in returns to characteristics accounted for \RMmCoefTen\% to \RMmCoefFifty\% of the gap across the distribution.
+
+\noindent\textbf{Conclusions.} In 1988, returns to schooling were lower only at the bottom of the conditional wage distribution and were otherwise flat, so education did not increase within-group dispersion above the median. The racial wage gap was strikingly uniform across the distribution and mostly unexplained by measured characteristics.
+\end{abstract}
+
+\keywords{quantile regression; returns to education; Mincer equation; racial wage gap; Machado--Mata decomposition; sheepskin effects; Current Population Survey}
+
+\section{Introduction}
+
+The Mincer equation, relating log earnings to years of schooling and potential experience \citep{mincer1974schooling}, is the workhorse of labour economics \citep{card1999causal}. Its least-squares coefficient on schooling describes the conditional mean. Quantile regression \citep{koenker1978regression, koenker2005quantile} estimates how schooling shifts each part of the conditional distribution. If returns are larger at upper quantiles, education raises inequality within groups as well as between them \citep{buchinsky1994changes}. The late 1980s, a period of rapidly rising wage inequality \citep{autor2008trends}, is a natural setting for this question.
+
+Quantile methods also reveal whether racial wage gaps are concentrated among low earners or extend throughout the distribution \citep{bayer2018divergent}, and counterfactual decompositions extend the Oaxaca--Blinder method \citep{oaxaca1973male} to entire distributions \citep{machado2005counterfactual, chernozhukov2013inference}.
+
+Using the March 1988 Current Population Survey (CPS), we estimate (i) returns to schooling across quantiles and test whether they increase, (ii) credential effects, and (iii) the Black--white gap and its decomposition across the distribution.
+
+\section{Methods}
+
+\subsection{Data}
+
+The CPS 1988 extract \citep{bierens2001integrated, kleiber2008applied} contains \RN{} men aged 18--70 with annual income above \$50, excluding the self-employed and unpaid workers. Variables are weekly wages deflated to 1992 dollars, years of education, potential experience (age minus education minus six), ethnicity (white or African American, \RPctAfam\%), metropolitan residence, region and part-time work. Potential experience is negative for \RNNegexp{} men, a known artefact of the definition; they were retained. The median weekly wage was \$\RMedianWage{} (10th and 90th percentiles \$\RPOneZeroWage{} and \$\RPNineZeroWage{}).
+
+\subsection{Models}
+
+The outcome was log weekly wage. Covariates were years of education, potential experience and its square, an African American indicator, metropolitan residence, part-time work and region. We estimated OLS with heteroskedasticity-robust standard errors and quantile regressions at $\tau=0.05,0.1,0.2,\ldots,0.9,0.95$ with kernel-based sandwich standard errors \citep{koenker2005quantile}. To test whether returns differ across quantiles, we computed the 90--10 and 90--50 differences in the education coefficient with a pairs bootstrap (\num{100} resamples), re-estimating all quantiles jointly in each resample. Credential effects were estimated by adding indicators for at least 12 and at least 16 years of schooling to the median regression \citep{hungerford1987sheepskin}.
+
+\subsection{Decomposition}
+
+For the Black--white gap, we estimated quantile regressions separately for white and African American men on a grid of 49 quantiles and simulated three distributions \citep{machado2005counterfactual}: white men's, African American men's, and a counterfactual combining African American men's characteristics with white men's coefficients. The gap at each quantile was split into a characteristics component (white minus counterfactual) and a coefficients component (counterfactual minus African American). Analyses used Python with statsmodels (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Returns to schooling}
+
+The OLS return to a year of schooling was \ROlsEduCi{} log points (Table~\ref{tab:quantile_coefs}, Figure~\ref{fig:coefs}). Quantile regression showed that returns were lowest at the bottom of the conditional distribution (\REduTenCi{} at the 10th percentile), rose to about 9 log points by the 20th percentile and were approximately constant thereafter (\REduFiftyCi{} at the median and \REduNinetyCi{} at the 90th). The 90--10 difference was positive (\REduDiffCi{}; bootstrap $p=\REduDiffP{}$), but the 90--50 difference was \REduDiffUpperCi{}, so the increase was confined to the lower tail.
+
+\input{generated/quantile_coefs.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{coefs}
+\caption{Quantile regression coefficients (100 $\times$ log points) for a year of education and the percentage wage difference for African American men, with 95\% confidence bands; dashed lines show OLS.}
+\label{fig:coefs}
+\end{figure}
+
+At the median, completing 12 years of schooling was associated with a further \RSheepHsCi{}\% and completing 16 years with \RSheepColCi{}\% higher wages, beyond a per-year return of \RSheepSlope{} log points (OLS college premium \RSheepColOls\%).
+
+\subsection{The Black--white wage gap}
+
+Conditional on the covariates, African American men earned about 20\% less than white men throughout the distribution: \RAaTenCi{}\% at the 10th percentile, \RAaFiftyCi{}\% at the median and \RAaNinetyCi{}\% at the 90th (OLS \RAaOlsCi{}\%). The unconditional gap in log wages was \RMmGapFifty{} at the median in the simulated distributions (\RMmCheckFifty{} observed) and was similar at other quantiles (Table~\ref{tab:decomposition}, Figure~\ref{fig:mm}). The coefficients component dominated everywhere, accounting for \RMmCoefTen\% of the gap at the 10th percentile and \RMmCoefFifty\% at the median.
+
+\input{generated/decomposition.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{decomposition}
+\caption{Machado--Mata decomposition of the white minus African American log-wage gap by quantile.}
+\label{fig:mm}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+In 1988, the return to a year of schooling was about nine percent at most points of the conditional wage distribution, lower only at the very bottom. Credential effects at high-school and college completion were substantial. The Black--white wage gap among comparable men was about 20\% and remarkably uniform across the distribution, and most of it was not explained by differences in measured characteristics.
+
+\subsection{Interpretation}
+
+Lower returns at the bottom of the conditional distribution are consistent with low-wage, often unstable employment in which schooling is less rewarded. Above the 20th percentile, schooling shifted the distribution roughly uniformly, so in this cross-section education was not a strong source of within-group dispersion above the median; studies using longer series find that returns at upper quantiles grew over the following decades \citep{buchinsky1994changes, autor2008trends}. The uniform racial gap suggests that the disadvantage of African American men was not confined to low earners. The large unexplained component cannot be interpreted solely as discrimination, because unmeasured differences in school quality, experience and occupation are included in it \citep{bayer2018divergent}.
+
+\subsection{Strengths and limitations}
+
+Strengths include a large national sample, the full set of quantile estimates with joint bootstrap inference, explicit credential effects and a distributional decomposition. Limitations: potential experience mismeasures actual experience, especially for men with interrupted careers; schooling is endogenous, so coefficients are descriptive, not causal \citep{card1999causal}; the extract has only white and African American men; weekly wages combine hourly pay and hours; the decomposition simulates distributions and at the 10th percentile its simulated gap (\RMmGapTen{}) differed from the observed gap (\RMmCheckTen{}); and the data describe a single year.
+
+\section{Conclusions}
+
+Quantile regression shows that in 1988 the return to schooling was stable above the bottom quintile of the conditional wage distribution, and that the racial wage gap affected African American men at all wage levels. Mean regressions captured these patterns reasonably well, but only quantile methods reveal the lower returns among the lowest earners.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} CPS 1988 extract (\texttt{CPS1988}) from the R \texttt{AER} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of public, de-identified survey data. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

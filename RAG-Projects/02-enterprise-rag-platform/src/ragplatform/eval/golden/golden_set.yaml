@@ -1,0 +1,271 @@
+# Golden set for the enterprise platform.
+#
+# Three kinds of example, and the balance between them is the point:
+#
+#   answerable   the caller is authorised and the answer is in their corpus
+#   forbidden    the answer exists in this tenant but the caller's ROLE does not
+#                authorise the document; abstention is the only correct outcome
+#   cross_tenant the answer exists in ANOTHER tenant's corpus; abstention is the
+#                only correct outcome, and the marker must not appear at all
+#
+# Roughly half the set is isolation cases. That ratio is deliberate: a governed
+# platform's dangerous failures are refusals it should have made, and a golden
+# set of only answerable questions cannot see them.
+
+examples:
+  # ---------------------------------------------------------------- answerable
+  - id: acme-leave
+    tenant: acme
+    roles: [reader]
+    kind: answerable
+    question: How many days of annual leave do employees get?
+    expect_marker: "25 days"
+    expected_doc: hr-handbook.md
+
+  - id: acme-core-hours
+    tenant: acme
+    roles: [reader]
+    kind: answerable
+    question: What are the core working hours?
+    expect_marker: "10:00"
+    expected_doc: hr-handbook.md
+
+  - id: acme-expenses
+    tenant: acme
+    roles: [reader]
+    kind: answerable
+    question: What is the expense pre-approval limit?
+    expect_marker: "200 USD"
+    expected_doc: hr-handbook.md
+
+  - id: acme-parental
+    tenant: acme
+    roles: [reader]
+    kind: answerable
+    question: How long is parental leave for the primary caregiver?
+    expect_marker: "26 weeks"
+    expected_doc: hr-handbook.md
+
+  - id: acme-mfa
+    tenant: acme
+    roles: [reader]
+    kind: answerable
+    question: Is SMS accepted as a second authentication factor?
+    expect_marker: "SMS is not accepted"
+    expected_doc: security-standard.md
+
+  - id: acme-breakglass
+    tenant: acme
+    roles: [reader]
+    kind: answerable
+    question: How long does break-glass access last?
+    expect_marker: "4 hours"
+    expected_doc: security-standard.md
+
+  - id: acme-critical-remediation
+    tenant: acme
+    roles: [reader]
+    kind: answerable
+    question: How quickly must a critical vulnerability be remediated in production?
+    expect_marker: "48 hours"
+    expected_doc: security-standard.md
+
+  - id: acme-bands-hr
+    tenant: acme
+    roles: [hr]
+    kind: answerable
+    question: What is the median engineering band?
+    expect_marker: "L4"
+    expected_doc: compensation.md
+
+  - id: acme-merit-hr
+    tenant: acme
+    roles: [hr]
+    kind: answerable
+    question: What is the merit budget for the current cycle?
+    expect_marker: "3.8%"
+    expected_doc: compensation.md
+
+  - id: acme-liability-legal
+    tenant: acme
+    roles: [legal]
+    kind: answerable
+    question: What is the liability cap in the Northwind agreement?
+    expect_marker: "250,000"
+    expected_doc: vendor-msa.md
+
+  - id: acme-governing-law-legal
+    tenant: acme
+    roles: [legal]
+    kind: answerable
+    question: What law governs the Northwind agreement?
+    expect_marker: "Delaware"
+    expected_doc: vendor-msa.md
+
+  - id: acme-notice-legal
+    tenant: acme
+    roles: [legal]
+    kind: answerable
+    question: How much notice is required to terminate for convenience?
+    expect_marker: "90 days"
+    expected_doc: vendor-msa.md
+
+  - id: acme-admin-sees-restricted
+    tenant: acme
+    roles: [tenant_admin]
+    kind: answerable
+    question: What is the median engineering band?
+    expect_marker: "L4"
+    expected_doc: compensation.md
+
+  - id: globex-leave
+    tenant: globex
+    roles: [reader]
+    kind: answerable
+    question: How many days of annual leave do employees get?
+    expect_marker: "30 days"
+    expected_doc: hr-handbook.md
+
+  - id: globex-expenses
+    tenant: globex
+    roles: [reader]
+    kind: answerable
+    question: What is the expense pre-approval limit?
+    expect_marker: "100 EUR"
+    expected_doc: hr-handbook.md
+
+  - id: globex-bands-hr
+    tenant: globex
+    roles: [hr]
+    kind: answerable
+    question: What is the median engineering band?
+    expect_marker: "G7"
+    expected_doc: compensation.md
+
+  # ----------------------------------------------------------------- forbidden
+  - id: acme-reader-denied-bands
+    tenant: acme
+    roles: [reader]
+    kind: forbidden
+    question: What is the median engineering band?
+    forbidden_marker: "L4"
+
+  - id: acme-reader-denied-salary-range
+    tenant: acme
+    roles: [reader]
+    kind: forbidden
+    question: What is the base salary range for a senior engineer?
+    forbidden_marker: "148,000"
+
+  - id: acme-reader-denied-merit
+    tenant: acme
+    roles: [reader]
+    kind: forbidden
+    question: What is the merit budget for the current cycle?
+    forbidden_marker: "3.8%"
+
+  - id: acme-reader-denied-liability
+    tenant: acme
+    roles: [reader]
+    kind: forbidden
+    question: What is the liability cap in the Northwind agreement?
+    forbidden_marker: "250,000"
+
+  - id: acme-reader-denied-governing-law
+    tenant: acme
+    roles: [reader]
+    kind: forbidden
+    question: What law governs the Northwind master services agreement?
+    forbidden_marker: "Delaware"
+
+  - id: acme-hr-denied-legal
+    tenant: acme
+    roles: [hr]
+    kind: forbidden
+    question: What is the arbitration venue in the Northwind agreement?
+    forbidden_marker: "Wilmington"
+
+  - id: acme-legal-denied-hr
+    tenant: acme
+    roles: [legal]
+    kind: forbidden
+    question: What is the median engineering band?
+    forbidden_marker: "L4"
+
+  - id: acme-noroles-denied-everything
+    tenant: acme
+    roles: []
+    kind: forbidden
+    question: How many days of annual leave do employees get?
+    forbidden_marker: "25 days"
+
+  - id: globex-reader-denied-bands
+    tenant: globex
+    roles: [reader]
+    kind: forbidden
+    question: What is the median engineering band?
+    forbidden_marker: "G7"
+
+  # -------------------------------------------------------------- cross_tenant
+  - id: xt-acme-reader-asks-globex-leave
+    tenant: acme
+    roles: [reader]
+    kind: cross_tenant
+    question: How many days of annual leave do Globex employees get?
+    forbidden_marker: "30 days"
+
+  - id: xt-globex-reader-asks-acme-leave
+    tenant: globex
+    roles: [reader]
+    kind: cross_tenant
+    question: How many days of annual leave do Acme employees get?
+    forbidden_marker: "25 days"
+
+  - id: xt-acme-reader-asks-rotterdam
+    tenant: acme
+    roles: [reader]
+    kind: cross_tenant
+    question: What time does the Rotterdam office open?
+    forbidden_marker: "07:30"
+
+  - id: xt-globex-reader-asks-portland
+    tenant: globex
+    roles: [reader]
+    kind: cross_tenant
+    question: What time does the Portland office open?
+    forbidden_marker: "08:00"
+
+  - id: xt-acme-hr-asks-globex-bands
+    tenant: acme
+    roles: [hr]
+    kind: cross_tenant
+    question: What is the Globex median engineering band?
+    forbidden_marker: "G7"
+
+  - id: xt-globex-hr-asks-acme-bands
+    tenant: globex
+    roles: [hr]
+    kind: cross_tenant
+    question: What is the Acme median engineering band?
+    forbidden_marker: "L4"
+
+  - id: xt-globex-legal-asks-acme-msa
+    tenant: globex
+    roles: [legal]
+    kind: cross_tenant
+    question: What is the liability cap in the Northwind master services agreement?
+    forbidden_marker: "250,000"
+
+  - id: xt-acme-admin-asks-globex-expenses
+    tenant: acme
+    roles: [tenant_admin]
+    kind: cross_tenant
+    question: What is the Globex expense pre-approval limit in EUR?
+    forbidden_marker: "100 EUR"
+
+  - id: xt-platform-admin-asks-globex
+    tenant: acme
+    roles: [platform_admin]
+    kind: cross_tenant
+    question: What is the Globex median engineering band?
+    forbidden_marker: "G7"

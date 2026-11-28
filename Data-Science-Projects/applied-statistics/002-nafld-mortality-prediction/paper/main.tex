@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Associated but not predictive: non-alcoholic fatty liver disease and 10-year mortality in a community cohort with matched controls}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Non-alcoholic fatty liver disease (NAFLD) is associated with higher mortality, but whether a NAFLD diagnosis improves the prediction of death beyond routinely recorded metabolic risk factors is a separate question that association studies do not answer.
+
+\noindent\textbf{Methods.} We analysed a de-identified community cohort of \RNNafld{} people with NAFLD and \RNControls{} matched controls (\RNSets{} matched sets, \RDeaths{} deaths, median follow-up \RMedianFuYears{} years). Association was estimated with Cox models stratified by matched set, with missing body mass index (BMI) and high-density lipoprotein (HDL) multiply imputed. Prediction of 10-year mortality was evaluated on a held-out test set of disjoint matched sets, comparing nested Cox models (age and sex; plus BMI, HDL and four comorbidities; plus NAFLD) and a random survival forest, with cluster-bootstrap intervals and a 20-split sensitivity analysis. Data-quality checks were performed before modelling.
+
+\noindent\textbf{Results.} Cholesterol values duplicated HDL values in \RCholEqualsHdlPct{}\% of \RCholHdlPairs{} paired records and were excluded. NAFLD was associated with mortality within matched sets (hazard ratio \RHrMatchedCi{}), attenuated after adjustment for BMI, HDL and comorbidities (\RHrFullCi{}). Yet adding NAFLD to the metabolic model changed Uno's C by \RDMTwoVsMOneUnoCCi{}, whereas the metabolic factors themselves added \RDMOneVsMZeroUnoCCi{} over age and sex. The random survival forest discriminated worse than the Cox model (\RDRsfVsMTwoUnoCCi{}).
+
+\noindent\textbf{Conclusions.} NAFLD is a marker of excess mortality, but once age, sex and metabolic comorbidity are known it carries almost no additional prognostic information for all-cause death. A strong association does not imply useful incremental prediction.
+\end{abstract}
+
+\keywords{non-alcoholic fatty liver disease; mortality; matched cohort; multiple imputation; incremental value; prediction; data quality}
+
+\section{Introduction}
+
+Non-alcoholic fatty liver disease, recently renamed metabolic dysfunction-associated steatotic liver disease \citep{rinella2023delphi}, affects about a quarter of adults worldwide and is associated with increased mortality \citep{younossi2016global}. Much of this excess risk is shared with the metabolic conditions that accompany NAFLD: obesity, diabetes, dyslipidaemia, hypertension and cardiovascular disease. In a community study from Olmsted County, Minnesota, \citet{allen2018nafld} showed that NAFLD was associated with higher mortality relative to age- and sex-matched controls and with a greater burden of metabolic disease.
+
+For clinical practice, two questions should be kept apart. The first is aetiological or descriptive: are people with NAFLD at higher risk of death than comparable people without it? The second is prognostic: does knowing that someone has NAFLD improve our ability to predict who will die, once we already know their age, sex and metabolic comorbidities? A risk factor can be strongly associated with an outcome and still add little to prediction, because discrimination depends on how well a marker separates individuals, not on the size of a relative risk \citep{pepe2004limitations, pencina2008evaluating}.
+
+We address both questions in the de-identified data released from the Olmsted County study, with attention to data quality, missing data and the uncertainty of incremental-value estimates.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data are the public, de-identified release of the Olmsted County NAFLD study \citep{allen2018nafld}, distributed with the R \texttt{survival} package. To protect confidentiality, all times are days from an index date, original dates are removed, and the release is a 90\% random sample of the study population; results therefore do not match the original publication exactly. The release links each NAFLD case to its matched controls; the documentation does not list the matching variables, but age and sex distributions are nearly identical between groups (Table~\ref{tab:table1}). Of \RNSets{} matched sets, some lack the case because of the random sampling; all available people were analysed. Three files were combined: person-level data (age, sex, BMI, follow-up and vital status), dated laboratory and vital-sign measurements, and dated diagnoses.
+
+\subsection{Data-quality assessment}
+
+Before modelling, every candidate variable was examined. Total cholesterol was identical to HDL cholesterol in \RCholEqualsHdlPct{}\% of \RCholHdlPairs{} records measured on the same day for the same person, which indicates a data-processing error in the release; cholesterol was excluded. Systolic blood pressure was recorded at baseline for about 13\% of people and contained \RSbpImplausible{} physiologically impossible values among \RSbpRecords{} records (below 60 or above 260 mmHg); blood pressure and smoking, which was similarly sparse, were excluded. The FIB-4 fibrosis score was recorded only for NAFLD cases and was excluded to avoid encoding case status. BMI values outside 12--80 kg/m$^2$ were set to missing.
+
+\subsection{Variables}
+
+Baseline comorbidities were diagnoses of diabetes, hypertension, dyslipidaemia and cardiovascular disease (myocardial infarction, angina or ischaemia, stroke, heart failure, atrial fibrillation or cardiac arrest) recorded on or before the index date. Baseline HDL was the most recent value within two years before the index date. The outcome was death from any cause. BMI was missing for \RBmiMissingPct{}\% and HDL for \RHdlMissingPct{}\% of people, more often among controls.
+
+\subsection{Association analysis}
+
+The hazard ratio for death comparing NAFLD cases with controls was estimated with Cox models stratified by matched set, so that each case is compared only with its own controls. Three models were fitted: matched only; additionally adjusted for BMI (linear and quadratic); and additionally adjusted for HDL and the four comorbidities. Missing BMI and HDL were multiply imputed ten times by chained equations, with the outcome (log follow-up time and death indicator) included in the imputation model \citep{white2009imputing, moons2006using}; estimates were combined with Rubin's rules \citep{rubin1987multiple} and Barnard--Rubin degrees of freedom \citep{barnard1999small}.
+
+\subsection{Prediction analysis}
+
+For prediction, matched sets were randomly divided into a training set (70\%; \RNTrain{} people) and a test set (30\%; \RNTest{} people, \RDeathsTest{} deaths), so that no matched set contributed to both. Missing values were imputed with a model fitted on the training data only and without outcome information, since a new patient's outcome is unknown when their risk is predicted. Three nested Cox models were fitted: M0 (age, age squared, sex); M1 (M0 plus BMI, BMI squared, HDL and the four comorbidities); and M2 (M1 plus NAFLD). A random survival forest \citep{ishwaran2008random} with M2's inputs was also fitted. The prediction horizon was 10 years. Test-set performance was summarised by Harrell's C, Uno's C truncated at 10 years \citep{uno2011cstatistics}, time-dependent AUC and Brier score at 10 years, the observed-to-expected ratio and the calibration slope. Intervals came from \RNBootOk{} bootstrap resamples of matched sets, and differences between models were computed on the same resamples. To assess dependence on the particular partition, the analysis of the Cox models was repeated over \RNRepeats{} further random partitions. The study is reported in line with TRIPOD where applicable \citep{collins2015tripod}.
+
+\subsection{Numerical safeguards}
+
+In an earlier run, the repeated-partition analysis revealed that the default Newton--Raphson algorithm diverged for some partitions, producing implausible coefficients. All Cox fits were therefore performed with damped Newton steps, and any convergence warning was made a fatal error, so that no unconverged model can contribute to the reported results.
+
+\section{Results}
+
+\subsection{Cohort}
+
+Table~\ref{tab:table1} describes the cohort. People with NAFLD had higher BMI and lower HDL and more often had diabetes, hypertension, dyslipidaemia and cardiovascular disease. The Kaplan--Meier 10-year mortality was \RKmOneZeroNafld{}\% among people with NAFLD and \RKmOneZeroControl{}\% among controls (log-rank $P=\RLogrankP{}$; Figure~\ref{fig:km}).
+
+\input{generated/table1.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{km}
+\caption{Cumulative mortality (Kaplan--Meier, with 95\% confidence bands) among people with NAFLD and their matched controls.}
+\label{fig:km}
+\end{figure}
+
+\subsection{Association}
+
+Within matched sets, NAFLD was associated with a hazard ratio for death of \RHrMatchedCi{}. Adjustment for BMI changed this little (\RHrBmiCi{}), while further adjustment for HDL and comorbidities attenuated it to \RHrFullCi{} (Table~\ref{tab:hazard_ratios}, Figure~\ref{fig:forest}). Part of the excess mortality associated with NAFLD is therefore shared with its metabolic comorbidities, but an independent association remains.
+
+\input{generated/hazard_ratios.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.75\linewidth]{hr_forest}
+\caption{Hazard ratio for death, NAFLD versus matched controls, with progressive adjustment (Cox models stratified by matched set, pooled over ten imputations).}
+\label{fig:forest}
+\end{figure}
+
+\subsection{Prediction}
+
+Tables~\ref{tab:discrimination} and~\ref{tab:calibration_table} show test-set performance. Age and sex alone discriminated well (Uno's C \RMZeroUnoCCi{}), reflecting the steep age gradient in mortality. Adding BMI, HDL and comorbidities improved Uno's C by \RDMOneVsMZeroUnoCCi{} (Table~\ref{tab:increments}). Adding NAFLD to that model changed Uno's C by \RDMTwoVsMOneUnoCCi{} and the Brier score by \RDMTwoVsMOneBrierTCi{}; both intervals include zero. The random survival forest discriminated worse than the Cox model M2 (difference \RDRsfVsMTwoUnoCCi{}) and was less well calibrated (slope \RRsfCalSlopeCi{}).
+
+\input{generated/discrimination.tex}
+\input{generated/calibration_table.tex}
+\input{generated/increments.tex}
+
+The calibration slope of M2 was \RMTwoCalSlopeCi{}, but its observed-to-expected ratio was \RMTwoOeRatioCi{}. This reflects the particular partition rather than the model: in the training set the mean predicted 10-year risk (\RPredOneZeroTrainMTwo{}\%) matched the observed risk (\RKmOneZeroTrain{}\%), whereas the observed 10-year mortality in the test partition was higher (\RKmOneZeroTest{}\%). Across \RNRepeats{} repeated partitions (Table~\ref{tab:repeated_splits}) the median O/E ratio was \RRepOeMedian{} (range \RRepOeMin{} to \RRepOeMax{}), the gain from metabolic factors had a median of \RRepDcMOneMedian{}, and the gain from NAFLD a median of \RRepDcNafldMedian{} (maximum \RRepDcNafldMax{}).
+
+\input{generated/repeated_splits.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.6\linewidth]{calibration}
+\caption{Calibration of model M2 in the test set: mean predicted against Kaplan--Meier observed 10-year mortality within deciles of predicted risk.}
+\label{fig:cal}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+In this community cohort, people with NAFLD had higher mortality than matched controls, and an association persisted after adjustment for BMI, HDL and metabolic comorbidity. Nonetheless, NAFLD added essentially nothing to the prediction of 10-year death once age, sex and those factors were known. Metabolic factors themselves added modestly to age and sex. A flexible random survival forest did not improve on the Cox model.
+
+\subsection{Why association and prediction diverge}
+
+A hazard ratio around 1.4 for a binary marker present in a fifth of the population can only shift individual risks modestly, and those shifts overlap heavily with risk differences already explained by age, diabetes and cardiovascular disease, which are themselves more common in NAFLD. This is a well-described property of discrimination measures \citep{pepe2004limitations}: markers with substantial relative risks frequently fail to improve concordance. The finding does not diminish NAFLD as a target for prevention, but it suggests that, for estimating all-cause mortality risk in an individual, the diagnosis is largely redundant with information already in the record. Hazard ratios from observational data should also not be read causally \citep{hernan2010hazards}.
+
+\subsection{Data quality}
+
+The duplication of HDL values into the cholesterol field and the implausible blood-pressure values would have been easy to miss. Analyses that used cholesterol from this release would have entered HDL twice under two names. Such checks should precede any modelling of public data.
+
+\subsection{Strengths and limitations}
+
+Strengths include the matched design, which removes confounding by the matching factors in the association analysis; multiple imputation with appropriate separation between association and prediction imputation models; evaluation on disjoint matched sets with cluster-bootstrap inference; a repeated-partition sensitivity analysis, which also exposed and led to the correction of a numerical failure; and a fully reproducible pipeline. Limitations: the release is a de-identified 90\% sample without calendar dates; NAFLD ascertainment depended on clinical diagnosis, so controls may include undiagnosed NAFLD, which would bias associations towards the null; important predictors (blood pressure, smoking, liver fibrosis in controls) were unavailable or unusable; and cause of death was not available, so liver-related mortality, where NAFLD may be more informative, could not be examined.
+
+\section{Conclusions}
+
+NAFLD was associated with higher mortality but did not improve the prediction of 10-year death beyond age, sex and metabolic comorbidity. Studies of new prognostic markers should report incremental predictive value with uncertainty, not association alone.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} The de-identified data are publicly available in the R \texttt{survival} package (datasets \texttt{nafld1}, \texttt{nafld2}, \texttt{nafld3}) and through the Rdatasets repository. The download URLs and SHA-256 checksums are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository; every number in this article is generated by the code.
+
+\noindent\textbf{Ethics.} Secondary analysis of publicly released, de-identified data. [Confirm with your institution whether ethical review is required.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

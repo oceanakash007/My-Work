@@ -1,0 +1,23 @@
+{
+  "cases": 33,
+  "failures": [],
+  "gate": "PASSED",
+  "metrics": {
+    "assignment_balance": 1.0,
+    "decision_accuracy": 1.0,
+    "false_rollback_rate": 0.016667,
+    "replay_fidelity": 1.0,
+    "rollback_integrity": 1.0,
+    "shadow_isolation": 1.0
+  },
+  "passed": 33,
+  "regressions": [],
+  "thresholds": {
+    "assignment_balance": 0.95,
+    "decision_accuracy": 1.0,
+    "false_rollback_rate": 0.1,
+    "replay_fidelity": 1.0,
+    "rollback_integrity": 1.0,
+    "shadow_isolation": 1.0
+  }
+}

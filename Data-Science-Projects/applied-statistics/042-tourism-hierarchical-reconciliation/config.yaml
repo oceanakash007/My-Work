@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:tsibble/tourism
+analysis:
+  origins: ["2013 Q4", "2014 Q4", "2015 Q4"]
+  horizon: 8

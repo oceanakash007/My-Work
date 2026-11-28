@@ -1,0 +1,28 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Effects of each plan relative to free care (site and year fixed effects, baseline covariates)}\label{tab:plan_effects}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Outcome & Plan vs Free & Estimate & Lower 95\% & Upper 95\% \\
+\midrule
+Any use (percentage points) & 25\% & -7.98 & -9.79 & -6.17 \\
+Any use (percentage points) & 50\% & -11.67 & -14.71 & -8.64 \\
+Any use (percentage points) & 95\% & -19.72 & -22.24 & -17.21 \\
+Any use (percentage points) & Individual deductible & -14.37 & -16.22 & -12.52 \\
+Spending (\$) & 25\% & -27.70 & -56.35 & 0.96 \\
+Spending (\$) & 50\% & -24.59 & -96.74 & 47.55 \\
+Spending (\$) & 95\% & -56.88 & -88.96 & -24.80 \\
+Spending (\$) & Individual deductible & -42.39 & -68.21 & -16.56 \\
+Physician visits (rate ratio) & 25\% & 0.77 & 0.70 & 0.84 \\
+Physician visits (rate ratio) & 50\% & 0.67 & 0.59 & 0.76 \\
+Physician visits (rate ratio) & 95\% & 0.65 & 0.58 & 0.73 \\
+Physician visits (rate ratio) & Individual deductible & 0.68 & 0.62 & 0.74 \\
+Any inpatient (pp) & 25\% & -1.67 & -2.94 & -0.39 \\
+Any inpatient (pp) & 50\% & -2.64 & -4.32 & -0.96 \\
+Any inpatient (pp) & 95\% & -2.48 & -3.87 & -1.09 \\
+Any inpatient (pp) & Individual deductible & -0.95 & -2.14 & 0.23 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Linear models for any use, spending and any inpatient use; Poisson model for visits. Standard errors clustered by person.\end{minipage}
+\end{table}

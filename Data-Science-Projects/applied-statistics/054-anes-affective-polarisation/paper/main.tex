@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{The rise of out-party animosity in the United States, 1978--2012: trends, composition and individual stability in ANES party thermometers}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Affective polarisation, the gap between partisans' warmth toward their own party and toward the other, has grown in the United States. We describe the trend over three decades, ask whether it reflects more intense partisans or more intense feelings among partisans of every strength, and examine individual stability.
+
+\noindent\textbf{Methods.} We analysed \RNPartisans{} partisans, including leaners, in \RNYears{} American National Election Studies from 1978 to 2012. The affective gap was the in-party minus out-party thermometer rating (0--100). Trends were estimated by regression with respondent-clustered errors; change between 1978--1982 and 2008--2012 was decomposed into changes in the mix of partisan strength and changes within strength groups; heterogeneity by education, political interest and age was tested; and \RNPanelPairs{} within-person panel pairs assessed stability.
+
+\noindent\textbf{Results.} The gap rose by \RDGapCi{} points between the early and late periods, almost entirely through cooler out-party ratings (\RDOutCi) rather than warmer in-party ratings (\RDInCi). The share rating the other party at 20 or below rose from \RPctLeTwentyOutEarly\% to \RPctLeTwentyOutLate\%. The share of strong partisans rose, but composition explained only \RSsCompPct\% of the increase; gaps widened within every strength group. Polarisation grew faster among the most politically interested (\RHetInterestCi{} points per decade) but not differentially by college education. In panels, individual gaps correlated \RPanelR{} across waves.
+
+\noindent\textbf{Conclusions.} Rising affective polarisation in this period was driven by growing dislike of the other party, shared across partisans of all strengths, with only a modest role for the growth of strong partisanship.
+\end{abstract}
+
+\keywords{affective polarisation; negative partisanship; feeling thermometers; American National Election Studies; decomposition; public opinion}
+
+\section{Introduction}
+
+Americans' feelings toward the opposing party have become markedly colder, a pattern called affective polarisation \citep{iyengar2012affect, iyengar2019origins}. Explanations emphasise partisan identity as a social identity \citep{mason2018uncivil}, sorting of ideology and other identities along party lines, and changes in the media environment. Evidence that dislike of the other side, rather than enthusiasm for one's own, increasingly drives political behaviour has been described as negative partisanship \citep{abramowitz2016rise}. The United States has seen faster growth than most other democracies \citep{boxell2024cross}.
+
+We use the ANES party thermometers, a standard measure \citep{druckman2019we}, to ask three questions: (i) did the gap grow through in-party warmth or out-party coldness; (ii) is the growth explained by an increase in strong partisans or by change within each level of partisan strength; and (iii) did some groups polarise faster than others?
+
+\section{Methods}
+
+\subsection{Data and measures}
+
+The extract contains \RNRows{} respondents from \RNYears{} ANES surveys between 1978 and 2012, with feeling-thermometer ratings of the Democratic and Republican parties. Partisans were respondents identifying with or leaning toward a party on the seven-point scale; pure independents (\RPctPureIndep\% of all respondents) were excluded. Partisan strength was strong, weak, or leaner. The affective gap was the in-party rating minus the out-party rating. Survey weights were not included in the extract.
+
+\subsection{Analysis}
+
+Linear trends per decade were estimated for the gap, in-party and out-party ratings, overall and by party, with standard errors clustered by respondent because panel respondents appear in more than one year. Change between 1978--1982 and 2008--2012 was decomposed by a symmetric shift-share (Kitagawa) decomposition \citep{kitagawa1955components} into a composition component (changing shares of strong, weak and leaning partisans) and a within-group component, with bootstrap intervals. Heterogeneity in the trend was assessed by interacting decade with a college degree, high political interest (follows public affairs ``most of the time'') and age, adjusting for party and strength. Within-person stability was measured with respondents interviewed in two or more panel waves (1990--1992, 1992--1996, 2000--2002) who kept the same party. Analyses used Python with statsmodels.
+
+\section{Results}
+
+The gap among partisans rose from \RGapOneNineSevenEight{} points in 1978 to \RGapTwoZeroOneTwo{} in 2012 (Figure~\ref{fig:tr}). In-party ratings were essentially flat (\RInOneNineSevenEight{} in 1978, \RInTwoZeroOneTwo{} in 2012), whereas out-party ratings fell from \ROutOneNineSevenEight{} to \ROutTwoZeroOneTwo. Comparing 1978--1982 with 2008--2012, the gap widened by \RDGapCi{} points, the out-party rating fell by \RDOutCi{} and the in-party rating changed by \RDInCi. The share of partisans rating the other party at zero rose from \RPctZeroOutEarly\% to \RPctZeroOutLate\%.
+
+\input{generated/trends.tex}
+
+The linear trends in Table~\ref{tab:trends} confirm this pattern: the gap grew by \RTrendGap{} points per decade, and the out-party rating fell by \RTrendOut{} points per decade, with a slightly faster increase in the gap among Democrats (\RTrendGapDem) than Republicans (\RTrendGapRep).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{trends}
+\caption{Left: mean in-party and out-party thermometer ratings among partisans. Right: affective gap by partisan strength.}
+\label{fig:tr}
+\end{figure}
+
+The share of strong partisans rose from \RStrongOneNineSevenEight\% in 1978 to \RStrongTwoZeroOneTwo\% in 2012, and strong partisans have the largest gaps. However, the shift-share decomposition (Table~\ref{tab:shiftshare}) attributed only \RSsComp{} of the \RSsTotal-point increase (\RSsCompPct\%; 95\% CI \RSsCompPctLo--\RSsCompPctHi\%) to this change in composition; the remaining \RSsWithin{} points reflected wider gaps within every group, by \RChgStrong{} points among strong partisans, \RChgWeak{} among weak partisans and \RChgLeaner{} among leaners.
+
+\input{generated/shiftshare.tex}
+
+Holding party and strength constant, the gap grew faster among respondents with high political interest (additional \RHetInterestCi{} points per decade) but not differently for college graduates (\RHetCollegeCi) or by age (\RHetAgeCi{} per decade per 10 years of age; $n = \RNHet$). Among panel respondents, the gap was moderately stable (correlation \RPanelR{} between waves two to four years apart), with an average absolute change of \RPanelAbsChange{} points and a mean change of \RPanelMeanChange{} points.
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+From 1978 to 2012, affective polarisation among American partisans grew by about 16 points on the thermometer scale. Almost all of the increase came from colder feelings toward the other party, and it occurred among weak partisans and leaners as well as strong partisans; the growth in strong partisanship explained only about a fifth of it.
+
+\subsection{Interpretation}
+
+The flat in-party ratings and falling out-party ratings support the negative-partisanship account \citep{abramowitz2016rise}. Growth within every strength group suggests a broad change in how partisans view opponents rather than a change in who identifies strongly \citep{mason2018uncivil}. Faster polarisation among the politically interested is consistent with their greater exposure to elite and media cues. The moderate panel correlation indicates that individual thermometer gaps contain considerable short-term variation or measurement error, so aggregate trends are more reliable than individual scores.
+
+\subsection{Strengths and limitations}
+
+Strengths: a consistent measure over 34 years, respondent-clustered inference, a formal decomposition and panel evidence. Limitations: unweighted analysis; the 2012 survey added an internet sample, and mode differences could affect thermometer ratings; thermometers measure feelings toward parties rather than toward ordinary partisans \citep{druckman2019we}; the decomposition is descriptive and depends on the categories used; and panel waves cover only parts of the period.
+
+\section{Conclusions}
+
+Affective polarisation in the United States between 1978 and 2012 was mainly a story of growing dislike of the other party, shared across partisans of every strength. Explanations that rely solely on an increase in strong partisans cannot account for it.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{anes\_partytherms} from the R \texttt{stevedata} package (extract of the ANES Time Series Cumulative Data File), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of anonymised public survey data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

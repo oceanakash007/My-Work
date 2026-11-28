@@ -1,0 +1,12 @@
+# The suite: quiet, isolated, and with its own store so no test can see
+# another's extractions or audit entries.
+observability:
+  log_json: false
+  log_level: WARNING
+auth:
+  require_auth: false
+store:
+  sqlite_path: var/docint-test.sqlite
+  audit_path: var/audit-test.jsonl
+parsing:
+  render_dir: var/renders-test

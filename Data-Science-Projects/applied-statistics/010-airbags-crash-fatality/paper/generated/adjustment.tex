@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Odds ratio for death, airbag versus no airbag, under progressive adjustment}\label{tab:adjustment}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Adjustment & OR (survey-weighted) & Lower 95\% & Upper 95\% & OR (unweighted) & Lower 95\%  & Upper 95\%  \\
+\midrule
+Crude & 0.54 & 0.43 & 0.68 & 0.62 & 0.54 & 0.71 \\
++ seatbelt & 0.72 & 0.61 & 0.83 & 0.75 & 0.65 & 0.87 \\
++ impact speed & 1.07 & 0.90 & 1.27 & 0.97 & 0.83 & 1.13 \\
++ frontal impact & 0.97 & 0.79 & 1.18 & 0.88 & 0.75 & 1.02 \\
++ occupant age, sex, role & 0.99 & 0.80 & 1.23 & 0.88 & 0.77 & 1.01 \\
++ vehicle model year & 0.72 & 0.50 & 1.04 & 0.78 & 0.61 & 1.00 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Logistic regression; survey weights are the NASS national inflation factors; standard errors clustered by primary sampling unit.\end{minipage}
+\end{table}

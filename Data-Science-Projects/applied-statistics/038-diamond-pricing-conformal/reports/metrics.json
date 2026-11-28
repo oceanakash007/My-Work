@@ -1,0 +1,514 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:ggplot2/diamonds"
+      },
+      "analysis": {
+        "split": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "alpha": 0.1,
+        "lightgbm": {
+          "n_estimators": 600,
+          "learning_rate": 0.05,
+          "num_leaves": 63,
+          "min_child_samples": 20,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.9,
+          "n_jobs": 2
+        }
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "gbm_seconds": 5.67,
+      "total_seconds": 9.5
+    }
+  },
+  "scalars": {
+    "n_raw": {
+      "value": 53940,
+      "text": "53,940",
+      "note": ""
+    },
+    "n_bad_dims": {
+      "value": 23,
+      "text": "23",
+      "note": ""
+    },
+    "n_dup": {
+      "value": 146,
+      "text": "146",
+      "note": ""
+    },
+    "n": {
+      "value": 53772,
+      "text": "53,772",
+      "note": ""
+    },
+    "price_med": {
+      "value": 2401.0,
+      "text": "2,401",
+      "note": ""
+    },
+    "price_max": {
+      "value": 18823,
+      "text": "18,823",
+      "note": ""
+    },
+    "n_train": {
+      "value": 27051,
+      "text": "27,051",
+      "note": ""
+    },
+    "n_cal": {
+      "value": 13479,
+      "text": "13,479",
+      "note": ""
+    },
+    "n_test": {
+      "value": 13242,
+      "text": "13,242",
+      "note": ""
+    },
+    "hed_r2": {
+      "value": 0.9828859529203119,
+      "text": "0.983",
+      "note": ""
+    },
+    "elast_carat": {
+      "value": 1.8852832802469461,
+      "text": "1.885",
+      "note": ""
+    },
+    "elast_carat_lo": {
+      "value": 1.8817280593954773,
+      "text": "1.882",
+      "note": ""
+    },
+    "elast_carat_hi": {
+      "value": 1.888838501098415,
+      "text": "1.889",
+      "note": ""
+    },
+    "elast_carat_ci": {
+      "value": null,
+      "text": "1.885 (95% CI 1.882 to 1.889)",
+      "note": ""
+    },
+    "prem_if": {
+      "value": 201.17412803716888,
+      "text": "201",
+      "note": ""
+    },
+    "prem_d": {
+      "value": 67.23452405465338,
+      "text": "67",
+      "note": ""
+    },
+    "prem_ideal": {
+      "value": 17.625948642115972,
+      "text": "18",
+      "note": ""
+    },
+    "r2drop_cut": {
+      "value": 0.0010469200910405707,
+      "text": "0.001",
+      "note": ""
+    },
+    "r2drop_color": {
+      "value": 0.016093854673218666,
+      "text": "0.016",
+      "note": ""
+    },
+    "r2drop_clarity": {
+      "value": 0.032695929537869706,
+      "text": "0.033",
+      "note": ""
+    },
+    "r2_carat_only": {
+      "value": 0.9340184866735217,
+      "text": "0.934",
+      "note": ""
+    },
+    "rmse_hed": {
+      "value": 0.1337634777743363,
+      "text": "0.134",
+      "note": ""
+    },
+    "mape_hed": {
+      "value": 10.444700895175014,
+      "text": "10.4",
+      "note": ""
+    },
+    "rmse_gbm": {
+      "value": 0.08738948057251535,
+      "text": "0.087",
+      "note": ""
+    },
+    "mape_gbm": {
+      "value": 6.254946273741867,
+      "text": "6.3",
+      "note": ""
+    },
+    "cov_normal": {
+      "value": 89.96375169913911,
+      "text": "90.0",
+      "note": ""
+    },
+    "w_normal": {
+      "value": 1085.8522130420974,
+      "text": "1,086",
+      "note": ""
+    },
+    "rw_normal": {
+      "value": 54.822416304318075,
+      "text": "55",
+      "note": ""
+    },
+    "worst_normal": {
+      "value": 83.40807174887892,
+      "text": "83.4",
+      "note": ""
+    },
+    "cov_hedsc": {
+      "value": 89.91844132306298,
+      "text": "89.9",
+      "note": ""
+    },
+    "w_hedsc": {
+      "value": 1084.9582303702541,
+      "text": "1,085",
+      "note": ""
+    },
+    "rw_hedsc": {
+      "value": 54.76757925099167,
+      "text": "55",
+      "note": ""
+    },
+    "worst_hedsc": {
+      "value": 83.40807174887892,
+      "text": "83.4",
+      "note": ""
+    },
+    "cov_gbmsc": {
+      "value": 89.76740673614258,
+      "text": "89.8",
+      "note": ""
+    },
+    "w_gbmsc": {
+      "value": 659.4617844386325,
+      "text": "659",
+      "note": ""
+    },
+    "rw_gbmsc": {
+      "value": 31.36360659985149,
+      "text": "31",
+      "note": ""
+    },
+    "worst_gbmsc": {
+      "value": 76.23318385650224,
+      "text": "76.2",
+      "note": ""
+    },
+    "cov_gbmnc": {
+      "value": 89.67678598399034,
+      "text": "89.7",
+      "note": ""
+    },
+    "w_gbmnc": {
+      "value": 664.0903304177975,
+      "text": "664",
+      "note": ""
+    },
+    "rw_gbmnc": {
+      "value": 29.058566437546606,
+      "text": "29",
+      "note": ""
+    },
+    "worst_gbmnc": {
+      "value": 79.37219730941703,
+      "text": "79.4",
+      "note": ""
+    },
+    "cov_qraw": {
+      "value": 80.56940039268993,
+      "text": "80.6",
+      "note": ""
+    },
+    "w_qraw": {
+      "value": 549.1180473293873,
+      "text": "549",
+      "note": ""
+    },
+    "rw_qraw": {
+      "value": 25.52647246345684,
+      "text": "26",
+      "note": ""
+    },
+    "worst_qraw": {
+      "value": 68.38565022421524,
+      "text": "68.4",
+      "note": ""
+    },
+    "cov_cqr": {
+      "value": 89.48044102099381,
+      "text": "89.5",
+      "note": ""
+    },
+    "w_cqr": {
+      "value": 679.5154138040843,
+      "text": "680",
+      "note": ""
+    },
+    "rw_cqr": {
+      "value": 32.06496551719204,
+      "text": "32",
+      "note": ""
+    },
+    "worst_cqr": {
+      "value": 82.0627802690583,
+      "text": "82.1",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.15833333333333333,
+      "text": "0.2",
+      "note": ""
+    }
+  },
+  "tables": {
+    "hedonic": {
+      "caption": "Hedonic log-price model: price premium of each grade relative to the lowest grade, holding carat fixed",
+      "rows": [
+        {
+          "Attribute": "Cut",
+          "Level (vs worst)": "Good",
+          "Price premium (%)": 8.9459404475,
+          "95% CI": "7.6 to 10.3"
+        },
+        {
+          "Attribute": "Cut",
+          "Level (vs worst)": "Very Good",
+          "Price premium (%)": 12.6311625561,
+          "95% CI": "11.3 to 14.0"
+        },
+        {
+          "Attribute": "Cut",
+          "Level (vs worst)": "Premium",
+          "Price premium (%)": 15.1014784681,
+          "95% CI": "13.7 to 16.5"
+        },
+        {
+          "Attribute": "Cut",
+          "Level (vs worst)": "Ideal",
+          "Price premium (%)": 17.6259486421,
+          "95% CI": "16.2 to 19.0"
+        },
+        {
+          "Attribute": "Color",
+          "Level (vs worst)": "I",
+          "Price premium (%)": 15.1403158404,
+          "95% CI": "14.1 to 16.2"
+        },
+        {
+          "Attribute": "Color",
+          "Level (vs worst)": "H",
+          "Price premium (%)": 30.0722037503,
+          "95% CI": "29.0 to 31.2"
+        },
+        {
+          "Attribute": "Color",
+          "Level (vs worst)": "G",
+          "Price premium (%)": 42.352217666,
+          "95% CI": "41.2 to 43.5"
+        },
+        {
+          "Attribute": "Color",
+          "Level (vs worst)": "F",
+          "Price premium (%)": 51.8874579551,
+          "95% CI": "50.6 to 53.1"
+        },
+        {
+          "Attribute": "Color",
+          "Level (vs worst)": "E",
+          "Price premium (%)": 58.0816578798,
+          "95% CI": "56.8 to 59.4"
+        },
+        {
+          "Attribute": "Color",
+          "Level (vs worst)": "D",
+          "Price premium (%)": 67.2345240547,
+          "95% CI": "65.7 to 68.8"
+        },
+        {
+          "Attribute": "Clarity",
+          "Level (vs worst)": "SI2",
+          "Price premium (%)": 51.580622241,
+          "95% CI": "48.3 to 55.0"
+        },
+        {
+          "Attribute": "Clarity",
+          "Level (vs worst)": "SI1",
+          "Price premium (%)": 78.8831174148,
+          "95% CI": "75.0 to 82.8"
+        },
+        {
+          "Attribute": "Clarity",
+          "Level (vs worst)": "VS2",
+          "Price premium (%)": 108.205901993,
+          "95% CI": "103.7 to 112.8"
+        },
+        {
+          "Attribute": "Clarity",
+          "Level (vs worst)": "VS1",
+          "Price premium (%)": 122.5986383055,
+          "95% CI": "117.8 to 127.6"
+        },
+        {
+          "Attribute": "Clarity",
+          "Level (vs worst)": "VVS2",
+          "Price premium (%)": 155.4881139298,
+          "95% CI": "149.8 to 161.3"
+        },
+        {
+          "Attribute": "Clarity",
+          "Level (vs worst)": "VVS1",
+          "Price premium (%)": 173.0103032619,
+          "95% CI": "166.9 to 179.3"
+        },
+        {
+          "Attribute": "Clarity",
+          "Level (vs worst)": "IF",
+          "Price premium (%)": 201.1741280372,
+          "95% CI": "194.0 to 208.5"
+        }
+      ]
+    },
+    "intervals": {
+      "caption": "90% prediction intervals for price on the test set (13,242 diamonds)",
+      "rows": [
+        {
+          "Method": "Hedonic OLS, normal theory",
+          "Coverage": 0.899637517,
+          "Median width ($)": 1085.8522130421,
+          "Median relative width": 0.548224163,
+          "Worst carat-band coverage": 0.8340807175
+        },
+        {
+          "Method": "Hedonic OLS, split conformal",
+          "Coverage": 0.8991844132,
+          "Median width ($)": 1084.9582303703,
+          "Median relative width": 0.5476757925,
+          "Worst carat-band coverage": 0.8340807175
+        },
+        {
+          "Method": "LightGBM, split conformal",
+          "Coverage": 0.8976740674,
+          "Median width ($)": 659.4617844386,
+          "Median relative width": 0.313636066,
+          "Worst carat-band coverage": 0.7623318386
+        },
+        {
+          "Method": "LightGBM, normalised conformal",
+          "Coverage": 0.8967678598,
+          "Median width ($)": 664.0903304178,
+          "Median relative width": 0.2905856644,
+          "Worst carat-band coverage": 0.7937219731
+        },
+        {
+          "Method": "LightGBM quantiles (uncalibrated)",
+          "Coverage": 0.8056940039,
+          "Median width ($)": 549.1180473294,
+          "Median relative width": 0.2552647246,
+          "Worst carat-band coverage": 0.6838565022
+        },
+        {
+          "Method": "LightGBM quantiles + CQR",
+          "Coverage": 0.8948044102,
+          "Median width ($)": 679.5154138041,
+          "Median relative width": 0.3206496552,
+          "Worst carat-band coverage": 0.8206278027
+        }
+      ]
+    },
+    "bands": {
+      "caption": "Coverage of 90% intervals by carat band",
+      "rows": [
+        {
+          "Method": "Hedonic OLS, normal theory",
+          "Coverage, <0.5 ct": 0.8573570358,
+          "Coverage, 0.5-1 ct": 0.9464161447,
+          "Coverage, 1-1.5 ct": 0.9030732861,
+          "Coverage, 1.5-2 ct": 0.9169590643,
+          "Coverage, 2+ ct": 0.8340807175
+        },
+        {
+          "Method": "Hedonic OLS, split conformal",
+          "Coverage, <0.5 ct": 0.856071964,
+          "Coverage, 0.5-1 ct": 0.9464161447,
+          "Coverage, 1-1.5 ct": 0.9030732861,
+          "Coverage, 1.5-2 ct": 0.9169590643,
+          "Coverage, 2+ ct": 0.8340807175
+        },
+        {
+          "Method": "LightGBM, split conformal",
+          "Coverage, <0.5 ct": 0.9239665881,
+          "Coverage, 0.5-1 ct": 0.9044305266,
+          "Coverage, 1-1.5 ct": 0.8797703479,
+          "Coverage, 1.5-2 ct": 0.8526315789,
+          "Coverage, 2+ ct": 0.7623318386
+        },
+        {
+          "Method": "LightGBM, normalised conformal",
+          "Coverage, <0.5 ct": 0.902334547,
+          "Coverage, 0.5-1 ct": 0.9155648341,
+          "Coverage, 1-1.5 ct": 0.8888888889,
+          "Coverage, 1.5-2 ct": 0.8526315789,
+          "Coverage, 2+ ct": 0.7937219731
+        },
+        {
+          "Method": "LightGBM quantiles (uncalibrated)",
+          "Coverage, <0.5 ct": 0.7918183765,
+          "Coverage, 0.5-1 ct": 0.8297378798,
+          "Coverage, 1-1.5 ct": 0.8226950355,
+          "Coverage, 1.5-2 ct": 0.7649122807,
+          "Coverage, 2+ ct": 0.6838565022
+        },
+        {
+          "Method": "LightGBM quantiles + CQR",
+          "Coverage, <0.5 ct": 0.9053330478,
+          "Coverage, 0.5-1 ct": 0.9030387381,
+          "Coverage, 1-1.5 ct": 0.8882134414,
+          "Coverage, 1.5-2 ct": 0.8573099415,
+          "Coverage, 2+ ct": 0.8206278027
+        }
+      ]
+    }
+  },
+  "figures": {
+    "intervals": "reports/figures/intervals.pdf"
+  }
+}

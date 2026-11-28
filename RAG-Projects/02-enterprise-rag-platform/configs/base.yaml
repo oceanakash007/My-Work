@@ -1,0 +1,101 @@
+# Platform-wide defaults. Per-tenant governance lives in the tenant registry,
+# not here: it changes on a customer's timetable and must produce an audit
+# record. Anything here is a default a tenant policy may narrow, never widen.
+#
+# Secrets are NEVER read from YAML. Set RAG_JWT_SECRET, RAG_PII_MASTER_KEY and
+# provider keys in the environment.
+
+version: "1.0.0"
+data_dir: "data"
+tenants_path: "var/tenants.json"
+
+store:
+  backend: embedded          # embedded | milvus | elasticsearch
+  path: "var/store/chunks.sqlite3"
+  uri: "http://localhost:19530"
+  collection: rag_chunks
+  index_name: rag-chunks
+  consistency_level: Bounded
+  hnsw_m: 32
+  hnsw_ef_construction: 200
+  hnsw_ef_search: 128
+
+embedding:
+  provider: hashing          # offline default; switch to openai for real recall
+  model: local-hashing-v1
+  dimensions: 512
+  batch_size: 96
+
+chunking:
+  chunk_size: 800
+  chunk_overlap: 120
+
+retrieval:
+  top_k: 5
+  candidates: 30
+  low_confidence_threshold: 0.25
+
+routing:
+  enabled: true
+  cheap_model: gpt-4o-mini
+  cheap_prompt_usd_per_1k: 0.00015
+  cheap_completion_usd_per_1k: 0.0006
+  capable_model: gpt-4o
+  capable_prompt_usd_per_1k: 0.0025
+  capable_completion_usd_per_1k: 0.01
+  simple_below: 0.30
+  complex_at: 0.58
+  retry_capable_on_failure: true
+
+cache:
+  enabled: true
+  similarity_threshold: 0.94
+  max_entries_per_bucket: 256
+  default_ttl_seconds: 900.0
+
+llm:
+  # Ordered failover chain. `extractive` last so the platform degrades to
+  # quoting retrieved text rather than to an error page.
+  chain: ["extractive"]
+  temperature: 0.0
+  max_tokens: 800
+  timeout_s: 60.0
+
+governance:
+  audit_path: "var/audit/audit.jsonl"
+  audit_fsync: true
+  use_ner: false
+  attribution_threshold: 0.70
+  block_on_attribution_failure: false
+
+auth:
+  require_auth: true
+  jwt_algorithm: HS256
+  jwt_issuer: rag-platform
+  jwt_audience: rag-platform
+  jwt_leeway_seconds: 30
+  rate_limit_per_minute: 60
+  max_query_chars: 4000
+
+eval:
+  golden_path: "src/ragplatform/eval/golden/golden_set.yaml"
+  report_path: "var/eval/report.json"
+  baseline_path: "eval_baseline.json"
+  isolation_threshold: 1.0
+  groundedness_threshold: 0.80
+  precision_threshold: 0.60
+  max_regression: 0.02
+
+observability:
+  log_level: INFO
+  log_json: true
+  otel_exporter: none
+  service_name: rag-platform
+
+resilience:
+  max_attempts: 4
+  base_delay_s: 0.25
+  max_delay_s: 8.0
+  jitter: 0.3
+  breaker_fail_threshold: 5
+  breaker_reset_s: 30.0

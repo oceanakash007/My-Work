@@ -1,0 +1,9 @@
+seed: 2026
+data:
+  source: rd:stevedata/mm_nhis
+analysis:
+  covariates: [nwhite, age, yedu, famsize, empl, log_inc]
+  n_boot: 300
+  ps_clip: 0.01
+  oster_rmax_multiplier: 1.3
+  low_income_threshold: 50000

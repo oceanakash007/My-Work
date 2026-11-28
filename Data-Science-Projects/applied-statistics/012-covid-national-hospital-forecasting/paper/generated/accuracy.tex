@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Two-week-ahead forecast accuracy across 31 countries (2,586 forecasts)}\label{tab:accuracy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & MAE (log scale) & Lower 95\% & Upper 95\% & WAPE & Median relative error \\
+\midrule
+Naive (last week) & 0.299 & 0.284 & 0.314 & 26.2\% & 23.0\% \\
+Damped trend & 0.248 & 0.232 & 0.263 & 22.2\% & 16.9\% \\
+Ridge (global) & 0.216 & 0.204 & 0.228 & 18.5\% & 15.4\% \\
+LightGBM (global) & 0.189 & 0.179 & 0.200 & 15.0\% & 13.0\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize MAE on log(1 + occupancy per million); intervals from a bootstrap over forecast weeks (all countries in a week resampled together).\end{minipage}
+\end{table}

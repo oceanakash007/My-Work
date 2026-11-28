@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Forecasting the changing age pattern of fertility in Australia and its states: functional data models against simple benchmarks}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Population projections need forecasts of age-specific fertility. Fertility in Australia fell, rose and fell again while childbearing moved to older ages, a challenging setting for extrapolative methods. We compare functional data models with simple benchmarks.
+
+\noindent\textbf{Methods.} Single-year age-specific fertility rates (ages \RAgeMin--\RAgeMax) for Australia and its eight states and territories, \RFirstYear--\RLastYear, were forecast 1--10 years ahead from 18 origins (1995--2012). We compared last year's curve (naive), age-wise random walks with drift, the Lee--Carter model, and functional data models (FDM) with four principal components whose scores were forecast by random walks with drift or damped trends. Accuracy was measured by mean absolute error (MAE) of rates and absolute error of the total fertility rate (TFR).
+
+\noindent\textbf{Results.} Australia's TFR moved from \RTfrOneNineSevenFive{} (1975) to \RTfrTwoZeroZeroOne{} (2001), \RTfrTwoZeroZeroEight{} (2008) and \RTfrTwoZeroTwoTwo{} (2022), while the mean age at childbearing rose from \RMabFirst{} to \RMabLast. The FDM with random-walk scores had the lowest MAE (\RMaeFdmrwd{} births per 1000 women vs \RMaeNaive{} for naive; difference \RDRwdNaiveCi) and was best in \RNRegionsFdmrwdBest{} of \RNRegions{} regions, with gains growing with horizon. It did not improve TFR forecasts over the naive method (difference \RDTfrRwdNaiveCi). Lee--Carter was worst (\RMaeLc), and damped-trend scores were worse than the naive forecast.
+
+\noindent\textbf{Conclusions.} Multi-component functional models capture the shifting age pattern of fertility better than simple benchmarks or Lee--Carter, but forecasting the level of fertility remains no better than assuming no change.
+\end{abstract}
+
+\keywords{fertility forecasting; functional data analysis; Lee--Carter model; principal components; total fertility rate; demographic forecasting; Australia}
+
+\section{Introduction}
+
+Forecasts of age-specific fertility feed population projections for planning schools, health care and pensions \citep{booth2006demographic}. Two features make them difficult: the overall level of fertility changes direction unpredictably, and the age pattern shifts as childbearing is postponed \citep{kohler2002emergence}. Simple methods are hard to beat in cohort fertility forecasting \citep{bohk2018forecasting}.
+
+Principal component methods extend the Lee--Carter mortality model \citep{lee1992modeling, lee1993modeling} to several components; the functional data approach of \citet{hyndman2007robust} smooths each year's age curve, decomposes the curves into a mean and functional principal components \citep{ramsay2005functional}, and forecasts the component scores with univariate time-series models. Comparisons for mortality show that the number of components and the score models matter \citep{shang2011point}. We evaluate these methods for fertility in Australia and its states, which experienced a decline, a recovery and a renewed decline over the evaluation period.
+
+\section{Methods}
+
+\subsection{Data}
+
+Annual age-specific fertility rates (births per 1000 women) for single years of age \RAgeMin--\RAgeMax{} were available for Australia and its \num{8} states and territories from \RFirstYear{} to \RLastYear{}, distributed with \citet{hyndman2021forecasting}. Rates were floored at 0.05 per 1000 before taking logarithms. Small populations (the Northern Territory, the Australian Capital Territory and Tasmania) produce noisier rates.
+
+\subsection{Methods}
+
+All models except the naive forecast worked on log rates. For the Lee--Carter and functional models, each year's log-rate curve was pre-smoothed across age with a Gaussian kernel (bandwidth one year). (1) \emph{Naive}: the last observed curve. (2) \emph{Age-wise random walk with drift} on each age's log rate. (3) \emph{Lee--Carter}: $\log m_{x,t} = a_x + b_x k_t$, with $k_t$ a random walk with drift \citep{lee1992modeling}. (4) and (5) \emph{FDM}: $\log m_{x,t} = \mu_x + \sum_{j=1}^{4}\beta_{t,j}\phi_j(x)$, with components from a singular value decomposition of the centred smoothed curves and scores $\beta_{t,j}$ forecast either by random walks with drift or by damped-trend exponential smoothing \citep{hyndman2007robust}. Four components explained \RVarPcK\% of the variation in Australia's curves (\RVarPcOne\% for the first).
+
+\subsection{Evaluation}
+
+Forecasts were made from every origin from 1995 to 2012, using all data from 1975 up to the origin, for horizons of 1--10 years (fewer when the data ended), giving \RNForecasts{} region--origin--horizon forecasts per method. Accuracy was measured by the MAE of rates over ages and by the absolute and signed error of the TFR (sum of single-year rates divided by 1000). Paired differences were given 95\% bootstrap intervals resampling region--origin blocks. Analyses used Python with NumPy and statsmodels.
+
+\section{Results}
+
+Australian fertility fell from a TFR of \RTfrOneNineSevenFive{} in 1975 to \RTfrTwoZeroZeroOne{} in 2001, recovered to \RTfrTwoZeroZeroEight{} in 2008 and fell to \RTfrTwoZeroTwoTwo{} in 2022 (the minimum was in \RTfrMinYear). Meanwhile the peak of the age curve moved to older ages and flattened (Figure~\ref{fig:fh}, left), and the mean age at childbearing rose from \RMabFirst{} to \RMabLast{} years.
+
+\input{generated/accuracy.tex}
+
+Table~\ref{tab:accuracy} and Figure~\ref{fig:fh} (right) compare the methods. At one year ahead the naive and age-wise drift forecasts were most accurate (MAE \RMaeoneNaive{} and \RMaeoneAgerwd), and the smoothed FDM was slightly worse (\RMaeoneFdmrwd), since pre-smoothing removes some genuine year-to-year structure. From three years ahead, the FDM with random-walk scores was the most accurate, and over all horizons its MAE was \RMaeFdmrwd{} against \RMaeNaive{} for the naive forecast (difference \RDRwdNaiveCi). Damped-trend score forecasts were worse than random walks with drift (\RMaeFdmdamp; difference \RDDampRwdCi), and Lee--Carter was the least accurate method at every horizon (\RMaeLc; difference from naive \RDLcNaiveCi), because a single component cannot represent both the change in level and the shift in timing.
+
+For the TFR, the naive and FDM random-walk forecasts tied (mean absolute error \RTfrNaive{} and \RTfrFdmrwd{}; difference \RDTfrRwdNaiveCi), and all methods had small positive average biases. Methods that extrapolated trends from the period before 2003 benefited from the subsequent rise but suffered after the post-2008 decline: the damped FDM's MAE was \RMaeearlyFdmdamp{} for origins up to 2003 and \RMaelateFdmdamp{} afterwards, compared with \RMaeearlyNaive{} and \RMaelateNaive{} for the naive forecast.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{curves_horizon}
+\caption{Left: age-specific fertility rates in Australia in selected years. Right: mean absolute error of age-specific rates by forecast horizon, averaged over regions and origins.}
+\label{fig:fh}
+\end{figure}
+
+Across regions (Table~\ref{tab:by_region}), the FDM with random-walk scores was best in \RNRegionsFdmrwdBest{} of \RNRegions{} regions. Errors were largest in the small Northern Territory, Tasmania and Australian Capital Territory populations, where Lee--Carter performed particularly poorly.
+
+\input{generated/by_region.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+A functional model with several components and simple random-walk score forecasts gave the most accurate age-specific fertility forecasts beyond the shortest horizons. It captured the continuing shift of childbearing to older ages, but forecasting the level of fertility, summarised by the TFR, was no better than assuming no change.
+
+\subsection{Interpretation}
+
+The postponement of childbearing is a slow, persistent process that extrapolation captures well through the age pattern; the level of fertility responds to economic and policy shocks, such as the maternity payment introduced in 2004 (later the Baby Bonus) and the global financial crisis, that time-series models cannot anticipate. Damped trends, often robust in other settings, underperformed here because they damp the persistent timing shift. The poor performance of Lee--Carter echoes findings that one component is inadequate when shape changes matter \citep{shang2011point}. Consistent with \citet{bohk2018forecasting}, complexity buys little for the level of fertility.
+
+\subsection{Strengths and limitations}
+
+Strengths: a long series, all states and territories, 18 rolling origins, five methods, and bootstrap intervals respecting dependence within forecast paths. Limitations: forecasts for states were made independently and are not coherent with the national forecast \citep{hyndman2013coherent}; only point forecasts were evaluated; the number of components and smoothing were fixed in advance; and overlapping forecast windows mean that the 18 origins are not independent.
+
+\section{Conclusions}
+
+For age-specific fertility, multi-component functional models with random-walk scores improve on simple benchmarks by tracking changes in timing, while level forecasts remain no better than persistence. Projections should combine model-based age patterns with scenario-based assumptions about the level of fertility.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{aus\_fertility} from the R \texttt{fpp3} package (Australian Bureau of Statistics data), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public aggregate statistics; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

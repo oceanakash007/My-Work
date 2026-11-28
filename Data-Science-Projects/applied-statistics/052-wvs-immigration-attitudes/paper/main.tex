@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{How much do attitudes to immigration policy differ between countries? A variance decomposition of the World Values Survey, 1994--2009}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Cross-national research on immigration attitudes often focuses on country differences. How large those differences are relative to variation among individuals, and how stable they are over time, determines how much country-level explanations can account for.
+
+\noindent\textbf{Methods.} We analysed \RNResp{} respondents in \RNCountries{} countries and \RNCw{} country-waves of the World Values Survey (waves 3--6, \RYearMin--\RYearMax) who answered a four-category question on immigration policy, from ``let anyone come'' to ``prohibit people from coming''. Method-of-moments estimators decomposed variance into country, wave-within-country and individual components, with a country bootstrap. Within-country trends for the \RNTrendCountries{} countries surveyed more than once were pooled by random-effects meta-analysis.
+
+\noindent\textbf{Results.} Overall, \RPctRestrict\% favoured strict limits or prohibition. Country-wave means ranged from \RCwMeanMin{} to \RCwMeanMax{} on the 1--4 scale (\RCwRestrictMin\% to \RCwRestrictMax\% restrictive). Yet countries accounted for only \RPctCountryCi\% of the variance, waves within countries \RPctWaveCi\%, and individuals \RPctIndiv\%. The average within-country change was \RTrendMuCi{} points per decade, with large heterogeneity ($\tau = \RTrendTau$; $I^2 = \RTrendItwo\%$): attitudes became significantly more restrictive in \RNSigUp{} countries and more open in \RNSigDown.
+
+\noindent\textbf{Conclusions.} Despite wide differences between national averages, nearly nine-tenths of the variation in immigration-policy attitudes lies among individuals within countries, and national opinion moved in both directions. Country-level theories can explain at most a modest share of attitudes.
+\end{abstract}
+
+\keywords{immigration attitudes; World Values Survey; multilevel models; variance components; intraclass correlation; meta-analysis; public opinion}
+
+\section{Introduction}
+
+Attitudes toward immigration shape migration policy and party competition. Research identifies individual determinants such as education, economic position and national identity, as well as country-level factors such as economic conditions and immigrant stocks \citep{mayda2006against, sides2007european, hainmueller2014public}. Multilevel models are the usual tool for combining the two \citep{snijders2012multilevel}, but with modest numbers of countries their country-level estimates can be fragile \citep{bryan2016multilevel}.
+
+A basic preliminary question is how much of the variation is between countries at all. The intraclass correlation bounds the explanatory power of any country-level variable. We estimate it for a widely used World Values Survey item covering 80 countries and examine whether national opinion moved consistently between survey waves.
+
+\section{Methods}
+
+\subsection{Data}
+
+The World Values Survey asks: ``How about people from other countries coming here to work. Which one of the following do you think the government should do?'', with answers 1 = let anyone come who wants to, 2 = let people come as long as there are jobs available, 3 = place strict limits on the number of foreigners who can come here, and 4 = prohibit people coming here from other countries \citep{inglehart2014wvs}. The teaching extract covers waves 3--6 (\RNRows{} respondents in \RNCwAll{} country-waves). The question was not asked in \RNCwNotAsked{} country-waves, leaving \RNResp{} respondents in \RNCountries{} countries and \RNCw{} country-waves, surveyed between \RYearMin{} and \RYearMax. We analysed the 1--4 score and a binary indicator of a restrictive answer (3 or 4). No individual covariates or survey weights were available in the extract.
+
+\subsection{Variance decomposition}
+
+We assumed $y_{icw} = \mu + u_c + v_{cw} + e_{icw}$ with independent country, country-wave and individual components. The total between-country-wave variance and the individual variance were estimated by the unbalanced one-way ANOVA estimator applied to individuals grouped by country-wave; the variance of country-wave means within countries, corrected for sampling error, gave the wave-within-country component, and the remainder the country component \citep{searle1992variance}. Intervals came from 200 bootstrap resamples of countries. The estimators were validated on simulated data (see tests).
+
+\subsection{Within-country trends}
+
+For each country with at least two waves, the change per decade was estimated by weighted least squares of country-wave means on survey year, weighted by their precision. Slopes were pooled by DerSimonian--Laird random-effects meta-analysis \citep{dersimonian1986meta}, with heterogeneity summarised by $\tau$ and $I^2$ \citep{higgins2002quantifying}.
+
+\section{Results}
+
+Across all respondents, \RPctCatOne\% would let anyone come, \RPctCatTwo\% would admit people if jobs were available, \RPctCatThree\% favoured strict limits and \RPctCatFour\% prohibition. National averages differed widely (Table~\ref{tab:extremes}; Figure~\ref{fig:ct}, left): at their latest surveys, \RLeastCountry{} was the most open and \RMostCountry{} the most restrictive. Country-wave means ranged from \RCwMeanMin{} to \RCwMeanMax, and the share giving a restrictive answer from \RCwRestrictMin\% to \RCwRestrictMax\%; mean scores and restrictive shares ranked country-waves almost identically (Spearman correlation \RCorrMeanRestrict).
+
+\input{generated/extremes.tex}
+
+Despite these differences, most variation was within countries (Table~\ref{tab:variance}). Countries accounted for \RPctCountryCi\% of the variance in the score and survey waves within countries for \RPctWaveCi\%, so the intraclass correlation for respondents in the same country-wave was \RIccCw\%. Results for the binary indicator were similar (\RPctCountryBin\% country and \RPctWaveBin\% wave).
+
+\input{generated/variance.tex}
+
+Among the \RNTrendCountries{} countries surveyed more than once, the pooled change was \RTrendMuCi{} points per decade, indistinguishable from zero, but changes varied greatly ($\tau = \RTrendTau$; $I^2 = \RTrendItwo\%$; Figure~\ref{fig:ct}, right). Attitudes became significantly more restrictive in \RNSigUp{} countries and more open in \RNSigDown; the 95\% prediction interval for a country's change per decade ran from \RPredLo{} to \RPredHi{} points.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{countries_trends}
+\caption{Left: mean immigration-policy score at each country's latest survey, sorted. Right: distribution of within-country changes per decade for countries surveyed more than once, with the random-effects pooled mean.}
+\label{fig:ct}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+National averages of immigration-policy attitudes differ substantially, but countries and survey waves together account for only about a tenth of the variation; most lies between individuals within the same country and year. National opinion did not move in a common direction between the mid-1990s and late 2000s.
+
+\subsection{Interpretation}
+
+A country-level ICC of about 8\% implies that even a country-level variable that perfectly explained country differences would account for less than a tenth of the variance in individual attitudes, and that individual characteristics must carry most of the explanatory weight \citep{hainmueller2014public}. The substantial wave-within-country component, and trends in both directions, indicate that national opinion responds to changing circumstances, which argues for designs that exploit within-country change rather than cross-sectional comparison alone \citep{bryan2016multilevel}.
+
+\subsection{Strengths and limitations}
+
+Strengths: many countries and respondents, an explicit three-level decomposition with country-bootstrap intervals, and a meta-analytic summary of change. Limitations: the extract contains no individual covariates or survey weights; the four ordered categories were treated as an interval score (the binary version gave similar results); the question was not asked in a third of country-waves, which may not be missing at random; national samples and fieldwork differ across waves; and only two to four waves were available per country.
+
+\section{Conclusions}
+
+Cross-national differences in attitudes to immigration policy are real but account for a small share of the total variation. Researchers should report variance decompositions before interpreting country-level effects and should study within-country change, which is substantial and heterogeneous.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{wvs\_immig} from the R \texttt{stevedata} package (extract of World Values Survey waves 3--6), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of anonymised public survey data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

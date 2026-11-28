@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Two-week-ahead forecasting of national COVID-19 hospital occupancy: a rolling-origin comparison of a global gradient-boosting model with simple baselines in \RNCountries{} countries}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Short-term forecasts of hospital occupancy guide surge planning, but published evaluations rarely test whether complex models beat a persistence forecast once evaluation is strictly out of sample and pooled across countries.
+
+\noindent\textbf{Methods.} We built a weekly panel of COVID-19 hospital occupancy per million for \RNCountries{} countries with sustained daily reporting, from Our World in Data. At \RNOrigins{} rolling forecast origins between July 2021 and March 2023, we trained a single global LightGBM model, and a global ridge regression, on all data available at the origin and forecast log occupancy two weeks ahead. Models were compared with a naive (no-change) forecast and a damped trend forecast using the mean absolute error (MAE) on the log scale, with confidence intervals from a bootstrap over forecast weeks, and the Diebold--Mariano test. Quantile LightGBM models provided 80\% prediction intervals.
+
+\noindent\textbf{Results.} Over \RNForecasts{} forecasts, the MAE was \RMaeNaiveCi{} for the naive forecast and \RMaeGbmCi{} for LightGBM (weighted absolute percentage error \RWapeNaive\% and \RWapeGbm\%). LightGBM improved on the naive forecast in all \RCountriesGbmBetter{} countries (median skill \RSkillMedian\%). The gain came entirely from turning points: when occupancy rose sharply, MAE fell from \RRisingNaive{} to \RRisingGbm{}, whereas in stable periods the naive forecast was better (\RStableNaive{} vs \RStableGbm{}). The 80\% intervals covered \RCoverageEightZero\% of outcomes, and only \RCoverageRising\% during rapid rises.
+
+\noindent\textbf{Conclusions.} A single global boosting model using lagged occupancy, cases and growth rates substantially improves two-week occupancy forecasts over persistence, but its advantage is concentrated in epidemic waves and its quantile intervals are too narrow. Interval calibration, not point accuracy, is the main gap for operational use.
+\end{abstract}
+
+\keywords{COVID-19; hospital occupancy; forecasting; gradient boosting; global model; prediction intervals; Diebold--Mariano}
+
+\section{Introduction}
+
+During the COVID-19 pandemic, hospital occupancy was the quantity that most directly determined whether health systems could cope. Forecasts of occupancy a few weeks ahead were produced by many groups and combined into ensemble hubs in the United States and Europe \citep{cramer2022evaluation, sherratt2023predictive}. These evaluations repeatedly found that many models struggled to beat simple baselines, especially around turning points, and that ensembles were more reliable than individual models.
+
+Since then, forecasting practice has moved towards \emph{global} models trained across many related series, which dominated the M5 competition \citep{makridakis2022m5}. A global model can learn the shape of epidemic waves from countries that experienced them earlier. Whether such a model, using only routinely published indicators, improves on persistence for hospital occupancy, and where its gains come from, has been less systematically assessed.
+
+We address three questions using a public multi-country dataset and a strict rolling-origin design \citep{tashman2000out}: (i) does a global gradient-boosting model improve two-week-ahead occupancy forecasts over naive and trend baselines; (ii) in which epidemic phases do the gains arise; and (iii) are its prediction intervals calibrated?
+
+\section{Methods}
+
+\subsection{Data}
+
+Daily national data were taken from the Our World in Data COVID-19 dataset \citep{mathieu2021global}, which compiles hospital occupancy from official sources and includes the Oxford stringency index \citep{hale2021global}. Countries with at least \num{600} daily occupancy reports were included; the four UK nations were dropped in favour of the UK total. This gave \RNCountries{} countries: \RCountries{}. Daily data were aggregated to Monday-starting weeks: mean occupancy, total new cases, maximum fully-vaccinated percentage and mean stringency, with occupancy expressed per million population and cases per \num{100000}.
+
+\subsection{Target and predictors}
+
+The target was $\log(1+\text{occupancy per million})$ two weeks after the forecast week. Predictors, all known at the forecast week, were the current and three lagged values of log occupancy and log cases per \num{100000}, one- and two-week growth of log occupancy, one-week growth of log cases, vaccination coverage, stringency and a seasonal week-of-year term. Country identity was not used, so that the model learns patterns shared across countries.
+
+\subsection{Models}
+
+The \emph{naive} forecast was the current log occupancy. The \emph{damped trend} forecast continued half of the last week's log growth for two weeks. The \emph{global ridge} model was a standardised ridge regression with penalty chosen by cross-validation. The \emph{global LightGBM} model \citep{ke2017lightgbm} used 400 trees, learning rate 0.03, 15 leaves and row and column subsampling of 0.8; these settings were fixed in advance and not tuned. Quantile LightGBM models with the same settings estimated the 10th and 90th percentiles, giving 80\% prediction intervals.
+
+\subsection{Rolling-origin evaluation}
+
+Forecast origins were placed every four weeks from \RFirstWeek{} to March 2023 (\RNOrigins{} origins). At each origin, models were trained on all country-weeks whose target had been observed by the origin, and forecasts were made for each of the following four weeks, so every forecast is genuinely out of sample. In total \RNForecasts{} forecasts were evaluated.
+
+\subsection{Metrics and inference}
+
+The primary metric was MAE on the log scale, which approximates relative error and weights countries equally regardless of size. We also report the weighted absolute percentage error (WAPE) of occupancy per million and the median relative error. Because forecasts in the same week are correlated across countries, confidence intervals were obtained with a bootstrap that resampled whole weeks (500 resamples). Each model was compared with the naive forecast by the mean paired difference in absolute error and by the Diebold--Mariano test on weekly mean absolute errors \citep{diebold1995comparing, harvey1997testing}. Forecasts were classified by epidemic phase according to the realised two-week change in log occupancy (rising if the change exceeded 0.2, roughly +22\%; falling if below $-0.2$). Interval calibration was assessed by empirical coverage \citep{bracher2021evaluating, gneiting2007strictly}. Analyses used Python with LightGBM and scikit-learn; the pipeline produces every number reported (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Overall accuracy}
+
+Table~\ref{tab:accuracy} and Figure~\ref{fig:acc} summarise accuracy. Each step up in model complexity reduced error: the damped trend improved on the naive forecast (paired difference \RDiffTrendCi{}), the global ridge model improved further (\RDiffRidgeCi{}), and LightGBM gave the lowest error (\RDiffGbmCi{}; Diebold--Mariano statistic \RDmGbm{}). WAPE fell from \RWapeNaive\% to \RWapeGbm\%. LightGBM had lower error than the naive forecast in all \RCountriesGbmBetter{} countries, with a median skill score of \RSkillMedian\%.
+
+\input{generated/accuracy.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{accuracy}
+\caption{Mean absolute error of two-week-ahead forecasts on the log scale, with 95\% confidence intervals from a bootstrap over forecast weeks.}
+\label{fig:acc}
+\end{figure}
+
+\subsection{Accuracy by epidemic phase}
+
+Table~\ref{tab:by_phase} shows that the gains depend on the epidemic phase. About \RPctRising\% of forecasts targeted a sharp rise. In these weeks the naive forecast was poor (MAE \RRisingNaive{}), and LightGBM more than halved its error (\RRisingGbm{}); sharp falls showed a similar, slightly smaller gain (Table~\ref{tab:by_phase}). In stable periods, by contrast, the naive forecast was the most accurate model (\RStableNaive{} vs \RStableGbm{} for LightGBM). Figure~\ref{fig:ex} illustrates the pattern: the naive forecast lags every wave by two weeks, while LightGBM anticipates rises from case growth but sometimes overshoots peaks.
+
+\input{generated/by_phase.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{examples}
+\caption{Observed occupancy and two-week-ahead forecasts for four countries, plotted at the target week. The shaded band is the LightGBM 80\% prediction interval.}
+\label{fig:ex}
+\end{figure}
+
+\subsection{Prediction intervals}
+
+The nominal 80\% intervals covered \RCoverageEightZero\% of outcomes, with misses split between outcomes below (\RCoverageBelow\%) and above (\RCoverageAbove\%) the interval. Coverage was close to nominal in stable periods (\RCoverageStable\%) but fell to \RCoverageRising\% during sharp rises and \RCoverageFalling\% during sharp falls, which are the periods in which forecasts matter most.
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+A single global gradient-boosting model trained on routinely published national indicators reduced two-week-ahead forecast error for COVID-19 hospital occupancy by about a third relative to persistence, consistently across \RNCountries{} countries. The improvement came from epidemic turning points; in stable periods persistence remained hard to beat. The model's quantile intervals were too narrow, particularly during rapid change.
+
+\subsection{Interpretation}
+
+The results agree with the forecast hub evaluations, in which simple baselines were competitive in stable periods and models differed most around turning points \citep{cramer2022evaluation, sherratt2023predictive}. Hospital occupancy lags infections, so lagged case growth carries real information about occupancy two weeks later; a global model can learn this relationship from many waves in many countries. The failure of interval calibration during waves is unsurprising: quantile models trained on all periods learn mostly from stable weeks. Conformal adjustment or phase-specific calibration, and ensembling with simpler models, are natural remedies.
+
+\subsection{Strengths and limitations}
+
+Strengths include a strict rolling-origin design with no look-ahead, a large multi-country panel, prespecified hyperparameters, week-clustered inference, analysis by epidemic phase and full reproducibility. Limitations: the data are the latest revised versions, not those available in real time, so accuracy is likely overstated; occupancy definitions differ between countries; the included countries are mostly high-income; case-based predictors became less informative as testing declined in 2022--2023; we evaluated a single horizon; and the epidemic phase was defined from realised outcomes, which is appropriate for diagnosis but not available when forecasting.
+
+\section{Conclusions}
+
+Global machine-learning models using public indicators can materially improve short-term hospital occupancy forecasts, but they should be compared against persistence by epidemic phase, and their prediction intervals need recalibration before operational use.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} Our World in Data COVID-19 dataset (CC BY 4.0); download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of publicly available aggregate data. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

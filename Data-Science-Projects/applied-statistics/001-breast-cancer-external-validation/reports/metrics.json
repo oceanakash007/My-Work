@@ -1,0 +1,1246 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "development": "rd:survival/rotterdam",
+        "validation": "rd:survival/gbsg",
+        "admin_censor_days": 2557
+      },
+      "analysis": {
+        "horizon_days": 1826,
+        "ibs_grid_years": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "penalizers": [
+          0.0,
+          0.01,
+          0.05,
+          0.1,
+          0.5
+        ],
+        "cv_folds": 5,
+        "n_boot_validation": 500,
+        "n_boot_optimism": 200,
+        "rsf": {
+          "n_estimators": 500,
+          "min_samples_leaf": 15,
+          "max_features": "sqrt"
+        },
+        "risk_groups": 5,
+        "dca_thresholds": [
+          0.05,
+          0.6,
+          0.01
+        ]
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 6.32,
+      "optimism_seconds": 28.82,
+      "bootstrap_seconds": 124.27,
+      "total_seconds": 163.5
+    }
+  },
+  "scalars": {
+    "ridge_penalty": {
+      "value": 0.1,
+      "text": "0.1",
+      "note": ""
+    },
+    "internal_c_apparent": {
+      "value": 0.6823962928086436,
+      "text": "0.682",
+      "note": ""
+    },
+    "internal_c_optimism": {
+      "value": 0.004272627508505015,
+      "text": "0.004",
+      "note": ""
+    },
+    "internal_c_corrected": {
+      "value": 0.6781236653001386,
+      "text": "0.678",
+      "note": ""
+    },
+    "n_boot_valid": {
+      "value": 500,
+      "text": "500",
+      "note": ""
+    },
+    "val_nodes_only_cox_harrell_c": {
+      "value": 0.6452446795719611,
+      "text": "0.645",
+      "note": ""
+    },
+    "val_nodes_only_cox_harrell_c_lo": {
+      "value": 0.6155394581113482,
+      "text": "0.616",
+      "note": ""
+    },
+    "val_nodes_only_cox_harrell_c_hi": {
+      "value": 0.6757005485351157,
+      "text": "0.676",
+      "note": ""
+    },
+    "val_nodes_only_cox_harrell_c_ci": {
+      "value": null,
+      "text": "0.645 (95% CI 0.616 to 0.676)",
+      "note": ""
+    },
+    "val_nodes_only_cox_uno_c": {
+      "value": 0.6442119215518455,
+      "text": "0.644",
+      "note": ""
+    },
+    "val_nodes_only_cox_uno_c_lo": {
+      "value": 0.6140194748888962,
+      "text": "0.614",
+      "note": ""
+    },
+    "val_nodes_only_cox_uno_c_hi": {
+      "value": 0.6743426945582455,
+      "text": "0.674",
+      "note": ""
+    },
+    "val_nodes_only_cox_uno_c_ci": {
+      "value": null,
+      "text": "0.644 (95% CI 0.614 to 0.674)",
+      "note": ""
+    },
+    "val_nodes_only_cox_auc_t": {
+      "value": 0.6706200716028338,
+      "text": "0.671",
+      "note": ""
+    },
+    "val_nodes_only_cox_auc_t_lo": {
+      "value": 0.6221706195540719,
+      "text": "0.622",
+      "note": ""
+    },
+    "val_nodes_only_cox_auc_t_hi": {
+      "value": 0.7212962302622379,
+      "text": "0.721",
+      "note": ""
+    },
+    "val_nodes_only_cox_auc_t_ci": {
+      "value": null,
+      "text": "0.671 (95% CI 0.622 to 0.721)",
+      "note": ""
+    },
+    "val_nodes_only_cox_brier_t": {
+      "value": 0.13058921499340603,
+      "text": "0.131",
+      "note": ""
+    },
+    "val_nodes_only_cox_brier_t_lo": {
+      "value": 0.11970507617949075,
+      "text": "0.120",
+      "note": ""
+    },
+    "val_nodes_only_cox_brier_t_hi": {
+      "value": 0.14202867271061537,
+      "text": "0.142",
+      "note": ""
+    },
+    "val_nodes_only_cox_brier_t_ci": {
+      "value": null,
+      "text": "0.131 (95% CI 0.120 to 0.142)",
+      "note": ""
+    },
+    "val_nodes_only_cox_ibs": {
+      "value": 0.15121766312846274,
+      "text": "0.151",
+      "note": ""
+    },
+    "val_nodes_only_cox_ibs_lo": {
+      "value": 0.14176044521413372,
+      "text": "0.142",
+      "note": ""
+    },
+    "val_nodes_only_cox_ibs_hi": {
+      "value": 0.16063141479524426,
+      "text": "0.161",
+      "note": ""
+    },
+    "val_nodes_only_cox_ibs_ci": {
+      "value": null,
+      "text": "0.151 (95% CI 0.142 to 0.161)",
+      "note": ""
+    },
+    "val_nodes_only_cox_oe_ratio": {
+      "value": 0.9280024590822233,
+      "text": "0.928",
+      "note": ""
+    },
+    "val_nodes_only_cox_oe_ratio_lo": {
+      "value": 0.8499502463084598,
+      "text": "0.850",
+      "note": ""
+    },
+    "val_nodes_only_cox_oe_ratio_hi": {
+      "value": 1.0114376512911465,
+      "text": "1.011",
+      "note": ""
+    },
+    "val_nodes_only_cox_oe_ratio_ci": {
+      "value": null,
+      "text": "0.928 (95% CI 0.850 to 1.011)",
+      "note": ""
+    },
+    "val_nodes_only_cox_cal_slope": {
+      "value": 1.0220301689470033,
+      "text": "1.022",
+      "note": ""
+    },
+    "val_nodes_only_cox_cal_slope_lo": {
+      "value": 0.813956934626968,
+      "text": "0.814",
+      "note": ""
+    },
+    "val_nodes_only_cox_cal_slope_hi": {
+      "value": 1.252703043359419,
+      "text": "1.253",
+      "note": ""
+    },
+    "val_nodes_only_cox_cal_slope_ci": {
+      "value": null,
+      "text": "1.022 (95% CI 0.814 to 1.253)",
+      "note": ""
+    },
+    "val_cox_full_harrell_c": {
+      "value": 0.6884731573884815,
+      "text": "0.688",
+      "note": ""
+    },
+    "val_cox_full_harrell_c_lo": {
+      "value": 0.6594933734249447,
+      "text": "0.659",
+      "note": ""
+    },
+    "val_cox_full_harrell_c_hi": {
+      "value": 0.7173187254492926,
+      "text": "0.717",
+      "note": ""
+    },
+    "val_cox_full_harrell_c_ci": {
+      "value": null,
+      "text": "0.688 (95% CI 0.659 to 0.717)",
+      "note": ""
+    },
+    "val_cox_full_uno_c": {
+      "value": 0.6883370604068229,
+      "text": "0.688",
+      "note": ""
+    },
+    "val_cox_full_uno_c_lo": {
+      "value": 0.6589487711035031,
+      "text": "0.659",
+      "note": ""
+    },
+    "val_cox_full_uno_c_hi": {
+      "value": 0.7171326662383608,
+      "text": "0.717",
+      "note": ""
+    },
+    "val_cox_full_uno_c_ci": {
+      "value": null,
+      "text": "0.688 (95% CI 0.659 to 0.717)",
+      "note": ""
+    },
+    "val_cox_full_auc_t": {
+      "value": 0.7432202767117615,
+      "text": "0.743",
+      "note": ""
+    },
+    "val_cox_full_auc_t_lo": {
+      "value": 0.6907708306819773,
+      "text": "0.691",
+      "note": ""
+    },
+    "val_cox_full_auc_t_hi": {
+      "value": 0.7885737394759268,
+      "text": "0.789",
+      "note": ""
+    },
+    "val_cox_full_auc_t_ci": {
+      "value": null,
+      "text": "0.743 (95% CI 0.691 to 0.789)",
+      "note": ""
+    },
+    "val_cox_full_brier_t": {
+      "value": 0.1305107018492485,
+      "text": "0.131",
+      "note": ""
+    },
+    "val_cox_full_brier_t_lo": {
+      "value": 0.11869833292421524,
+      "text": "0.119",
+      "note": ""
+    },
+    "val_cox_full_brier_t_hi": {
+      "value": 0.14215343757135177,
+      "text": "0.142",
+      "note": ""
+    },
+    "val_cox_full_brier_t_ci": {
+      "value": null,
+      "text": "0.131 (95% CI 0.119 to 0.142)",
+      "note": ""
+    },
+    "val_cox_full_ibs": {
+      "value": 0.1443587402917681,
+      "text": "0.144",
+      "note": ""
+    },
+    "val_cox_full_ibs_lo": {
+      "value": 0.13363189070605833,
+      "text": "0.134",
+      "note": ""
+    },
+    "val_cox_full_ibs_hi": {
+      "value": 0.15554452775404426,
+      "text": "0.156",
+      "note": ""
+    },
+    "val_cox_full_ibs_ci": {
+      "value": null,
+      "text": "0.144 (95% CI 0.134 to 0.156)",
+      "note": ""
+    },
+    "val_cox_full_oe_ratio": {
+      "value": 1.0447306907564304,
+      "text": "1.045",
+      "note": ""
+    },
+    "val_cox_full_oe_ratio_lo": {
+      "value": 0.9554809579101744,
+      "text": "0.955",
+      "note": ""
+    },
+    "val_cox_full_oe_ratio_hi": {
+      "value": 1.136091806337677,
+      "text": "1.136",
+      "note": ""
+    },
+    "val_cox_full_oe_ratio_ci": {
+      "value": null,
+      "text": "1.045 (95% CI 0.955 to 1.136)",
+      "note": ""
+    },
+    "val_cox_full_cal_slope": {
+      "value": 1.1061171255945554,
+      "text": "1.106",
+      "note": ""
+    },
+    "val_cox_full_cal_slope_lo": {
+      "value": 0.9156020905704373,
+      "text": "0.916",
+      "note": ""
+    },
+    "val_cox_full_cal_slope_hi": {
+      "value": 1.3211832563215054,
+      "text": "1.321",
+      "note": ""
+    },
+    "val_cox_full_cal_slope_ci": {
+      "value": null,
+      "text": "1.106 (95% CI 0.916 to 1.321)",
+      "note": ""
+    },
+    "val_ridge_cox_harrell_c": {
+      "value": 0.68842806901527,
+      "text": "0.688",
+      "note": ""
+    },
+    "val_ridge_cox_harrell_c_lo": {
+      "value": 0.6595001546340381,
+      "text": "0.660",
+      "note": ""
+    },
+    "val_ridge_cox_harrell_c_hi": {
+      "value": 0.7172846331667191,
+      "text": "0.717",
+      "note": ""
+    },
+    "val_ridge_cox_harrell_c_ci": {
+      "value": null,
+      "text": "0.688 (95% CI 0.660 to 0.717)",
+      "note": ""
+    },
+    "val_ridge_cox_uno_c": {
+      "value": 0.6882001383550141,
+      "text": "0.688",
+      "note": ""
+    },
+    "val_ridge_cox_uno_c_lo": {
+      "value": 0.6588309766626648,
+      "text": "0.659",
+      "note": ""
+    },
+    "val_ridge_cox_uno_c_hi": {
+      "value": 0.7168500338880822,
+      "text": "0.717",
+      "note": ""
+    },
+    "val_ridge_cox_uno_c_ci": {
+      "value": null,
+      "text": "0.688 (95% CI 0.659 to 0.717)",
+      "note": ""
+    },
+    "val_ridge_cox_auc_t": {
+      "value": 0.7418332820056657,
+      "text": "0.742",
+      "note": ""
+    },
+    "val_ridge_cox_auc_t_lo": {
+      "value": 0.6912084565040428,
+      "text": "0.691",
+      "note": ""
+    },
+    "val_ridge_cox_auc_t_hi": {
+      "value": 0.7876323387208909,
+      "text": "0.788",
+      "note": ""
+    },
+    "val_ridge_cox_auc_t_ci": {
+      "value": null,
+      "text": "0.742 (95% CI 0.691 to 0.788)",
+      "note": ""
+    },
+    "val_ridge_cox_brier_t": {
+      "value": 0.1295079108933702,
+      "text": "0.130",
+      "note": ""
+    },
+    "val_ridge_cox_brier_t_lo": {
+      "value": 0.11840969473635495,
+      "text": "0.118",
+      "note": ""
+    },
+    "val_ridge_cox_brier_t_hi": {
+      "value": 0.14016816515129657,
+      "text": "0.140",
+      "note": ""
+    },
+    "val_ridge_cox_brier_t_ci": {
+      "value": null,
+      "text": "0.130 (95% CI 0.118 to 0.140)",
+      "note": ""
+    },
+    "val_ridge_cox_ibs": {
+      "value": 0.14492506586488652,
+      "text": "0.145",
+      "note": ""
+    },
+    "val_ridge_cox_ibs_lo": {
+      "value": 0.13463053235772401,
+      "text": "0.135",
+      "note": ""
+    },
+    "val_ridge_cox_ibs_hi": {
+      "value": 0.15553371283944756,
+      "text": "0.156",
+      "note": ""
+    },
+    "val_ridge_cox_ibs_ci": {
+      "value": null,
+      "text": "0.145 (95% CI 0.135 to 0.156)",
+      "note": ""
+    },
+    "val_ridge_cox_oe_ratio": {
+      "value": 1.0257442998497721,
+      "text": "1.026",
+      "note": ""
+    },
+    "val_ridge_cox_oe_ratio_lo": {
+      "value": 0.9383085688758851,
+      "text": "0.938",
+      "note": ""
+    },
+    "val_ridge_cox_oe_ratio_hi": {
+      "value": 1.1162755500522226,
+      "text": "1.116",
+      "note": ""
+    },
+    "val_ridge_cox_oe_ratio_ci": {
+      "value": null,
+      "text": "1.026 (95% CI 0.938 to 1.116)",
+      "note": ""
+    },
+    "val_ridge_cox_cal_slope": {
+      "value": 1.27224666877489,
+      "text": "1.272",
+      "note": ""
+    },
+    "val_ridge_cox_cal_slope_lo": {
+      "value": 1.0612967523119152,
+      "text": "1.061",
+      "note": ""
+    },
+    "val_ridge_cox_cal_slope_hi": {
+      "value": 1.5172366964013548,
+      "text": "1.517",
+      "note": ""
+    },
+    "val_ridge_cox_cal_slope_ci": {
+      "value": null,
+      "text": "1.272 (95% CI 1.061 to 1.517)",
+      "note": ""
+    },
+    "val_random_survival_forest_harrell_c": {
+      "value": 0.6827168750751473,
+      "text": "0.683",
+      "note": ""
+    },
+    "val_random_survival_forest_harrell_c_lo": {
+      "value": 0.6567025297777291,
+      "text": "0.657",
+      "note": ""
+    },
+    "val_random_survival_forest_harrell_c_hi": {
+      "value": 0.7110428750815839,
+      "text": "0.711",
+      "note": ""
+    },
+    "val_random_survival_forest_harrell_c_ci": {
+      "value": null,
+      "text": "0.683 (95% CI 0.657 to 0.711)",
+      "note": ""
+    },
+    "val_random_survival_forest_uno_c": {
+      "value": 0.6823848931047534,
+      "text": "0.682",
+      "note": ""
+    },
+    "val_random_survival_forest_uno_c_lo": {
+      "value": 0.6559733771129348,
+      "text": "0.656",
+      "note": ""
+    },
+    "val_random_survival_forest_uno_c_hi": {
+      "value": 0.7111323587812183,
+      "text": "0.711",
+      "note": ""
+    },
+    "val_random_survival_forest_uno_c_ci": {
+      "value": null,
+      "text": "0.682 (95% CI 0.656 to 0.711)",
+      "note": ""
+    },
+    "val_random_survival_forest_auc_t": {
+      "value": 0.7283249209374807,
+      "text": "0.728",
+      "note": ""
+    },
+    "val_random_survival_forest_auc_t_lo": {
+      "value": 0.6742035428405458,
+      "text": "0.674",
+      "note": ""
+    },
+    "val_random_survival_forest_auc_t_hi": {
+      "value": 0.777045979855345,
+      "text": "0.777",
+      "note": ""
+    },
+    "val_random_survival_forest_auc_t_ci": {
+      "value": null,
+      "text": "0.728 (95% CI 0.674 to 0.777)",
+      "note": ""
+    },
+    "val_random_survival_forest_brier_t": {
+      "value": 0.1282066321141753,
+      "text": "0.128",
+      "note": ""
+    },
+    "val_random_survival_forest_brier_t_lo": {
+      "value": 0.1172173560976282,
+      "text": "0.117",
+      "note": ""
+    },
+    "val_random_survival_forest_brier_t_hi": {
+      "value": 0.13982382490901446,
+      "text": "0.140",
+      "note": ""
+    },
+    "val_random_survival_forest_brier_t_ci": {
+      "value": null,
+      "text": "0.128 (95% CI 0.117 to 0.140)",
+      "note": ""
+    },
+    "val_random_survival_forest_ibs": {
+      "value": 0.1426753574231195,
+      "text": "0.143",
+      "note": ""
+    },
+    "val_random_survival_forest_ibs_lo": {
+      "value": 0.13264669543628402,
+      "text": "0.133",
+      "note": ""
+    },
+    "val_random_survival_forest_ibs_hi": {
+      "value": 0.15277769002265,
+      "text": "0.153",
+      "note": ""
+    },
+    "val_random_survival_forest_ibs_ci": {
+      "value": null,
+      "text": "0.143 (95% CI 0.133 to 0.153)",
+      "note": ""
+    },
+    "val_random_survival_forest_oe_ratio": {
+      "value": 0.9986379370101821,
+      "text": "0.999",
+      "note": ""
+    },
+    "val_random_survival_forest_oe_ratio_lo": {
+      "value": 0.9150647282525931,
+      "text": "0.915",
+      "note": ""
+    },
+    "val_random_survival_forest_oe_ratio_hi": {
+      "value": 1.0847329663999916,
+      "text": "1.085",
+      "note": ""
+    },
+    "val_random_survival_forest_oe_ratio_ci": {
+      "value": null,
+      "text": "0.999 (95% CI 0.915 to 1.085)",
+      "note": ""
+    },
+    "val_random_survival_forest_cal_slope": {
+      "value": 1.2010595503357178,
+      "text": "1.201",
+      "note": ""
+    },
+    "val_random_survival_forest_cal_slope_lo": {
+      "value": 0.9790386596164066,
+      "text": "0.979",
+      "note": ""
+    },
+    "val_random_survival_forest_cal_slope_hi": {
+      "value": 1.4648994414465975,
+      "text": "1.465",
+      "note": ""
+    },
+    "val_random_survival_forest_cal_slope_ci": {
+      "value": null,
+      "text": "1.201 (95% CI 0.979 to 1.465)",
+      "note": ""
+    },
+    "diff_nodes_uno_c": {
+      "value": -0.044125138854977375,
+      "text": "-0.044",
+      "note": ""
+    },
+    "diff_nodes_uno_c_lo": {
+      "value": -0.06396714451844096,
+      "text": "-0.064",
+      "note": ""
+    },
+    "diff_nodes_uno_c_hi": {
+      "value": -0.02559506837245451,
+      "text": "-0.026",
+      "note": ""
+    },
+    "diff_nodes_uno_c_ci": {
+      "value": null,
+      "text": "-0.044 (95% CI -0.064 to -0.026)",
+      "note": ""
+    },
+    "diff_nodes_ibs": {
+      "value": 0.0068589228366946475,
+      "text": "0.007",
+      "note": ""
+    },
+    "diff_nodes_ibs_lo": {
+      "value": 0.00274645782886346,
+      "text": "0.003",
+      "note": ""
+    },
+    "diff_nodes_ibs_hi": {
+      "value": 0.011190918636262287,
+      "text": "0.011",
+      "note": ""
+    },
+    "diff_nodes_ibs_ci": {
+      "value": null,
+      "text": "0.007 (95% CI 0.003 to 0.011)",
+      "note": ""
+    },
+    "diff_ridge_uno_c": {
+      "value": -0.00013692205180870776,
+      "text": "-0.000",
+      "note": ""
+    },
+    "diff_ridge_uno_c_lo": {
+      "value": -0.0024396105440625646,
+      "text": "-0.002",
+      "note": ""
+    },
+    "diff_ridge_uno_c_hi": {
+      "value": 0.002143804416208774,
+      "text": "0.002",
+      "note": ""
+    },
+    "diff_ridge_uno_c_ci": {
+      "value": null,
+      "text": "-0.000 (95% CI -0.002 to 0.002)",
+      "note": ""
+    },
+    "diff_ridge_ibs": {
+      "value": 0.0005663255731184202,
+      "text": "0.001",
+      "note": ""
+    },
+    "diff_ridge_ibs_lo": {
+      "value": -0.0003086666607507241,
+      "text": "-0.000",
+      "note": ""
+    },
+    "diff_ridge_ibs_hi": {
+      "value": 0.001360674222136507,
+      "text": "0.001",
+      "note": ""
+    },
+    "diff_ridge_ibs_ci": {
+      "value": null,
+      "text": "0.001 (95% CI -0.000 to 0.001)",
+      "note": ""
+    },
+    "diff_random_uno_c": {
+      "value": -0.005952167302069489,
+      "text": "-0.006",
+      "note": ""
+    },
+    "diff_random_uno_c_lo": {
+      "value": -0.017847850392883547,
+      "text": "-0.018",
+      "note": ""
+    },
+    "diff_random_uno_c_hi": {
+      "value": 0.007700899563525296,
+      "text": "0.008",
+      "note": ""
+    },
+    "diff_random_uno_c_ci": {
+      "value": null,
+      "text": "-0.006 (95% CI -0.018 to 0.008)",
+      "note": ""
+    },
+    "diff_random_ibs": {
+      "value": -0.0016833828686486085,
+      "text": "-0.002",
+      "note": ""
+    },
+    "diff_random_ibs_lo": {
+      "value": -0.0052004784053601575,
+      "text": "-0.005",
+      "note": ""
+    },
+    "diff_random_ibs_hi": {
+      "value": 0.0015609825615295237,
+      "text": "0.002",
+      "note": ""
+    },
+    "diff_random_ibs_ci": {
+      "value": null,
+      "text": "-0.002 (95% CI -0.005 to 0.002)",
+      "note": ""
+    },
+    "val_observed_risk": {
+      "value": 0.5083551297059941,
+      "text": "0.508",
+      "note": ""
+    },
+    "val_observed_risk_lo": {
+      "value": 0.464185811432529,
+      "text": "0.464",
+      "note": ""
+    },
+    "val_observed_risk_hi": {
+      "value": 0.55420277633384,
+      "text": "0.554",
+      "note": ""
+    },
+    "val_observed_risk_ci": {
+      "value": null,
+      "text": "0.508 (95% CI 0.464 to 0.554)",
+      "note": ""
+    },
+    "dev_observed_risk": {
+      "value": 0.5600715483593426,
+      "text": "0.560",
+      "note": ""
+    },
+    "n_dev": {
+      "value": 1546,
+      "text": "1,546",
+      "note": ""
+    },
+    "n_val": {
+      "value": 686,
+      "text": "686",
+      "note": ""
+    },
+    "events_dev": {
+      "value": 965,
+      "text": "965",
+      "note": ""
+    },
+    "events_val": {
+      "value": 299,
+      "text": "299",
+      "note": ""
+    },
+    "epp": {
+      "value": 96.5,
+      "text": "96",
+      "note": "events per candidate parameter"
+    },
+    "nb_cox_20": {
+      "value": 0.3854903074863846,
+      "text": "0.385",
+      "note": ""
+    },
+    "nb_all_20": {
+      "value": 0.38544391213249257,
+      "text": "0.385",
+      "note": ""
+    },
+    "nb_rsf_20": {
+      "value": 0.382712662040859,
+      "text": "0.383",
+      "note": ""
+    },
+    "nb_cox_30": {
+      "value": 0.3022922530644882,
+      "text": "0.302",
+      "note": ""
+    },
+    "nb_all_30": {
+      "value": 0.2976501852942772,
+      "text": "0.298",
+      "note": ""
+    },
+    "nb_rsf_30": {
+      "value": 0.31271616738078056,
+      "text": "0.313",
+      "note": ""
+    },
+    "nb_cox_40": {
+      "value": 0.2194208497894008,
+      "text": "0.219",
+      "note": ""
+    },
+    "nb_all_40": {
+      "value": 0.18059188284332328,
+      "text": "0.181",
+      "note": ""
+    },
+    "nb_rsf_40": {
+      "value": 0.22339805033614163,
+      "text": "0.223",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 2.725,
+      "text": "2.7",
+      "note": ""
+    }
+  },
+  "tables": {
+    "table1": {
+      "caption": "Characteristics of the development and validation cohorts",
+      "rows": [
+        {
+          "Characteristic": "Patients",
+          "Rotterdam (development)": "1,546",
+          "GBSG (validation)": "686"
+        },
+        {
+          "Characteristic": "RFS events within 7 years",
+          "Rotterdam (development)": "965 (62.4%)",
+          "GBSG (validation)": "299 (43.6%)"
+        },
+        {
+          "Characteristic": "Age, years, median (IQR)",
+          "Rotterdam (development)": "56 (46-66)",
+          "GBSG (validation)": "53 (46-61)"
+        },
+        {
+          "Characteristic": "Postmenopausal",
+          "Rotterdam (development)": "59.4%",
+          "GBSG (validation)": "57.7%"
+        },
+        {
+          "Characteristic": "Tumour size 20-50 mm",
+          "Rotterdam (development)": "50.6%",
+          "GBSG (validation)": "66.0%"
+        },
+        {
+          "Characteristic": "Tumour size >50 mm",
+          "Rotterdam (development)": "16.9%",
+          "GBSG (validation)": "7.7%"
+        },
+        {
+          "Characteristic": "Grade 3",
+          "Rotterdam (development)": "76.1%",
+          "GBSG (validation)": "23.5%"
+        },
+        {
+          "Characteristic": "Positive nodes, median (IQR)",
+          "Rotterdam (development)": "4 (2-7)",
+          "GBSG (validation)": "3 (1-7)"
+        },
+        {
+          "Characteristic": "Progesterone receptor, fmol/l, median (IQR)",
+          "Rotterdam (development)": "38 (5-187)",
+          "GBSG (validation)": "32 (7-132)"
+        },
+        {
+          "Characteristic": "Oestrogen receptor, fmol/l, median (IQR)",
+          "Rotterdam (development)": "65 (13-196)",
+          "GBSG (validation)": "36 (8-114)"
+        },
+        {
+          "Characteristic": "Hormonal therapy",
+          "Rotterdam (development)": "21.9%",
+          "GBSG (validation)": "35.9%"
+        },
+        {
+          "Characteristic": "Follow-up, days, median (IQR)",
+          "Rotterdam (development)": "1376 (587-2557)",
+          "GBSG (validation)": "1084 (568-1685)"
+        }
+      ]
+    },
+    "penalty_cv": {
+      "caption": "Five-fold cross-validated concordance of ridge-penalised Cox models on the development cohort",
+      "rows": [
+        {
+          "Ridge penalty": 0.0,
+          "CV concordance": 0.6767151209
+        },
+        {
+          "Ridge penalty": 0.01,
+          "CV concordance": 0.6767549737
+        },
+        {
+          "Ridge penalty": 0.05,
+          "CV concordance": 0.6771365563
+        },
+        {
+          "Ridge penalty": 0.1,
+          "CV concordance": 0.6773491607
+        },
+        {
+          "Ridge penalty": 0.5,
+          "CV concordance": 0.6755875115
+        }
+      ]
+    },
+    "hazard_ratios": {
+      "caption": "Hazard ratios of the full Cox model fitted on the Rotterdam cohort",
+      "rows": [
+        {
+          "Predictor": "Age (per 10 years above 55)",
+          "Hazard ratio": 0.9728433881,
+          "Lower 95%": 0.8939436346,
+          "Upper 95%": 1.0587068593,
+          "p": 0.5234754509
+        },
+        {
+          "Predictor": "Age squared",
+          "Hazard ratio": 1.0602773641,
+          "Lower 95%": 1.024874005,
+          "Upper 95%": 1.0969037007,
+          "p": 0.0007303089
+        },
+        {
+          "Predictor": "Postmenopausal",
+          "Hazard ratio": 1.3744966322,
+          "Lower 95%": 1.0843018413,
+          "Upper 95%": 1.7423570818,
+          "p": 0.0085668724
+        },
+        {
+          "Predictor": "Size 20-50 mm (vs <=20)",
+          "Hazard ratio": 1.2298935752,
+          "Lower 95%": 1.0515390313,
+          "Upper 95%": 1.4384993436,
+          "p": 0.0096353571
+        },
+        {
+          "Predictor": "Size >50 mm (vs <=20)",
+          "Hazard ratio": 1.5926965681,
+          "Lower 95%": 1.3066873453,
+          "Upper 95%": 1.9413078173,
+          "p": 4.0512e-06
+        },
+        {
+          "Predictor": "Grade 3",
+          "Hazard ratio": 1.2859617672,
+          "Lower 95%": 1.0929777391,
+          "Upper 95%": 1.5130204464,
+          "p": 0.0024324595
+        },
+        {
+          "Predictor": "log(positive nodes)",
+          "Hazard ratio": 1.573925949,
+          "Lower 95%": 1.4620763672,
+          "Upper 95%": 1.6943320804,
+          "p": 1.724087527e-33
+        },
+        {
+          "Predictor": "log(1 + PgR)",
+          "Hazard ratio": 0.9725952893,
+          "Lower 95%": 0.9381429282,
+          "Upper 95%": 1.0083128789,
+          "p": 0.131024399
+        },
+        {
+          "Predictor": "log(1 + ER)",
+          "Hazard ratio": 0.9578697525,
+          "Lower 95%": 0.9219535451,
+          "Upper 95%": 0.9951851345,
+          "p": 0.0272797357
+        },
+        {
+          "Predictor": "Hormonal therapy",
+          "Hazard ratio": 0.7024313165,
+          "Lower 95%": 0.5953417734,
+          "Upper 95%": 0.8287840305,
+          "p": 2.84975e-05
+        }
+      ]
+    },
+    "performance": {
+      "caption": "External validation on GBSG: discrimination (95% bootstrap intervals)",
+      "rows": [
+        {
+          "Model": "Nodes only (Cox)",
+          "Harrell C": "0.645 (0.616-0.676)",
+          "Uno C (5 y)": "0.644 (0.614-0.674)",
+          "AUC (5 y)": "0.671 (0.622-0.721)"
+        },
+        {
+          "Model": "Cox (full)",
+          "Harrell C": "0.688 (0.659-0.717)",
+          "Uno C (5 y)": "0.688 (0.659-0.717)",
+          "AUC (5 y)": "0.743 (0.691-0.789)"
+        },
+        {
+          "Model": "Ridge Cox",
+          "Harrell C": "0.688 (0.660-0.717)",
+          "Uno C (5 y)": "0.688 (0.659-0.717)",
+          "AUC (5 y)": "0.742 (0.691-0.788)"
+        },
+        {
+          "Model": "Random survival forest",
+          "Harrell C": "0.683 (0.657-0.711)",
+          "Uno C (5 y)": "0.682 (0.656-0.711)",
+          "AUC (5 y)": "0.728 (0.674-0.777)"
+        }
+      ]
+    },
+    "calibration_table": {
+      "caption": "External validation on GBSG: overall accuracy and calibration (95% bootstrap intervals)",
+      "rows": [
+        {
+          "Model": "Nodes only (Cox)",
+          "Brier (5 y)": "0.131 (0.120-0.142)",
+          "IBS (1-5 y)": "0.151 (0.142-0.161)",
+          "O/E (5 y)": "0.928 (0.850-1.011)",
+          "Calibration slope": "1.022 (0.814-1.253)"
+        },
+        {
+          "Model": "Cox (full)",
+          "Brier (5 y)": "0.131 (0.119-0.142)",
+          "IBS (1-5 y)": "0.144 (0.134-0.156)",
+          "O/E (5 y)": "1.045 (0.955-1.136)",
+          "Calibration slope": "1.106 (0.916-1.321)"
+        },
+        {
+          "Model": "Ridge Cox",
+          "Brier (5 y)": "0.130 (0.118-0.140)",
+          "IBS (1-5 y)": "0.145 (0.135-0.156)",
+          "O/E (5 y)": "1.026 (0.938-1.116)",
+          "Calibration slope": "1.272 (1.061-1.517)"
+        },
+        {
+          "Model": "Random survival forest",
+          "Brier (5 y)": "0.128 (0.117-0.140)",
+          "IBS (1-5 y)": "0.143 (0.133-0.153)",
+          "O/E (5 y)": "0.999 (0.915-1.085)",
+          "Calibration slope": "1.201 (0.979-1.465)"
+        }
+      ]
+    },
+    "paired": {
+      "caption": "Paired bootstrap differences against the full Cox model on GBSG",
+      "rows": [
+        {
+          "Model": "Nodes only (Cox)",
+          "Measure": "Uno C",
+          "Difference vs full Cox": -0.0441251389,
+          "Lower 95%": -0.0639671445,
+          "Upper 95%": -0.0255950684
+        },
+        {
+          "Model": "Nodes only (Cox)",
+          "Measure": "IBS",
+          "Difference vs full Cox": 0.0068589228,
+          "Lower 95%": 0.0027464578,
+          "Upper 95%": 0.0111909186
+        },
+        {
+          "Model": "Ridge Cox",
+          "Measure": "Uno C",
+          "Difference vs full Cox": -0.0001369221,
+          "Lower 95%": -0.0024396105,
+          "Upper 95%": 0.0021438044
+        },
+        {
+          "Model": "Ridge Cox",
+          "Measure": "IBS",
+          "Difference vs full Cox": 0.0005663256,
+          "Lower 95%": -0.0003086667,
+          "Upper 95%": 0.0013606742
+        },
+        {
+          "Model": "Random survival forest",
+          "Measure": "Uno C",
+          "Difference vs full Cox": -0.0059521673,
+          "Lower 95%": -0.0178478504,
+          "Upper 95%": 0.0077008996
+        },
+        {
+          "Model": "Random survival forest",
+          "Measure": "IBS",
+          "Difference vs full Cox": -0.0016833829,
+          "Lower 95%": -0.0052004784,
+          "Upper 95%": 0.0015609826
+        }
+      ]
+    },
+    "calib_cox": {
+      "caption": "Calibration by risk quintile on GBSG: Cox (full)",
+      "rows": [
+        {
+          "group": 1,
+          "n": 138,
+          "predicted": 0.2661200206,
+          "observed": 0.2550191671,
+          "obs_low": 0.1784165963,
+          "obs_high": 0.3566182487
+        },
+        {
+          "group": 2,
+          "n": 137,
+          "predicted": 0.3619652661,
+          "observed": 0.4266226886,
+          "obs_low": 0.3345642218,
+          "obs_high": 0.5321188295
+        },
+        {
+          "group": 3,
+          "n": 137,
+          "predicted": 0.4565593968,
+          "observed": 0.4558534161,
+          "obs_low": 0.3631866076,
+          "obs_high": 0.5598301632
+        },
+        {
+          "group": 4,
+          "n": 137,
+          "predicted": 0.5809526165,
+          "observed": 0.6408708941,
+          "obs_low": 0.5341945474,
+          "obs_high": 0.7465785129
+        },
+        {
+          "group": 5,
+          "n": 137,
+          "predicted": 0.7689601625,
+          "observed": 0.7751611924,
+          "obs_low": 0.6825183241,
+          "obs_high": 0.8564641109
+        }
+      ]
+    },
+    "calib_random": {
+      "caption": "Calibration by risk quintile on GBSG: Random survival forest",
+      "rows": [
+        {
+          "group": 1,
+          "n": 138,
+          "predicted": 0.2861336878,
+          "observed": 0.2977825247,
+          "obs_low": 0.2148451801,
+          "obs_high": 0.4035003467
+        },
+        {
+          "group": 2,
+          "n": 137,
+          "predicted": 0.3946956665,
+          "observed": 0.4123047314,
+          "obs_low": 0.323209422,
+          "obs_high": 0.5150630556
+        },
+        {
+          "group": 3,
+          "n": 137,
+          "predicted": 0.4870051437,
+          "observed": 0.4546268596,
+          "obs_low": 0.3609063927,
+          "obs_high": 0.5600245793
+        },
+        {
+          "group": 4,
+          "n": 137,
+          "predicted": 0.6185274664,
+          "observed": 0.6043274944,
+          "obs_low": 0.5004975588,
+          "obs_high": 0.7101585914
+        },
+        {
+          "group": 5,
+          "n": 137,
+          "predicted": 0.7605075799,
+          "observed": 0.7853830735,
+          "obs_low": 0.6938595743,
+          "obs_high": 0.864755264
+        }
+      ]
+    }
+  },
+  "figures": {
+    "km_cohorts": "reports/figures/km_cohorts.pdf",
+    "calibration": "reports/figures/calibration.pdf",
+    "decision_curve": "reports/figures/decision_curve.pdf",
+    "hazard_ratios": "reports/figures/hazard_ratios.pdf"
+  }
+}

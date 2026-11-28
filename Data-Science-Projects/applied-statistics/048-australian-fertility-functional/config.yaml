@@ -1,0 +1,10 @@
+seed: 2026
+data:
+  source: rd:fpp3/aus_fertility
+analysis:
+  origins: [1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012]
+  max_h: 10
+  n_components: 4
+  smooth_bandwidth: 1.0   # Gaussian kernel bandwidth (years of age) for pre-smoothing log rates
+  floor: 0.05             # rates per 1000 floored before logs
+  n_boot: 1000

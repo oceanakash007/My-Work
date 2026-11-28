@@ -1,0 +1,10 @@
+{
+  "rd:carData/GSSvocab": {
+    "bytes": 1325871,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/carData/GSSvocab.html",
+    "file": "raw/carData__GSSvocab.csv",
+    "retrieved_utc": "2026-11-22T01:06:06Z",
+    "sha256": "5f3df1ca8b0a6c81f78108c99fa3a43b8467ff5b6a78766f5da9d3fe421e9566",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/carData/GSSvocab.csv"
+  }
+}

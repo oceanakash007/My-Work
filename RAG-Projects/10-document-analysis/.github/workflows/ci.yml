@@ -1,0 +1,168 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "19 6 * * 1"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DI_ENV: test
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: lint
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: types
+        run: mypy
+
+      - name: rebuild the sample corpus from source
+        # The PDFs are committed, but they are generated. Rebuilding them here is
+        # what stops the fixtures and the script that makes them from drifting
+        # apart -- and a corpus nobody can regenerate is a corpus nobody can
+        # extend, which for a document-processing system is fatal.
+        run: |
+          python scripts/make_corpus.py
+          git diff --stat -- data/corpus || true
+
+      - name: tests
+        run: pytest -q --cov=docint --cov-report=term-missing --cov-report=xml
+
+      - name: upload coverage
+        if: matrix.python-version == '3.11'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.xml
+
+  gate:
+    # Its own job so its failure reads as "extraction quality regressed", not
+    # "a test broke". Different pages, different people.
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: evaluate and gate
+        # No key, no network, no spend: the rule-based extractor is
+        # deterministic, which is the only reason a quality gate can block a
+        # pull request at all.
+        #
+        # `set -o pipefail` is not optional: GitHub runs `run:` under `bash -e`
+        # without it, so the exit status of `di eval | tee` would be tee's --
+        # always zero -- and the gate would report green for every regression it
+        # exists to catch.
+        shell: bash
+        run: |
+          set -eo pipefail
+          di eval --env test --json | tee eval_result.json
+
+      - name: every anchor still resolves
+        # Separate from the gate because it answers a different question: not
+        # "did we extract the right values" but "do the citations still point at
+        # them". A repository where the second silently stops being true is a
+        # repository whose compliance claim has quietly expired.
+        run: di verify --env test
+
+      - name: the audit chain is intact
+        run: di audit --env test --verify
+
+      - name: upload eval result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-result
+          path: eval_result.json
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: dependency audit
+        run: pip-audit --strict
+
+      - name: the prod guard actually guards
+        # An assertion, not a smoke test: a build where prod would start with
+        # the development signing secret, with access logging off, or with
+        # export redaction off must not reach a registry.
+        run: |
+          if di status --env prod; then
+            echo "prod accepted development settings"; exit 1
+          fi
+          echo "prod refused development settings, as it should"
+
+      - name: no real documents in the repository
+        # Every PDF here must be synthetic and watermarked. This is the check
+        # that stops someone's actual contract arriving in a commit.
+        shell: bash
+        run: |
+          set -eo pipefail
+          stray=$(git ls-files '*.pdf' | grep -v '^data/corpus/' || true)
+          if [ -n "$stray" ]; then
+            echo "PDFs outside the synthetic corpus: $stray"; exit 1
+          fi
+          python scripts/check_corpus_is_synthetic.py
+
+  image:
+    runs-on: ubuntu-latest
+    needs: [quality, gate]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: build
+        run: docker build -t docint:ci .
+
+      - name: the image extracts an anchored field
+        # Building is not running. This asks the container for a real extraction
+        # and checks the value, the page AND the rectangle -- a wheel that
+        # shipped without the corpus fails right here, and so does an extraction
+        # that lost its anchoring.
+        run: |
+          docker run --rm -e DI_ENV=test docint:ci \
+            di extract msa-northwind --env test --json > out.json
+          python scripts/check_container_extraction.py out.json

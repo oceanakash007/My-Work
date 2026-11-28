@@ -1,0 +1,10 @@
+{
+  "rd:openintro/sp500_1950_2018": {
+    "bytes": 1343867,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/sp500_1950_2018.html",
+    "file": "raw/openintro__sp500_1950_2018.csv",
+    "retrieved_utc": "2026-11-21T20:30:41Z",
+    "sha256": "378e23e7bf9be617187bef953595756829099a841f58b202eca56e650659f788",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/openintro/sp500_1950_2018.csv"
+  }
+}

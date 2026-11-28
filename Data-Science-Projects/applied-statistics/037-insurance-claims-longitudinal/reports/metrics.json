@@ -1,0 +1,309 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:insuranceData/ClaimsLong"
+      },
+      "analysis": {
+        "n_boot": 300
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 2.5
+    }
+  },
+  "scalars": {
+    "n_pol": {
+      "value": 40000,
+      "text": "40,000",
+      "note": ""
+    },
+    "n_rec": {
+      "value": 120000,
+      "text": "120,000",
+      "note": ""
+    },
+    "mean_claims": {
+      "value": 0.24224166666666666,
+      "text": "0.242",
+      "note": ""
+    },
+    "pct_any": {
+      "value": 14.274999999999999,
+      "text": "14.3",
+      "note": ""
+    },
+    "max_claims": {
+      "value": 43,
+      "text": "43",
+      "note": ""
+    },
+    "corr12": {
+      "value": 0.7087791770994962,
+      "text": "0.71",
+      "note": ""
+    },
+    "corr23": {
+      "value": 0.7320825740086837,
+      "text": "0.73",
+      "note": ""
+    },
+    "disp": {
+      "value": 3.51639646391024,
+      "text": "3.5",
+      "note": ""
+    },
+    "spearman": {
+      "value": 0.4052213211365218,
+      "text": "0.41",
+      "note": ""
+    },
+    "k": {
+      "value": 0.20190139805960602,
+      "text": "0.202",
+      "note": ""
+    },
+    "cv_frailty": {
+      "value": 2.225514032071704,
+      "text": "2.23",
+      "note": ""
+    },
+    "z_typ": {
+      "value": 0.6880429613027459,
+      "text": "0.69",
+      "note": ""
+    },
+    "dev_mean": {
+      "value": 1.1961326472186715,
+      "text": "1.1961",
+      "note": ""
+    },
+    "ls_mean": {
+      "value": -0.7771514668844405,
+      "text": "-0.7772",
+      "note": ""
+    },
+    "gini_mean": {
+      "value": -0.02906882579933856,
+      "text": "-0.029",
+      "note": ""
+    },
+    "top_mean": {
+      "value": 11.218302094818082,
+      "text": "11",
+      "note": ""
+    },
+    "dev_glm": {
+      "value": 1.1905917604853964,
+      "text": "1.1906",
+      "note": ""
+    },
+    "ls_glm": {
+      "value": -0.7743810235178029,
+      "text": "-0.7744",
+      "note": ""
+    },
+    "gini_glm": {
+      "value": 0.07696781973539146,
+      "text": "0.077",
+      "note": ""
+    },
+    "top_glm": {
+      "value": 13.4417493568541,
+      "text": "13",
+      "note": ""
+    },
+    "dev_past": {
+      "value": 1.2498511656178597,
+      "text": "1.2499",
+      "note": ""
+    },
+    "ls_past": {
+      "value": -0.8040107260840347,
+      "text": "-0.8040",
+      "note": ""
+    },
+    "gini_past": {
+      "value": 0.563580861815509,
+      "text": "0.564",
+      "note": ""
+    },
+    "top_past": {
+      "value": 55.6688717383315,
+      "text": "56",
+      "note": ""
+    },
+    "dev_cred": {
+      "value": 0.6789669865603828,
+      "text": "0.6790",
+      "note": ""
+    },
+    "ls_cred": {
+      "value": -0.5055088210716125,
+      "text": "-0.5055",
+      "note": ""
+    },
+    "gini_cred": {
+      "value": 0.5772322721425946,
+      "text": "0.577",
+      "note": ""
+    },
+    "top_cred": {
+      "value": 55.834252113193685,
+      "text": "56",
+      "note": ""
+    },
+    "gini_gain": {
+      "value": 0.5002644524072032,
+      "text": "0.500",
+      "note": ""
+    },
+    "gini_gain_lo": {
+      "value": 0.47101412255846076,
+      "text": "0.471",
+      "note": ""
+    },
+    "gini_gain_hi": {
+      "value": 0.5199925367673011,
+      "text": "0.520",
+      "note": ""
+    },
+    "gini_gain_ci": {
+      "value": null,
+      "text": "0.500 (95% CI 0.471 to 0.520)",
+      "note": ""
+    },
+    "bm0": {
+      "value": 0.3119570386972541,
+      "text": "0.31",
+      "note": ""
+    },
+    "bm1": {
+      "value": 1.8570530196827701,
+      "text": "1.86",
+      "note": ""
+    },
+    "bm2": {
+      "value": 3.402149000668286,
+      "text": "3.40",
+      "note": ""
+    },
+    "obs0": {
+      "value": 0.4495827432889206,
+      "text": "0.45",
+      "note": ""
+    },
+    "obs1": {
+      "value": 1.572334135177003,
+      "text": "1.57",
+      "note": ""
+    },
+    "pct_claimfree": {
+      "value": 78.49249999999999,
+      "text": "78",
+      "note": ""
+    },
+    "agecat1_rr": {
+      "value": NaN,
+      "text": "n/a",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.041666666666666664,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "prediction": {
+      "caption": "Predicting period-3 claim counts for 40,000 policies",
+      "rows": [
+        {
+          "Predictor": "Overall mean",
+          "Poisson deviance": 1.1961326472,
+          "Mean log score": -0.7771514669,
+          "Gini": -0.0290688258,
+          "Share of period-3 claims in top 10%": 0.1121830209
+        },
+        {
+          "Predictor": "Rating factors only (Poisson GLM)",
+          "Poisson deviance": 1.1905917605,
+          "Mean log score": -0.7743810235,
+          "Gini": 0.0769678197,
+          "Share of period-3 claims in top 10%": 0.1344174936
+        },
+        {
+          "Predictor": "Past claims only (mean of periods 1-2)",
+          "Poisson deviance": 1.2498511656,
+          "Mean log score": -0.8040107261,
+          "Gini": 0.5635808618,
+          "Share of period-3 claims in top 10%": 0.5566887174
+        },
+        {
+          "Predictor": "Credibility: rating factors + claim history",
+          "Poisson deviance": 0.6789669866,
+          "Mean log score": -0.5055088211,
+          "Gini": 0.5772322721,
+          "Share of period-3 claims in top 10%": 0.5583425211
+        }
+      ]
+    },
+    "bonus_malus": {
+      "caption": "Experience-rating factors for a policy with median expected claims (0.45 over two periods)",
+      "rows": [
+        {
+          "Claims in periods 1-2": 0,
+          "Premium factor (credibility)": 0.3119570387,
+          "Observed period-3 frequency / expected": 0.4495827433,
+          "Policies": 31397
+        },
+        {
+          "Claims in periods 1-2": 1,
+          "Premium factor (credibility)": 1.8570530197,
+          "Observed period-3 frequency / expected": 1.5723341352,
+          "Policies": 5256
+        },
+        {
+          "Claims in periods 1-2": 2,
+          "Premium factor (credibility)": 3.4021490007,
+          "Observed period-3 frequency / expected": 3.4027360965,
+          "Policies": 1637
+        },
+        {
+          "Claims in periods 1-2": 3,
+          "Premium factor (credibility)": 4.9472449817,
+          "Observed period-3 frequency / expected": 5.1177247055,
+          "Policies": 669
+        },
+        {
+          "Claims in periods 1-2": 5,
+          "Premium factor (credibility)": 8.0374369436,
+          "Observed period-3 frequency / expected": 9.0831862016,
+          "Policies": 209
+        }
+      ]
+    }
+  },
+  "figures": {
+    "calibration": "reports/figures/calibration.pdf"
+  }
+}

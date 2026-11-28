@@ -1,0 +1,36 @@
+# All experiment settings live here. Every run copies this file into reports/.
+seed: 42
+
+data:
+  # Real data: download sales_train_evaluation.csv, calendar.csv and
+  # sell_prices.csv from https://www.kaggle.com/competitions/m5-forecasting-accuracy
+  # into one folder and point `dir` at it.
+  dir: data/m5_sample
+
+backtest:
+  horizon: 28            # days ahead; fixed by the feature design (all lags >= 28)
+  n_folds: 3             # last 3 non-overlapping 28-day blocks, oldest first
+  train_days: 500        # history used to fit each fold. Real data: try 730
+                         # (about 22M rows); raise it if memory allows.
+
+model:
+  lightgbm:
+    objective: tweedie
+    tweedie_variance_power: 1.1
+    n_estimators: 1500
+    learning_rate: 0.05
+    num_leaves: 127
+    min_child_samples: 100
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 1.0
+    early_stopping_rounds: 50
+  quantile: 0.90         # upper demand quantile for stock decisions
+
+evaluation:
+  n_bootstrap: 500       # resamples of series for the CI on improvement
+
+output:
+  reports_dir: reports
+  model_path: models/model.joblib

@@ -18,6 +18,7 @@ repos:
     rev: v0.8.4
     hooks:
       - id: ruff
+        args: [--config, pyproject.toml]
         types_or: [python, jupyter]
 
   - repo: local

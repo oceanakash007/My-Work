@@ -1,0 +1,423 @@
+# The golden set. Thirty-one cases whose correct answers come from their own
+# definitions rather than from a recorded run.
+#
+# Every case carries a `reason`. A case whose purpose is not written down is a case
+# that gets deleted the first time it fails.
+
+# -- 1. scenarios: a verdict that is known in advance ---------------------------------- #
+#
+# Synthetic traffic at stated error rates, judged by the real decision engine. The
+# expected verdict follows from the numbers and the configured margin, not from
+# observing what the code does.
+
+scenarios:
+  - id: catastrophic_is_stopped_by_the_guardrail
+    baseline_error_rate: 0.05
+    candidate_error_rate: 0.30
+    expect: rollback
+    per_look: 20
+    looks: 40
+    reason: >
+      Thirty per cent of requests failing, against an absolute limit of ten. The
+      guardrail must stop this on its minimum sample, with no statistical test at
+      all — a third of requests failing is not a hypothesis, and waiting for
+      significance while a deployment burns traffic is the wrong trade.
+
+  - id: a_real_regression_is_caught
+    baseline_error_rate: 0.04
+    candidate_error_rate: 0.09
+    expect: rollback
+    per_look: 20
+    looks: 140
+    reason: >
+      A regression of five points against a two-point margin: real, and below the
+      absolute guardrail, so this is the statistical path rather than the guardrail
+      one. If this case ever returns `hold`, the rule has become so conservative that
+      it protects nothing.
+
+      The traffic budget is large on purpose: sizing the test from an upper bound on a
+      4% baseline rate asks for roughly 1,500 requests per arm, and a case that could
+      not reach its own derived requirement would fail for a reason that has nothing to
+      do with the rule. That is what it did when first written.
+
+  - id: a_worse_but_within_margin_candidate_is_promoted
+    baseline_error_rate: 0.05
+    candidate_error_rate: 0.055
+    expect: promote
+    per_look: 400
+    looks: 30
+    reason: >
+      Half a point worse, inside the declared two-point margin, so promotion is the
+      right answer. This case is what makes the margin real: without it a reader would
+      reasonably conclude the safest margin is zero, and a gateway with a zero margin
+      rejects every candidate, gets switched off, and is replaced by somebody promoting
+      by hand on a Friday. It needs an order of magnitude more traffic than the
+      rollback cases, which is the honest cost of concluding "not worse" rather than
+      "looks fine so far".
+
+  - id: an_improvement_is_promoted
+    baseline_error_rate: 0.08
+    candidate_error_rate: 0.04
+    expect: promote
+    per_look: 200
+    looks: 30
+    reason: >
+      A genuine halving of the error rate. Promotion, obviously — and the case exists
+      because a rule that only ever rolls back would pass every other scenario here.
+
+  - id: a_latency_regression_is_caught
+    baseline_error_rate: 0.02
+    candidate_error_rate: 0.02
+    expect: rollback
+    candidate_p99_ms: 900.0
+    per_look: 20
+    looks: 40
+    reason: >
+      Identical error rates and a p99 of 900ms against a 750ms limit. A gateway that
+      only watches errors ships a model that is correct and unusable, and the error
+      rate here is deliberately identical so that only the latency guardrail can
+      explain the verdict.
+
+  - id: a_slow_but_acceptable_candidate_is_not_rolled_back
+    baseline_error_rate: 0.03
+    candidate_error_rate: 0.03
+    expect: promote
+    candidate_p99_ms: 700.0
+    per_look: 300
+    looks: 30
+    reason: >
+      700ms against a 750ms limit: slower than the baseline and inside the budget. The
+      latency guardrail is an absolute limit, not a comparison, and this is the case
+      that stops it being read as "never get slower" — which would block every
+      candidate that traded latency for accuracy on purpose.
+
+  - id: a_broken_baseline_does_not_licence_a_broken_candidate
+    baseline_error_rate: 0.20
+    candidate_error_rate: 0.20
+    expect: rollback
+    per_look: 20
+    looks: 20
+    reason: >
+      Both arms failing one request in five, which is above the absolute ten-per-cent
+      guardrail. The candidate must be rolled back on its *own* rate rather than
+      excused because the baseline is equally bad — a guardrail that compares against
+      the baseline licenses any regression as long as production is already broken.
+      This case began life among the A/A cases, where it failed: identical arms made it
+      look like a false-positive test, and it is nothing of the kind. The right verdict
+      here is rollback.
+
+  - id: a_candidate_just_beyond_the_margin_is_not_promoted
+    baseline_error_rate: 0.05
+    candidate_error_rate: 0.078
+    expect: rollback|hold
+    per_look: 60
+    looks: 40
+    reason: >
+      Two and a bit points worse than the baseline, against a two-point margin — just
+      beyond it, which is the hardest place to be right.
+
+      The expectation is "not promoted" rather than a single verdict, and that is
+      deliberate. Whether the rule rolls this back or holds depends on the sample:
+      2.8 points against a 2-point margin is a 0.8-point effect, and establishing it
+      takes more traffic than this case provides. Pinning one of the two would make the
+      case a coin flip that flips whenever anything changes. What must *never* happen is
+      a promotion, and that is what is asserted.
+
+  - id: a_regression_at_a_high_baseline_rate_is_caught
+    baseline_error_rate: 0.08
+    candidate_error_rate: 0.13
+    expect: rollback
+    per_look: 20
+    looks: 80
+    reason: >
+      The same five-point regression as above, but from a baseline four times higher —
+      where the variance is larger and the required sample is therefore different. A
+      rule tested at one operating point is a rule tested at one operating point, and
+      the sample size here is *derived* rather than configured, so this case is what
+      notices if that derivation is ever replaced by a constant.
+
+  - id: a_clean_candidate_on_a_small_sample_is_not_promoted
+    baseline_error_rate: 0.03
+    candidate_error_rate: 0.0
+    expect: hold
+    per_look: 10
+    looks: 6
+    reason: >
+      A candidate with *no* errors at all, over sixty requests. Tempting, and not
+      evidence: sixty clean requests are consistent with a true rate of several per
+      cent. A rule that promotes here promotes on its least informative data — and
+      because a zero-error sample also shrinks the derived sample size, it would do so
+      with unusual confidence. `min_events` is what makes this `hold`.
+
+  - id: a_clean_baseline_does_not_break_the_test
+    baseline_error_rate: 0.0
+    candidate_error_rate: 0.0
+    expect: hold
+    per_look: 50
+    looks: 20
+    reason: >
+      Neither arm ever fails. The pooled variance is zero, and a naive z statistic
+      divides by it. The right answer is `hold`: there is nothing to compare, and a
+      service with no errors at all needs a metric other than error rate to judge a
+      model by.
+
+  - id: a_latency_improvement_is_not_mistaken_for_a_regression
+    baseline_error_rate: 0.03
+    candidate_error_rate: 0.03
+    expect: promote
+    candidate_p99_ms: 4.0
+    per_look: 300
+    looks: 30
+    reason: >
+      The candidate is *faster* than the baseline's 10ms and identical on errors. It
+      must promote. The case exists because the latency guardrail is an absolute
+      comparison and an inverted sign would turn "faster" into a breach — a mistake
+      that no error-rate case in this file could catch.
+
+  - id: a_single_slow_request_does_not_roll_back
+    baseline_error_rate: 0.02
+    candidate_error_rate: 0.02
+    expect: promote
+    candidate_p99_ms: 9.0
+    per_look: 300
+    looks: 30
+    reason: >
+      A nearest-rank p99 over twenty samples *is* the maximum of twenty, so an
+      absolute latency guardrail comparing that number against a limit fires on one
+      outlier. This case keeps the breach-count floor honest — with it removed, the
+      guardrail becomes a maximum-latency guardrail wearing a p99's name.
+
+# -- 2. A/A: the metric the naive rule fails ------------------------------------------- #
+
+aa:
+  - id: aa_guardrail_false_alarms
+    trials: 60
+    error_rate: 0.05
+    per_look: 10
+    looks: 20
+    exercises: guardrail
+    reason: >
+      Twenty evaluations in ten-request increments, on identical arms at a five-per-cent
+      error rate. Sized for the *guardrail* rather than the comparison: the early looks
+      are where sampling noise is largest, and three errors in twenty requests is
+      exactly the shape that trips an absolute ten-per-cent limit compared against the
+      observed rate. The lower-bound test is what keeps this at zero; comparing observed
+      rates instead measures 11.7%.
+
+  - id: aa_at_five_percent
+    trials: 60
+    error_rate: 0.05
+    # Enough traffic to get past the derived sample size (about 1,700 per arm at a 5%
+    # rate and a 2% margin) so the comparison actually runs. A case that stops at the
+    # sample-size gate measures the guardrail and nothing else — which is what the
+    # first version of this file did, and an ablation removing the sequential
+    # correction entirely still passed it.
+    per_look: 120
+    looks: 20
+    reason: >
+      Sixty deployments in which the two arms have identical error rates. Any verdict
+      is a decision about nothing. `scripts/aa_demo.py` shows the naive inequality
+      concluding in *every* such deployment; this asserts the real engine's *rollback*
+      rate stays near its nominal alpha. Rollbacks only: a promotion here is a correct
+      answer, because with identical arms the candidate genuinely is non-inferior. No
+      amount of accuracy on real regressions substitutes for this number.
+
+  - id: aa_at_two_percent
+    trials: 40
+    error_rate: 0.02
+    per_look: 90
+    looks: 20
+    reason: >
+      Between the other two rates, and the one closest to a well-run service. The
+      guardrail's lower-bound test and the event-count floor both bite here, so it is
+      the case that would notice either of them being relaxed.
+
+  - id: aa_at_a_low_rate
+    trials: 40
+    error_rate: 0.01
+    per_look: 60
+    looks: 20
+    reason: >
+      The same check at a one-per-cent error rate, where a handful of errors is the
+      whole sample and the normal approximation is at its weakest. A rule that
+      controls its error rate at 5% and not at 1% is a rule that misbehaves precisely
+      on the well-behaved services.
+
+
+# -- 3. shadow isolation -------------------------------------------------------------- #
+
+isolation:
+  - id: a_failing_shadow_cannot_fail_a_request
+    shadow: fraud:v3-flaky
+    requests: 40
+    max_added_latency_ms: 5.0
+    reason: >
+      A shadow that fails a quarter of its requests. Not one of them may fail a
+      caller's request or reach a caller's response. This is the property the whole
+      gateway rests on, so it is gated at 1.0 and has no partial credit.
+
+  - id: a_slow_shadow_cannot_slow_a_request
+    shadow: fraud:v3-slow
+    requests: 30
+    max_added_latency_ms: 5.0
+    reason: >
+      A shadow that sleeps 120ms, with a 5ms budget on the caller's latency. An
+      `await shadow(...)` in the request path would pass every other test in this file
+      and fail this one — which is exactly how a shadow becomes a dependency, and it
+      is discovered during the first incident where the shadow is the slow thing.
+
+  - id: a_drifted_shadow_is_still_isolated
+    shadow: fraud:v4-drifted
+    requests: 30
+    max_added_latency_ms: 5.0
+    reason: >
+      A shadow that neither fails nor is slow. Included so that isolation is not
+      measured only against shadows that misbehave loudly: the case that would catch a
+      refactor returning the *last* prediction computed rather than the assigned one.
+
+  - id: a_sampled_shadow_is_still_isolated
+    shadow: fraud:v3-slow
+    requests: 40
+    max_added_latency_ms: 5.0
+    sample_rate: 0.25
+    reason: >
+      A shadow receiving a quarter of the traffic. Sampling is what makes shadowing
+      affordable in production, and it introduces a branch — the sampled-out path —
+      that the full-rate cases never execute.
+
+# -- 4. assignment ------------------------------------------------------------------- #
+
+balance:
+  - id: a_ninety_ten_split
+    weights: { "fraud:v1": 0.9, "fraud:v2": 0.1 }
+    tolerance: 0.01
+    samples: 20000
+    reason: >
+      The usual first canary. A tenth of traffic, realised within a point. A router
+      that is merely deterministic can still be badly unbalanced, and an unbalanced
+      split makes every comparison weaker than it claims to be.
+
+  - id: an_even_split
+    weights: { "fraud:v1": 0.5, "fraud:v2": 0.5 }
+    tolerance: 0.01
+    samples: 20000
+    reason: >
+      Fifty-fifty, where a hash with poor low-order behaviour would show up as a
+      systematic lean. Also the split that reaches a verdict fastest, so it is the one
+      most likely to be used under pressure.
+
+  - id: a_three_way_split
+    weights: { "fraud:v1": 0.7, "fraud:v2": 0.2, "fraud:v2-retrain": 0.1 }
+    tolerance: 0.01
+    samples: 20000
+    reason: >
+      Two candidates at once. The bucket boundaries accumulate, so an off-by-one in
+      the cumulative comparison shows here and not in a two-way split.
+
+  - id: a_one_percent_canary
+    weights: { "fraud:v1": 0.99, "fraud:v2": 0.01 }
+    tolerance: 0.003
+    samples: 40000
+    reason: >
+      The smallest canary anybody actually runs, and the hardest share to realise:
+      a hash with any bias in its low-order behaviour shows up here as a share that is
+      half or double what was asked for, while a fifty-fifty split would look perfect.
+
+# -- 5. rollback -------------------------------------------------------------------- #
+
+rollback:
+  - id: a_failing_canary_rolls_back_without_the_registry
+    candidate: fraud:v3-flaky
+    weight: 0.5
+    requests: 120
+    reason: >
+      The canary fails a quarter of its requests, the guardrail fires, and the gateway
+      must return to the last known good deployment *using nothing but memory*. "We
+      could not roll back because the bad deploy had taken down the control plane" is a
+      real outage shape, and the fix is one field.
+
+  - id: a_slow_canary_rolls_back
+    candidate: fraud:v3-slow
+    weight: 0.5
+    requests: 60
+    # The model sleeps 120ms; the global budget is 750ms. Tightened for this case
+    # only, rather than lowering the global limit — which would make the latency
+    # scenarios above unsatisfiable — and rather than adding an 800ms model, which
+    # would add a minute to every test run.
+    max_p99_ms: 100.0
+    reason: >
+      The same path via the latency guardrail rather than the error one, because the
+      two guardrails are separate code and only one of them was exercised above.
+
+  - id: a_small_canary_still_rolls_back
+    candidate: fraud:v3-flaky
+    weight: 0.1
+    requests: 400
+    reason: >
+      A ten-per-cent canary, so it accumulates ten times more slowly than the
+      fifty-per-cent case. The guardrail's minimum sample is a count of the
+      *candidate's* requests, not of total traffic, and a rule that confused the two
+      would fire ten times too early here — on four requests — which is how a healthy
+      deployment gets rolled back on the strength of one unlucky response.
+
+# -- 6. replay ---------------------------------------------------------------------- #
+
+replay:
+  - id: the_serving_version_reproduces_itself
+    served_by: fraud:v2
+    replay_with: fraud:v2
+    expect_agreement: 1.0
+    tolerance: 0.0
+    requests: 60
+    reason: >
+      Replaying logged traffic through the version that served it must reproduce every
+      score exactly. Anything less means the model depends on process state, and a
+      model that cannot be replayed cannot be judged before it serves traffic.
+
+  - id: an_identical_copy_reproduces_it_too
+    served_by: fraud:v2
+    replay_with: fraud:v2-copy
+    expect_agreement: 1.0
+    tolerance: 0.0
+    requests: 60
+    reason: >
+      A different registry entry with identical parameters. Confirms the fingerprint
+      means what it says — and it is what makes the A/A cases above a fair test rather
+      than a comparison of two things that merely look alike.
+
+  - id: a_drifted_version_is_caught
+    served_by: fraud:v2
+    replay_with: fraud:v4-drifted
+    expect_agreement: 0.0
+    tolerance: 0.02
+    requests: 60
+    reason: >
+      The dangerous model: never errors, never slow, every guardrail passes, every
+      latency histogram healthy. Only a comparison of *outputs* notices, and replay is
+      the only place that comparison happens before traffic is affected. An agreement
+      of zero is the expected result, and a non-zero one means the drift has stopped
+      being detectable.
+
+  - id: a_version_that_errors_on_replay_is_reported_not_raised
+    served_by: fraud:v2
+    replay_with: fraud:v3-flaky
+    expect_agreement: 0.75
+    tolerance: 0.15
+    requests: 60
+    reason: >
+      A quarter of the replayed requests raise. A replay must collect those and carry
+      on rather than stopping at the first one: the point of a replay is a *report*,
+      and a run that aborts on request seven tells you nothing about the other
+      fifty-three.
+
+  - id: a_retrain_mostly_disagrees
+    served_by: fraud:v2
+    replay_with: fraud:v2-retrain
+    expect_agreement: 0.0
+    tolerance: 0.05
+    requests: 60
+    reason: >
+      A genuine retrain: same architecture, slightly different weights, so almost every
+      score differs a little. Included so that "disagrees" is not read as "is broken" —
+      the useful signal from replay is the *size* of the differences, which is why
+      `mean_absolute_difference` is reported alongside the agreement.

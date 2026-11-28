@@ -1,0 +1,24 @@
+staging_note: &note "Production-shaped, pointed at staging infrastructure."
+
+store:
+  backend: milvus
+  uri: "http://milvus.staging.svc:19530"
+
+embedding:
+  provider: openai
+  model: text-embedding-3-large
+  dimensions: 1024
+
+llm:
+  chain: ["openai", "anthropic", "extractive"]
+
+governance:
+  use_ner: true
+  attribution_threshold: 0.70
+
+observability:
+  otel_exporter: otlp
+  otel_endpoint: "http://otel-collector.staging.svc:4318/v1/traces"
+
+auth:
+  rate_limit_per_minute: 120

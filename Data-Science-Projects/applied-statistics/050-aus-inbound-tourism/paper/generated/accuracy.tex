@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{12-month-ahead forecast accuracy (19 countries, 4 origins)}\label{tab:accuracy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Method & MASE (all) & MASE (LNY markets) & MASE (LNY markets, Jan-Feb) & MASE (other markets) & MASE (other, Jan-Feb) \\
+\midrule
+Seasonal naive & 1.293 & 1.405 & 2.058 & 1.253 & 1.172 \\
+Holt-Winters (damped) & 1.033 & 1.116 & 1.544 & 1.004 & 0.791 \\
+Airline SARIMA & 0.954 & 1.116 & 1.323 & 0.896 & 0.720 \\
+Airline SARIMA + Lunar New Year & 0.921 & 0.999 & 0.817 & 0.893 & 0.713 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize MASE scaled by in-sample seasonal naive error. LNY markets: China, Hong Kong, Singapore, Malaysia, South Korea.\end{minipage}
+\end{table}

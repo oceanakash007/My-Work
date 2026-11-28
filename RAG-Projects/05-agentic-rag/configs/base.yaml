@@ -1,0 +1,81 @@
+# Base configuration. Environment files layer on top. Secrets come from the
+# environment only (RAG_JWT_SECRET, RAG_OPENAI_API_KEY, RAG_TAVILY_API_KEY).
+
+corpus_dir: data/corpus
+embedding_provider: hashing
+embedding_dim: 256
+
+budget:
+  max_retrievals: 3
+  max_tool_calls: 8
+  max_steps: 24
+  max_refinements: 2
+  max_seconds: 30.0
+  max_tokens: 20000
+  max_cost_usd: 0.25
+
+retrieval:
+  top_k: 6
+  candidates: 24
+  min_score: 0.05
+  hybrid_alpha: 0.5
+
+reflection:
+  provider: heuristic       # heuristic | llm
+  # 0.35, not 0.30, and the exact value matters. A passage's relevance score
+  # is scaled by how much of the query the corpus can address at all, so a
+  # passage matching exactly ONE of the query's discriminating terms tops out
+  # at 1/3. Setting the bar just above that makes "shares a single word" mean
+  # irrelevant -- which is what let "what is the current price of Bitcoin?"
+  # through on the word "current", matched against the contract's "then-current
+  # term", and answered with a renewal clause.
+  relevance_threshold: 0.30
+  crag_correct_at: 0.50
+  crag_incorrect_below: 0.20
+  support_threshold: 0.60
+  retrieval_needed_at: 0.50
+  retrieval_not_needed_below: 0.20
+
+tools:
+  enabled: [search, calculator, sql, web_search]
+  timeout_seconds: 5.0
+  sql_path: data/warehouse.sqlite
+  sql_row_limit: 200
+  web_provider: none        # none | tavily
+  web_results: 3
+
+llm:
+  provider: extractive      # extractive | openai | anthropic
+  model: gpt-4o-mini
+  temperature: 0.0
+  max_output_tokens: 800
+  input_usd_per_mtok: 0.15
+  output_usd_per_mtok: 0.60
+
+auth:
+  require_auth: false
+  jwt_algorithms: [HS256]
+  jwt_audience: agentrag
+  rate_limit_per_minute: 60
+
+eval:
+  golden_path: src/agentrag/eval/golden/golden_set.yaml
+  baseline_path: eval_baseline.json
+  min_route_accuracy: 0.90
+  min_tool_accuracy: 0.90
+  min_faithfulness: 0.85
+  min_answer_relevancy: 0.45
+  min_correctness: 0.90
+  min_citation_coverage: 0.90
+  min_abstention: 1.0
+  min_correction_gain: 0.20
+  max_limit_hit_rate: 0.10
+  regression_tolerance: 0.02
+
+observability:
+  log_level: INFO
+  log_json: true
+  trace_exporter: none
+  service_name: agentrag
+  trace_dir: var/traces
+  persist_traces: true

@@ -1,0 +1,15 @@
+seed: 2026
+data:
+  source: https://raw.githubusercontent.com/jbrownlee/Datasets/master/monthly-sunspots.csv
+analysis:
+  origins_from: 1900
+  origins_to: 1972
+  max_h: 11
+  max_ar: 12
+  period: 11.0
+  nnar_lags: 9
+  nnar_size: 6
+  nnar_reps: 10
+  analog_window: 11
+  analog_k: 5
+  n_boot: 1000

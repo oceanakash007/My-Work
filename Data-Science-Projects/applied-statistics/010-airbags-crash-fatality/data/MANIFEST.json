@@ -1,0 +1,10 @@
+{
+  "rd:DAAG/nassCDS": {
+    "bytes": 2405111,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/DAAG/nassCDS.html",
+    "file": "raw/DAAG__nassCDS.csv",
+    "retrieved_utc": "2026-11-21T18:11:24Z",
+    "sha256": "33d6f4a2d32e32153817f8df338757c74469b1168b496261313b18422adeadc3",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/DAAG/nassCDS.csv"
+  }
+}

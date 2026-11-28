@@ -1,0 +1,16 @@
+# The suite and the eval. Everything offline and deterministic, budgets small
+# enough that a runaway loop fails the test rather than the CI minutes.
+observability:
+  log_json: false
+  log_level: WARNING
+  persist_runs: false
+search:
+  # No politeness delay: the offline connectors never touch a host, and a
+  # one-second sleep per fetch would add minutes to the suite.
+  per_host_delay_seconds: 0.0
+budget:
+  max_seconds: 60
+  max_total_sources: 24
+  max_fetches: 40
+auth:
+  require_auth: false

@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{A third child and mothers' labour supply: a reanalysis of the sibling-sex instrument with weak-instrument-robust inference, complier profiling and overidentification tests}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Mothers with more children work less, but fertility and labour supply are jointly chosen. Angrist and Evans proposed the sex composition of the first two children as an instrument for having a third child. We reanalyse their 1980 Census sample with modern instrumental-variable diagnostics.
+
+\noindent\textbf{Methods.} The sample comprised \RN{} married women aged 21--35 with at least two children. Having a third child was instrumented by whether the first two children were the same sex, and alternatively by separate indicators for two boys and two girls. Outcomes were weeks worked and any work in 1979. We report first-stage strength, two-stage least squares (2SLS) and ordinary least squares (OLS) estimates, Anderson--Rubin confidence intervals, an overidentification test, complier characteristics and subgroup estimates.
+
+\noindent\textbf{Results.} A same-sex sibling pair raised the probability of a third child by \RFsSamesex{} percentage points (robust $F=\RFsF{}$). By 2SLS, a third child reduced weeks worked by \RIvWCi{} and the probability of working by \RIvLfpCi{} percentage points, similar to OLS (\ROlsWCi{} weeks; \ROlsLfpCi{} points). The Anderson--Rubin interval for weeks was \RArLo{} to \RArHi{}. Two boys and two girls gave different estimates (\RIvBoysCi{} vs \RIvGirlsCi{} weeks; overidentification $p=\ROveridPW{}$ for weeks and \ROveridPLfp{} for any work). Compliers were older than average and less often African American.
+
+\noindent\textbf{Conclusions.} A third child substantially reduces mothers' labour supply among women whose fertility responds to sibling sex. The instrument is strong, but the disagreement between two-boy and two-girl instruments suggests that sibling sex may affect labour supply through channels other than family size, so the exclusion restriction deserves caution.
+\end{abstract}
+
+\keywords{instrumental variables; fertility; female labour supply; local average treatment effect; sibling sex composition; weak instruments; overidentification}
+
+\section{Introduction}
+
+The relationship between children and mothers' employment is central to understanding gender gaps in the labour market \citep{kleven2019child}. A simple comparison is uninformative about causation, because women who prefer market work may choose to have fewer children. Natural experiments provide variation in family size unrelated to such preferences. Twin births were an early source \citep{bronars1994economic, jacobsen1999effects}; \citet{angrist1998children} proposed a more common one: parents whose first two children are the same sex are more likely to have a third child, and the sex of children is essentially random.
+
+The sibling-sex instrument is now a standard teaching example \citep{stock2007introduction}, but it has also been criticised: sex composition might affect parental behaviour directly, for example through the costs of raising children of the same sex (hand-me-down clothing, shared bedrooms) or through parental preferences for sons \citep{rosenzweig2000natural, dahl2008demand}. Instrumental-variable practice has also changed, with greater emphasis on weak-instrument-robust inference \citep{staiger1997instrumental, andrews2019weak} and on describing the population of compliers to whom the estimate applies \citep{imbens1994identification, abadie2003semiparametric}.
+
+We reanalyse the Angrist--Evans 1980 Census sample with these tools. We ask how large the causal effect of a third child is, to whom it applies, and how credible the exclusion restriction is.
+
+\section{Methods}
+
+\subsection{Data}
+
+We used the 1980 US Census extract of \citet{angrist1998children} distributed with \citet{stock2007introduction} in the R \texttt{AER} package: \RN{} married women aged 21--35 with two or more children. Variables are whether the woman had more than two children, the sex of the first two children, her age, ethnicity indicators (African American, Hispanic, other) and weeks worked in 1979. The documentation notes conflicts in the ethnicity coding (\RNEthConflict{} women have more than one indicator), so the three indicators were used as given. Outcomes were weeks worked (0--52) and any work (weeks $>0$).
+
+\subsection{Instruments and estimation}
+
+The main instrument was an indicator that the first two children were the same sex. In an overidentified specification, two instruments, two boys and two girls, were used. All models controlled for age, the ethnicity indicators and the sex of the first child, which is needed because boys are slightly more common than girls, so a first-born boy makes a same-sex pair slightly more likely. We estimated linear first stages with heteroskedasticity-robust $F$ statistics, OLS and 2SLS with robust standard errors, a Wu--Hausman test comparing OLS and 2SLS, and Wooldridge's robust score test of overidentifying restrictions \citep{wooldridge1995score}. Weak-instrument-robust Anderson--Rubin confidence intervals \citep{anderson1949estimation} were computed by test inversion over a grid of effects.
+
+\subsection{Interpretation and compliers}
+
+Under independence, exclusion and monotonicity, 2SLS with a binary instrument estimates the local average treatment effect (LATE) for compliers, women who have a third child if their first two children are the same sex but not otherwise \citep{imbens1994identification, angrist1996identification}. Complier means of baseline characteristics were estimated as $\{E(XD\mid Z{=}1)-E(XD\mid Z{=}0)\}/\{E(D\mid Z{=}1)-E(D\mid Z{=}0)\}$ \citep{abadie2003semiparametric}. Effects were also estimated by age group and ethnicity. Analyses used Python with linearmodels and statsmodels (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Descriptive comparison and instrument balance}
+
+Overall, \RPctMore\% of women had a third child, and \RPctWorked\% worked in 1979 (mean \RMeanWeeks{} weeks). Women with three or more children worked \RWeeksMore{} weeks on average, compared with \RWeeksTwo{} among women with two. Mothers' age and ethnicity were balanced between same-sex and mixed-sex families (Table~\ref{tab:balance}); the only imbalance was the sex of the first child, the mechanical association explained above, which is included as a control.
+
+\input{generated/balance.tex}
+
+\subsection{First stage}
+
+Women whose first two children were the same sex were more likely to have a third child: \RPMoreSame\% compared with \RPMoreMixed\% (Table~\ref{tab:first_stage}). The adjusted first-stage effect was \RFsSamesex{} percentage points with a robust $F$ statistic of \RFsF{}, far above conventional thresholds for weak instruments. The effect was larger for two girls (\RFsGirls{} points) than for two boys (\RFsBoys{} points).
+
+\input{generated/first_stage.tex}
+
+\subsection{Effects on labour supply}
+
+By 2SLS with the same-sex instrument, a third child reduced weeks worked by \RIvWCi{} and the probability of working by \RIvLfpCi{} percentage points (Table~\ref{tab:estimates}, Figure~\ref{fig:est}). These estimates were close to OLS (\ROlsWCi{} weeks and \ROlsLfpCi{} points), and the Wu--Hausman test did not reject equality ($p=\RHausmanPW{}$ for weeks). The Anderson--Rubin 95\% interval for weeks, \RArLo{} to \RArHi{}, was almost identical to the Wald interval, as expected with a strong instrument.
+
+\input{generated/estimates.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{estimates}
+\caption{Effect of a third child on weeks worked and on working at all in 1979: OLS and 2SLS estimates with 95\% confidence intervals.}
+\label{fig:est}
+\end{figure}
+
+\subsection{Overidentification}
+
+Using two boys and two girls as separate instruments gave a pooled estimate of \RIvtwoWCi{} weeks, but the instrument-specific estimates differed: \RIvBoysCi{} weeks with the two-boys instrument and \RIvGirlsCi{} with the two-girls instrument. The overidentification test rejected at conventional levels for any work ($p=\ROveridPLfp{}$) and was borderline for weeks ($p=\ROveridPW{}$).
+
+\subsection{Compliers and subgroups}
+
+Compliers made up \RComplierShare\% of the sample. They were slightly older (mean \RComplierAge{} years vs \RAllAge{} overall) and less often African American (\RComplierAfam\% vs \RTreatedAfam\% of women with a third child) (Table~\ref{tab:compliers}). Effects were somewhat larger for women aged 30--35 (\RHetOld{} weeks) than for those aged 21--29 (\RHetYoung{}), but with overlapping intervals (Table~\ref{tab:heterogeneity}, Figure~\ref{fig:het}). The first stage was weaker among African American women ($F=\RHetAfamF{}$), and their estimate was imprecise (\RHetAfam{} weeks; 95\% CI \RHetAfamLo{} to \RHetAfamHi{}).
+
+\input{generated/compliers.tex}
+
+\input{generated/heterogeneity.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{heterogeneity}
+\caption{2SLS effect of a third child on weeks worked by subgroup.}
+\label{fig:het}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Using sibling-sex composition as an instrument, a third child reduced mothers' work by about six weeks a year and the probability of working by about 13 percentage points, among women whose fertility responds to the sex of their first two children. The instrument is strong and balanced on observed characteristics, and weak-instrument-robust inference gives the same conclusion. However, two-boy and two-girl families imply different effects, which questions the exclusion restriction.
+
+\subsection{Interpretation}
+
+In this sample the 2SLS and OLS estimates were similar, so selection on unobserved preferences does not appear to bias the simple comparison greatly in this subpopulation. The LATE applies to compliers, who differ somewhat from the average mother; it does not describe women who would have had a third child regardless, or those who would never have one.
+
+The rejection of overidentifying restrictions has two interpretations. Under constant effects, it implies that at least one instrument violates exclusion, for example if two boys and two girls impose different direct costs, or if parental preferences for sons \citep{dahl2008demand} affect behaviour beyond family size. Under heterogeneous effects, however, two valid instruments can identify different LATEs for different complier groups, and the test then rejects even when both are valid. The two-girls instrument moves more families, so its complier group is larger and may have smaller labour supply responses. Our data cannot distinguish these explanations, and \citet{rosenzweig2000natural} discuss related concerns.
+
+\subsection{Strengths and limitations}
+
+Strengths include a large census sample, a strong and well-understood instrument, weak-instrument-robust and overidentification analyses, and an explicit description of compliers. Limitations: the extract omits variables used in the original paper, such as income and the husband's labour supply; ethnicity coding conflicts in the source; weeks worked is a coarse measure; the data come from 1980, when female labour force participation and childcare differed from today; and effects among minority groups are imprecise.
+
+\section{Conclusions}
+
+A third child causes a substantial reduction in mothers' labour supply among compliers with the sibling-sex instrument. The evidence from the two separate instruments suggests that the exclusion restriction, or the assumption of a common effect, should be examined rather than assumed in applications of this design.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} 1980 US Census extract (\texttt{Fertility}) from the R \texttt{AER} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of public, de-identified census microdata. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

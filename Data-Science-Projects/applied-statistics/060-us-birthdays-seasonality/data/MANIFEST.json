@@ -1,0 +1,10 @@
+{
+  "rd:mosaicData/Birthdays": {
+    "bytes": 18159786,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/mosaicData/Birthdays.html",
+    "file": "raw/mosaicData__Birthdays.csv",
+    "retrieved_utc": "2026-11-22T01:09:24Z",
+    "sha256": "61f2481016b193b9355a9730d451c31a228d3be1233108b54e9e38f81edcfd17",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/mosaicData/Birthdays.csv"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "rd:causaldata/abortion": {
+    "bytes": 3345257,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/causaldata/abortion.html",
+    "file": "raw/causaldata__abortion.csv",
+    "retrieved_utc": "2026-11-21T20:20:05Z",
+    "sha256": "d44cbf019647e7699993f7a03113162b1539ced4df2b95c93da6a3210b23982d",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/abortion.csv"
+  }
+}

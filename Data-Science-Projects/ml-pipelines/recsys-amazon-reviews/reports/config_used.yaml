@@ -1,0 +1,40 @@
+# All experiment settings live here. Every run copies this file into reports/.
+seed: 42
+
+data:
+  # Real data: from https://amazon-reviews-2023.github.io/ download one
+  # category, either the 5-core "rating_only" file (<Category>.csv.gz, columns
+  # user_id,parent_asin,rating,timestamp) or the raw reviews (<Category>.jsonl.gz).
+  path: data/reviews_sample.csv
+  min_rating: 0.0        # 0 keeps every review: a review means the item was bought
+  k_core: 5              # keep users and items with at least this many interactions
+
+split:                   # chronological, by share of interactions
+  train_frac: 0.80
+  val_frac: 0.10
+  # To use the dataset's official cutoffs instead (milliseconds), set e.g.
+  # cutoffs: [1628643414042, 1658002729837]
+  cutoffs: null
+
+evaluation:
+  ks: [10, 50]
+  max_eval_users: 50000  # users sampled for scoring; bounds run time on big data
+  n_bootstrap: 500
+  recent_days: 90        # window for the "recently popular" baseline
+
+models:                  # small grids, tuned on the validation period only
+  item_knn:
+    neighbors: [50, 200]
+    shrink: [10, 100]
+  ease:
+    max_items: 10000     # dense item-item matrix: 10k items needs about 2 GB at peak
+    l2: [50, 200, 1000]
+  svd:
+    rank: [32, 64, 128]
+
+serving:
+  neighbors: 50          # similar items stored per item
+
+output:
+  reports_dir: reports
+  model_path: models/model.joblib

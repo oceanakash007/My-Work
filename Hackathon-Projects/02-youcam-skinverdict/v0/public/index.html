@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkinVerdict: should I buy this, and is it working?</title>
+  <meta name="description" content="Scan your skin with YouCam AI, check any product's ingredients against your own results, and track whether it's actually working." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand"><span class="dot"></span>SkinVerdict</div>
+      <nav class="steps" id="steps">
+        <button data-go="scan" class="active"><b>1</b> Scan</button>
+        <button data-go="decide"><b>2</b> Should I buy it?</button>
+        <button data-go="track"><b>3</b> Is it working?</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ============ 1. SCAN ============ -->
+    <section id="view-scan" class="view active">
+      <div class="hero" id="scan-intro">
+        <div>
+          <h1>Know if a product suits your skin <em>before</em> you buy it, and if it's working after.</h1>
+          <p class="lede">A 10-second selfie gives you a dermatologist-grade read on 12 skin concerns. Then paste any product's ingredient list for a verdict based on <b>your</b> skin, not a generic skin type.</p>
+          <div class="actions">
+            <button class="btn primary" id="btn-camera">Take a selfie</button>
+            <label class="btn">Upload a photo<input type="file" id="file" accept="image/jpeg,image/png" hidden /></label>
+            <button class="btn ghost" id="btn-sample">Try a sample scan</button>
+          </div>
+          <ul class="tips">
+            <li>Face a window or a bright light</li>
+            <li>No glasses; hair off forehead</li>
+            <li>Fill the oval; look straight ahead</li>
+          </ul>
+          <p class="mode" id="mode-note"></p>
+        </div>
+        <div class="camera-box" id="camera-box">
+          <video id="video" playsinline muted></video>
+          <div class="oval"></div>
+          <div class="cam-ctrl">
+            <button class="btn primary" id="btn-snap">Capture</button>
+            <button class="btn ghost light" id="btn-cancel-cam">Cancel</button>
+          </div>
+          <div class="placeholder" id="cam-placeholder">
+            <div class="ph-face"></div>
+            <p>Your scan stays on your device. Only scores are saved, never your photo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="loading card" id="loading" hidden>
+        <div class="spinner"></div>
+        <div>
+          <h3 id="loading-title">Analyzing your skin…</h3>
+          <p id="loading-sub">Uploading securely to YouCam AI Skin Analysis</p>
+        </div>
+      </div>
+
+      <div class="error card" id="scan-error" hidden></div>
+
+      <div id="results" hidden>
+        <div class="grid-2">
+          <div class="card photo-card">
+            <div class="photo" id="photo">
+              <img id="photo-img" alt="Your scan" />
+              <img id="photo-mask" alt="" />
+            </div>
+            <div class="mask-chips" id="mask-chips"></div>
+            <p class="fine" id="mask-hint">Tap a concern to see where YouCam detected it.</p>
+          </div>
+          <div class="card">
+            <div class="score-row">
+              <div class="ring" id="ring"><span id="overall">--</span><small>skin score</small></div>
+              <div>
+                <h2 id="summary-title">Your skin today</h2>
+                <p id="summary-sub" class="muted"></p>
+                <span class="tag" id="sample-tag" hidden>Sample data</span>
+              </div>
+            </div>
+            <div class="bars" id="bars"></div>
+            <p class="fine">Scores 0 to 100, higher is healthier. <span class="key attention"></span> needs attention <span class="key watch"></span> watch <span class="key good"></span> good</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Your skin shopping list</h2>
+          <p class="muted">Based on your three lowest scores. Look for these on the label, and skip the rest of the hype.</p>
+          <div class="shop" id="shop"></div>
+          <div class="actions">
+            <button class="btn primary" data-go="decide">Check a product against my skin →</button>
+            <button class="btn ghost" id="btn-rescan">Rescan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. DECIDE ============ -->
+    <section id="view-decide" class="view">
+      <div class="needs-scan card" hidden>Scan your skin first. The verdict depends on your results. <button class="btn primary sm" data-go="scan">Go to scan</button></div>
+      <div class="grid-2 decide">
+        <div class="card">
+          <h2>Should I buy this?</h2>
+          <p class="muted">Pick a sample or paste the ingredient list from any product page or package (the "Ingredients:" line).</p>
+          <div class="samples" id="samples"></div>
+          <label class="field">Product name
+            <input id="p-name" placeholder="e.g. Vitamin C serum I saw on sale" />
+          </label>
+          <label class="field">Ingredients
+            <textarea id="p-ing" rows="7" placeholder="Aqua, Niacinamide, Glycerin, Zinc PCA, …"></textarea>
+          </label>
+          <button class="btn primary" id="btn-check">Get my verdict</button>
+        </div>
+        <div class="card verdict-card" id="verdict" hidden></div>
+        <div class="card empty" id="verdict-empty">
+          <div class="empty-ill">?</div>
+          <p>Your verdict appears here. It weighs each active ingredient against <b>your</b> scan, flags ingredients that clash with your weak spots, and tells you what the product won't fix.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. TRACK ============ -->
+    <section id="view-track" class="view">
+      <div class="card">
+        <h2>Is it working?</h2>
+        <p class="muted">Every product you track is compared against the scan you took before you started. Rescan every 2 to 4 weeks in the same light, and SkinVerdict checks only the concerns that product is supposed to fix.</p>
+        <div id="trials"></div>
+      </div>
+      <div class="card" id="history-card">
+        <h2>Scan history</h2>
+        <div id="history"></div>
+        <button class="btn ghost sm" id="btn-clear">Clear all data</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      Skin analysis powered by the <b>YouCam AI Skin Analysis API</b> (Perfect Corp.). SkinVerdict provides cosmetic guidance, not medical advice. See a dermatologist for persistent or severe concerns.
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <canvas id="canvas" hidden></canvas>
+  <script src="engine.js"></script>
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

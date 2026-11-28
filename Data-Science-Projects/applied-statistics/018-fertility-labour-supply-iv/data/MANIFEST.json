@@ -1,0 +1,10 @@
+{
+  "rd:AER/Fertility": {
+    "bytes": 9306747,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/AER/Fertility.html",
+    "file": "raw/AER__Fertility.csv",
+    "retrieved_utc": "2026-11-21T18:59:49Z",
+    "sha256": "ca9be592b79dddbc2f49ff80f45d0dbe31aac4afb57ff88dec57376c3f3e3452",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/AER/Fertility.csv"
+  }
+}

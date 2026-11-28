@@ -1,0 +1,10 @@
+{
+  "rd:openintro/yrbss": {
+    "bytes": 922544,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/yrbss.html",
+    "file": "raw/openintro__yrbss.csv",
+    "retrieved_utc": "2026-11-21T18:53:37Z",
+    "sha256": "35a423b60beda0697f7c9f572676ef00bbdc2647c4a3fe93f39c9fcec5b3a8d2",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/openintro/yrbss.csv"
+  }
+}

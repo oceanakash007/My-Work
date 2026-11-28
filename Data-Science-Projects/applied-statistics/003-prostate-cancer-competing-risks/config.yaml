@@ -1,0 +1,7 @@
+seed: 2026
+data:
+  source: rd:asaur/prostateSurvival
+analysis:
+  horizons_months: [60, 108]      # 5 and 9 years (follow-up ends at 119 months)
+  n_boot: 300                     # bootstrap for differences between naive and Aalen-Johansen estimates
+  n_boot_fg: 200                  # bootstrap resamples for Fine-Gray intervals

@@ -1,0 +1,424 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:tsibble/pedestrian"
+      },
+      "analysis": {
+        "test_start": "2016-07-04",
+        "n_weeks": 26,
+        "lightgbm": {
+          "objective": "poisson",
+          "n_estimators": 400,
+          "learning_rate": 0.05,
+          "num_leaves": 63,
+          "min_child_samples": 30,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.9,
+          "n_jobs": 2,
+          "verbose": -1
+        },
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 65.31,
+      "total_seconds": 66.8
+    }
+  },
+  "scalars": {
+    "n_obs": {
+      "value": 66037,
+      "text": "66,037",
+      "note": ""
+    },
+    "n_sensors": {
+      "value": 4,
+      "text": "4",
+      "note": ""
+    },
+    "pct_missing": {
+      "value": 5.898027815777473,
+      "text": "5.9",
+      "note": ""
+    },
+    "missing_birrarung": {
+      "value": 16.974464204286367,
+      "text": "17.0",
+      "note": ""
+    },
+    "missing_bourke": {
+      "value": 6.440948472412221,
+      "text": "6.4",
+      "note": ""
+    },
+    "missing_qv": {
+      "value": 0.14819881440948474,
+      "text": "0.1",
+      "note": ""
+    },
+    "missing_southern": {
+      "value": 0.028499772001823985,
+      "text": "0.0",
+      "note": ""
+    },
+    "n_test": {
+      "value": 16456,
+      "text": "16,456",
+      "note": ""
+    },
+    "n_special_days": {
+      "value": 12,
+      "text": "12",
+      "note": ""
+    },
+    "mae_sn": {
+      "value": 145.21305298979095,
+      "text": "145",
+      "note": ""
+    },
+    "mase_sn": {
+      "value": 1.079317402878294,
+      "text": "1.079",
+      "note": ""
+    },
+    "maseord_sn": {
+      "value": 0.9054021524859802,
+      "text": "0.905",
+      "note": ""
+    },
+    "masehol_sn": {
+      "value": 3.4977475876815554,
+      "text": "3.498",
+      "note": ""
+    },
+    "mae_mean": {
+      "value": 129.17133061902447,
+      "text": "129",
+      "note": ""
+    },
+    "mase_mean": {
+      "value": 0.9622682721591115,
+      "text": "0.962",
+      "note": ""
+    },
+    "maseord_mean": {
+      "value": 0.8150390307849144,
+      "text": "0.815",
+      "note": ""
+    },
+    "masehol_mean": {
+      "value": 3.0096082301089977,
+      "text": "3.010",
+      "note": ""
+    },
+    "mae_gbmnh": {
+      "value": 125.12470030657781,
+      "text": "125",
+      "note": ""
+    },
+    "mase_gbmnh": {
+      "value": 0.9135476480196686,
+      "text": "0.914",
+      "note": ""
+    },
+    "maseord_gbmnh": {
+      "value": 0.837474467982324,
+      "text": "0.837",
+      "note": ""
+    },
+    "masehol_gbmnh": {
+      "value": 1.971405854481006,
+      "text": "1.971",
+      "note": ""
+    },
+    "mae_gbm": {
+      "value": 121.83627353986721,
+      "text": "122",
+      "note": ""
+    },
+    "mase_gbm": {
+      "value": 0.8806301835357331,
+      "text": "0.881",
+      "note": ""
+    },
+    "maseord_gbm": {
+      "value": 0.825731449771023,
+      "text": "0.826",
+      "note": ""
+    },
+    "masehol_gbm": {
+      "value": 1.644040836394275,
+      "text": "1.644",
+      "note": ""
+    },
+    "sens_gbm_birrarung": {
+      "value": 0.5630108723007693,
+      "text": "0.563",
+      "note": ""
+    },
+    "sens_sn_birrarung": {
+      "value": 0.6549459745793063,
+      "text": "0.655",
+      "note": ""
+    },
+    "sens_mean_birrarung": {
+      "value": 0.5871262531853837,
+      "text": "0.587",
+      "note": ""
+    },
+    "count_birrarung": {
+      "value": 434.80379008746354,
+      "text": "435",
+      "note": ""
+    },
+    "sens_gbm_bourke": {
+      "value": 1.270148263521019,
+      "text": "1.270",
+      "note": ""
+    },
+    "sens_sn_bourke": {
+      "value": 1.436521850033966,
+      "text": "1.437",
+      "note": ""
+    },
+    "sens_mean_bourke": {
+      "value": 1.2458078941289688,
+      "text": "1.246",
+      "note": ""
+    },
+    "count_bourke": {
+      "value": 1428.0921234454167,
+      "text": "1,428",
+      "note": ""
+    },
+    "sens_gbm_qv": {
+      "value": 0.8800327761640123,
+      "text": "0.880",
+      "note": ""
+    },
+    "sens_sn_qv": {
+      "value": 1.0595257683800368,
+      "text": "1.060",
+      "note": ""
+    },
+    "sens_mean_qv": {
+      "value": 0.9001833939691699,
+      "text": "0.900",
+      "note": ""
+    },
+    "count_qv": {
+      "value": 544.1080147397513,
+      "text": "544",
+      "note": ""
+    },
+    "sens_gbm_southern": {
+      "value": 0.7426155997144128,
+      "text": "0.743",
+      "note": ""
+    },
+    "sens_sn_southern": {
+      "value": 1.0771404260259294,
+      "text": "1.077",
+      "note": ""
+    },
+    "sens_mean_southern": {
+      "value": 1.0371601716495518,
+      "text": "1.037",
+      "note": ""
+    },
+    "count_southern": {
+      "value": 548.2934131736527,
+      "text": "548",
+      "note": ""
+    },
+    "d_gbm_mean": {
+      "value": -0.0840228242837276,
+      "text": "-0.084",
+      "note": ""
+    },
+    "d_gbm_mean_lo": {
+      "value": -0.1599771790314674,
+      "text": "-0.160",
+      "note": ""
+    },
+    "d_gbm_mean_hi": {
+      "value": -0.02214593231907258,
+      "text": "-0.022",
+      "note": ""
+    },
+    "d_gbm_mean_ci": {
+      "value": null,
+      "text": "-0.084 (95% CI -0.160 to -0.022)",
+      "note": ""
+    },
+    "d_gbm_gbmnh": {
+      "value": -0.035309484739221915,
+      "text": "-0.035",
+      "note": ""
+    },
+    "d_gbm_gbmnh_lo": {
+      "value": -0.06648594910302699,
+      "text": "-0.066",
+      "note": ""
+    },
+    "d_gbm_gbmnh_hi": {
+      "value": -0.006741386650164437,
+      "text": "-0.007",
+      "note": ""
+    },
+    "d_gbm_gbmnh_ci": {
+      "value": null,
+      "text": "-0.035 (95% CI -0.066 to -0.007)",
+      "note": ""
+    },
+    "d_gbm_gbmnh_hol": {
+      "value": -0.3499046558495789,
+      "text": "-0.350",
+      "note": ""
+    },
+    "d_gbm_gbmnh_hol_lo": {
+      "value": -0.7235447748064481,
+      "text": "-0.724",
+      "note": ""
+    },
+    "d_gbm_gbmnh_hol_hi": {
+      "value": -0.04336703438186287,
+      "text": "-0.043",
+      "note": ""
+    },
+    "d_gbm_gbmnh_hol_ci": {
+      "value": null,
+      "text": "-0.350 (95% CI -0.724 to -0.043)",
+      "note": ""
+    },
+    "d_mean_sn": {
+      "value": -0.1201887743451131,
+      "text": "-0.120",
+      "note": ""
+    },
+    "d_mean_sn_lo": {
+      "value": -0.1870367516327553,
+      "text": "-0.187",
+      "note": ""
+    },
+    "d_mean_sn_hi": {
+      "value": -0.05994606072031512,
+      "text": "-0.060",
+      "note": ""
+    },
+    "d_mean_sn_ci": {
+      "value": null,
+      "text": "-0.120 (95% CI -0.187 to -0.060)",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 1.1133333333333333,
+      "text": "1.1",
+      "note": ""
+    }
+  },
+  "tables": {
+    "accuracy": {
+      "caption": "Week-ahead accuracy of hourly footfall forecasts (4 sensors, 26 weekly origins, July-December 2016)",
+      "rows": [
+        {
+          "Method": "Same hour last week",
+          "MAE (counts)": 145.2130529898,
+          "RMSE (counts)": 390.3846785586,
+          "MASE": 1.0793174029,
+          "MASE (ordinary days)": 0.9054021525,
+          "MASE (holiday-affected days)": 3.4977475877
+        },
+        {
+          "Method": "Mean of last 4 weeks",
+          "MAE (counts)": 129.171330619,
+          "RMSE (counts)": 337.3588316075,
+          "MASE": 0.9622682722,
+          "MASE (ordinary days)": 0.8150390308,
+          "MASE (holiday-affected days)": 3.0096082301
+        },
+        {
+          "Method": "LightGBM (no holiday features)",
+          "MAE (counts)": 125.1247003066,
+          "RMSE (counts)": 305.7428693804,
+          "MASE": 0.913547648,
+          "MASE (ordinary days)": 0.837474468,
+          "MASE (holiday-affected days)": 1.9714058545
+        },
+        {
+          "Method": "LightGBM (global, with holidays)",
+          "MAE (counts)": 121.8362735399,
+          "RMSE (counts)": 300.5966539449,
+          "MASE": 0.8806301835,
+          "MASE (ordinary days)": 0.8257314498,
+          "MASE (holiday-affected days)": 1.6440408364
+        }
+      ]
+    },
+    "by_sensor": {
+      "caption": "MASE by sensor",
+      "rows": [
+        {
+          "Sensor": "Birrarung Marr",
+          "Mean hourly count": 434.8037900875,
+          "Hours": 3430,
+          "Same hour last week": 0.6549459746,
+          "Mean of last 4 weeks": 0.5871262532,
+          "LightGBM (no holiday features)": 0.57342301,
+          "LightGBM (global, with holidays)": 0.5630108723
+        },
+        {
+          "Sensor": "Bourke Street Mall (North)",
+          "Mean hourly count": 1428.0921234454,
+          "Hours": 4342,
+          "Same hour last week": 1.43652185,
+          "Mean of last 4 weeks": 1.2458078941,
+          "LightGBM (no holiday features)": 1.2791245912,
+          "LightGBM (global, with holidays)": 1.2701482635
+        },
+        {
+          "Sensor": "QV Market-Elizabeth St (West)",
+          "Mean hourly count": 544.1080147398,
+          "Hours": 4342,
+          "Same hour last week": 1.0595257684,
+          "Mean of last 4 weeks": 0.900183394,
+          "LightGBM (no holiday features)": 0.8938566528,
+          "LightGBM (global, with holidays)": 0.8800327762
+        },
+        {
+          "Sensor": "Southern Cross Station",
+          "Mean hourly count": 548.2934131737,
+          "Hours": 4342,
+          "Same hour last week": 1.077140426,
+          "Mean of last 4 weeks": 1.0371601716,
+          "LightGBM (no holiday features)": 0.836346064,
+          "LightGBM (global, with holidays)": 0.7426155997
+        }
+      ]
+    }
+  },
+  "figures": {
+    "sensors_cup": "reports/figures/sensors_cup.pdf"
+  }
+}

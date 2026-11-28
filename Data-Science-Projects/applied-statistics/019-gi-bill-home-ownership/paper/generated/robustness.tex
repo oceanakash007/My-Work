@@ -1,0 +1,19 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Fuzzy RD estimates of the effect of veteran status on home ownership}\label{tab:robustness}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Specification & n & First stage (pp) & Effect of veteran status (pp) & Lower 95\% & Upper 95\% \\
+\midrule
+Main: linear, triangular, h = 12 & 56,901 & -12.1 & 18.6 & 4.7 & 32.6 \\
+Main + state fixed effects and race & 56,901 & -12.1 & 17.6 & 3.3 & 31.8 \\
+Quadratic, h = 12 & 56,901 & -5.0 & 48.6 & 0.1 & 97.1 \\
+Uniform kernel, h = 12 & 56,901 & -15.4 & 15.4 & 5.2 & 25.6 \\
+Donut: drop |x| < 1 & 52,402 & -17.6 & 12.5 & 2.6 & 22.3 \\
+White men & 50,841 & -12.6 & 20.6 & 4.3 & 36.9 \\
+Nonwhite men & 6,060 & -8.1 & -8.8 & -35.3 & 17.7 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Running variable: quarter of birth relative to the cutoff. Standard errors clustered by quarter of birth.\end{minipage}
+\end{table}

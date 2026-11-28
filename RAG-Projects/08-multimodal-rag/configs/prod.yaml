@@ -1,0 +1,13 @@
+# Production. `build_settings("prod")` refuses to start on a development
+# default — including ingest.parser=linear, which would silently scramble every
+# multi-column page.
+observability:
+  log_json: true
+  trace_exporter: otlp
+auth:
+  require_auth: true
+  rate_limit_per_minute: 30
+ingest:
+  parser: layout
+generation:
+  require_citations: true

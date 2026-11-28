@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090d16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>GroceryGuard AI — Scan-As-You-Shop Budgeting</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" type="text/javascript"></script>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: rgba(22, 29, 47, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover: rgba(30, 41, 67, 0.85);
+      --primary: #10b981;
+      --primary-glow: rgba(16, 185, 129, 0.25);
+      --accent: #6366f1;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius: 16px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .font-heading {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Top Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px var(--primary-glow);
+      font-size: 20px;
+    }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Notification / Toast Banner */
+    .toast-banner {
+      position: fixed;
+      top: calc(var(--safe-top) + 60px);
+      left: 16px;
+      right: 16px;
+      z-index: 999;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      animation: toastSlide 0.3s ease-out;
+    }
+
+    @keyframes toastSlide {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .toast-banner.success {
+      background: #064e3b;
+      border: 1px solid #059669;
+      color: #34d399;
+    }
+
+    .toast-banner.warning {
+      background: #78350f;
+      border: 1px solid #d97706;
+      color: #fde68a;
+    }
+
+    .toast-banner.info {
+      background: #1e1b4b;
+      border: 1px solid #4f46e5;
+      color: #c7d2fe;
+    }
+
+    main {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Budget Hero Card */
+    .budget-hero {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .budget-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #10b981, #6366f1);
+    }
+
+    .budget-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .budget-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .budget-status-pill {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      transition: all 0.3s;
+    }
+
+    .budget-status-pill.caution {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+
+    .budget-status-pill.critical, .budget-status-pill.overbudget {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fb7185;
+      border-color: rgba(251, 113, 133, 0.3);
+      animation: pulseAlert 1.5s infinite;
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .budget-figures {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .spent-val {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .target-val {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      border-radius: 10px;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s;
+      box-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    .budget-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .budget-meta-row strong {
+      color: var(--text);
+    }
+
+    /* Savings Swaps Recommendation Alert */
+    .savings-card {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(16, 185, 129, 0.15));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .savings-info {
+      flex: 1;
+    }
+
+    .savings-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #a5b4fc;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .savings-desc {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    .swap-btn {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .swap-btn:hover {
+      background: #4338ca;
+    }
+
+    /* Scanner & Action Controls */
+    .scanner-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scan-buttons-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .scan-action-btn {
+      flex: 1;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px var(--primary-glow);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .scan-action-btn.secondary {
+      background: linear-gradient(135deg, #4f46e5, #4338ca);
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.25);
+    }
+
+    .scan-action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .code-input {
+      flex: 1;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .code-input:focus {
+      border-color: var(--primary);
+    }
+
+    .add-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 0 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* Demo Quick Chips */
+    .quick-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .quick-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      white-space: nowrap;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .chip:hover, .chip:active {
+      background: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    /* Camera Scanner Modal */
+    .scanner-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + 24px);
+    }
+
+    .scanner-modal.open {
+      display: flex;
+    }
+
+    .scanner-header {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .scanner-hud-status {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin: 8px 0;
+    }
+
+    .camera-frame {
+      width: 100%;
+      max-width: 400px;
+      height: 320px;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+      background: #000;
+    }
+
+    #reader {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    #reader video {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+    }
+
+    .reticle {
+      position: absolute;
+      top: 25%;
+      left: 8%;
+      right: 8%;
+      bottom: 25%;
+      border: 2px dashed #34d399;
+      border-radius: 14px;
+      pointer-events: none;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .reticle.detected {
+      border: 3px solid #10b981;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.8);
+    }
+
+    .reticle-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: sweepLaser 2s infinite ease-in-out;
+    }
+
+    @keyframes sweepLaser {
+      0%, 100% { top: 15%; opacity: 0.8; }
+      50% { top: 85%; opacity: 1; }
+    }
+
+    .scanner-footer {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .scan-photo-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .scan-photo-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Cart Items List */
+    .cart-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .items-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.2s;
+    }
+
+    .item-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .item-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .tag-badge {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .tag-badge.promo {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+    }
+
+    .tag-badge.deposit {
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+    }
+
+    .tag-badge.custom {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .item-price {
+      text-align: right;
+    }
+
+    .price-net {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .price-unit {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+    }
+
+    .qty-btn {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-val {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0 4px;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .delete-btn {
+      color: #94a3b8;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      font-size: 16px;
+    }
+
+    .delete-btn:hover {
+      color: var(--rose);
+    }
+
+    /* Unresolved rejected items list */
+    .rejected-items-card {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .rejected-items-card.visible {
+      display: block;
+    }
+
+    .rejected-header {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fb7185;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .empty-cart-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      border: 1px dashed var(--card-border);
+      border-radius: var(--radius);
+    }
+
+    .empty-cart-state svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 12px;
+      opacity: 0.4;
+    }
+
+    /* Receipt Breakdown */
+    .receipt-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      color: #cbd5e1;
+    }
+
+    .receipt-row.total {
+      border-top: 1px solid var(--card-border);
+      padding-top: 10px;
+      margin-top: 10px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* Modals & Sheets */
+    .sheet-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: flex-end;
+      backdrop-filter: blur(4px);
+    }
+
+    .sheet-modal.open {
+      display: flex;
+    }
+
+    .sheet-content {
+      background: #0f172a;
+      border-top: 1px solid var(--card-border);
+      border-radius: 24px 24px 0 0;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px 20px calc(var(--safe-bottom) + 24px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: sheetUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      margin: 0 auto -6px;
+    }
+
+    .setting-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .setting-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .setting-input, .setting-select {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .setting-select option {
+      background: #0f172a;
+    }
+
+    .dietary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .diet-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .diet-pill.selected {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .save-settings-btn {
+      background: var(--primary);
+      color: #090d16;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🛒</div>
+      <div>
+        <div class="brand-title">GroceryGuard AI</div>
+        <div class="brand-subtitle" id="jurisdiction-label">Los Angeles, CA</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="open-settings-btn" title="Shopping Settings">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Insecure HTTP Context Alert for Phone Camera -->
+  <div id="https-alert-bar" style="display:none; background: linear-gradient(90deg, #1e1b4b, #312e81); border-bottom: 1px solid #4f46e5; padding: 10px 16px; font-size: 0.8rem; color: #c7d2fe; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+    <div>
+      <span>🔒 <strong>Mobile Camera:</strong> Live video needs HTTPS on phones.</span>
+    </div>
+    <a id="switch-https-btn" href="#" style="background: #10b981; color: #090d16; padding: 5px 12px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.75rem; white-space: nowrap;">
+      Switch to HTTPS
+    </a>
+  </div>
+
+  <!-- Top Toast Notification -->
+  <div class="toast-banner" id="toast-banner">
+    <span id="toast-icon">📢</span>
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <main>
+    <!-- Budget Hero Card -->
+    <section class="budget-hero">
+      <div class="budget-top">
+        <span class="budget-label">Trip Budget Status</span>
+        <span class="budget-status-pill" id="status-pill">On Track</span>
+      </div>
+
+      <div class="budget-figures">
+        <span class="spent-val font-heading" id="spent-display">$0.00</span>
+        <span class="target-val font-heading" id="budget-display">/ $50.00</span>
+      </div>
+
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="budget-meta-row">
+        <span>Projected Total: <strong id="projected-display">$0.00</strong></span>
+        <span>Remaining: <strong id="remaining-display">$50.00</strong></span>
+      </div>
+    </section>
+
+    <!-- Smart Savings Swap Opportunity -->
+    <div class="savings-card" id="savings-card">
+      <div class="savings-info">
+        <div class="savings-title">💡 Save <span id="savings-amount">$0.00</span> with smart swap</div>
+        <div class="savings-desc" id="savings-text">Swap item for cheaper alternative</div>
+      </div>
+      <button class="swap-btn" id="swap-action-btn">Swap Now</button>
+    </div>
+
+    <!-- Scanner & Quick Demo Barcodes -->
+    <section class="scanner-controls">
+      <div class="scan-buttons-row">
+        <button class="scan-action-btn font-heading" id="open-camera-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+          Live Camera
+        </button>
+        <button class="scan-action-btn secondary font-heading" id="direct-photo-btn">
+          📷 Snap Photo
+        </button>
+      </div>
+
+      <!-- Hidden file input for native camera snapshot (works 100% on iOS & Android HTTP) -->
+      <input type="file" id="barcode-file-input" accept="image/*" capture="environment" style="display:none">
+
+      <div class="input-row">
+        <input type="text" class="code-input" id="manual-code-input" placeholder="Type or paste barcode (e.g. book ISBN, SKU, PLU)...">
+        <button class="add-btn" id="manual-add-btn">Scan</button>
+      </div>
+
+      <!-- Quick tap chips for immediate demo testing -->
+      <div class="quick-chips">
+        <div class="chip" data-code="079925309741">🥣 Cereal ($4.99)</div>
+        <div class="chip" data-code="098004288609">🥛 2% Milk ($3.79)</div>
+        <div class="chip" data-code="083045657156">🍺 Craft Beer (+$0.10 CRV)</div>
+        <div class="chip" data-code="079436329665">🍫 Chocolate ($4.49)</div>
+        <div class="chip" data-code="4011" data-qty="1.2">🍌 Bananas PLU</div>
+      </div>
+    </section>
+
+    <!-- Cart Lines -->
+    <section class="cart-section">
+      <div class="section-header">
+        <span class="section-title">Current Shopping Cart</span>
+        <span class="items-count" id="cart-count">0 items</span>
+      </div>
+
+      <!-- Unresolved / Rejected Items Warning Card -->
+      <div class="rejected-items-card" id="rejected-items-card">
+        <div class="rejected-header">
+          <span>⚠️ Scanned Barcodes Not in Store Database</span>
+        </div>
+        <div id="rejected-items-list" style="font-size: 0.8rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 6px;"></div>
+      </div>
+
+      <div class="cart-list" id="cart-items-container">
+        <div class="empty-cart-state" id="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <p>Your cart is empty.</p>
+          <p style="font-size: 0.8rem; margin-top: 4px;">Tap <strong>Live Camera</strong>, <strong>Snap Photo</strong>, or test with a chip above.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Receipt Totals -->
+    <section class="receipt-card">
+      <div class="receipt-row">
+        <span>Subtotal</span>
+        <span id="subtotal-val">$0.00</span>
+      </div>
+      <div class="receipt-row" id="discount-row" style="display:none; color:#34d399;">
+        <span>Loyalty / Bundle Savings</span>
+        <span id="discount-val">-$0.00</span>
+      </div>
+      <div class="receipt-row">
+        <span>Estimated Sales Tax</span>
+        <span id="tax-val">$0.00</span>
+      </div>
+      <div class="receipt-row" id="deposit-row" style="display:none;">
+        <span>CRV Bottle Deposits</span>
+        <span id="deposit-val">$0.00</span>
+      </div>
+      <div class="receipt-row" id="bags-row" style="display:none;">
+        <span>Grocery Bags</span>
+        <span id="bags-val">$0.00</span>
+      </div>
+      <div class="receipt-row total">
+        <span>Estimated Grand Total</span>
+        <span id="grand-total-val" class="font-heading">$0.00</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Camera Scanner Modal -->
+  <div class="scanner-modal" id="scanner-modal">
+    <div class="scanner-header">
+      <span style="font-weight: 700; font-size: 1.05rem;">Align Barcode in Frame</span>
+      <button class="icon-btn" id="close-camera-btn">✕</button>
+    </div>
+
+    <div class="scanner-hud-status" id="scanner-hud-status">
+      🟢 Align horizontal barcode inside the box
+    </div>
+
+    <div class="camera-frame">
+      <div id="reader"></div>
+      <div class="reticle" id="scanner-reticle">
+        <div class="reticle-laser"></div>
+      </div>
+    </div>
+
+    <!-- Fallback notice for mobile browsers over HTTP -->
+    <div id="http-notice" style="display:none; max-width: 400px; text-align: center; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 12px; padding: 10px; font-size: 0.8rem; color: #fde68a;">
+      🔒 <strong>Mobile Security Notice:</strong> Safari and Chrome disable live video streams over unencrypted HTTP (http://192.168...). Tap <strong>"Snap Barcode Photo"</strong> below to take a picture of your barcode!
+    </div>
+
+    <div class="scanner-footer">
+      <button class="scan-photo-btn" id="modal-snap-btn">
+        📷 Snap Barcode Photo (Instant & Universal)
+      </button>
+    </div>
+  </div>
+
+  <!-- Dedicated Unknown Item / Custom Item Dialog -->
+  <div class="sheet-modal" id="unknown-item-modal">
+    <div class="sheet-content" style="max-width: 520px; margin: 0 auto; border-radius: 24px;">
+      <div class="sheet-handle"></div>
+      
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 2rem;">🔍</span>
+        <div>
+          <h3 style="font-size: 1.15rem; color: #f8fafc;">Barcode Detected!</h3>
+          <p style="font-size: 0.82rem; color: #94a3b8;" id="unknown-code-display">Code: 9780132350884</p>
+        </div>
+      </div>
+
+      <div style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 12px; padding: 12px; color: #fde68a; font-size: 0.85rem; line-height: 1.45;">
+        ⚠️ <strong>Not Found in Grocery Database:</strong><br>
+        This barcode is not a recognized grocery item (e.g., book, personal item, or store-specific merchandise). You can add it as a custom item to track it against your trip budget!
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Product Name / Description</label>
+        <input type="text" class="setting-input" id="custom-item-name" placeholder="e.g. Programming Book, Headphones, etc.">
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Item Price ($ USD)</label>
+        <input type="number" step="0.01" class="setting-input" id="custom-item-price" placeholder="19.99">
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 4px;">
+        <button class="save-settings-btn" id="save-custom-item-btn" style="flex: 2; margin-top: 0; background: #10b981;">
+          ➕ Add to Cart & Track
+        </button>
+        <button class="icon-btn" id="cancel-unknown-btn" style="flex: 1; border-radius: 12px; height: auto;">
+          Dismiss
+        </button>
+      </div>
+
+      <div style="border-top: 1px solid var(--card-border); padding-top: 12px; margin-top: 4px;">
+        <p style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 8px;">Or test with real grocery barcodes in our catalog:</p>
+        <div class="quick-chips">
+          <div class="chip" data-code="011110853401">🥣 Cheerios ($4.99)</div>
+          <div class="chip" data-code="041220576918">🥛 Whole Milk ($3.79)</div>
+          <div class="chip" data-code="021130070114">🥑 Avocado ($1.99)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Bottom Sheet -->
+  <div class="sheet-modal" id="settings-modal">
+    <div class="sheet-content">
+      <div class="sheet-handle"></div>
+      <h3 style="font-size: 1.15rem;">Shopping Trip Settings</h3>
+
+      <div class="setting-group">
+        <label class="setting-label">Target Trip Budget ($)</label>
+        <input type="number" step="5" class="setting-input" id="setting-budget" value="50.00">
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Store Jurisdiction</label>
+        <select class="setting-select" id="setting-jurisdiction">
+          <option value="US-CA-LAX">Los Angeles, CA (US-CA-LAX)</option>
+          <option value="US-NY-NYC">New York City, NY (US-NY-NYC)</option>
+          <option value="US-TX-AUS">Austin, TX (US-TX-AUS)</option>
+          <option value="US-IL-CHI">Chicago, IL (US-IL-CHI)</option>
+          <option value="US-WA-SEA">Seattle, WA (US-WA-SEA)</option>
+          <option value="US-OR-PDX">Portland, OR (US-OR-PDX - No Tax)</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Store Bags Needed (10¢ each)</label>
+        <input type="number" min="0" max="20" class="setting-input" id="setting-bags" value="0">
+      </div>
+
+      <div class="setting-group">
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" id="setting-loyalty" checked style="width: 18px; height: 18px; accent-color: var(--primary);">
+          <span class="setting-label">Store Loyalty Card Member (Discounts On)</span>
+        </label>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Dietary Constraints (Safe Substitutions)</label>
+        <div class="dietary-pills" id="dietary-pills-container">
+          <div class="diet-pill" data-diet="GLUTEN_FREE">Gluten-Free</div>
+          <div class="diet-pill" data-diet="VEGAN">Vegan</div>
+          <div class="diet-pill" data-diet="DAIRY_FREE">Dairy-Free</div>
+          <div class="diet-pill" data-diet="NUT_FREE">Nut-Free</div>
+          <div class="diet-pill" data-diet="KOSHER">Kosher</div>
+          <div class="diet-pill" data-diet="ORGANIC">Organic</div>
+        </div>
+      </div>
+
+      <button class="save-settings-btn" id="save-settings-btn">Save Settings & Recalculate</button>
+    </div>
+  </div>
+
+  <script>
+    // --- State & App Configuration ---
+    let state = {
+      user_id: 'mobile_shopper_' + Math.random().toString(36).substring(2, 8),
+      target_budget: '50.00',
+      jurisdiction: 'US-CA-LAX',
+      loyalty_member: true,
+      bag_count: 0,
+      dietary_preferences: [],
+      scanned_items: [],
+      session_id: null,
+      html5QrCode: null,
+      currentSubstitute: null,
+      pendingUnknownCode: null
+    };
+
+    // Synthesized Web Audio Chimes
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playBeep(success = true) {
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = success ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(success ? 880 : 330, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.15);
+      } catch (e) {
+        console.warn('AudioContext not allowed yet', e);
+      }
+    }
+
+    // Toast Banner Helper
+    let toastTimeout = null;
+    function showToast(message, type = 'info') {
+      const banner = document.getElementById('toast-banner');
+      const msg = document.getElementById('toast-msg');
+      const icon = document.getElementById('toast-icon');
+      
+      banner.className = 'toast-banner ' + type;
+      msg.innerText = message;
+      icon.innerText = type === 'success' ? '✅' : type === 'warning' ? '⚠️' : '📢';
+      banner.style.display = 'flex';
+      
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.style.display = 'none';
+      }, 3500);
+    }
+
+    // --- Process Scanned Code with Instant Lookup ---
+    async function processScannedCode(rawCode, qty = 1, source = 'CAMERA_BARCODE') {
+      if (!rawCode) return;
+      const code = rawCode.trim().replace(/\s+/g, '').toUpperCase();
+      playBeep(true);
+      showToast(`Searching for barcode ${code}...`, 'info');
+
+      try {
+        const resp = await fetch(`/api/v1/catalog/lookup/${encodeURIComponent(code)}`);
+        const result = await resp.json();
+
+        if (result.found) {
+          showToast(`Found: ${result.item.product_name} ($${result.item.unit_price})`, 'success');
+          addItemToCart(code, qty, source);
+        } else {
+          // Barcode NOT in catalog (e.g., Book, Personal Item)
+          playBeep(false);
+          showToast(`Barcode ${code} not in grocery catalog`, 'warning');
+          openUnknownItemModal(code);
+        }
+      } catch (err) {
+        console.warn('Lookup failed, attempting direct cart add:', err);
+        addItemToCart(code, qty, source);
+      }
+    }
+
+    function addItemToCart(code, qty = 1, source = 'CAMERA_BARCODE') {
+      const existing = state.scanned_items.find(item => item.code === code);
+      if (existing) {
+        existing.quantity += qty;
+      } else {
+        state.scanned_items.push({ code: code, quantity: qty, source: source });
+      }
+      calculateCart();
+    }
+
+    // Unknown Item Modal Handling
+    const unknownModal = document.getElementById('unknown-item-modal');
+    function openUnknownItemModal(code) {
+      state.pendingUnknownCode = code;
+      document.getElementById('unknown-code-display').innerText = `Scanned Barcode: ${code}`;
+      document.getElementById('custom-item-name').value = `Item (${code})`;
+      document.getElementById('custom-item-price').value = '9.99';
+      unknownModal.classList.add('open');
+    }
+
+    document.getElementById('cancel-unknown-btn').addEventListener('click', () => {
+      unknownModal.classList.remove('open');
+      state.pendingUnknownCode = null;
+    });
+
+    document.getElementById('save-custom-item-btn').addEventListener('click', async () => {
+      if (!state.pendingUnknownCode) return;
+      const name = document.getElementById('custom-item-name').value.trim() || `Item ${state.pendingUnknownCode}`;
+      const price = parseFloat(document.getElementById('custom-item-price').value || '9.99');
+      
+      try {
+        const resp = await fetch('/api/v1/catalog/custom-item', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            code: state.pendingUnknownCode,
+            product_name: name,
+            unit_price: price.toFixed(2),
+            category: 'General Merchandise'
+          })
+        });
+
+        if (resp.ok) {
+          showToast(`Custom item "${name}" added to store!`, 'success');
+          addItemToCart(state.pendingUnknownCode, 1, 'MANUAL_ENTRY');
+        } else {
+          showToast('Could not register custom item', 'warning');
+        }
+      } catch (e) {
+        console.error(e);
+      } finally {
+        unknownModal.classList.remove('open');
+        state.pendingUnknownCode = null;
+      }
+    });
+
+    // --- API Cart Calculation ---
+    async function calculateCart() {
+      const payload = {
+        session_id: state.session_id,
+        user_id: state.user_id,
+        jurisdiction_code: state.jurisdiction,
+        loyalty_member: state.loyalty_member,
+        target_budget: state.target_budget,
+        bag_count: state.bag_count,
+        dietary_preferences: state.dietary_preferences,
+        strict_dietary_match: true,
+        scanned_items: state.scanned_items.map(item => ({
+          code: item.code,
+          quantity: item.quantity.toString(),
+          source: item.source || 'CAMERA_BARCODE'
+        }))
+      };
+
+      try {
+        const response = await fetch('/api/v1/cart/calculate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-API-Key': 'dev-grocery-key-change-me'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          const errData = await response.json();
+          console.error('API Error:', errData);
+          showToast(errData?.error?.message || 'Cart evaluation failed', 'warning');
+          return;
+        }
+
+        const data = await response.json();
+        state.session_id = data.session.session_id;
+        renderCartResponse(data);
+      } catch (err) {
+        console.error('Network request failed:', err);
+      }
+    }
+
+    // --- DOM Update Helpers ---
+    function renderCartResponse(data) {
+      const b = data.budget;
+      const t = data.totals;
+
+      // Budget Numbers
+      document.getElementById('spent-display').innerText = '$' + b.spent;
+      document.getElementById('budget-display').innerText = '/ $' + b.target_budget;
+      document.getElementById('projected-display').innerText = '$' + b.projected_total;
+      document.getElementById('remaining-display').innerText = '$' + b.remaining;
+
+      // Progress bar & Status Pill
+      const ratio = Math.min(100, Math.round(parseFloat(b.utilization_ratio) * 100));
+      const progressFill = document.getElementById('progress-fill');
+      progressFill.style.width = ratio + '%';
+
+      const pill = document.getElementById('status-pill');
+      pill.className = 'budget-status-pill';
+
+      if (b.status === 'ON_TRACK') {
+        pill.innerText = 'On Track';
+        progressFill.style.background = 'linear-gradient(90deg, #10b981, #34d399)';
+      } else if (b.status === 'CAUTION') {
+        pill.innerText = 'Caution';
+        pill.classList.add('caution');
+        progressFill.style.background = 'linear-gradient(90deg, #f59e0b, #fbbf24)';
+      } else if (b.status === 'CRITICAL' || b.status === 'PROJECTED_OVERRUN') {
+        pill.innerText = b.status === 'CRITICAL' ? 'Critical' : 'Overrun Warning';
+        pill.classList.add('critical');
+        progressFill.style.background = 'linear-gradient(90deg, #f43f5e, #fb7185)';
+      } else {
+        pill.innerText = 'Over Budget';
+        pill.classList.add('overbudget');
+        progressFill.style.background = 'linear-gradient(90deg, #e11d48, #f43f5e)';
+      }
+
+      // Savings Suggestion Card
+      const savingsCard = document.getElementById('savings-card');
+      if (b.savings_suggestions && b.savings_suggestions.length > 0) {
+        const sugg = b.savings_suggestions[0];
+        state.currentSubstitute = sugg;
+        document.getElementById('savings-amount').innerText = '$' + sugg.estimated_savings;
+        document.getElementById('savings-text').innerText = `Swap ${sugg.replace_name} for ${sugg.with_name} (${sugg.with_aisle_token})`;
+        savingsCard.style.display = 'flex';
+      } else {
+        savingsCard.style.display = 'none';
+        state.currentSubstitute = null;
+      }
+
+      // Rejected items display
+      const rejectedCard = document.getElementById('rejected-items-card');
+      const rejectedList = document.getElementById('rejected-items-list');
+      if (data.rejected_items && data.rejected_items.length > 0) {
+        rejectedCard.classList.add('visible');
+        rejectedList.innerHTML = '';
+        data.rejected_items.forEach(r => {
+          const row = document.createElement('div');
+          row.style.display = 'flex';
+          row.style.justifyContent = 'space-between';
+          row.style.alignItems = 'center';
+          row.innerHTML = `
+            <span>• Barcode <strong>${r.code}</strong> (${r.reason})</span>
+            <div style="display:flex; gap:6px;">
+              <button onclick="openUnknownItemModal('${r.code}')" style="background:#4f46e5; border:none; color:white; padding:2px 8px; border-radius:6px; font-size:0.75rem; cursor:pointer;">+ Add Custom</button>
+              <button onclick="removeItem('${r.code}')" style="background:transparent; border:none; color:#fb7185; cursor:pointer;">✕</button>
+            </div>
+          `;
+          rejectedList.appendChild(row);
+        });
+      } else {
+        rejectedCard.classList.remove('visible');
+      }
+
+      // Cart Items List
+      const container = document.getElementById('cart-items-container');
+      const emptyState = document.getElementById('empty-state');
+      document.getElementById('cart-count').innerText = `${data.lines.length} items`;
+
+      if (data.lines.length === 0) {
+        container.innerHTML = '';
+        container.appendChild(emptyState);
+      } else {
+        container.innerHTML = '';
+        data.lines.forEach((line) => {
+          const card = document.createElement('div');
+          card.className = 'cart-item-card';
+
+          const promoBadge = line.applied_promotion 
+            ? `<span class="tag-badge promo">${line.applied_promotion.description}</span>` : '';
+          const depositBadge = parseFloat(line.bottle_deposit_amount) > 0 
+            ? `<span class="tag-badge deposit">+$${line.bottle_deposit_amount} CRV</span>` : '';
+          const customBadge = line.sku.startsWith('CUS-')
+            ? `<span class="tag-badge custom">Custom Item</span>` : '';
+
+          card.innerHTML = `
+            <div class="item-left">
+              <div class="item-name">${line.product_name}</div>
+              <div class="item-tags">
+                <span class="tag-badge">${line.aisle_token}</span>
+                ${promoBadge}
+                ${depositBadge}
+                ${customBadge}
+              </div>
+            </div>
+            <div class="item-right">
+              <div class="item-price">
+                <div class="price-net">$${line.net_amount}</div>
+                <div class="price-unit">$${line.unit_price} / ${line.pricing_unit === 'PER_KG' ? 'kg' : 'ea'}</div>
+              </div>
+              <div class="qty-stepper">
+                <button class="qty-btn" onclick="adjustQty('${line.sku}', -1)">-</button>
+                <span class="qty-val">${line.quantity}</span>
+                <button class="qty-btn" onclick="adjustQty('${line.sku}', 1)">+</button>
+              </div>
+              <button class="delete-btn" onclick="removeItem('${line.sku}')" title="Delete">🗑️</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      // Receipt Totals Breakdown
+      document.getElementById('subtotal-val').innerText = '$' + t.subtotal;
+      if (parseFloat(t.discount_total) > 0) {
+        document.getElementById('discount-row').style.display = 'flex';
+        document.getElementById('discount-val').innerText = '-$' + t.discount_total;
+      } else {
+        document.getElementById('discount-row').style.display = 'none';
+      }
+      document.getElementById('tax-val').innerText = '$' + t.tax_total;
+      if (parseFloat(t.bottle_deposit_total) > 0) {
+        document.getElementById('deposit-row').style.display = 'flex';
+        document.getElementById('deposit-val').innerText = '$' + t.bottle_deposit_total;
+      } else {
+        document.getElementById('deposit-row').style.display = 'none';
+      }
+      if (parseFloat(t.bag_fees_total) > 0) {
+        document.getElementById('bags-row').style.display = 'flex';
+        document.getElementById('bags-val').innerText = '$' + t.bag_fees_total;
+      } else {
+        document.getElementById('bags-row').style.display = 'none';
+      }
+      document.getElementById('grand-total-val').innerText = '$' + t.grand_total;
+    }
+
+    // Adjust Quantity / Remove Item
+    window.adjustQty = function(sku, delta) {
+      const idx = state.scanned_items.findIndex(item => item.code === sku);
+      if (idx !== -1) {
+        state.scanned_items[idx].quantity = Math.max(0.1, parseFloat((state.scanned_items[idx].quantity + delta).toFixed(2)));
+        calculateCart();
+      }
+    };
+
+    window.removeItem = function(sku) {
+      state.scanned_items = state.scanned_items.filter(item => item.code !== sku);
+      calculateCart();
+    };
+
+    // --- Camera Scanner Modal Handling ---
+    const cameraModal = document.getElementById('scanner-modal');
+    const openCameraBtn = document.getElementById('open-camera-btn');
+    const closeCameraBtn = document.getElementById('close-camera-btn');
+    const hudStatus = document.getElementById('scanner-hud-status');
+    const reticle = document.getElementById('scanner-reticle');
+    const httpNotice = document.getElementById('http-notice');
+
+    openCameraBtn.addEventListener('click', () => {
+      cameraModal.classList.add('open');
+      startScanner();
+    });
+
+    closeCameraBtn.addEventListener('click', () => {
+      cameraModal.classList.remove('open');
+      stopScanner();
+    });
+
+    function startScanner() {
+      if (!window.Html5Qrcode) {
+        showToast("Scanner library is still loading...", "warning");
+        return;
+      }
+
+      if (!state.html5QrCode) {
+        state.html5QrCode = new Html5Qrcode("reader");
+      }
+
+      hudStatus.innerText = "🟢 Camera starting... Hold horizontal barcode inside box";
+      reticle.classList.remove('detected');
+
+      // Detect insecure HTTP on mobile (which causes dark/black camera screen)
+      const isInsecureMobile = (location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1');
+
+      if (isInsecureMobile || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        const httpsUrl = 'https://' + location.hostname + ':8443';
+        httpNotice.innerHTML = `
+          🔒 <strong>Why is the camera dark?</strong><br>
+          Mobile Safari and Chrome block continuous video streams over plain HTTP (http://${location.hostname}:8000).<br>
+          <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px; align-items:center;">
+            <a href="${httpsUrl}" style="background:#10b981; color:#090d16; padding:8px 16px; border-radius:10px; font-weight:700; text-decoration:none; font-size:0.85rem;">
+              ⚡ Open in Secure HTTPS (Port 8443) for Live Camera
+            </a>
+            <span style="font-size:0.75rem; color:#cbd5e1;">(Tap Advanced &rarr; Proceed on self-signed cert)</span>
+          </div>
+          <p style="margin-top:10px; font-size:0.8rem; color:#fde68a;">
+            👉 Or use <strong>"Snap Barcode Photo"</strong> below — works instantly on HTTP!
+          </p>
+        `;
+        httpNotice.style.display = 'block';
+        hudStatus.innerText = "⚠️ Live camera needs HTTPS. Tap 'Snap Barcode Photo' below or switch to HTTPS!";
+        return;
+      }
+
+      // Configure wide aspect box optimal for 1D linear product/book barcodes
+      const config = {
+        fps: 20,
+        qrbox: (w, h) => ({
+          width: Math.min(340, Math.floor(w * 0.90)),
+          height: Math.min(180, Math.floor(h * 0.50))
+        }),
+        aspectRatio: 1.0,
+        experimentalFeatures: {
+          useBarCodeDetectorIfSupported: true
+        }
+      };
+
+      state.html5QrCode.start(
+        { facingMode: "environment" },
+        config,
+        (decodedText) => {
+          reticle.classList.add('detected');
+          hudStatus.innerText = `⚡ Detected: ${decodedText}! Processing...`;
+          setTimeout(() => {
+            cameraModal.classList.remove('open');
+            stopScanner();
+            processScannedCode(decodedText, 1, 'CAMERA_BARCODE');
+          }, 350);
+        },
+        (error) => {
+          // Continuous frame scan errors are normal while seeking
+        }
+      ).catch(err => {
+        console.warn("Camera start failed:", err);
+        const httpsUrl = 'https://' + location.hostname + ':8443';
+        httpNotice.innerHTML = `
+          🔒 <strong>Camera Access Blocked</strong><br>
+          Your browser requires HTTPS for live video streaming.<br>
+          <a href="${httpsUrl}" style="display:inline-block; margin-top:8px; background:#10b981; color:#090d16; padding:6px 14px; border-radius:8px; font-weight:700; text-decoration:none; font-size:0.8rem;">
+            ⚡ Switch to HTTPS Mode (:8443)
+          </a>
+        `;
+        httpNotice.style.display = 'block';
+        hudStatus.innerText = "⚠️ Video stream blocked by browser. Tap 'Snap Barcode Photo' below!";
+      });
+    }
+
+    // Configure header HTTPS switch banner
+    if (location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      const alertBar = document.getElementById('https-alert-bar');
+      const switchBtn = document.getElementById('switch-https-btn');
+      if (alertBar && switchBtn) {
+        alertBar.style.display = 'flex';
+        switchBtn.href = 'https://' + location.hostname + ':8443';
+      }
+    }
+
+    function stopScanner() {
+      if (state.html5QrCode && state.html5QrCode.isScanning) {
+        state.html5QrCode.stop().then(() => {
+          state.html5QrCode.clear();
+        }).catch(e => console.warn(e));
+      }
+    }
+
+    // --- Photo Snapshot Barcode Scanning (Universal Fallback for Any Mobile Browser) ---
+    const fileInput = document.getElementById('barcode-file-input');
+    const directPhotoBtn = document.getElementById('direct-photo-btn');
+    const modalSnapBtn = document.getElementById('modal-snap-btn');
+
+    directPhotoBtn.addEventListener('click', () => fileInput.click());
+    modalSnapBtn.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', async (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        const file = e.target.files[0];
+        showToast("🔍 Analyzing photo for barcodes...", "info");
+
+        let barcodeFound = null;
+
+        // Step 1: Send to High-Performance Server Computer Vision Locator (zxing-cpp)
+        try {
+          const formData = new FormData();
+          formData.append('file', file);
+          const serverResp = await fetch('/api/v1/cart/scan-image', {
+            method: 'POST',
+            body: formData
+          });
+
+          if (serverResp.ok) {
+            const data = await serverResp.json();
+            if (data.found && data.primary_barcode) {
+              barcodeFound = data.primary_barcode.code;
+              showToast(`🎯 Located barcode: ${barcodeFound} (${data.primary_barcode.format})`, "success");
+            }
+          }
+        } catch (netErr) {
+          console.warn("Server CV scan failed, trying local fallback:", netErr);
+        }
+
+        // Step 2: Client-side Native Hardware BarcodeDetector Fallback
+        if (!barcodeFound && 'BarcodeDetector' in window) {
+          try {
+            const detector = new BarcodeDetector({
+              formats: ['ean_13', 'upc_a', 'upc_e', 'ean_8', 'code_128', 'code_39', 'qr_code']
+            });
+            const imgBitmap = await createImageBitmap(file);
+            const detections = await detector.detect(imgBitmap);
+            if (detections && detections.length > 0) {
+              barcodeFound = detections[0].rawValue;
+            }
+          } catch (detErr) {
+            console.warn("Native BarcodeDetector fallback error:", detErr);
+          }
+        }
+
+        // Step 3: Legacy ZXing fallback
+        if (!barcodeFound) {
+          try {
+            if (!state.html5QrCode) {
+              state.html5QrCode = new Html5Qrcode("reader");
+            }
+            barcodeFound = await state.html5QrCode.scanFile(file, false);
+          } catch (e) {
+            console.warn("Client fallback failed:", e);
+          }
+        }
+
+        if (barcodeFound) {
+          cameraModal.classList.remove('open');
+          stopScanner();
+          processScannedCode(barcodeFound, 1, 'CAMERA_BARCODE');
+        } else {
+          showToast("⚠️ Could not locate barcode lines. Hold phone a bit closer to the barcode and retry.", "warning");
+        }
+
+        fileInput.value = '';
+      }
+    });
+
+    // Manual input & quick chips
+    document.getElementById('manual-add-btn').addEventListener('click', () => {
+      const input = document.getElementById('manual-code-input');
+      const val = input.value.trim();
+      if (val) {
+        processScannedCode(val, 1, 'MANUAL_ENTRY');
+        input.value = '';
+      }
+    });
+
+    inputKeyHandler = (e) => {
+      if (e.key === 'Enter') {
+        document.getElementById('manual-add-btn').click();
+      }
+    };
+    document.getElementById('manual-code-input').addEventListener('keypress', inputKeyHandler);
+
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const code = chip.getAttribute('data-code');
+        const qty = parseFloat(chip.getAttribute('data-qty') || '1');
+        processScannedCode(code, qty, 'CAMERA_BARCODE');
+      });
+    });
+
+    // Swap recommendation button
+    document.getElementById('swap-action-btn').addEventListener('click', () => {
+      if (!state.currentSubstitute) return;
+      const { replace_sku, with_sku } = state.currentSubstitute;
+      const idx = state.scanned_items.findIndex(item => item.code === replace_sku);
+      if (idx !== -1) {
+        const existingQty = state.scanned_items[idx].quantity;
+        state.scanned_items.splice(idx, 1);
+        state.scanned_items.push({ code: with_sku, quantity: existingQty, source: 'CAMERA_BARCODE' });
+        calculateCart();
+      }
+    });
+
+    // --- Settings Modal Handling ---
+    const settingsModal = document.getElementById('settings-modal');
+    document.getElementById('open-settings-btn').addEventListener('click', () => settingsModal.classList.add('open'));
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) settingsModal.classList.remove('open');
+    });
+
+    document.querySelectorAll('.diet-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        pill.classList.toggle('selected');
+      });
+    });
+
+    document.getElementById('save-settings-btn').addEventListener('click', () => {
+      state.target_budget = document.getElementById('setting-budget').value || '50.00';
+      state.jurisdiction = document.getElementById('setting-jurisdiction').value;
+      state.bag_count = parseInt(document.getElementById('setting-bags').value || '0', 10);
+      state.loyalty_member = document.getElementById('setting-loyalty').checked;
+
+      const selectedDiets = [];
+      document.querySelectorAll('.diet-pill.selected').forEach(p => {
+        selectedDiets.push(p.getAttribute('data-diet'));
+      });
+      state.dietary_preferences = selectedDiets;
+
+      const selText = document.getElementById('setting-jurisdiction').selectedOptions[0].text;
+      document.getElementById('jurisdiction-label').innerText = selText.split('(')[0].trim();
+
+      settingsModal.classList.remove('open');
+      calculateCart();
+    });
+
+    // Initial Cart Evaluation
+    calculateCart();
+
+    // Register Service Worker for PWA
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(e => console.log('SW registration skipped', e));
+    }
+  </script>
+</body>
+</html>
