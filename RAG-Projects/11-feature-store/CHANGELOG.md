@@ -149,4 +149,4 @@ Kept because each one is a mistake worth not repeating.
   three policies that matter — fallback, staleness, PII — now live in one method,
   which is where a reader looking for them will go.
 
-[0.1.0]: https://github.com/example/fstore/releases/tag/v0.1.0
+[0.1.0]: CHANGELOG.md

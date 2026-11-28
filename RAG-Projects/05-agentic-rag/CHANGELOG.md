@@ -124,4 +124,4 @@ Kept because each one is a trap the next implementation will fall into.
   set and in `docs/OPERATIONS.md` §6. The real fix is
   `reflection.provider: llm`.
 
-[0.1.0]: https://github.com/example/agentrag/releases/tag/v0.1.0
+[0.1.0]: CHANGELOG.md

@@ -107,5 +107,5 @@ Recorded because each was a silent failure that produced a plausible graph:
 - **The backend conformance suite had no teeth**: four of nine checks passed
   against a store that stored nothing.
 
-[Unreleased]: https://github.com/example/kgrag/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/example/kgrag/releases/tag/v0.1.0
+[Unreleased]: CHANGELOG.md
+[0.1.0]: CHANGELOG.md

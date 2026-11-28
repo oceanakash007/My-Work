@@ -154,4 +154,4 @@ Kept because each one is a mistake worth not repeating.
   secret was 27 bytes. Lengthened — the health check catches it by prefix, which
   is a signal someone reads, unlike a warning that fires every time.
 
-[0.1.0]: https://github.com/example/multirag/releases/tag/v0.1.0
+[0.1.0]: CHANGELOG.md

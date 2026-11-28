@@ -202,4 +202,4 @@ Kept because each one is a mistake worth not repeating.
   button returned a 500; a plain HTML form needs a multipart parser, which is
   not optional for a review workflow.
 
-[0.1.0]: https://github.com/example/docint/releases/tag/v0.1.0
+[0.1.0]: CHANGELOG.md

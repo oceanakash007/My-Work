@@ -1,6 +1,5 @@
 # fstore — a feature store whose claim is that a training set cannot contain what was not knowable
 
-[![ci](https://github.com/example/fstore/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 

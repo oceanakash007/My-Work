@@ -1,6 +1,5 @@
 # multirag — retrieval over documents that are not only text
 
-[![ci](https://github.com/example/multirag/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 

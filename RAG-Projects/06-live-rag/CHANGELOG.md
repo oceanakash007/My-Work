@@ -96,4 +96,4 @@ Kept because each is a trap the next implementation will fall into.
   costs `answer_relevancy` across the whole set to gain one example. Measured,
   reported, excluded from the gate; see `docs/OPERATIONS.md` §11.
 
-[0.1.0]: https://github.com/example/liverag/releases/tag/v0.1.0
+[0.1.0]: CHANGELOG.md

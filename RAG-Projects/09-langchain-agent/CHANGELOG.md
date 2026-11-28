@@ -164,4 +164,4 @@ Kept because each is a mistake worth not repeating.
   comparison differed in the fifth decimal place. Rewritten around a margin
   that is actually a margin, with the arithmetic in the docstring.
 
-[0.1.0]: https://github.com/example/lcagent/releases/tag/v0.1.0
+[0.1.0]: CHANGELOG.md

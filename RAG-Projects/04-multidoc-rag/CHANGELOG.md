@@ -170,5 +170,5 @@ it happened:
 - The rate limiter is per-process, so N replicas allow N times the rate.
 - `answer_relevancy` penalises concision; it is gated loosely for that reason.
 
-[Unreleased]: https://github.com/example/docrag/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/example/docrag/releases/tag/v0.1.0
+[Unreleased]: CHANGELOG.md
+[0.1.0]: CHANGELOG.md
