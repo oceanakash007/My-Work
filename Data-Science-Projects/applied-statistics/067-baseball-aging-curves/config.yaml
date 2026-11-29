@@ -1,0 +1,8 @@
+seed: 2026
+data:
+  batting: rd:Lahman/Batting
+  people: rd:Lahman/People
+analysis:
+  first_year: 1980
+  min_pa: 200
+  ages: [21, 38]

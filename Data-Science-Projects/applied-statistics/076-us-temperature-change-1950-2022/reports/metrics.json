@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:openintro/us_temperature"
+      },
+      "analysis": {
+        "min_days": 300,
+        "hot_q": 0.9,
+        "n_boot": 2000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 1.0
+    }
+  },
+  "scalars": {
+    "n_stations": {
+      "value": 25,
+      "text": "25",
+      "note": ""
+    },
+    "n_days": {
+      "value": 18759,
+      "text": "18,759",
+      "note": ""
+    },
+    "chg_tmax": {
+      "value": 0.34774185617313075,
+      "text": "+0.35",
+      "note": ""
+    },
+    "chg_tmax_lo": {
+      "value": -0.2820416089237888,
+      "text": "-0.28",
+      "note": ""
+    },
+    "chg_tmax_hi": {
+      "value": 0.9923773116224155,
+      "text": "+0.99",
+      "note": ""
+    },
+    "chg_tmax_ci": {
+      "value": null,
+      "text": "+0.35 (95% CI -0.28 to +0.99)",
+      "note": ""
+    },
+    "n_warm_tmax": {
+      "value": 17,
+      "text": "17",
+      "note": ""
+    },
+    "sign_p_tmax": {
+      "value": 0.10775214433670044,
+      "text": "0.108",
+      "note": ""
+    },
+    "sd_tmax": {
+      "value": 1.713971902586331,
+      "text": "1.71",
+      "note": ""
+    },
+    "chg_tmin": {
+      "value": 0.6553383475086734,
+      "text": "+0.66",
+      "note": ""
+    },
+    "chg_tmin_lo": {
+      "value": 0.12132791206133471,
+      "text": "+0.12",
+      "note": ""
+    },
+    "chg_tmin_hi": {
+      "value": 1.1574070416198399,
+      "text": "+1.16",
+      "note": ""
+    },
+    "chg_tmin_ci": {
+      "value": null,
+      "text": "+0.66 (95% CI +0.12 to +1.16)",
+      "note": ""
+    },
+    "n_warm_tmin": {
+      "value": 18,
+      "text": "18",
+      "note": ""
+    },
+    "sign_p_tmin": {
+      "value": 0.043285250663757324,
+      "text": "0.043",
+      "note": ""
+    },
+    "sd_tmin": {
+      "value": 1.3923376233280311,
+      "text": "1.39",
+      "note": ""
+    },
+    "hot_share": {
+      "value": 14.535569437501634,
+      "text": "15",
+      "note": ""
+    },
+    "cold_share": {
+      "value": 11.740371057226215,
+      "text": "12",
+      "note": ""
+    },
+    "r2_geo": {
+      "value": 0.3996019204440453,
+      "text": "0.40",
+      "note": ""
+    },
+    "p_geo": {
+      "value": 0.011984109337032424,
+      "text": "0.01",
+      "note": ""
+    },
+    "month_sd_tmin": {
+      "value": 3.264423443362513,
+      "text": "3.3",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.016666666666666666,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "stations": {
+      "caption": "Change in annual mean daily maximum and minimum temperature, 2022 minus 1950",
+      "rows": [
+        {
+          "Station": "ANVIL RANCH, AZ US",
+          "Elevation (m)": 840.9,
+          "Change in mean Tmax (C)": -4.2503167151,
+          "Change in mean Tmin (C)": -3.0227555811,
+          "2022 days above 1950 Tmax p90 (%)": 3.6414565826
+        },
+        {
+          "Station": "ALUM FORK, AR US",
+          "Elevation (m)": 212.8,
+          "Change in mean Tmax (C)": -2.1566855658,
+          "Change in mean Tmin (C)": -1.1326269031,
+          "2022 days above 1950 Tmax p90 (%)": 13.7362637363
+        },
+        {
+          "Station": "APALACHICOLA AIRPORT, FL US",
+          "Elevation (m)": 6.1,
+          "Change in mean Tmax (C)": 1.3537976483,
+          "Change in mean Tmin (C)": -0.9443608142,
+          "2022 days above 1950 Tmax p90 (%)": 19.4520547945
+        },
+        {
+          "Station": "ALTA 1 NNW, WY US",
+          "Elevation (m)": 1962.9,
+          "Change in mean Tmax (C)": 0.0608828006,
+          "Change in mean Tmin (C)": -0.8873668189,
+          "2022 days above 1950 Tmax p90 (%)": 20.8219178082
+        },
+        {
+          "Station": "ALICE INTERNATIONAL AIRPORT, TX US",
+          "Elevation (m)": 52.0,
+          "Change in mean Tmax (C)": -0.6929002391,
+          "Change in mean Tmin (C)": -0.7898492226,
+          "2022 days above 1950 Tmax p90 (%)": 14.7945205479
+        },
+        {
+          "Station": "ALDERSON, WV US",
+          "Elevation (m)": 473.0,
+          "Change in mean Tmax (C)": -1.2049777418,
+          "Change in mean Tmin (C)": -0.7038433945,
+          "2022 days above 1950 Tmax p90 (%)": 12.602739726
+        },
+        {
+          "Station": "ALEDO, IL US",
+          "Elevation (m)": 223.7,
+          "Change in mean Tmax (C)": 0.28998779,
+          "Change in mean Tmin (C)": -0.1899867809,
+          "2022 days above 1950 Tmax p90 (%)": 16.1643835616
+        },
+        {
+          "Station": "ABERDEEN, MS US",
+          "Elevation (m)": 57.3,
+          "Change in mean Tmax (C)": 0.8502375881,
+          "Change in mean Tmin (C)": 0.1238874533,
+          "2022 days above 1950 Tmax p90 (%)": 7.3654390935
+        },
+        {
+          "Station": "ALBUQUERQUE INTERNATIONAL AIRPORT, NM US",
+          "Elevation (m)": 1618.4,
+          "Change in mean Tmax (C)": -1.295281583,
+          "Change in mean Tmin (C)": 0.3729071537,
+          "2022 days above 1950 Tmax p90 (%)": 8.7671232877
+        },
+        {
+          "Station": "ALLENTOWN LEHIGH VALLEY INTERNATIONAL AIRPORT, PA US",
+          "Elevation (m)": 117.4,
+          "Change in mean Tmax (C)": 1.3759512938,
+          "Change in mean Tmin (C)": 0.4414003044,
+          "2022 days above 1950 Tmax p90 (%)": 12.8767123288
+        },
+        {
+          "Station": "AJO, AZ US",
+          "Elevation (m)": 533.7,
+          "Change in mean Tmax (C)": 0.9318759111,
+          "Change in mean Tmin (C)": 0.5214785308,
+          "2022 days above 1950 Tmax p90 (%)": 18.4065934066
+        },
+        {
+          "Station": "ALBEMARLE, NC US",
+          "Elevation (m)": 185.9,
+          "Change in mean Tmax (C)": -1.398782344,
+          "Change in mean Tmin (C)": 0.6073059361,
+          "2022 days above 1950 Tmax p90 (%)": 6.5753424658
+        },
+        {
+          "Station": "ALTON, UT US",
+          "Elevation (m)": 2163.5,
+          "Change in mean Tmax (C)": 0.1461187215,
+          "Change in mean Tmin (C)": 0.659762992,
+          "2022 days above 1950 Tmax p90 (%)": 20.5479452055
+        },
+        {
+          "Station": "ANNISTON METROPOLITAN AIRPORT, AL US",
+          "Elevation (m)": 181.8,
+          "Change in mean Tmax (C)": 0.7683275628,
+          "Change in mean Tmin (C)": 0.8399150317,
+          "2022 days above 1950 Tmax p90 (%)": 16.4383561644
+        },
+        {
+          "Station": "ABERDEEN PHILLIPS FIELD, MD US",
+          "Elevation (m)": 17.4,
+          "Change in mean Tmax (C)": 0.9625226948,
+          "Change in mean Tmin (C)": 0.8459983815,
+          "2022 days above 1950 Tmax p90 (%)": 15.3424657534
+        },
+        {
+          "Station": "ACADEMY 2 NE, SD US",
+          "Elevation (m)": 512.4,
+          "Change in mean Tmax (C)": 1.6458562956,
+          "Change in mean Tmin (C)": 1.3717612772,
+          "2022 days above 1950 Tmax p90 (%)": 18.6301369863
+        },
+        {
+          "Station": "ALMA BACON CO AIRPORT, GA US",
+          "Elevation (m)": 58.2,
+          "Change in mean Tmax (C)": 1.0136986301,
+          "Change in mean Tmin (C)": 1.4414003044,
+          "2022 days above 1950 Tmax p90 (%)": 19.1780821918
+        },
+        {
+          "Station": "ALTON MELVIN PRICE LOCK AND DAM, IL US",
+          "Elevation (m)": 123.4,
+          "Change in mean Tmax (C)": 0.362568534,
+          "Change in mean Tmin (C)": 1.5014818903,
+          "2022 days above 1950 Tmax p90 (%)": 7.1232876712
+        },
+        {
+          "Station": "ANNAPOLIS UNITED STATES NAVAL ACADEMY ASOS, MD US",
+          "Elevation (m)": 1.8,
+          "Change in mean Tmax (C)": 2.0688140429,
+          "Change in mean Tmin (C)": 1.5157026163,
+          "2022 days above 1950 Tmax p90 (%)": 21.9101123596
+        },
+        {
+          "Station": "ADA, MN US",
+          "Elevation (m)": 276.5,
+          "Change in mean Tmax (C)": 1.007934578,
+          "Change in mean Tmin (C)": 1.7186190919,
+          "2022 days above 1950 Tmax p90 (%)": 6.301369863
+        },
+        {
+          "Station": "ALMA DAM 4, WI US",
+          "Elevation (m)": 204.2,
+          "Change in mean Tmax (C)": 1.1330390742,
+          "Change in mean Tmin (C)": 1.977067005,
+          "2022 days above 1950 Tmax p90 (%)": 12.3287671233
+        },
+        {
+          "Station": "ALMA, MI US",
+          "Elevation (m)": 221.9,
+          "Change in mean Tmax (C)": 2.3451724849,
+          "Change in mean Tmin (C)": 2.350448654,
+          "2022 days above 1950 Tmax p90 (%)": 13.9880952381
+        },
+        {
+          "Station": "ANTELOPE 6 SSW, OR US",
+          "Elevation (m)": 923.5,
+          "Change in mean Tmax (C)": -0.6481084666,
+          "Change in mean Tmin (C)": 2.3578607689,
+          "2022 days above 1950 Tmax p90 (%)": 11.6343490305
+        },
+        {
+          "Station": "ABILENE, KS US",
+          "Elevation (m)": 361.8,
+          "Change in mean Tmax (C)": 4.6423775817,
+          "Change in mean Tmin (C)": 2.4970426895,
+          "2022 days above 1950 Tmax p90 (%)": 30.9589041096
+        },
+        {
+          "Station": "ADEL, MT US",
+          "Elevation (m)": 1529.2,
+          "Change in mean Tmax (C)": -0.6185641728,
+          "Change in mean Tmin (C)": 2.9102081221,
+          "2022 days above 1950 Tmax p90 (%)": 13.8028169014
+        }
+      ]
+    }
+  },
+  "figures": {
+    "stations": "reports/figures/stations.pdf"
+  }
+}

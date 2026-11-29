@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:fivethirtyeight/congress_age
+analysis:
+  early: [80, 84]     # congresses 1947-1957
+  late: [109, 113]    # congresses 2005-2015

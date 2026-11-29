@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Classification of daily weather labels}\label{tab:models}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Model & Accuracy, random 5-fold CV (\%) & Accuracy, 2015 hold-out (\%) & Balanced accuracy, 2015 (\%) & Macro F1, 2015 \\
+\midrule
+Rule (wet -> rain, cold wet -> snow, else sun) & 84.9 & 83.8 & 50.0 & 0.46 \\
+Multinomial logistic & 84.9 & 83.6 & 49.8 & 0.37 \\
+LightGBM & 84.7 & 82.2 & 50.3 & 0.39 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Random cross-validation mixes years; the 2015 hold-out trains on 2012-2014.\end{minipage}
+\end{table}

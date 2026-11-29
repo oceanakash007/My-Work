@@ -1,0 +1,18 @@
+{
+  "rd:fishdata/juvenile_growth": {
+    "bytes": 2845959,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/fishdata/juvenile_growth.html",
+    "file": "raw/fishdata__juvenile_growth.csv",
+    "retrieved_utc": "2026-11-28T22:16:17Z",
+    "sha256": "b7be19a0996ea0219366f28a3adfa13bc0e2f63fe6563242a57bd328f84c2272",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/fishdata/juvenile_growth.csv"
+  },
+  "rd:fishdata/juveniles": {
+    "bytes": 23230,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/fishdata/juveniles.html",
+    "file": "raw/fishdata__juveniles.csv",
+    "retrieved_utc": "2026-11-28T22:16:18Z",
+    "sha256": "c2034b945f2cdfb3d9f5cc91b740532de1affe7c67afc989dcef7feb6ef40541",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/fishdata/juveniles.csv"
+  }
+}

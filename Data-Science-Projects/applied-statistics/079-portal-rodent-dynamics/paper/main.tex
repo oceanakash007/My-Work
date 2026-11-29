@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Removing a keystone competitor: kangaroo rat exclosures and compensation by other rodents at Portal, Arizona, 1977--2002}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} The Portal Project has excluded kangaroo rats (\textit{Dipodomys}) from experimental plots since 1977, testing whether other rodents compensate for a dominant competitor's removal.
+
+\noindent\textbf{Methods.} Using \RNCaptures{} rodent captures (\RNSpecies{} species), we compared four long-term kangaroo rat exclosures with eight controls in three periods (1977--1987, 1988--1996, 1997--2002) using quasi-Poisson models with year fixed effects and plot-clustered errors.
+
+\noindent\textbf{Results.} Exclosures reduced kangaroo rat captures by over 90\% in every period (rate ratio \RRrKratOneNineSevenSeven{} in 1977--1987). Other rodents were more abundant on exclosures throughout (rate ratios \RRrOtherOneNineSevenSeven, \RRrOtherOneNineEightEight{} and \RRrOtherOneNineNineSeven). Compensation in capture numbers rose from \RCompEarly\% of the kangaroo rats removed in 1977--1987 to \RCompLate\% after 1997, following the colonisation of Bailey's pocket mouse (\textit{Chaetodipus baileyi}, first captured in \RPbFirstYear), the main compensating species.
+
+\noindent\textbf{Conclusions.} Compensation for a removed dominant competitor was partial and increased sharply after a new species colonised the regional pool, reproducing a classic result.
+\end{abstract}
+
+\keywords{long-term ecological research; competition; keystone species; compensation; field experiment; desert rodents}
+
+\section{Introduction}
+
+Experimental removal of kangaroo rats at Portal showed that they suppress other granivorous rodents \citep{heske1994long}. \citet{ernest2001delayed} reported that compensation for their absence was weak until the arrival of Bailey's pocket mouse in the mid-1990s. We reanalyse the public teaching extract of the Portal data \citep{ernest2020portal}.
+
+\section{Methods}
+
+Rodent captures were summed by plot and year (zero where a plot recorded none), separately for kangaroo rats (\textit{Dipodomys merriami}, \textit{D. ordii}, \textit{D. spectabilis}) and other rodents. Long-term kangaroo rat exclosures (4 plots) were compared with controls (8 plots) by quasi-Poisson regression of plot-year counts on exclosure status with year fixed effects, within three periods, with plot-clustered standard errors. Compensation was the difference in other-rodent captures (exclosure minus control) as a percentage of the difference in kangaroo rat captures (control minus exclosure). Analyses used Python with statsmodels.
+
+\section{Results}
+
+\input{generated/effects.tex}
+
+The treatment worked: kangaroo rats were nearly absent from exclosures (Table~\ref{tab:effects}; Figure~\ref{fig:p}, left). Other rodents were consistently more abundant on exclosures, and total captures on exclosures approached control levels over time (rate ratio \RRrTotalOneNineSevenSeven{} in 1977--1987 and \RRrTotalOneNineNineSeven{} after 1997). After \RPbFirstYear, other-rodent captures on exclosures increased steeply (Figure~\ref{fig:p}, right), with \RTopComp{} (\textit{C. baileyi}) the largest contributor. Diversity was similar on both plot types (Shannon index \RShannonCtrl{} vs \RShannonExcl).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{portal}
+\caption{Mean captures per plot of kangaroo rats (left) and other rodents (right) on control plots and long-term kangaroo rat exclosures; the dashed line marks the first capture of \textit{C. baileyi}.}
+\label{fig:p}
+\end{figure}
+
+\section{Discussion}
+
+The results confirm that other rodents increase when kangaroo rats are removed but compensate only partially, and that compensation depended on the arrival of a species able to use the vacated niche \citep{ernest2001delayed}. Limitations: captures are not biomass or energy use (kangaroo rats are larger, so compensation in energetic terms differs); trapping effort varied between years (absorbed by year effects); only four exclosure plots provide limited replication; and the extract ends in 2002.
+
+\section{Conclusions}
+
+Community responses to losing a dominant competitor can take decades and depend on colonisation from the regional species pool.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{surveys}, \texttt{plots} and \texttt{species} from the R \texttt{ratdat} package (Portal Project teaching data), via the Rdatasets repository; download URLs and SHA-256 checksums are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of published ecological data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

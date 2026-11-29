@@ -1,0 +1,10 @@
+{
+  "nltk:reuters": {
+    "bytes": 6378691,
+    "documentation": null,
+    "file": "raw/nltk__reuters.zip",
+    "retrieved_utc": "2026-11-28T22:26:27Z",
+    "sha256": "9a59a43823f02a6e2777075c989a3dc454e4b6f68e0332ee3c0e8264075b62f5",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/reuters.zip"
+  }
+}

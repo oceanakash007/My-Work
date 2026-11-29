@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Predicting Bundesliga results, 2000--2008: Elo ratings outperform Poisson goal models}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Poisson models of goals, including the Dixon--Coles adjustment for low scores, are the textbook approach to football prediction; rating systems such as Elo are simpler. We compare them out of sample.
+
+\noindent\textbf{Methods.} Using all \RNMatches{} Bundesliga matches from \RFirstYear{} to \RLastYear, we predicted the \RNTest{} matches of 2000--2008, refitting before each round with only earlier data. Methods were historical base rates, Elo ratings mapped to outcome probabilities by ordered logit, an independent Poisson attack--defence model with time-decay weights fitted on the previous three seasons, and the Dixon--Coles extension. Forecasts were scored by the ranked probability score (RPS), log loss and accuracy.
+
+\noindent\textbf{Results.} Elo was best (RPS \RRpsElo, accuracy \RAccElo\%), followed by the Poisson (\RRpsPois) and Dixon--Coles models (\RRpsDc), and base rates (\RRpsBase). Elo improved on Dixon--Coles by \RDDcEloCi{} RPS units; the Dixon--Coles correction made no difference (\RDDcPoisCi; estimated $\rho$ \RRhoLast). Dixon--Coles draw probabilities ranged from \RDrawPredRange{} while observed draw frequencies by bin ranged only \RDrawObsRange.
+
+\noindent\textbf{Conclusions.} A long-memory rating system beat goal models fitted on recent seasons, suggesting that the Poisson models overreact to short-term form. The Dixon--Coles correction offers no gain for match-outcome prediction here.
+\end{abstract}
+
+\keywords{football; sports forecasting; Poisson regression; Dixon--Coles; Elo ratings; ranked probability score}
+
+\section{Introduction}
+
+Since \citet{maher1982modelling} and \citet{dixon1997modelling}, Poisson models with team attack and defence strengths have been the standard statistical approach to football scores, while Elo ratings offer a simple alternative that performs well \citep{hvattum2010using}. Proper comparison requires out-of-sample evaluation with an ordinal scoring rule such as the RPS \citep{epstein1969scoring, constantinou2012solving}. We compare the approaches on 46 seasons of Bundesliga data \citep{meyer2006vcd}.
+
+\section{Methods}
+
+\emph{Elo:} ratings started at 1500, with $K = 20$ scaled up for wider margins, and a home advantage of 70 points; ratings evolved through all matches since 1963. Pre-match rating differences were mapped to home/draw/away probabilities by an ordered logit fitted on 1990--1999. \emph{Poisson:} before each round, a Poisson GLM for goals with team attack and defence effects and home advantage was fitted to the previous three seasons, weighted by $\exp(-0.0065 \times \text{days ago})$; promoted teams without history were given the 20th-percentile attack and 80th-percentile defence. \emph{Dixon--Coles:} the low-score dependence parameter $\rho$ was estimated by weighted likelihood at the start of each season. \emph{Base rates:} home/draw/away frequencies in the training window. Paired RPS differences were given bootstrap intervals over rounds. Analyses used Python with statsmodels and SciPy.
+
+\section{Results}
+
+In the test seasons, \RPctHome\% of matches were home wins and \RPctDraw\% draws.
+
+\input{generated/accuracy.tex}
+
+Elo had the lowest RPS and log loss and the highest accuracy (Table~\ref{tab:accuracy}), and was best in most seasons (Figure~\ref{fig:rps}, left). Relative to base rates, it improved the RPS by \RDEloBaseCi; Dixon--Coles achieved a skill of \RSkillDc\%. The Dixon--Coles and independent Poisson models were essentially identical. Draw probabilities from Dixon--Coles were too dispersed: draws were more frequent than predicted when the model expected few, and less frequent when it expected many (Figure~\ref{fig:rps}, right).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{rps}
+\caption{Left: mean RPS by season. Right: calibration of Dixon--Coles draw probabilities (quintiles of predicted probability).}
+\label{fig:rps}
+\end{figure}
+
+\section{Discussion}
+
+The Elo system's advantage probably reflects its long memory and smooth updating, whereas Poisson models fitted to three time-weighted seasons estimate about 40 team parameters from limited data and react strongly to noise. The negligible Dixon--Coles adjustment agrees with its small estimated $\rho$. Limitations: hyperparameters (decay, Elo $K$, window) were set in advance and not tuned; no bookmaker odds were available as a benchmark; and promoted teams were handled crudely.
+
+\section{Conclusions}
+
+For Bundesliga outcomes, a simple Elo rating system outperformed Poisson and Dixon--Coles goal models. Goal models need careful regularisation to compete.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{Bundesliga} from the R \texttt{vcd} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public sports results.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

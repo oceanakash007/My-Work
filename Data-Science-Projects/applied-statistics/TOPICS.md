@@ -64,3 +64,30 @@ What each project is about, in one line.
 - **Weekday, holiday and seasonal effects in 70 million US births, 1969–1988** (`060-us-birthdays-seasonality`): 7,305 daily national counts.
 - **Small classes and early achievement: Tennessee Project STAR reanalysis** (`061-star-class-size-experiment`): 26,796 student-year records (K–3), 80 schools, 1,387 teachers.
 - **School value-added in A-level chemistry: how much can league tables tell us?** (`062-chem97-school-value-added`): 31,022 pupils, 2,410 schools (England, 1997).
+- **Raters, ratees and noise: crossed random effects in ETH Zurich lecture evaluations** (`063-eth-lecture-evaluations`): 73,421 ratings (1–5), 2,972 students × 1,128 lecturers.
+- **Athletes, race and graduation: a Simpson's paradox** (`064-athlete-graduation-simpson`): 214,555 male students (3,823 football/basketball athletes), six-year graduation.
+- **Gender representation among Marvel and DC characters, 1935–2013** (`065-comic-character-representation`): 21,821 characters (fan-wiki census).
+- **The ageing of the US Congress, 1947–2013: older entrants or longer careers?** (`066-congress-age-trends`): 18,631 member–Congress records, 80th–113th Congress.
+- **When do hitters peak? MLB aging curves and survivor bias** (`067-baseball-aging-curves`): 14,723 qualifying player-seasons (1980–2025).
+- **How much do wins cost? Payroll and winning in MLB, 1985–2016** (`068-baseball-payroll-efficiency`): 890 team-seasons (1994 strike season excluded).
+- **Predicting Bundesliga results: Poisson, Dixon–Coles and Elo** (`069-bundesliga-match-prediction`): 14,018 matches (1963–2008); 2,754 test matches 2000–2008 forecast round by round with only earlier data.
+- **Growth without emissions? Kaya–LMDI decomposition and absolute decoupling, 1990–2022** (`070-co2-emissions-decoupling`): World CO2 change decomposed (LMDI-I) into population, affluence, energy intensity, carbon intensity;
+- **Predicting Atlantic tropical cyclone intensity change from tracks alone** (`071-hurricane-intensification`): 14,753 six-hourly cases from 631 storms (1975–2024); train ≤2012, test 2013–2024.
+- **A one-line rule matches ML: label drift in Seattle daily weather** (`072-seattle-weather-classification`): 1,461 days (2012–2015).
+- **Warming nights and delayed warming of days at Clemson, SC, 1930–2020** (`073-clemson-temperature-extremes`): 33,148 days.
+- **Extreme daily rainfall return levels: POT (GPD) vs annual maxima (GEV)** (`074-rainfall-return-levels`): 17,531 daily totals (48 years, SW England; Coles 2001).
+- **When do bird strikes disrupt flights? US wildlife strike reports, 1990–1999** (`075-bird-strike-damage`): 19,302 airline strike reports; outcome = any effect on flight (10.2%).
+- **Two years, 26 stations: US temperature change between 1950 and 2022** (`076-us-temperature-change-1950-2022`): GHCN-Daily extract with only 1950 and 2022.
+- **Linear, not asymptotic: otolith growth of juvenile inanga and non-identifiable von Bertalanffy curves** (`077-fish-growth-von-bertalanffy`): 86,739 daily increments from 494 juvenile Galaxias maculatus (Hutt and Wainuiomata rivers).
+- **Winners and losers among wintering birds: Ontario Christmas Bird Count, 1970–2017** (`078-bird-count-trends`): 108 species; per-species NB trends with log-effort offset, BH-FDR, empirical-Bayes shrinkage; effort sensitivity.
+- **Removing a keystone competitor: kangaroo rat exclosures at Portal, 1977–2002** (`079-portal-rodent-dynamics`): 34,247 rodent captures; 4 long-term kangaroo rat exclosures vs 8 controls; quasi-Poisson with year FE and
+- **Genotype, environment and stability in unbalanced Texas maize trials, 2000–2010** (`080-maize-genotype-environment`): 14,247 plots, 847 hybrids, 107 environments.
+- **Measuring potato late-blight resistance: AUDPC vs single-date scores (Pukekohe, 1983–2005)** (`081-potato-blight-resistance`): 14,570 scores, 337 genotypes, 11 trials.
+- **Sentiment under domain shift: movie reviews → product-review sentences** (`082-sentiment-domain-shift`): 2,000 movie reviews (source) and 3,630 annotated product-review sentences (target, 13 products).
+- **The long tail in multi-label text classification: Reuters-21578** (`083-reuters-multilabel-topics`): ModApte split (7,769 train / 3,019 test, 90 categories).
+- **How short can a passage be? Authorship attribution on Project Gutenberg** (`084-gutenberg-authorship-attribution`): The corpus is the NLTK Gutenberg selection: 18 books by 12 authors, about 2.1M words.
+- **Sixty years of presidential addresses: stable NMF topics and their trends** (`085-state-of-the-union-topics`): The corpus is NLTK state_union: 65 addresses by 11 presidents, 1945–2006, about 400k words and 4,683 paragraphs.
+- **The emoticon is the label: leakage in a distant-supervision tweet sentiment corpus** (`086-tweet-sentiment-short-text`): The corpus is NLTK twitter_samples: 5,000 positive and 5,000 negative tweets.
+- **Have inaugural addresses become simpler?** (`087-inaugural-address-complexity`): The data are all 60 US inaugural addresses in NLTK, 1789–2025.
+- **Device is not author: Android vs iPhone attribution of a politician's tweets** (`088-tweet-device-attribution`): The data are the dslabs::trump_tweets archive (20,761 tweets).
+- **How far do hand-crafted features go? CRF NER for Spanish and Dutch (CoNLL-2002)** (`089-named-entity-recognition-spanish-dutch`): The model is a linear-chain CRF (CRFsuite) on CoNLL-2002.

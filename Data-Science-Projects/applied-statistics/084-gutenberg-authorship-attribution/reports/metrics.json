@@ -1,0 +1,732 @@
+{
+  "meta": {
+    "synthetic": false,
+    "worst_book": "chesterton-ball",
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "nltk:gutenberg"
+      },
+      "analysis": {
+        "train_chunk": 2000,
+        "train_cap": 50,
+        "test_cap": 40,
+        "mfw": 150,
+        "mfw_grid": [
+          50,
+          100,
+          150,
+          300,
+          500,
+          1000
+        ],
+        "lengths": [
+          50,
+          100,
+          250,
+          500,
+          1000,
+          2000,
+          5000
+        ],
+        "methods": [
+          "Burrows Delta",
+          "Cosine Delta",
+          "Linear SVM"
+        ],
+        "target": 0.9,
+        "ref_length": 1000,
+        "ref_method": "Cosine Delta"
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "lbo_seconds": 3.16,
+      "leak_seconds": 2.25,
+      "mfw_seconds": 13.29,
+      "total_seconds": 19.7
+    },
+    "test_books": [
+      "austen-emma",
+      "austen-persuasion",
+      "austen-sense",
+      "chesterton-ball",
+      "chesterton-brown",
+      "chesterton-thursday",
+      "shakespeare-caesar",
+      "shakespeare-hamlet",
+      "shakespeare-macbeth"
+    ]
+  },
+  "scalars": {
+    "n_books": {
+      "value": 18,
+      "text": "18",
+      "note": ""
+    },
+    "n_authors": {
+      "value": 12,
+      "text": "12",
+      "note": ""
+    },
+    "n_test_books": {
+      "value": 9,
+      "text": "9",
+      "note": ""
+    },
+    "n_tokens": {
+      "value": 2118937,
+      "text": "2,118,937",
+      "note": ""
+    },
+    "bur_50": {
+      "value": 10.555555555555555,
+      "text": "11",
+      "note": ""
+    },
+    "bur_50_lo": {
+      "value": 3.6111111111111116,
+      "text": "4",
+      "note": ""
+    },
+    "bur_50_hi": {
+      "value": 19.166666666666668,
+      "text": "19",
+      "note": ""
+    },
+    "bur_50_ci": {
+      "value": null,
+      "text": "11 (95% CI 4 to 19)",
+      "note": ""
+    },
+    "bur_100": {
+      "value": 36.11111111111111,
+      "text": "36",
+      "note": ""
+    },
+    "bur_100_lo": {
+      "value": 23.604166666666668,
+      "text": "24",
+      "note": ""
+    },
+    "bur_100_hi": {
+      "value": 51.11111111111112,
+      "text": "51",
+      "note": ""
+    },
+    "bur_100_ci": {
+      "value": null,
+      "text": "36 (95% CI 24 to 51)",
+      "note": ""
+    },
+    "bur_250": {
+      "value": 74.16666666666667,
+      "text": "74",
+      "note": ""
+    },
+    "bur_250_lo": {
+      "value": 64.72222222222223,
+      "text": "65",
+      "note": ""
+    },
+    "bur_250_hi": {
+      "value": 85.00000000000001,
+      "text": "85",
+      "note": ""
+    },
+    "bur_250_ci": {
+      "value": null,
+      "text": "74 (95% CI 65 to 85)",
+      "note": ""
+    },
+    "bur_500": {
+      "value": 86.62698412698413,
+      "text": "87",
+      "note": ""
+    },
+    "bur_500_lo": {
+      "value": 79.72222222222223,
+      "text": "80",
+      "note": ""
+    },
+    "bur_500_hi": {
+      "value": 93.81051587301586,
+      "text": "94",
+      "note": ""
+    },
+    "bur_500_ci": {
+      "value": null,
+      "text": "87 (95% CI 80 to 94)",
+      "note": ""
+    },
+    "bur_1000": {
+      "value": 95.83333333333334,
+      "text": "96",
+      "note": ""
+    },
+    "bur_1000_lo": {
+      "value": 93.88888888888887,
+      "text": "94",
+      "note": ""
+    },
+    "bur_1000_hi": {
+      "value": 98.05555555555556,
+      "text": "98",
+      "note": ""
+    },
+    "bur_1000_ci": {
+      "value": null,
+      "text": "96 (95% CI 94 to 98)",
+      "note": ""
+    },
+    "bur_2000": {
+      "value": 97.74691358024693,
+      "text": "98",
+      "note": ""
+    },
+    "bur_2000_lo": {
+      "value": 96.08024691358025,
+      "text": "96",
+      "note": ""
+    },
+    "bur_2000_hi": {
+      "value": 99.16666666666667,
+      "text": "99",
+      "note": ""
+    },
+    "bur_2000_ci": {
+      "value": null,
+      "text": "98 (95% CI 96 to 99)",
+      "note": ""
+    },
+    "bur_5000": {
+      "value": 100.0,
+      "text": "100",
+      "note": ""
+    },
+    "bur_5000_lo": {
+      "value": 100.0,
+      "text": "100",
+      "note": ""
+    },
+    "bur_5000_hi": {
+      "value": 100.0,
+      "text": "100",
+      "note": ""
+    },
+    "bur_5000_ci": {
+      "value": null,
+      "text": "100 (95% CI 100 to 100)",
+      "note": ""
+    },
+    "bur_minlen": {
+      "value": 1000,
+      "text": "1,000",
+      "note": ""
+    },
+    "cos_50": {
+      "value": 53.6111111111111,
+      "text": "54",
+      "note": ""
+    },
+    "cos_50_lo": {
+      "value": 41.38888888888889,
+      "text": "41",
+      "note": ""
+    },
+    "cos_50_hi": {
+      "value": 64.72916666666663,
+      "text": "65",
+      "note": ""
+    },
+    "cos_50_ci": {
+      "value": null,
+      "text": "54 (95% CI 41 to 65)",
+      "note": ""
+    },
+    "cos_100": {
+      "value": 62.77777777777778,
+      "text": "63",
+      "note": ""
+    },
+    "cos_100_lo": {
+      "value": 52.49999999999999,
+      "text": "52",
+      "note": ""
+    },
+    "cos_100_hi": {
+      "value": 73.6111111111111,
+      "text": "74",
+      "note": ""
+    },
+    "cos_100_ci": {
+      "value": null,
+      "text": "63 (95% CI 52 to 74)",
+      "note": ""
+    },
+    "cos_250": {
+      "value": 77.22222222222223,
+      "text": "77",
+      "note": ""
+    },
+    "cos_250_lo": {
+      "value": 65.8263888888889,
+      "text": "66",
+      "note": ""
+    },
+    "cos_250_hi": {
+      "value": 87.79166666666659,
+      "text": "88",
+      "note": ""
+    },
+    "cos_250_ci": {
+      "value": null,
+      "text": "77 (95% CI 66 to 88)",
+      "note": ""
+    },
+    "cos_500": {
+      "value": 89.99999999999999,
+      "text": "90",
+      "note": ""
+    },
+    "cos_500_lo": {
+      "value": 83.61111111111111,
+      "text": "84",
+      "note": ""
+    },
+    "cos_500_hi": {
+      "value": 95.83333333333334,
+      "text": "96",
+      "note": ""
+    },
+    "cos_500_ci": {
+      "value": null,
+      "text": "90 (95% CI 84 to 96)",
+      "note": ""
+    },
+    "cos_1000": {
+      "value": 95.83333333333334,
+      "text": "96",
+      "note": ""
+    },
+    "cos_1000_lo": {
+      "value": 93.33333333333333,
+      "text": "93",
+      "note": ""
+    },
+    "cos_1000_hi": {
+      "value": 98.33333333333333,
+      "text": "98",
+      "note": ""
+    },
+    "cos_1000_ci": {
+      "value": null,
+      "text": "96 (95% CI 93 to 98)",
+      "note": ""
+    },
+    "cos_2000": {
+      "value": 98.58024691358024,
+      "text": "99",
+      "note": ""
+    },
+    "cos_2000_lo": {
+      "value": 97.43827160493827,
+      "text": "97",
+      "note": ""
+    },
+    "cos_2000_hi": {
+      "value": 99.69135802469134,
+      "text": "100",
+      "note": ""
+    },
+    "cos_2000_ci": {
+      "value": null,
+      "text": "99 (95% CI 97 to 100)",
+      "note": ""
+    },
+    "cos_5000": {
+      "value": 100.0,
+      "text": "100",
+      "note": ""
+    },
+    "cos_5000_lo": {
+      "value": 100.0,
+      "text": "100",
+      "note": ""
+    },
+    "cos_5000_hi": {
+      "value": 100.0,
+      "text": "100",
+      "note": ""
+    },
+    "cos_5000_ci": {
+      "value": null,
+      "text": "100 (95% CI 100 to 100)",
+      "note": ""
+    },
+    "cos_minlen": {
+      "value": 1000,
+      "text": "1,000",
+      "note": ""
+    },
+    "svm_50": {
+      "value": 37.5,
+      "text": "38",
+      "note": ""
+    },
+    "svm_50_lo": {
+      "value": 32.22222222222222,
+      "text": "32",
+      "note": ""
+    },
+    "svm_50_hi": {
+      "value": 44.44444444444444,
+      "text": "44",
+      "note": ""
+    },
+    "svm_50_ci": {
+      "value": null,
+      "text": "38 (95% CI 32 to 44)",
+      "note": ""
+    },
+    "svm_100": {
+      "value": 48.33333333333333,
+      "text": "48",
+      "note": ""
+    },
+    "svm_100_lo": {
+      "value": 44.166666666666664,
+      "text": "44",
+      "note": ""
+    },
+    "svm_100_hi": {
+      "value": 52.5,
+      "text": "52",
+      "note": ""
+    },
+    "svm_100_ci": {
+      "value": null,
+      "text": "48 (95% CI 44 to 52)",
+      "note": ""
+    },
+    "svm_250": {
+      "value": 71.94444444444444,
+      "text": "72",
+      "note": ""
+    },
+    "svm_250_lo": {
+      "value": 66.94444444444446,
+      "text": "67",
+      "note": ""
+    },
+    "svm_250_hi": {
+      "value": 75.27777777777777,
+      "text": "75",
+      "note": ""
+    },
+    "svm_250_ci": {
+      "value": null,
+      "text": "72 (95% CI 67 to 75)",
+      "note": ""
+    },
+    "svm_500": {
+      "value": 89.68253968253967,
+      "text": "90",
+      "note": ""
+    },
+    "svm_500_lo": {
+      "value": 85.00000000000001,
+      "text": "85",
+      "note": ""
+    },
+    "svm_500_hi": {
+      "value": 93.53174603174604,
+      "text": "94",
+      "note": ""
+    },
+    "svm_500_ci": {
+      "value": null,
+      "text": "90 (95% CI 85 to 94)",
+      "note": ""
+    },
+    "svm_1000": {
+      "value": 96.83908045977012,
+      "text": "97",
+      "note": ""
+    },
+    "svm_1000_lo": {
+      "value": 95.3448275862069,
+      "text": "95",
+      "note": ""
+    },
+    "svm_1000_hi": {
+      "value": 98.29501915708812,
+      "text": "98",
+      "note": ""
+    },
+    "svm_1000_ci": {
+      "value": null,
+      "text": "97 (95% CI 95 to 98)",
+      "note": ""
+    },
+    "svm_2000": {
+      "value": 99.4135802469136,
+      "text": "99",
+      "note": ""
+    },
+    "svm_2000_lo": {
+      "value": 98.57947530864197,
+      "text": "99",
+      "note": ""
+    },
+    "svm_2000_hi": {
+      "value": 100.0,
+      "text": "100",
+      "note": ""
+    },
+    "svm_2000_ci": {
+      "value": null,
+      "text": "99 (95% CI 99 to 100)",
+      "note": ""
+    },
+    "svm_5000": {
+      "value": 100.0,
+      "text": "100",
+      "note": ""
+    },
+    "svm_5000_lo": {
+      "value": 100.0,
+      "text": "100",
+      "note": ""
+    },
+    "svm_5000_hi": {
+      "value": 100.0,
+      "text": "100",
+      "note": ""
+    },
+    "svm_5000_ci": {
+      "value": null,
+      "text": "100 (95% CI 100 to 100)",
+      "note": ""
+    },
+    "svm_minlen": {
+      "value": 1000,
+      "text": "1,000",
+      "note": ""
+    },
+    "chance": {
+      "value": 8.333333333333334,
+      "text": "8.3",
+      "note": ""
+    },
+    "worst_book_acc": {
+      "value": 90.0,
+      "text": "90",
+      "note": ""
+    },
+    "within": {
+      "value": 97.07231040564375,
+      "text": "97",
+      "note": ""
+    },
+    "within_lo": {
+      "value": 94.62896825396825,
+      "text": "95",
+      "note": ""
+    },
+    "within_hi": {
+      "value": 99.10493827160494,
+      "text": "99",
+      "note": ""
+    },
+    "within_ci": {
+      "value": null,
+      "text": "97 (95% CI 95 to 99)",
+      "note": ""
+    },
+    "mfw_min_acc": {
+      "value": 85.25411313950868,
+      "text": "85",
+      "note": ""
+    },
+    "mfw_max_acc": {
+      "value": 98.88888888888889,
+      "text": "99",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.3283333333333333,
+      "text": "0.3",
+      "note": ""
+    }
+  },
+  "tables": {
+    "length": {
+      "caption": "Leave-one-book-out attribution accuracy (percent) among 12 candidate authors",
+      "rows": [
+        {
+          "Passage length (words)": 50,
+          "Test chunks": 360,
+          "Burrows Delta": 10.5555555556,
+          "Cosine Delta": 53.6111111111,
+          "Linear SVM": 37.5
+        },
+        {
+          "Passage length (words)": 100,
+          "Test chunks": 360,
+          "Burrows Delta": 36.1111111111,
+          "Cosine Delta": 62.7777777778,
+          "Linear SVM": 48.3333333333
+        },
+        {
+          "Passage length (words)": 250,
+          "Test chunks": 360,
+          "Burrows Delta": 74.1666666667,
+          "Cosine Delta": 77.2222222222,
+          "Linear SVM": 71.9444444444
+        },
+        {
+          "Passage length (words)": 500,
+          "Test chunks": 355,
+          "Burrows Delta": 86.626984127,
+          "Cosine Delta": 90.0,
+          "Linear SVM": 89.6825396825
+        },
+        {
+          "Passage length (words)": 1000,
+          "Test chunks": 306,
+          "Burrows Delta": 95.8333333333,
+          "Cosine Delta": 95.8333333333,
+          "Linear SVM": 96.8390804598
+        },
+        {
+          "Passage length (words)": 2000,
+          "Test chunks": 257,
+          "Burrows Delta": 97.7469135802,
+          "Cosine Delta": 98.5802469136,
+          "Linear SVM": 99.4135802469
+        },
+        {
+          "Passage length (words)": 5000,
+          "Test chunks": 124,
+          "Burrows Delta": 100.0,
+          "Cosine Delta": 100.0,
+          "Linear SVM": 100.0
+        }
+      ]
+    },
+    "books": {
+      "caption": "Per-book accuracy, Cosine Delta, 1,000-word passages",
+      "rows": [
+        {
+          "Held-out book": "austen-emma",
+          "Chunks": 40,
+          "Accuracy (%)": 95.0,
+          "Most common wrong attribution": "edgeworth"
+        },
+        {
+          "Held-out book": "austen-persuasion",
+          "Chunks": 40,
+          "Accuracy (%)": 97.5,
+          "Most common wrong attribution": "edgeworth"
+        },
+        {
+          "Held-out book": "austen-sense",
+          "Chunks": 40,
+          "Accuracy (%)": 95.0,
+          "Most common wrong attribution": "milton"
+        },
+        {
+          "Held-out book": "chesterton-ball",
+          "Chunks": 40,
+          "Accuracy (%)": 90.0,
+          "Most common wrong attribution": "melville"
+        },
+        {
+          "Held-out book": "chesterton-brown",
+          "Chunks": 40,
+          "Accuracy (%)": 95.0,
+          "Most common wrong attribution": "melville"
+        },
+        {
+          "Held-out book": "chesterton-thursday",
+          "Chunks": 40,
+          "Accuracy (%)": 90.0,
+          "Most common wrong attribution": "edgeworth"
+        },
+        {
+          "Held-out book": "shakespeare-caesar",
+          "Chunks": 20,
+          "Accuracy (%)": 100.0,
+          "Most common wrong attribution": "none"
+        },
+        {
+          "Held-out book": "shakespeare-hamlet",
+          "Chunks": 29,
+          "Accuracy (%)": 100.0,
+          "Most common wrong attribution": "none"
+        },
+        {
+          "Held-out book": "shakespeare-macbeth",
+          "Chunks": 17,
+          "Accuracy (%)": 100.0,
+          "Most common wrong attribution": "none"
+        }
+      ]
+    },
+    "mfw": {
+      "caption": "Sensitivity to the number of most frequent words (cosine Delta, 1,000-word passages)",
+      "rows": [
+        {
+          "MFW": 50,
+          "Accuracy (%)": 85.2541131395,
+          "95% CI": "79--92"
+        },
+        {
+          "MFW": 100,
+          "Accuracy (%)": 94.9019607843,
+          "95% CI": "92--98"
+        },
+        {
+          "MFW": 150,
+          "Accuracy (%)": 95.8333333333,
+          "95% CI": "93--98"
+        },
+        {
+          "MFW": 300,
+          "Accuracy (%)": 97.2222222222,
+          "95% CI": "96--99"
+        },
+        {
+          "MFW": 500,
+          "Accuracy (%)": 97.2222222222,
+          "95% CI": "95--99"
+        },
+        {
+          "MFW": 1000,
+          "Accuracy (%)": 98.8888888889,
+          "95% CI": "98--100"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "length": "reports/figures/length.pdf"
+  }
+}

@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{How far can storm tracks alone predict Atlantic tropical cyclone intensity change and rapid intensification?}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Intensity forecasts lag track forecasts, and rapid intensification is especially hard to predict. Operational schemes use environmental predictors; we ask how much track and intensity history alone can achieve.
+
+\noindent\textbf{Methods.} From six-hourly best-track records of \RNStorms{} Atlantic storms (1975--2024), we built \RNCases{} cases with past-only features (intensity, pressure, recent changes, position, motion, month, storm age) and the 24-hour change in maximum wind. Models trained on 1975--2012 were tested on \RNTest{} cases from 2013--2024: persistence, trend persistence, linear regression and LightGBM, plus probability forecasts of rapid intensification (at least 30 kt in 24 h).
+
+\noindent\textbf{Results.} LightGBM had a mean absolute error of \RMaeGbm{} kt against \RMaePers{} for persistence (\RSkillGbm\% skill) and \RMaeLin{} for linear regression (difference \RDGbmLinCi). Errors during rapid intensification remained large (\RMaeriGbm{} kt). For rapid intensification (\RPctRi\% of test cases), LightGBM achieved AUC \RAucGbm{} but a Brier skill of only \RBssGbm\% and detected \RPodGbm\% of events at a 30\% threshold. Position was the most important predictor.
+
+\noindent\textbf{Conclusions.} Track history gives useful but limited intensity skill; rapid intensification remains largely unpredictable without environmental and inner-core information.
+\end{abstract}
+
+\keywords{tropical cyclones; hurricane intensity; rapid intensification; gradient boosting; forecast verification; best-track data}
+
+\section{Introduction}
+
+Statistical intensity models such as SHIPS combine persistence and climatology with environmental predictors \citep{demaria1994statistical}. Rapid intensification, defined as an increase of at least 30 kt in 24 hours, poses the greatest forecasting challenge \citep{kaplan2003large, cangialosi2020recent}. We quantify the skill attainable from best-track data alone, as distributed in the \texttt{storms} dataset derived from HURDAT2 \citep{landsea2013atlantic}.
+
+\section{Methods}
+
+Records at synoptic hours were grouped into storms by name and year. For each time, features used only current and past information: maximum wind and central pressure; wind changes over the past 6, 12 and 24 hours; pressure change over 12 hours; position and 6-hour motion; month; and hours since the first record. The target was the wind 24 hours later minus current wind. Training used 1975--2012 and testing 2013--2024. Models were persistence (no change), half the previous 24-hour change, linear regression and LightGBM \citep{ke2017lightgbm} (400 trees, fixed settings). Rapid-intensification probabilities came from climatology, logistic regression and a LightGBM classifier. Storm-level bootstrap intervals were used for paired differences. Analyses used Python with scikit-learn and LightGBM.
+
+\section{Results}
+
+\input{generated/intensity.tex}
+
+LightGBM reduced the error of persistence by about a quarter and clearly beat linear regression (Table~\ref{tab:intensity}; Figure~\ref{fig:int}, left). All methods had large errors in rapid-intensification cases.
+
+\input{generated/ri.tex}
+
+For rapid intensification, both models discriminated well (AUC \RAucLr{} and \RAucGbm) but probabilities rarely exceeded 30\%, so few events were detected and most warnings were false alarms (Table~\ref{tab:ri}). Longitude and latitude carried most of the predictive information (Figure~\ref{fig:int}, right), likely as proxies for ocean heat content and proximity to land.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{intensity}
+\caption{Left: observed and LightGBM-predicted 24-hour intensity change in 2013--2024. Right: LightGBM gain importance by feature.}
+\label{fig:int}
+\end{figure}
+
+\section{Discussion}
+
+Track and intensity history explain part of 24-hour intensity change, mainly through location and recent trends, and gradient boosting extracts more of it than linear models. The poor detection of rapid intensification agrees with operational experience that it depends on environmental shear, ocean heat and inner-core processes not captured by tracks \citep{kaplan2003large}. Limitations: best-track data are post-season reanalyses, not real-time inputs; there is no land-interaction or environmental information; storms are identified by name and year; and hyperparameters were not tuned.
+
+\section{Conclusions}
+
+Track-only machine learning gives modest skill for intensity change but cannot anticipate rapid intensification; environmental predictors remain essential.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{storms} from the R \texttt{dplyr} package (NOAA HURDAT2 subset), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public environmental data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

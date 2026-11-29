@@ -1,0 +1,26 @@
+{
+  "rd:ratdat/plots": {
+    "bytes": 559,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/ratdat/plots.html",
+    "file": "raw/ratdat__plots.csv",
+    "retrieved_utc": "2026-11-28T22:19:39Z",
+    "sha256": "ac99a649422afd385f9fe17683b6a90eedb3fc8b143ed86189da61f15ccbfabd",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/ratdat/plots.csv"
+  },
+  "rd:ratdat/species": {
+    "bytes": 1767,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/ratdat/species.html",
+    "file": "raw/ratdat__species.csv",
+    "retrieved_utc": "2026-11-28T22:19:39Z",
+    "sha256": "002c544fdd01574af07f0dad58998da9ac320a482baffe6ce89536987edbc6b7",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/ratdat/species.csv"
+  },
+  "rd:ratdat/surveys": {
+    "bytes": 1223785,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/ratdat/surveys.html",
+    "file": "raw/ratdat__surveys.csv",
+    "retrieved_utc": "2026-11-28T22:19:39Z",
+    "sha256": "0e7b92161a10b1fcc4cf1594914803bc726a12620de5ffe37164dcc2067d511c",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/ratdat/surveys.csv"
+  }
+}

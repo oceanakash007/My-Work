@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Character outcomes for female vs male characters (adjusted for first-appearance year and publisher)}\label{tab:outcomes}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Outcome & Female vs male & 95\% CI & p-value \\
+\midrule
+Villain (vs hero/neutral) & 0.43 & 0.40-0.46 & 0.000 \\
+Deceased & 0.75 & 0.70-0.81 & 0.000 \\
+Appearances (rate ratio) & 1.42 & 1.36-1.49 & 0.000 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Odds ratios from logistic regression (villain, deceased; deceased also adjusted for log appearances) and a rate ratio from negative binomial regression (appearances, decade effects).\end{minipage}
+\end{table}

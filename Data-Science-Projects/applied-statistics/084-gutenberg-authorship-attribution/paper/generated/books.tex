@@ -1,0 +1,21 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Per-book accuracy, Cosine Delta, 1,000-word passages}\label{tab:books}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Held-out book & Chunks & Accuracy (\%) & Most common wrong attribution \\
+\midrule
+austen-emma & 40 & 95 & edgeworth \\
+austen-persuasion & 40 & 98 & edgeworth \\
+austen-sense & 40 & 95 & milton \\
+chesterton-ball & 40 & 90 & melville \\
+chesterton-brown & 40 & 95 & melville \\
+chesterton-thursday & 40 & 90 & edgeworth \\
+shakespeare-caesar & 20 & 100 & none \\
+shakespeare-hamlet & 29 & 100 & none \\
+shakespeare-macbeth & 17 & 100 & none \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

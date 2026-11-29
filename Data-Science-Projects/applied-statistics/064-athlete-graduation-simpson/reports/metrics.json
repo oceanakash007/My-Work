@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:Stat2Data/AthleteGrad"
+      },
+      "analysis": {
+        "n_boot": 2000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 1.2
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 214555,
+      "text": "214,555",
+      "note": ""
+    },
+    "n_ath": {
+      "value": 3823,
+      "text": "3,823",
+      "note": ""
+    },
+    "ath_black": {
+      "value": 46.72447013487476,
+      "text": "46.7",
+      "note": ""
+    },
+    "non_black": {
+      "value": 35.001773364071646,
+      "text": "35.0",
+      "note": ""
+    },
+    "diff_black": {
+      "value": 11.722696770803111,
+      "text": "+11.7",
+      "note": ""
+    },
+    "ath_white": {
+      "value": 62.27819118488838,
+      "text": "62.3",
+      "note": ""
+    },
+    "non_white": {
+      "value": 60.000212566958595,
+      "text": "60.0",
+      "note": ""
+    },
+    "diff_white": {
+      "value": 2.277978617929783,
+      "text": "+2.3",
+      "note": ""
+    },
+    "ath_all": {
+      "value": 53.8320690557154,
+      "text": "53.8",
+      "note": ""
+    },
+    "non_all": {
+      "value": 57.32446899379306,
+      "text": "57.3",
+      "note": ""
+    },
+    "diff_all": {
+      "value": -3.4923999380776607,
+      "text": "-3.5",
+      "note": ""
+    },
+    "pct_black_ath": {
+      "value": 54.30290347894324,
+      "text": "54",
+      "note": ""
+    },
+    "pct_black_non": {
+      "value": 10.703642541237212,
+      "text": "11",
+      "note": ""
+    },
+    "mh_rd": {
+      "value": 7.221509574967298,
+      "text": "+7.2",
+      "note": ""
+    },
+    "mh_rd_lo": {
+      "value": 5.6238219374356575,
+      "text": "+5.6",
+      "note": ""
+    },
+    "mh_rd_hi": {
+      "value": 8.819197212498938,
+      "text": "+8.8",
+      "note": ""
+    },
+    "mh_rd_ci": {
+      "value": null,
+      "text": "+7.2 (95% CI +5.6 to +8.8)",
+      "note": ""
+    },
+    "std_rd_ath": {
+      "value": 7.406734800342822,
+      "text": "+7.4",
+      "note": ""
+    },
+    "std_rd_all": {
+      "value": 3.3622800676353446,
+      "text": "+3.4",
+      "note": ""
+    },
+    "crude_rd": {
+      "value": -3.4923999380776616,
+      "text": "-3.5",
+      "note": ""
+    },
+    "crude_rd_lo": {
+      "value": -5.086766115774047,
+      "text": "-5.1",
+      "note": ""
+    },
+    "crude_rd_hi": {
+      "value": -1.898033760381276,
+      "text": "-1.9",
+      "note": ""
+    },
+    "crude_rd_ci": {
+      "value": null,
+      "text": "-3.5 (95% CI -5.1 to -1.9)",
+      "note": ""
+    },
+    "mh_or": {
+      "value": 1.3514640675157077,
+      "text": "1.35",
+      "note": ""
+    },
+    "mh_or_lo": {
+      "value": 1.2642857771675495,
+      "text": "1.26",
+      "note": ""
+    },
+    "mh_or_hi": {
+      "value": 1.4446536999554098,
+      "text": "1.44",
+      "note": ""
+    },
+    "mh_or_ci": {
+      "value": null,
+      "text": "1.35 (95% CI 1.26 to 1.44)",
+      "note": ""
+    },
+    "bd_p": {
+      "value": 6.851487821535329e-09,
+      "text": "0.000",
+      "note": ""
+    },
+    "p_interaction": {
+      "value": 7.2646195210957215e-09,
+      "text": "0.000",
+      "note": ""
+    },
+    "breakeven_black_share": {
+      "value": 31.84911298824517,
+      "text": "32",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.02,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "cells": {
+      "caption": "Six-year graduation rates of male students by race and athletic status",
+      "rows": [
+        {
+          "Race": "Black",
+          "Group": "Athlete",
+          "Students": 2076,
+          "Graduated within 6 years (%)": 46.7244701349
+        },
+        {
+          "Race": "Black",
+          "Group": "Non-athlete",
+          "Students": 22556,
+          "Graduated within 6 years (%)": 35.0017733641
+        },
+        {
+          "Race": "White",
+          "Group": "Athlete",
+          "Students": 1747,
+          "Graduated within 6 years (%)": 62.2781911849
+        },
+        {
+          "Race": "White",
+          "Group": "Non-athlete",
+          "Students": 188176,
+          "Graduated within 6 years (%)": 60.000212567
+        },
+        {
+          "Race": "All",
+          "Group": "Athlete",
+          "Students": 3823,
+          "Graduated within 6 years (%)": 53.8320690557
+        },
+        {
+          "Race": "All",
+          "Group": "Non-athlete",
+          "Students": 210732,
+          "Graduated within 6 years (%)": 57.3244689938
+        }
+      ]
+    }
+  },
+  "figures": {
+    "simpson": "reports/figures/simpson.pdf"
+  }
+}

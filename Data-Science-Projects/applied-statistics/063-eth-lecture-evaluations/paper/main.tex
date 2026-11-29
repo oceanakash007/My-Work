@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Raters, ratees and noise: crossed random effects in 73,000 student evaluations of lecturers at ETH Zurich}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Student evaluations of teaching are used to compare lecturers, but each rating mixes the lecturer's quality, the student's general leniency and idiosyncratic noise. Separating these requires a crossed design in which students rate several lecturers.
+
+\noindent\textbf{Methods.} We analysed \RN{} ratings (1--5) by \RNStudents{} students of \RNLecturers{} lecturers at ETH Zurich. Variance components for students, lecturers and residual were estimated with unbiased moment estimators for unbalanced crossed random effects, lecturer effects were obtained by shrinkage (backfitting) with course and student covariates, and we derived the reliability of lecturer means and the uncertainty of lecturer rankings.
+
+\noindent\textbf{Results.} Lecturers accounted for \RShareLectBCi\% of rating variance, students (rater leniency) for \RShareStudent\%, and the residual for \RShareResid\%. A lecturer's mean rating from 10 different students had reliability \RRelOneZero; about \RNForEighty{} ratings were needed for reliability 0.8, a number reached by \RPctLectGeNEightZero\% of lecturers. Among \RNBig{} lecturers with at least 50 ratings, \RPctBigSig\% differed from the average, and the median 95\% interval for rank covered \RRankWidth\% of the ranks. Service courses were rated slightly lower (adjusted difference \RBetaService).
+
+\noindent\textbf{Conclusions.} Most variation in evaluations is noise specific to a student--lecturer pair. With enough ratings, lecturer means are reliable and many lecturers can be distinguished, but fine-grained rankings are not supported.
+\end{abstract}
+
+\keywords{student evaluations of teaching; crossed random effects; variance components; reliability; rankings; moment estimators}
+
+\section{Introduction}
+
+Student evaluations of teaching are ubiquitous and contested \citep{marsh1987students, uttl2017meta}. A rating reflects the lecturer, the student's tendency to rate generously or harshly, and the interaction between them. When students rate several lecturers, crossed random-effects models can separate these sources \citep{bates2015fitting}, but likelihood-based fitting becomes demanding for large unbalanced data. Moment estimators based on U-statistics are fast and unbiased \citep{gao2017efficient}. We apply them to the ETH Zurich evaluation data distributed with \texttt{lme4}.
+
+\section{Methods}
+
+\subsection{Data}
+
+Each of the \RN{} records gives a rating from 1 (poor) to 5 (very good), student and lecturer identifiers, the student's semester band, the number of semesters the lecturer has taught the course, a service-course indicator and the department (\RNDepts{} departments). The median lecturer received \RMedPerLect{} ratings and the median student gave \RMedPerStud. The mean rating was \RMeanY.
+
+\subsection{Variance components}
+
+We assumed $y_{ij} = \mu + a_i + b_j + e_{ij}$ for student $i$ and lecturer $j$. Sums of squared differences between pairs of ratings by the same student, of the same lecturer and over all pairs have expectations that are linear in $(\sigma_a^2, \sigma_b^2, \sigma_e^2)$; solving the three equations gives unbiased estimates \citep{gao2017efficient}. The lecturer share received a bootstrap interval from 200 resamples of lecturers. The reliability of a mean of $n$ ratings by different students is $\sigma_b^2/\{\sigma_b^2 + (\sigma_a^2 + \sigma_e^2)/n\}$ \citep{spearman1910correlation}.
+
+\subsection{Lecturer effects}
+
+Shrunken lecturer and student effects, together with fixed effects for service course, lecturer experience, student semester and department, were estimated by alternating ridge updates with penalties $\sigma_e^2/\sigma_a^2$ and $\sigma_e^2/\sigma_b^2$ (the BLUP equations). Posterior SDs were $\sqrt{\sigma_e^2/(n_j + \sigma_e^2/\sigma_b^2)}$, ignoring uncertainty in student effects. Rank intervals were obtained by simulation for lecturers with at least 50 ratings. Analyses used Python with NumPy.
+
+\section{Results}
+
+\input{generated/components.tex}
+
+Ratings were spread across the scale (\RPctYOne\% to \RPctYFive\% in the extreme categories). Lecturers explained \RShareLect\% of the variance and students \RShareStudent\%; the remaining \RShareResid\% was specific to the student--lecturer pairing or noise (Table~\ref{tab:components}).
+
+Because the lecturer component is modest, single ratings are unreliable, but means stabilise quickly (Figure~\ref{fig:rr}, left): reliability was \RRelOneZero{} with 10 ratings, \RRelTwoFive{} with 25 and \RRelFiveZero{} with 50; \RNForEighty{} ratings give 0.8, and \RPctLectGeNEightZero\% of lecturers had at least that many. Adjusting for student leniency changed lecturer rankings little (Spearman correlation between raw means and shrunken effects \RRhoRawAll). Service courses were rated lower (raw difference \RRawService, adjusted \RBetaService), and lecturer experience and student semester had small effects (ranges \RLectageRange{} and \RStudageRange{} points).
+
+Among the \RNBig{} lecturers with at least 50 ratings, \RPctBigSig\% differed significantly from average, but the median 95\% interval for rank spanned \RRankWidth\% of the ranks (Figure~\ref{fig:rr}, right).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{rel_rank}
+\caption{Left: reliability of a lecturer's mean rating by number of ratings from different students. Right: shrunken lecturer effects with 95\% intervals for lecturers with at least 50 ratings, in rank order.}
+\label{fig:rr}
+\end{figure}
+
+\section{Discussion}
+
+Lecturer differences are real but account for only about a sixth of the variation in individual ratings; most variation reflects the particular student--lecturer pairing. Rater leniency is smaller than often assumed, and controlling for it barely changes rankings. With the numbers of ratings typical for a course, means are reliable enough to separate clearly good and poor teaching but not to support fine rankings, echoing broader caution about using evaluations for personnel decisions \citep{uttl2017meta}. Limitations: the data are anonymised and lack course content and grades; ratings are treated as interval-scaled; ignoring uncertainty in student effects makes intervals slightly too narrow; and evaluations measure satisfaction, not learning.
+
+\section{Conclusions}
+
+Crossed variance components show that student evaluations contain a modest lecturer signal and much pair-specific noise. Decisions should rest on enough ratings and acknowledge ranking uncertainty.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{InstEval} from the R \texttt{lme4} package (ETH Zurich lecture evaluations), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of anonymised public data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

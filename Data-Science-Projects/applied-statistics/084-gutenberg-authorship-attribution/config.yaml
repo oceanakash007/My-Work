@@ -1,0 +1,14 @@
+seed: 2026
+data:
+  source: nltk:gutenberg
+analysis:
+  train_chunk: 2000
+  train_cap: 50
+  test_cap: 40
+  mfw: 150
+  mfw_grid: [50, 100, 150, 300, 500, 1000]
+  lengths: [50, 100, 250, 500, 1000, 2000, 5000]
+  methods: ["Burrows Delta", "Cosine Delta", "Linear SVM"]
+  target: 0.9
+  ref_length: 1000
+  ref_method: Cosine Delta

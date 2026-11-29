@@ -1,0 +1,8 @@
+seed: 2026
+data:
+  source: https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv
+analysis:
+  start: 1990
+  decouple_start: 2005
+  end: 2022
+  min_pop: 1000000

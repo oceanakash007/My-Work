@@ -1,0 +1,34 @@
+{
+  "nltk:movie_reviews": {
+    "bytes": 4004848,
+    "documentation": null,
+    "file": "raw/nltk__movie_reviews.zip",
+    "retrieved_utc": "2026-11-28T22:24:46Z",
+    "sha256": "a41211ae685019137410268134db6a1a14428c89b671eb83056151a878539008",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/movie_reviews.zip"
+  },
+  "nltk:opinion_lexicon": {
+    "bytes": 24947,
+    "documentation": null,
+    "file": "raw/nltk__opinion_lexicon.zip",
+    "retrieved_utc": "2026-11-28T22:24:46Z",
+    "sha256": "7a5da68d53016c5d1fca38f7dd81844cff73466371f90968d1ef15c85b873193",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/opinion_lexicon.zip"
+  },
+  "nltk:product_reviews_1": {
+    "bytes": 141287,
+    "documentation": null,
+    "file": "raw/nltk__product_reviews_1.zip",
+    "retrieved_utc": "2026-11-28T22:24:46Z",
+    "sha256": "627bfb0bb7c87586246d99b4402c3d7e4fb77ac14559d8695c283bd6850615ac",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/product_reviews_1.zip"
+  },
+  "nltk:product_reviews_2": {
+    "bytes": 170698,
+    "documentation": null,
+    "file": "raw/nltk__product_reviews_2.zip",
+    "retrieved_utc": "2026-11-28T22:24:46Z",
+    "sha256": "272b08fe130882e5867aa7ecc69a65616099183c4ccc10374a62c271801b0bc1",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/product_reviews_2.zip"
+  }
+}

@@ -1,0 +1,11 @@
+seed: 2026
+data:
+  source: nltk:state_union
+analysis:
+  min_para_words: 30
+  min_df: 5
+  max_df: 0.3
+  extra_stop: [applause, ve, ll, don, let, just, year, years, new, make, america, american, americans, nation, people, world, congress, country, great, time, government, united, states, president, mr, speaker, tonight]
+  k_grid: [6, 8, 10, 12, 15, 20, 25]
+  n_seeds: 8
+  stab_target: 0.9

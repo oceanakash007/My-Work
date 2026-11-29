@@ -1,0 +1,18 @@
+{
+  "rd:Lahman/Batting": {
+    "bytes": 8659566,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Lahman/Batting.html",
+    "file": "raw/Lahman__Batting.csv",
+    "retrieved_utc": "2026-11-28T18:46:25Z",
+    "sha256": "a4083e2d4bacf411c352686fd7c0696eaa4bc8719b718db5e9c45ac90fd95b35",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/Lahman/Batting.csv"
+  },
+  "rd:Lahman/People": {
+    "bytes": 3594200,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Lahman/People.html",
+    "file": "raw/Lahman__People.csv",
+    "retrieved_utc": "2026-11-28T18:46:25Z",
+    "sha256": "33aacfdea45b8e19166e4d725191ac6b874b334260584d2999107b42cc746a81",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/Lahman/People.csv"
+  }
+}

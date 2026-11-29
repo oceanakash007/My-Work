@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Measuring resistance to potato late blight: reliability of area-under-curve and single-date scores in 23 years of field screening}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Resistance to late blight (\textit{Phytophthora infestans}) is scored repeatedly during the season, and the area under the disease progress curve (AUDPC) is the conventional summary. Whether it is more reliable than a well-timed single score, and how consistent genotype rankings are across years, matters for efficient screening.
+
+\noindent\textbf{Methods.} We analysed \RNObs{} scores (1--9) of \RNGen{} genotypes in \RNYears{} biennial trials at Pukekohe, New Zealand (1983--2005; \RNPlots{} plots in row--column designs). For each year we compared the plot-level repeatability of a standardised AUDPC with that of each single-date score and estimated spatial row and column effects. Across years, a mixed model of genotype--year means gave genotype and genotype-by-year variance.
+
+\noindent\textbf{Results.} Median plot repeatability was \RRepAudpcMed{} for AUDPC, \RRepBestMed{} for the best single date and \RRepLastMed{} for the last date; AUDPC was more repeatable than the best single date in \RNYearsAudpcBetter{} of \RNYears{} years. Entry-mean reliability of AUDPC was high (median \RRelEntryMed). Rows and columns explained a median \RRowcolMed\% of residual variation. Across years, genotype variance (\RSTwog) exceeded genotype-by-year variance (\RSTwogy), giving a year-to-year repeatability of \RRepYears; Russet Burbank was the most susceptible of widely tested cultivars.
+
+\noindent\textbf{Conclusions.} Resistance rankings were highly reliable within and across years. A single well-timed assessment was about as informative as AUDPC, and spatial adjustment would reduce error substantially.
+\end{abstract}
+
+\keywords{late blight; disease resistance; AUDPC; repeatability; field trials; spatial analysis; potato}
+
+\section{Introduction}
+
+Late blight remains a major threat to potato \citep{fry2008phytophthora}. Screening trials rate foliage damage repeatedly, and the AUDPC \citep{shaner1977effect, simko2012area} integrates these ratings. The Pukekohe trials were modelled with Bayesian ordinal regression by \citet{lee2009bayesian}; we ask the practical questions of reliability and assessment effort.
+
+\section{Methods}
+
+Scores (9 = no symptoms) were converted to disease ($9 - $score). For each plot, AUDPC was the trapezoidal area over days since the first assessment divided by the assessment span. Within each year, plot repeatability was the intraclass correlation of genotypes by one-way ANOVA, computed for AUDPC and for each single-date disease score; entry-mean reliability used the number of replicates. The share of within-genotype variation explained by row and column factors indicated spatial trends \citep{gilmour1997accounting}. Across years, genotype--year means of AUDPC were modelled with year fixed effects and genotype random effects (REML). Analyses used Python with statsmodels.
+
+\section{Results}
+
+\input{generated/years.tex}
+
+Disease pressure varied between years, but genotype differences were consistently large (Table~\ref{tab:years}; Figure~\ref{fig:r}). AUDPC and single-date scores had similar repeatability; the best single date is selected after the fact, so its advantage is optimistic, but the last assessment alone performed almost as well. Row and column effects were substantial, especially in later, larger trials. Across years, \RNGenMulti{} genotypes appeared in at least two trials; genotype effects were stable relative to genotype-by-year interaction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{reliability}
+\caption{Left: plot repeatability by year for AUDPC, the best single date and the last date. Right: disease progress in 1999 for the most resistant and most susceptible widely tested cultivars and the trial mean.}
+\label{fig:r}
+\end{figure}
+
+\section{Discussion}
+
+High repeatability at the plot level means that screening resistance is not limited by measurement noise; fewer assessments could be made without much loss, provided the final assessment is made when disease has developed. Spatial variation was large enough that row--column modelling should be standard. Limitations: scores are ordinal and treated as interval; assessment timing varied between years; and genotypes changed over time, so across-year estimates rest on overlapping cultivars.
+
+\section{Conclusions}
+
+Late-blight resistance scores at Pukekohe were highly reliable. AUDPC offered little over a single late assessment, while spatial adjustment offers clear gains.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{lee.potatoblight} from the R \texttt{agridat} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public agricultural trial data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

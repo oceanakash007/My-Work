@@ -1,0 +1,18 @@
+{
+  "nltk:cmudict": {
+    "bytes": 896069,
+    "documentation": null,
+    "file": "raw/nltk__cmudict.zip",
+    "retrieved_utc": "2026-11-28T22:45:28Z",
+    "sha256": "d07cca47fd72ad32ea9d8ad1219f85301eeaf4568f8b6b73747506a71fb5afd6",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/cmudict.zip"
+  },
+  "nltk:inaugural": {
+    "bytes": 344679,
+    "documentation": null,
+    "file": "raw/nltk__inaugural.zip",
+    "retrieved_utc": "2026-11-28T22:44:24Z",
+    "sha256": "b3b2cb7bd82697b58ff79c75af20ab963810d191a8c3d1f7c240f98e5d27a895",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/inaugural.zip"
+  }
+}

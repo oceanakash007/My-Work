@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p077"
+version = "1.0.0"
+description = "Otolith growth trajectories of juvenile inanga (Galaxias maculatus): von Bertalanffy curves by river"
+requires-python = ">=3.10"
+dependencies = ["dsr", "pandas>=2.1", "numpy>=1.26", "pyyaml>=6", "scipy>=1.11", "statsmodels>=0.14", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

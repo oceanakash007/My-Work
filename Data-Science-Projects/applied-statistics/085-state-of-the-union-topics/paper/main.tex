@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Sixty years of presidential addresses to Congress: stable topics and their trends with non-negative matrix factorisation}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Topic models are widely used to describe how political agendas change, yet their topics can depend on random initialisation and the number of topics. Trend tests often treat speeches as independent even though they cluster within presidencies.
+
+\noindent\textbf{Methods.} We analysed the NLTK State of the Union corpus: \RNAddr{} addresses by \RNPres{} presidents, \RYearMin--\RYearMax, totalling \RNWords{} words. We factorised a TF-IDF matrix of \RNPara{} paragraphs with non-negative matrix factorisation (NMF). The number of topics was chosen as the largest value whose topics were reproducible across eight initialisations, with mean matched cosine at least 0.9. Address-level topic shares were regressed on year and party, with standard errors clustered by president and Benjamini--Hochberg control across topics.
+
+\noindent\textbf{Results.} Stability was not monotone in the number of topics. The rule selected $k=\RK$ (mean stability \RStabMean; \RNStable{} topics at or above 0.9). Eight topics had significant linear trends at $q<0.05$. Post-war themes of labour, farm prices and production declined most (\RDownSlope{} percentage points per decade), as did international trade, energy programmes and peace and the Middle East. Education and families rose, and so did a conversational register (``know, right, want, say''), which rose fastest (\RUpSlope{} points per decade). Taxation also rose. Trend signs agreed across initialisations in \RSignAgree\% of topic--run pairs. Only \RNPartySig{} topics differed by party after adjustment for time: federal--local programmes and national programmes, both more prominent under Republican presidents.
+
+\noindent\textbf{Conclusions.} The largest shifts in post-war presidential addresses are a move from economic management and foreign affairs towards domestic social policy, and a more colloquial style. Party differences are small once time trends and clustering are respected.
+\end{abstract}
+
+\keywords{topic models; non-negative matrix factorisation; political text; presidential rhetoric; stability; State of the Union}
+
+\section{Introduction}
+
+Automatic content analysis is now standard in political science \citep{grimmer2013text}. Topic models such as latent Dirichlet allocation \citep{blei2003latent} and NMF \citep{lee1999learning} summarise large collections as mixtures of themes. Two practical problems are often handled loosely. First, topics vary between runs and across choices of the number of topics, and selecting $k$ by stability has been proposed as a remedy \citep{greene2014many}. Second, documents by the same speaker are not independent, so tests of trends or party differences that ignore clustering overstate the evidence.
+
+We address both problems for the State of the Union corpus distributed with NLTK \citep{bird2009nltk}. Earlier work found that presidential rhetoric has become simpler and more conversational over time \citep{lim2002five}. Here we ask which themes rise and fall, and which of those changes survive both re-initialisation and president-level inference.
+
+\section{Methods}
+
+\paragraph{Corpus.} The corpus contains \RNAddr{} addresses from \RYearMin{} to \RYearMax. Not all are annual messages. It also includes Truman's address to Congress after Roosevelt's death (April 1945), and some years have two speeches (for example 1965, 1991 and 2001, the last including the address after the September 11 attacks). We kept all speeches and treat the corpus as presidential addresses to joint sessions. Paragraphs of at least 30 words were the modelling units.
+
+\paragraph{Representation.} We used sublinear TF-IDF over alphabetic tokens, removing English stop words and a short list of ceremonial terms (for example ``Congress'', ``America'', ``applause''). Terms had to occur in at least five paragraphs and in at most 30\% of them, giving \RNTerms{} terms.
+
+\paragraph{NMF and stability.} NMF was initialised with NNDSVD with random fill of zeros \citep{boutsidis2008svd}. For each $k\in\{6,8,10,12,15,20,25\}$, we fitted eight runs with different seeds. Each run's topics were matched one-to-one to the first run's by the Hungarian algorithm on cosine similarity of topic--term vectors \citep{kuhn1955hungarian}. A topic's stability is its mean matched cosine. We chose the largest $k$ with mean stability at least 0.9.
+
+\paragraph{Trends and party.} Paragraph topic weights were normalised to shares and averaged within each address. For each topic, the address share (in percent) was regressed on year (in decades) and, separately, on year plus party of the president. Standard errors were clustered by president. Eleven clusters is few, so these $p$-values may be somewhat anti-conservative \citep{cameron2008bootstrap}. $q$-values control the false discovery rate across topics \citep{benjamini1995controlling}. As a robustness check, trend slopes were re-estimated in the other seven runs after matching.
+
+\section{Results}
+
+Table~\ref{tab:grid} shows that stability did not increase or decrease smoothly with $k$. Six topics were very stable, ten were the least stable, and twenty again exceeded 0.9 on average. At $k=\RK$, \RNStable{} topics had stability of at least 0.9. The least stable topic (``history, today, come, future'') is a diffuse ceremonial theme.
+
+\input{generated/grid.tex}
+
+Table~\ref{tab:topics} lists the \RK{} topics, ordered by trend, and Figure~\ref{fig:heat} shows their shares by address. Eight topics had trends with $q<0.05$. The four strongest declines were labour, farm prices and production; international trade among free nations; national programmes and energy; and peace and the Middle East. These reflect the reconversion, Cold War and energy-crisis agendas of earlier decades. The strongest increases were a conversational register made of words such as ``know'', ``right'', ``want'' and ``say'' (\RUpSlope{} points per decade), followed by schools, children and parents. Taxation also rose. The welfare reform topic peaked in the 1990s; its linear trend was positive but not significant after correction. Trend estimates were reproducible: slopes from other initialisations correlated \RSlopeCorr{} on average with the reference run, and signs agreed in \RSignAgree\% of comparisons. Disagreements were concentrated in topics with near-zero slopes.
+
+\input{generated/topics.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{heat}
+\caption{Share of each address devoted to each topic, \RYearMin--\RYearMax. Topics are ordered from the strongest decline (top) to the strongest increase (bottom).}
+\label{fig:heat}
+\end{figure}
+
+After adjustment for year, only \RNPartySig{} topics differed by party at $q<0.05$: federal--state--local programmes and national programmes, both more prominent in addresses by Republican presidents. The addresses with the highest shares come from Eisenhower, Nixon, Ford and Reagan (for example Eisenhower in 1955, Reagan in 1982 and Nixon in 1971 and 1973 for the federalism topic), so each topic rests on a handful of presidencies. Other apparent party differences, such as more education and welfare-reform content from Democrats, did not survive clustering by president.
+
+\section{Discussion}
+
+The topical history of these addresses broadly matches accounts of the post-war presidency: a shift from managing a wartime economy and the Cold War towards domestic social policy. The rise of the conversational topic is a stylistic rather than a substantive change, consistent with the finding that presidential rhetoric has become more colloquial \citep{lim2002five}. NMF on TF-IDF readily separates register from content, so analysts should not read every topic as an agenda item.
+
+Two methodological points generalise. First, stability is not a smooth function of $k$, so a single criterion value can mislead. Reporting the stability of each topic lets readers discount diffuse topics. Second, party is a president-level attribute. With eleven presidents, most party ``effects'' found with address-level standard errors disappear under clustering, so claims of partisan agendas need more presidents or a design that contrasts presidents within periods.
+
+\paragraph{Limitations.} The corpus ends in 2006 and mixes annual messages with other joint-session addresses. Paragraph segmentation follows the line breaks of the source files. Linear trends summarise non-linear histories; the heat map shows, for example, that welfare reform was concentrated in the 1990s. Topic labels are the top terms and are open to interpretation.
+
+\section{Conclusions}
+
+Stable NMF topics show a post-war shift in presidential addresses away from economic management and foreign affairs and towards education and social policy, together with a more conversational style. Party differences are weak once inference respects the clustering of addresses within presidencies.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} NLTK \texttt{state\_union} corpus. The download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public-domain speeches.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

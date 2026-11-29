@@ -1,0 +1,475 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "nltk:conll2002"
+      },
+      "analysis": {
+        "c1": 0.1,
+        "c2": 0.1,
+        "max_iter": 100,
+        "boot": 500
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "esp_seconds": 134.66,
+      "ned_seconds": 105.07,
+      "total_seconds": 241.9
+    }
+  },
+  "scalars": {
+    "esp_ent_te": {
+      "value": 3559,
+      "text": "3,559",
+      "note": ""
+    },
+    "esp_base": {
+      "value": 51.806070594698525,
+      "text": "51.8",
+      "note": ""
+    },
+    "esp_f0": {
+      "value": 64.69724171699038,
+      "text": "64.7",
+      "note": ""
+    },
+    "esp_f0_lo": {
+      "value": 62.69408005426463,
+      "text": "62.7",
+      "note": ""
+    },
+    "esp_f0_hi": {
+      "value": 66.71494793031331,
+      "text": "66.7",
+      "note": ""
+    },
+    "esp_f0_ci": {
+      "value": null,
+      "text": "64.7 (95% CI 62.7 to 66.7)",
+      "note": ""
+    },
+    "esp_f1": {
+      "value": 75.77444682369736,
+      "text": "75.8",
+      "note": ""
+    },
+    "esp_f1_lo": {
+      "value": 74.13389992875294,
+      "text": "74.1",
+      "note": ""
+    },
+    "esp_f1_hi": {
+      "value": 77.54904471690537,
+      "text": "77.5",
+      "note": ""
+    },
+    "esp_f1_ci": {
+      "value": null,
+      "text": "75.8 (95% CI 74.1 to 77.5)",
+      "note": ""
+    },
+    "esp_f2": {
+      "value": 79.39428247947919,
+      "text": "79.4",
+      "note": ""
+    },
+    "esp_f2_lo": {
+      "value": 77.7028403503686,
+      "text": "77.7",
+      "note": ""
+    },
+    "esp_f2_hi": {
+      "value": 80.98637598107818,
+      "text": "81.0",
+      "note": ""
+    },
+    "esp_f2_ci": {
+      "value": null,
+      "text": "79.4 (95% CI 77.7 to 81.0)",
+      "note": ""
+    },
+    "esp_f3": {
+      "value": 79.66628959276018,
+      "text": "79.7",
+      "note": ""
+    },
+    "esp_f3_lo": {
+      "value": 78.11137985450787,
+      "text": "78.1",
+      "note": ""
+    },
+    "esp_f3_hi": {
+      "value": 81.24923759292156,
+      "text": "81.2",
+      "note": ""
+    },
+    "esp_f3_ci": {
+      "value": null,
+      "text": "79.7 (95% CI 78.1 to 81.2)",
+      "note": ""
+    },
+    "esp_p": {
+      "value": 80.18787361229718,
+      "text": "80.2",
+      "note": ""
+    },
+    "esp_r": {
+      "value": 79.15144703568419,
+      "text": "79.2",
+      "note": ""
+    },
+    "esp_unseen_share": {
+      "value": 37.791514470356844,
+      "text": "38",
+      "note": ""
+    },
+    "esp_rec_seen": {
+      "value": 87.62420957542909,
+      "text": "88",
+      "note": ""
+    },
+    "esp_rec_unseen": {
+      "value": 65.20446096654275,
+      "text": "65",
+      "note": ""
+    },
+    "esp_mf_p": {
+      "value": 50.67168189145621,
+      "text": "51",
+      "note": ""
+    },
+    "ned_ent_te": {
+      "value": 3941,
+      "text": "3,941",
+      "note": ""
+    },
+    "ned_base": {
+      "value": 46.89696425901002,
+      "text": "46.9",
+      "note": ""
+    },
+    "ned_f0": {
+      "value": 55.112009432373256,
+      "text": "55.1",
+      "note": ""
+    },
+    "ned_f0_lo": {
+      "value": 53.376303189909535,
+      "text": "53.4",
+      "note": ""
+    },
+    "ned_f0_hi": {
+      "value": 56.82833706709921,
+      "text": "56.8",
+      "note": ""
+    },
+    "ned_f0_ci": {
+      "value": null,
+      "text": "55.1 (95% CI 53.4 to 56.8)",
+      "note": ""
+    },
+    "ned_f1": {
+      "value": 73.6344537815126,
+      "text": "73.6",
+      "note": ""
+    },
+    "ned_f1_lo": {
+      "value": 71.68222168350762,
+      "text": "71.7",
+      "note": ""
+    },
+    "ned_f1_hi": {
+      "value": 75.50558949958096,
+      "text": "75.5",
+      "note": ""
+    },
+    "ned_f1_ci": {
+      "value": null,
+      "text": "73.6 (95% CI 71.7 to 75.5)",
+      "note": ""
+    },
+    "ned_f2": {
+      "value": 77.91227385136014,
+      "text": "77.9",
+      "note": ""
+    },
+    "ned_f2_lo": {
+      "value": 76.21302523679564,
+      "text": "76.2",
+      "note": ""
+    },
+    "ned_f2_hi": {
+      "value": 79.52093311887243,
+      "text": "79.5",
+      "note": ""
+    },
+    "ned_f2_ci": {
+      "value": null,
+      "text": "77.9 (95% CI 76.2 to 79.5)",
+      "note": ""
+    },
+    "ned_f3": {
+      "value": 78.72202819816324,
+      "text": "78.7",
+      "note": ""
+    },
+    "ned_f3_lo": {
+      "value": 77.00724680735455,
+      "text": "77.0",
+      "note": ""
+    },
+    "ned_f3_hi": {
+      "value": 80.35317480666714,
+      "text": "80.4",
+      "note": ""
+    },
+    "ned_f3_ci": {
+      "value": null,
+      "text": "78.7 (95% CI 77.0 to 80.4)",
+      "note": ""
+    },
+    "ned_p": {
+      "value": 80.29023746701847,
+      "text": "80.3",
+      "note": ""
+    },
+    "ned_r": {
+      "value": 77.21390510022836,
+      "text": "77.2",
+      "note": ""
+    },
+    "ned_unseen_share": {
+      "value": 54.40243592996701,
+      "text": "54",
+      "note": ""
+    },
+    "ned_rec_seen": {
+      "value": 93.43350027824151,
+      "text": "93",
+      "note": ""
+    },
+    "ned_rec_unseen": {
+      "value": 63.61940298507463,
+      "text": "64",
+      "note": ""
+    },
+    "ned_mf_p": {
+      "value": 57.10123816460306,
+      "text": "57",
+      "note": ""
+    },
+    "esp_loc": {
+      "value": 79.12713472485768,
+      "text": "79",
+      "note": ""
+    },
+    "ned_loc": {
+      "value": 82.78633623576691,
+      "text": "83",
+      "note": ""
+    },
+    "esp_misc": {
+      "value": 59.797297297297305,
+      "text": "60",
+      "note": ""
+    },
+    "ned_misc": {
+      "value": 76.51245551601423,
+      "text": "77",
+      "note": ""
+    },
+    "esp_org": {
+      "value": 79.67988865692415,
+      "text": "80",
+      "note": ""
+    },
+    "ned_org": {
+      "value": 72.71634615384616,
+      "text": "73",
+      "note": ""
+    },
+    "esp_per": {
+      "value": 88.25100133511349,
+      "text": "88",
+      "note": ""
+    },
+    "ned_per": {
+      "value": 82.5451418744626,
+      "text": "83",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 4.031666666666667,
+      "text": "4.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "data": {
+      "caption": "CoNLL-2002 data used (training and final test sets)",
+      "rows": [
+        {
+          "Language": "Spanish",
+          "Training sentences": 8323,
+          "Training tokens": 264715,
+          "Training entities": 18798,
+          "Test sentences": 1517,
+          "Test entities": 3559
+        },
+        {
+          "Language": "Dutch",
+          "Training sentences": 15806,
+          "Training tokens": 202644,
+          "Training entities": 13344,
+          "Test sentences": 5195,
+          "Test entities": 3941
+        }
+      ]
+    },
+    "ablation": {
+      "caption": "Entity-level F1 (percent) on the CoNLL-2002 test sets as feature groups are added",
+      "rows": [
+        {
+          "Language": "Spanish",
+          "Features": "Most frequent tag per word",
+          "F1": 51.8060705947,
+          "95% CI": "49.6--53.7"
+        },
+        {
+          "Language": "Spanish",
+          "Features": "Word identity",
+          "F1": 64.697241717,
+          "95% CI": "62.7--66.7"
+        },
+        {
+          "Language": "Spanish",
+          "Features": "+ shape and affixes",
+          "F1": 75.7744468237,
+          "95% CI": "74.1--77.5"
+        },
+        {
+          "Language": "Spanish",
+          "Features": "+ context window",
+          "F1": 79.3942824795,
+          "95% CI": "77.7--81.0"
+        },
+        {
+          "Language": "Spanish",
+          "Features": "+ part of speech",
+          "F1": 79.6662895928,
+          "95% CI": "78.1--81.2"
+        },
+        {
+          "Language": "Dutch",
+          "Features": "Most frequent tag per word",
+          "F1": 46.896964259,
+          "95% CI": "45.1--48.8"
+        },
+        {
+          "Language": "Dutch",
+          "Features": "Word identity",
+          "F1": 55.1120094324,
+          "95% CI": "53.4--56.8"
+        },
+        {
+          "Language": "Dutch",
+          "Features": "+ shape and affixes",
+          "F1": 73.6344537815,
+          "95% CI": "71.7--75.5"
+        },
+        {
+          "Language": "Dutch",
+          "Features": "+ context window",
+          "F1": 77.9122738514,
+          "95% CI": "76.2--79.5"
+        },
+        {
+          "Language": "Dutch",
+          "Features": "+ part of speech",
+          "F1": 78.7220281982,
+          "95% CI": "77.0--80.4"
+        }
+      ]
+    },
+    "types": {
+      "caption": "Entity-level F1 (percent) by type, full feature set",
+      "rows": [
+        {
+          "Type": "LOC",
+          "Dutch": 82.7863362358,
+          "Spanish": 79.1271347249
+        },
+        {
+          "Type": "MISC",
+          "Dutch": 76.512455516,
+          "Spanish": 59.7972972973
+        },
+        {
+          "Type": "ORG",
+          "Dutch": 72.7163461538,
+          "Spanish": 79.6798886569
+        },
+        {
+          "Type": "PER",
+          "Dutch": 82.5451418745,
+          "Spanish": 88.2510013351
+        }
+      ]
+    },
+    "seen": {
+      "caption": "Recall of test entities whose exact string did or did not occur as an entity in training (full model)",
+      "rows": [
+        {
+          "Language": "Spanish",
+          "Entity string in training data": "Yes",
+          "Test entities": 2214,
+          "Share (%)": 62.2084855296,
+          "Recall (%)": 87.6242095754
+        },
+        {
+          "Language": "Spanish",
+          "Entity string in training data": "No",
+          "Test entities": 1345,
+          "Share (%)": 37.7915144704,
+          "Recall (%)": 65.2044609665
+        },
+        {
+          "Language": "Dutch",
+          "Entity string in training data": "Yes",
+          "Test entities": 1797,
+          "Share (%)": 45.59756407,
+          "Recall (%)": 93.4335002782
+        },
+        {
+          "Language": "Dutch",
+          "Entity string in training data": "No",
+          "Test entities": 2144,
+          "Share (%)": 54.40243593,
+          "Recall (%)": 63.6194029851
+        }
+      ]
+    }
+  },
+  "figures": {
+    "ablation": "reports/figures/ablation.pdf"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "rd:dplyr/storms": {
+    "bytes": 1286252,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/dplyr/storms.html",
+    "file": "raw/dplyr__storms.csv",
+    "retrieved_utc": "2026-11-28T22:05:28Z",
+    "sha256": "f7c58accf7472a32ee92218afba12843ae3952529ce8247ba7ae0db6c7602b6c",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/dplyr/storms.csv"
+  }
+}

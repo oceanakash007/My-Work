@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Winners and losers among wintering birds: species trends in an Ontario Christmas Bird Count, 1970--2017}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Christmas Bird Counts provide century-long records of wintering birds, but effort varies and many species are rare, complicating trend estimation.
+
+\noindent\textbf{Methods.} We analysed counts of \RNSpecies{} species recorded in at least 15 years of an Ontario count circle from 1970 to 2017. Per-species trends were estimated with negative binomial regression and a log-effort offset, tested with Benjamini--Hochberg false discovery rate control, and shrunk with a normal empirical-Bayes model. A sensitivity analysis used effort as a covariate.
+
+\noindent\textbf{Results.} \RNUp{} species increased and \RNDown{} decreased significantly; the median trend was \RMedianTrend\% per decade, and the between-species SD of trends was about \RTau\% on the log scale. Steep declines included Evening Grosbeak (shrunken \RWorstPct\% per decade) and Ring-necked Pheasant, and increases included waterfowl such as Trumpeter Swan (\RBestPct\%), Wild Turkey and Red-bellied Woodpecker. Effort changed little after 1970 (\RHoursOneNineSevenZero{} vs \RHoursTwoZeroOneZero{} party-hours), and trends were nearly identical with effort as a covariate (rank correlation \RRhoAlt).
+
+\noindent\textbf{Conclusions.} The wintering bird community changed markedly, with more increases than declines, driven by waterfowl and southern species expanding north and declines in farmland and boreal finches.
+\end{abstract}
+
+\keywords{Christmas Bird Count; population trends; negative binomial; effort offset; empirical Bayes; false discovery rate}
+
+\section{Introduction}
+
+North American bird populations have declined substantially overall \citep{rosenberg2019decline}, but trends differ widely among species and seasons. Christmas Bird Counts are a key source for winter populations \citep{soykan2016christmas}, analysed with hierarchical models that account for effort \citep{link2002hierarchical}. We estimate species trends in a single long-running Ontario count distributed with \citet{johnson2022bayes}.
+
+\section{Methods}
+
+The data give the annual count of each species and party-hours of effort from 1921 to 2017; effort rose from about \RHoursEarly{} hours in the 1920s--1930s to \RHoursLate{} in recent decades, so we restricted analysis to 1970 onwards. For each species seen in at least 15 of those years, an NB2 regression of count on decade-scaled year with offset $\log(\text{hours})$ was fitted (dispersion by moments). Trends were expressed as percentage change per decade; $p$-values were adjusted by Benjamini--Hochberg \citep{benjamini1995controlling}; and trends were shrunk towards the mean using a normal--normal empirical-Bayes model. For the total count, we estimated the elasticity of counts with respect to hours. Analyses used Python with statsmodels.
+
+\section{Results}
+
+Of \RNFit{} species, \RNUp{} increased and \RNDown{} decreased at 5\% FDR, and the median trend was positive (\RMedianTrend\% per decade; Figure~\ref{fig:tr}, left). Shrinkage mainly affected rare species with imprecise trends (Figure~\ref{fig:tr}, right).
+
+\input{generated/trends.tex}
+
+The steepest declines (Table~\ref{tab:trends}) included winter finches (Evening, Pine Grosbeak, Purple Finch), farmland birds (Ring-necked Pheasant, Ruffed Grouse) and the European Starling; increases were dominated by waterfowl (Trumpeter Swan, scoters, Ruddy and Ring-necked Ducks), Double-crested Cormorant, Wild Turkey and the southern Red-bellied Woodpecker. The total count rose less than proportionally with effort (elasticity \REffortElasticity, 95\% CI \REffortElasticityCi), but since effort was stable after 1970 the offset choice had little effect (median trend \RMedianTrendAlt\% with effort as a covariate).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{trends}
+\caption{Left: distribution of species trends (clipped at $-80\%$ and $+300\%$ per decade). Right: raw versus empirical-Bayes shrunken trends; point size reflects mean count.}
+\label{fig:tr}
+\end{figure}
+
+\section{Discussion}
+
+Increases of waterfowl reflect milder winters, more open water and reintroductions (Trumpeter Swan, Wild Turkey), while declines of farmland and irruptive finches mirror continental patterns \citep{rosenberg2019decline}. A single count circle mixes local habitat change, observer skill and continental trends. Limitations: one site, no observer covariates, linear trends over 48 years, independent species models, and offset assumptions that the elasticity estimate questions for earlier decades.
+
+\section{Conclusions}
+
+This Christmas Bird Count records large and mostly positive changes in wintering species since 1970, with strong declines in farmland birds and finches.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{bird\_counts} from the R \texttt{bayesrules} package (Bird Studies Canada data via TidyTuesday), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public ecological data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

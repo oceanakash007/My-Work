@@ -25,7 +25,7 @@
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-apps-000000?logo=nextdotjs&logoColor=white">
   <br/>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-22c55e"></a>
-  <img alt="Projects" src="https://img.shields.io/badge/projects-168-a78bfa">
+  <img alt="Projects" src="https://img.shields.io/badge/projects-195-a78bfa">
   <a href="https://github.com/oceanakash007/My-Work/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/oceanakash007/My-Work?color=38bdf8"></a>
   <img alt="Repo size" src="https://img.shields.io/github/repo-size/oceanakash007/My-Work?color=f472b6">
   <a href="https://github.com/oceanakash007/My-Work/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/oceanakash007/My-Work/actions/workflows/ci.yml/badge.svg"></a>
@@ -163,9 +163,9 @@ For every other project, its README names the public dataset. Download it into a
 </details>
 
 <details>
-<summary><b>Applied statistics & econometrics (62) · End-to-end ML pipelines (4)</b></summary>
+<summary><b>Applied statistics & econometrics (89) · End-to-end ML pipelines (4)</b></summary>
 
-- **Python** · [*62 applied-statistics studies*](Data-Science-Projects/applied-statistics/): survival analysis, causal inference (IV, RDD, DiD), count and ordinal models, forecasting, insurance pricing, each with tests, a LaTeX paper and a report
+- **Python** · [*89 applied-statistics studies*](Data-Science-Projects/applied-statistics/): survival analysis, causal inference (IV, RDD, DiD), count and ordinal models, forecasting, insurance pricing, each with tests, a LaTeX paper and a report
 - **Python** · [*Fraud detection (PaySim)*](Data-Science-Projects/ml-pipelines/fraud-detection-paysim/): leakage-aware, cost-sensitive scoring API
 - **Python** · [*Amazon "customers also bought" recommender*](Data-Science-Projects/ml-pipelines/recsys-amazon-reviews/)
 - **Python** · [*Walmart M5 retail forecasting*](Data-Science-Projects/ml-pipelines/retail-forecasting-m5/)
@@ -284,7 +284,7 @@ For every other project, its README names the public dataset. Download it into a
 
 ## 🧭 How every project is built
 
-Every project follows the same pipeline, so once you've read one you can navigate all 168.
+Every project follows the same pipeline, so once you've read one you can navigate all 195.
 
 ```mermaid
 flowchart LR
@@ -317,7 +317,7 @@ My-Work/
 │   ├── data-wrangling/             # 6 projects · NumPy / pandas / text mining
 │   ├── optimisation-and-analytics/ # 2 projects · R
 │   ├── applied-ai-azure/           # 2 projects · keys come from .env
-│   ├── applied-statistics/         # 62 studies + shared core/ library
+│   ├── applied-statistics/         # 89 studies + shared core/ library
 │   └── ml-pipelines/               # 4 end-to-end pipelines
 ├── RAG-Projects/                   # 13 projects · RAG, agents, LLM platform
 ├── FDE-Projects/                   # 60 FastAPI microservices

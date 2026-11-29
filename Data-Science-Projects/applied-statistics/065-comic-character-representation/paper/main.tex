@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Gender representation among Marvel and DC comic-book characters, 1935--2013: introductions, roles, survival and prominence}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Media content shapes perceptions of gender roles. Fan-maintained wikis allow a census of comic-book characters across eight decades.
+
+\noindent\textbf{Methods.} We analysed \RN{} Marvel and DC characters compiled from fan wikis, of whom \RNAnalysis{} had a recorded gender (male or female) and first-appearance year (\RYearMin--\RYearMax). We estimated trends in the female share of new characters and compared female and male characters on villain status, death and number of appearances, adjusting for year and publisher.
+
+\noindent\textbf{Results.} Women made up \RPctFemale\% of characters. The female share of new characters rose from \RFemOneNineSixZero\% in the 1960s to \RFemTwoZeroZeroZero\% in the 2000s (odds ratio per decade \ROrDecade, 95\% CI \ROrDecadeCi), with DC slightly more female overall (odds ratio \ROrDc). Female characters were less often villains (\RBadFemale\% vs \RBadMale\%; odds ratio \REffBad), less often dead (odds ratio \REffDead) and appeared more often (rate ratio \REffApp).
+
+\noindent\textbf{Conclusions.} Female representation among new characters roughly doubled but plateaued at about a third. Female characters were less often cast as villains and were somewhat more prominent once created, so under-representation lies mainly in how many are created.
+\end{abstract}
+
+\keywords{gender representation; media content; comics; trend analysis; logistic regression; count models}
+
+\section{Introduction}
+
+Content analyses consistently find women under-represented in entertainment media \citep{collins2011content}. Comic books have a long history and large casts. A 2014 analysis of character wikis documented the male dominance of Marvel and DC universes \citep{hickey2014comic}; the data are now used for teaching \citep{cetinkaya2021introduction}. We quantify trends and differences in roles, survival and prominence with regression models.
+
+\section{Methods}
+
+The data list each character's publisher, gender, alignment (good, bad, neutral), living or deceased status, number of appearances and date of first appearance, as recorded on the publishers' fan wikis up to 2014. First-appearance dates appear as month and two-digit year for Marvel (years from 39 onwards were read as 1900s, earlier as 2000s) and as year and month for DC. We kept characters recorded as male or female with a first-appearance year (\RPctGenderMissing\% lacked gender and \RPctYearMissing\% a date). The female share was modelled by logistic regression on decade-scaled year, publisher and their interaction. Villain status and death were modelled by logistic regression and appearances by negative binomial regression \citep{cameron1986econometric}, each adjusting for first-appearance period and publisher; the death model also adjusted for log appearances. Analyses used Python with statsmodels.
+
+\section{Results}
+
+\input{generated/decades.tex}
+
+The female share of new characters rose steadily until about the 1980s and changed little afterwards (Table~\ref{tab:decades}; Figure~\ref{fig:tr}); the trend differed slightly between publishers ($p = \RPPubTrend$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\linewidth]{trend}
+\caption{Female share of new characters by year of first appearance (five-year moving average).}
+\label{fig:tr}
+\end{figure}
+
+\input{generated/outcomes.tex}
+
+Among characters with a recorded alignment, \RBadMale\% of men and \RBadFemale\% of women were villains; \RDeadMale\% of men and \RDeadFemale\% of women were deceased; and median appearances were \RMedAppMale{} and \RMedAppFemale. Adjusted differences are shown in Table~\ref{tab:outcomes}.
+
+\section{Discussion}
+
+Representation of women among new characters roughly doubled from the 1960s to the 2000s but stalled at about one in three. Once created, female characters were more likely to be heroes, survived more often and appeared more frequently, consistent with women being introduced selectively as protagonists or supporting cast while large casts of minor villains remain mostly male. Limitations: the data come from fan wikis with uneven coverage and inconsistent coding; only binary gender was analysed (\num{64} characters had another gender recorded); appearance counts accumulate with time since introduction; and ``deceased'' status is fluid in comics.
+
+\section{Conclusions}
+
+The gender gap in comic-book characters lies mainly in how many female characters are created, which has not changed since the 1990s.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{comics} from the R \texttt{openintro} package (FiveThirtyEight compilation of Marvel and DC wiki data), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public data on fictional characters.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

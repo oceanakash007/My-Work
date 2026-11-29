@@ -1,0 +1,10 @@
+{
+  "rd:openintro/birds": {
+    "bytes": 3259482,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/birds.html",
+    "file": "raw/openintro__birds.csv",
+    "retrieved_utc": "2026-11-28T22:13:24Z",
+    "sha256": "57b8e874db93d9f8f65878d57f8b2705a6d98891fffc59488cbf2fb574b5d19d",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/openintro/birds.csv"
+  }
+}

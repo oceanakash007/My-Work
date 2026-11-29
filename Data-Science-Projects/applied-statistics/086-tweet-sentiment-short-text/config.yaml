@@ -1,0 +1,7 @@
+seed: 2026
+data:
+  source: nltk:twitter_samples
+analysis:
+  folds: 5
+  C: 4.0
+  n_top: 15

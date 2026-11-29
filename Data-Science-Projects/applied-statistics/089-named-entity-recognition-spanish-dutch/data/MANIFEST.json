@@ -1,0 +1,10 @@
+{
+  "nltk:conll2002": {
+    "bytes": 1867449,
+    "documentation": null,
+    "file": "raw/nltk__conll2002.zip",
+    "retrieved_utc": "2026-11-28T22:51:19Z",
+    "sha256": "64440e49236d0d393e08e0b266284966d68e2d2a82a50cc41b8e96d98c03b5c8",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/conll2002.zip"
+  }
+}

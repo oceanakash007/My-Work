@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  salaries: rd:Lahman/Salaries
+  teams: rd:Lahman/Teams
+analysis:
+  eras: [[1985, 1994], [1995, 2005], [2006, 2016]]

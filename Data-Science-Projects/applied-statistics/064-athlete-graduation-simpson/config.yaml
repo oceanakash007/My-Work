@@ -1,0 +1,5 @@
+seed: 2026
+data:
+  source: rd:Stat2Data/AthleteGrad
+analysis:
+  n_boot: 2000

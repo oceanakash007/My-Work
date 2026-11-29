@@ -1,0 +1,259 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:vcd/Bundesliga"
+      },
+      "analysis": {
+        "test_years": [
+          2000,
+          2008
+        ],
+        "train_seasons": 3,
+        "xi": 0.0065,
+        "elo_k": 20,
+        "elo_home": 70,
+        "max_goals": 10,
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 8.89,
+      "total_seconds": 9.4
+    }
+  },
+  "scalars": {
+    "n_matches": {
+      "value": 14018,
+      "text": "14,018",
+      "note": ""
+    },
+    "first_year": {
+      "value": 1963,
+      "text": "1963",
+      "note": ""
+    },
+    "last_year": {
+      "value": 2008,
+      "text": "2008",
+      "note": ""
+    },
+    "rho_last": {
+      "value": -0.013835709843631295,
+      "text": "-0.014",
+      "note": ""
+    },
+    "n_test": {
+      "value": 2754,
+      "text": "2,754",
+      "note": ""
+    },
+    "pct_home": {
+      "value": 48.22076978939724,
+      "text": "48",
+      "note": ""
+    },
+    "pct_draw": {
+      "value": 24.618736383442265,
+      "text": "25",
+      "note": ""
+    },
+    "rps_base": {
+      "value": 0.22395309240008696,
+      "text": "0.2240",
+      "note": ""
+    },
+    "acc_base": {
+      "value": 48.22076978939724,
+      "text": "48.2",
+      "note": ""
+    },
+    "ll_base": {
+      "value": 1.0523488189996753,
+      "text": "1.052",
+      "note": ""
+    },
+    "rps_elo": {
+      "value": 0.2084467982963923,
+      "text": "0.2084",
+      "note": ""
+    },
+    "acc_elo": {
+      "value": 51.59767610748003,
+      "text": "51.6",
+      "note": ""
+    },
+    "ll_elo": {
+      "value": 1.010559629874699,
+      "text": "1.011",
+      "note": ""
+    },
+    "rps_pois": {
+      "value": 0.21449073460239534,
+      "text": "0.2145",
+      "note": ""
+    },
+    "acc_pois": {
+      "value": 50.145243282498186,
+      "text": "50.1",
+      "note": ""
+    },
+    "ll_pois": {
+      "value": 1.0488816916829489,
+      "text": "1.049",
+      "note": ""
+    },
+    "rps_dc": {
+      "value": 0.21463257494753035,
+      "text": "0.2146",
+      "note": ""
+    },
+    "acc_dc": {
+      "value": 50.25417574437182,
+      "text": "50.3",
+      "note": ""
+    },
+    "ll_dc": {
+      "value": 1.0517603701715845,
+      "text": "1.052",
+      "note": ""
+    },
+    "d_dc_pois": {
+      "value": 0.0001418403451350203,
+      "text": "+0.0001",
+      "note": ""
+    },
+    "d_dc_pois_lo": {
+      "value": -3.718685101142427e-05,
+      "text": "-0.0000",
+      "note": ""
+    },
+    "d_dc_pois_hi": {
+      "value": 0.0003184322883892421,
+      "text": "+0.0003",
+      "note": ""
+    },
+    "d_dc_pois_ci": {
+      "value": null,
+      "text": "+0.0001 (95% CI -0.0000 to +0.0003)",
+      "note": ""
+    },
+    "d_dc_elo": {
+      "value": 0.0061857766511380485,
+      "text": "+0.0062",
+      "note": ""
+    },
+    "d_dc_elo_lo": {
+      "value": 0.0033712843065955298,
+      "text": "+0.0034",
+      "note": ""
+    },
+    "d_dc_elo_hi": {
+      "value": 0.008786900637040273,
+      "text": "+0.0088",
+      "note": ""
+    },
+    "d_dc_elo_ci": {
+      "value": null,
+      "text": "+0.0062 (95% CI +0.0034 to +0.0088)",
+      "note": ""
+    },
+    "d_elo_base": {
+      "value": -0.015506294103694666,
+      "text": "-0.0155",
+      "note": ""
+    },
+    "d_elo_base_lo": {
+      "value": -0.019078906252074725,
+      "text": "-0.0191",
+      "note": ""
+    },
+    "d_elo_base_hi": {
+      "value": -0.011703311005772366,
+      "text": "-0.0117",
+      "note": ""
+    },
+    "d_elo_base_ci": {
+      "value": null,
+      "text": "-0.0155 (95% CI -0.0191 to -0.0117)",
+      "note": ""
+    },
+    "skill_dc": {
+      "value": 4.161816812917996,
+      "text": "4.2",
+      "note": ""
+    },
+    "draw_pred_range": {
+      "value": "0.17-0.32",
+      "text": "0.17-0.32",
+      "note": ""
+    },
+    "draw_obs_range": {
+      "value": "0.21-0.26",
+      "text": "0.21-0.26",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.15666666666666668,
+      "text": "0.2",
+      "note": ""
+    }
+  },
+  "tables": {
+    "accuracy": {
+      "caption": "Out-of-sample accuracy for 2,754 Bundesliga matches, 2000-2008",
+      "rows": [
+        {
+          "Method": "Base rates",
+          "RPS": 0.2239530924,
+          "Log loss": 1.052348819,
+          "Accuracy (%)": 48.2207697894,
+          "Mean P(draw)": 0.2541087432
+        },
+        {
+          "Method": "Elo (ordered logit)",
+          "RPS": 0.2084467983,
+          "Log loss": 1.0105596299,
+          "Accuracy (%)": 51.5976761075,
+          "Mean P(draw)": 0.290460433
+        },
+        {
+          "Method": "Independent Poisson",
+          "RPS": 0.2144907346,
+          "Log loss": 1.0488816917,
+          "Accuracy (%)": 50.1452432825,
+          "Mean P(draw)": 0.2305217726
+        },
+        {
+          "Method": "Dixon-Coles",
+          "RPS": 0.2146325749,
+          "Log loss": 1.0517603702,
+          "Accuracy (%)": 50.2541757444,
+          "Mean P(draw)": 0.2454277441
+        }
+      ]
+    }
+  },
+  "figures": {
+    "rps": "reports/figures/rps.pdf"
+  }
+}

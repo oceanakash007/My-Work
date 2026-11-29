@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{How short can a passage be? Leave-one-book-out authorship attribution with Delta measures on a Project Gutenberg selection}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Most-frequent-word stylometry attributes long texts reliably, but practitioners often need to attribute short passages. If evaluation chunks share a book with the training text, accuracy is overstated.
+
+\noindent\textbf{Methods.} We used the NLTK Project Gutenberg selection (\RNBooks{} books, \RNAuthors{} authors, \RNTokens{} word tokens). Each of the \RNTestBooks{} books whose author has at least one other book in the corpus was held out in turn. Its passages of 50 to 5{,}000 words were attributed among all \RNAuthors{} authors using Burrows's Delta, cosine Delta and a linear support vector machine, each on the 150 most frequent words. Confidence intervals resample books.
+
+\noindent\textbf{Results.} Accuracy rose steeply with length. For 50-word passages the percentage correctly attributed was \RCosFiveZeroCi{} with cosine Delta and \RBurFiveZeroCi{} with Burrows's Delta (chance \RChance\%). At 500 words all three methods reached 87--90\%, and at 1{,}000 words they reached 96--97\%. The 90\% level was first exceeded at 1{,}000 words for every method. Cosine Delta dominated at short lengths. Splitting books into alternating training and test blocks changed accuracy little (\RWithinCi{} versus \RCosOneZeroZeroZeroCi{} at 1{,}000 words). Most residual errors confused Austen and Chesterton with Edgeworth or Melville.
+
+\noindent\textbf{Conclusions.} In a closed set of a dozen stylistically distinct authors, about 1{,}000 words suffice for reliable attribution. Below about 250 words, function-word profiles are too noisy for confident claims. Cosine Delta should be the default for short texts.
+\end{abstract}
+
+\keywords{stylometry; authorship attribution; Burrows's Delta; cosine Delta; text length; Project Gutenberg}
+
+\section{Introduction}
+
+Since \citet{mosteller1964inference}, the frequencies of common function words have been the backbone of authorship attribution \citep{stamatatos2009survey, koppel2009computational}. Burrows's Delta averages absolute differences of z-scored word frequencies \citep{burrows2002delta}. Its cosine variant is more robust \citep{smith2011improving, evert2017understanding}. Attribution accuracy falls with text length, and published thresholds vary widely with corpus and design \citep{eder2015size}.
+
+Many evaluations draw test chunks from books that also contribute training chunks, which can reward book-specific vocabulary such as character names rather than authorial style. We measure the length--accuracy curve with whole books held out, compare it with a within-book split, and report uncertainty at the level of books, which are the independent units.
+
+\section{Methods}
+
+\paragraph{Data.} The NLTK Gutenberg selection \citep{bird2009nltk} contains \RNBooks{} public-domain texts by \RNAuthors{} authors. Three authors have more than one book: Austen (three novels), Chesterton (three novels) and Shakespeare (three plays). Texts were lower-cased and tokenised into alphabetic words.
+
+\paragraph{Design.} Each of the \RNTestBooks{} books by these three authors was held out in turn. All \RNAuthors{} authors served as candidates. For each author, training material was the author's remaining books cut into 2{,}000-word chunks, capped at 50 chunks so that the King James Bible and \emph{Moby-Dick} do not dominate. The held-out book was cut into non-overlapping passages of $L\in\{50,100,250,500,1000,2000,5000\}$ words, with at most 40 evenly spaced passages per book.
+
+\paragraph{Classifiers.} The features were relative frequencies of the 150 most frequent words in the training chunks, z-scored using training means and standard deviations. Burrows's Delta assigns a passage to the author whose mean z-profile has the smallest mean absolute difference. Cosine Delta uses one minus the cosine similarity instead. The linear SVM was fitted on standardised training chunks ($C=0.1$).
+
+\paragraph{Inference.} Accuracy is the mean over held-out books of the per-book share of correct attributions. Percentile 95\% confidence intervals come from 2{,}000 bootstrap resamples of books. With nine books, these intervals are approximate.
+
+\paragraph{Within-book comparison.} For cosine Delta at 1{,}000 words, we also cut each book into 2{,}000-word blocks. Even blocks were added to the training set and odd blocks were used for testing. This mimics the common random-chunk design.
+
+\section{Results}
+
+Table~\ref{tab:length} and Figure~\ref{fig:length} show accuracy against passage length; all accuracies below are percentages. At 50 words Burrows's Delta was close to chance (\RBurFiveZeroCi{}), because with so few tokens most z-scores sit at the value for zero frequency. Cosine Delta was far better (\RCosFiveZeroCi{}), and the SVM fell between them (\RSvmFiveZeroCi{}). The methods converged from about 500 words. At 1{,}000 words, accuracies were \RBurOneZeroZeroZeroCi{}, \RCosOneZeroZeroZeroCi{} and \RSvmOneZeroZeroZeroCi{}. All held-out passages of 5{,}000 words were correctly attributed.
+
+\input{generated/length.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{length}
+\caption{Leave-one-book-out accuracy against passage length (log scale). Shaded bands are 95\% book-bootstrap confidence intervals; the dotted line is chance.}
+\label{fig:length}
+\end{figure}
+
+Accuracy varied by book (Table~\ref{tab:books}). Shakespeare's plays were always recognised, because they are the only dramatic texts among the candidates. Austen and Chesterton were occasionally attributed to Edgeworth, Melville or Milton; the lowest per-book accuracy was \RWorstBookAcc\%. The within-book split gave \RWithinCi{}, close to the leave-one-book-out figure (\RCosOneZeroZeroZeroCi{}). In this corpus, book-specific vocabulary inflates accuracy little.
+
+\input{generated/books.tex}
+
+Accuracy depended on the size of the feature set (Table~\ref{tab:mfw}). It was lowest with 50 words (\RMfwMinAcc\%) and reached \RMfwMaxAcc\% with 1{,}000 words. Gains beyond about 100 words were small.
+
+\input{generated/mfw.tex}
+
+\section{Discussion}
+
+The length--accuracy curve has a clear shape. Passages under about 250 words are unreliable even among a dozen very different authors. From roughly 1{,}000 words, accuracy exceeds 95\%. This agrees qualitatively with \citet{eder2015size}. The steep low end supports the advice of \citet{smith2011improving} and \citet{evert2017understanding} to normalise profile vectors: Burrows's mean absolute difference is dominated by zero counts in short passages, whereas the cosine is not.
+
+This benchmark is easy, so the results are optimistic for real problems. The candidates differ in genre (drama, scripture, epic verse, children's stories, novels) and in period. Shakespeare's perfect scores reflect genre as much as authorship. The informative contrasts are among the novelists, where nearly all errors occur. Only three authors could be held out, and the interval estimates rest on nine books. Real disputes usually involve a few candidates from the same genre and period, an open candidate set, or a collaboration, and each of these makes the problem harder \citep{koppel2009computational}. Our numbers are therefore best read as upper bounds on the length needed.
+
+\section{Conclusions}
+
+With most-frequent-word profiles and whole books held out, attribution among \RNAuthors{} Gutenberg authors becomes reliable at about 1{,}000 words. Cosine Delta is the best default for short passages. Evaluation should hold out whole works and report uncertainty over works, not passages.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} NLTK \texttt{gutenberg} corpus. The download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public-domain texts.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

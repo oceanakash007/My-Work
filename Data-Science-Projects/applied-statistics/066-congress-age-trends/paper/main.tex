@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{The ageing of the US Congress, 1947--2013: older entrants or longer careers?}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Members of the US Congress have grown older. The increase could reflect members entering at older ages or staying longer.
+
+\noindent\textbf{Methods.} We analysed \RN{} member--Congress records (\RNMembers{} members) from the 80th to the 113th Congress (\RFirstYear--\RLastYear). We compared mean ages and the ages of newly elected members between 1947--1957 and 2005--2013, estimated age trends with member-clustered errors, and tracked prior service.
+
+\noindent\textbf{Results.} Mean age rose from \REarlyHouse{} to \RLateHouse{} years in the House and from \REarlySenate{} to \RLateSenate{} in the Senate. The share aged 70 or over rose from \RSeventyeSenate\% to \RSeventylSenate\% in the Senate. Overall age rose by \RTrendDecade{} years per decade (95\% CI \RTrendCi). Newly elected House members were \RNeweHouse{} years old on average in 1947--1957 and \RNewlHouse{} in 2005--2013, whereas new senators' age changed little (\RNeweSenate{} vs \RNewlSenate). Members in 2005--2013 had served \RPriorLate{} previous Congresses on average.
+
+\noindent\textbf{Conclusions.} In the House, both older entry and longer careers contributed; in the Senate, ageing reflected longer careers. Age differences between parties were small.
+\end{abstract}
+
+\keywords{US Congress; legislators; age; tenure; careerism; descriptive representation}
+
+\section{Introduction}
+
+The institutionalisation of Congress has long been linked to longer careers \citep{polsby1968institutionalization}, and high re-election rates for incumbents \citep{jacobson1987marginals} mean that members can serve into old age. Journalistic analyses documented a rising average age \citep{bycoffe2014congress}. We separate the contributions of entry age and tenure.
+
+\section{Methods}
+
+The data list each member's chamber, party, birthday and age at the start of each Congress. For each member we counted earlier Congresses served within the data in either chamber and flagged first appearances (``newcomers'', new to Congress, so a representative moving to the Senate is not a Senate newcomer). Members already serving in 1947 have unknown earlier service and were excluded from newcomer statistics. We compared 1947--1957 (80th--84th Congresses) with 2005--2013 (109th--113th), and estimated a linear age trend per decade with chamber and party adjustment and standard errors clustered by member, separately for all members and for newcomers. Analyses used Python with statsmodels.
+
+\section{Results}
+
+\input{generated/summary.tex}
+
+Both chambers aged by four to five years (Table~\ref{tab:summary}; Figure~\ref{fig:ages}). The adjusted trend was \RTrendDecade{} years per decade for all members and \RTrendNewcomer{} for newcomers, and the adjusted Republican--Democratic difference was \RRepVsDem{} years. House entrants became about three years older, while Senate entrants did not; the share of the chambers made up of newcomers was \RPctNewcomersEarly\% in 1947--1957 and \RPctNewcomersLate\% in 2005--2013, consistent with longer careers.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ages}
+\caption{Left: mean age of members at the start of each Congress by chamber. Right: mean age of members newly entering Congress.}
+\label{fig:ages}
+\end{figure}
+
+\section{Discussion}
+
+The ageing of Congress reflects longer service in both chambers and, in the House, older entrants. Over the same period the US adult population also aged, so part of the increase mirrors demographic change; the data do not include population benchmarks. Limitations: service before 1947 is unobserved; the data end in 2013; special-election entrants and party switchers are treated simply; and age is measured at the start of each Congress.
+
+\section{Conclusions}
+
+Congress aged by about half a year per decade between 1947 and 2013, driven by longer careers in both chambers and older entry in the House.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{congress\_age} from the R \texttt{fivethirtyeight} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public records on elected officials.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

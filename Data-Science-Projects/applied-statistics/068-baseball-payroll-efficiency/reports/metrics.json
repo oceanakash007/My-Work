@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "salaries": "rd:Lahman/Salaries",
+        "teams": "rd:Lahman/Teams"
+      },
+      "analysis": {
+        "eras": [
+          [
+            1985,
+            1994
+          ],
+          [
+            1995,
+            2005
+          ],
+          [
+            2006,
+            2016
+          ]
+        ]
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 1.5
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 890,
+      "text": "890",
+      "note": ""
+    },
+    "year_min": {
+      "value": 1985,
+      "text": "1985",
+      "note": ""
+    },
+    "year_max": {
+      "value": 2016,
+      "text": "2016",
+      "note": ""
+    },
+    "n_teams": {
+      "value": 30,
+      "text": "30",
+      "note": ""
+    },
+    "pay_ratio_max": {
+      "value": 5.042040932241451,
+      "text": "5.0",
+      "note": ""
+    },
+    "slope_e1": {
+      "value": 0.034169213275000304,
+      "text": "0.034",
+      "note": ""
+    },
+    "rtwo_e1": {
+      "value": 0.03348660099624057,
+      "text": "0.03",
+      "note": ""
+    },
+    "wins_e1": {
+      "value": 3.8368556026499023,
+      "text": "3.8",
+      "note": ""
+    },
+    "sd_e1": {
+      "value": 0.34803705278297264,
+      "text": "0.35",
+      "note": ""
+    },
+    "slopefe_e1": {
+      "value": 0.007325351094526099,
+      "text": "0.007",
+      "note": ""
+    },
+    "slope_e2": {
+      "value": 0.08287715577287802,
+      "text": "0.083",
+      "note": ""
+    },
+    "rtwo_e2": {
+      "value": 0.20225080446429555,
+      "text": "0.20",
+      "note": ""
+    },
+    "wins_e2": {
+      "value": 9.306262830801243,
+      "text": "9.3",
+      "note": ""
+    },
+    "sd_e2": {
+      "value": 0.40213012390962416,
+      "text": "0.40",
+      "note": ""
+    },
+    "slopefe_e2": {
+      "value": 0.035265806640343886,
+      "text": "0.035",
+      "note": ""
+    },
+    "slope_e3": {
+      "value": 0.06209496620101109,
+      "text": "0.062",
+      "note": ""
+    },
+    "rtwo_e3": {
+      "value": 0.14906592383983286,
+      "text": "0.15",
+      "note": ""
+    },
+    "wins_e3": {
+      "value": 6.972634021369741,
+      "text": "7.0",
+      "note": ""
+    },
+    "sd_e3": {
+      "value": 0.4107009592628535,
+      "text": "0.41",
+      "note": ""
+    },
+    "slopefe_e3": {
+      "value": 0.0543897858592195,
+      "text": "0.054",
+      "note": ""
+    },
+    "eff_persist": {
+      "value": 0.3238023746345524,
+      "text": "0.32",
+      "note": ""
+    },
+    "best_team": {
+      "value": "OAK",
+      "text": "OAK",
+      "note": ""
+    },
+    "best_eff": {
+      "value": 5.860368653444421,
+      "text": "+5.9",
+      "note": ""
+    },
+    "worst_team": {
+      "value": "BAL",
+      "text": "BAL",
+      "note": ""
+    },
+    "worst_eff": {
+      "value": -4.915996364874728,
+      "text": "-4.9",
+      "note": ""
+    },
+    "luck_slope": {
+      "value": 0.001773641894871783,
+      "text": "+0.002",
+      "note": ""
+    },
+    "luck_p": {
+      "value": 0.5087873253261079,
+      "text": "0.51",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.025,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "eras": {
+      "caption": "Relationship between relative payroll and winning percentage by era",
+      "rows": [
+        {
+          "Era": "1985-1994",
+          "Team-seasons": 236,
+          "Payroll dispersion (SD log)": 0.3480370528,
+          "Win% per log payroll": 0.0341692133,
+          "R2": 0.033486601,
+          "Win% per log payroll (team FE)": 0.0073253511,
+          "Extra wins for doubling payroll": 3.8368556026
+        },
+        {
+          "Era": "1995-2005",
+          "Team-seasons": 324,
+          "Payroll dispersion (SD log)": 0.4021301239,
+          "Win% per log payroll": 0.0828771558,
+          "R2": 0.2022508045,
+          "Win% per log payroll (team FE)": 0.0352658066,
+          "Extra wins for doubling payroll": 9.3062628308
+        },
+        {
+          "Era": "2006-2016",
+          "Team-seasons": 330,
+          "Payroll dispersion (SD log)": 0.4107009593,
+          "Win% per log payroll": 0.0620949662,
+          "R2": 0.1490659238,
+          "Win% per log payroll (team FE)": 0.0543897859,
+          "Extra wins for doubling payroll": 6.9726340214
+        }
+      ]
+    }
+  },
+  "figures": {
+    "payroll": "reports/figures/payroll.pdf"
+  }
+}

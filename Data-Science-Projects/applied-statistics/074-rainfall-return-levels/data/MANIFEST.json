@@ -1,0 +1,10 @@
+{
+  "rd:texmex/rain": {
+    "bytes": 147624,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/texmex/rain.html",
+    "file": "raw/texmex__rain.csv",
+    "retrieved_utc": "2026-11-28T22:09:34Z",
+    "sha256": "6e2b47969785bc6f285aac6b5130fd9519f226c1e333b6e38cfddd2326a2af2f",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/texmex/rain.csv"
+  }
+}

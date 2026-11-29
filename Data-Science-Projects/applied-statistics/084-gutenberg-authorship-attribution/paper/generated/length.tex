@@ -1,0 +1,19 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Leave-one-book-out attribution accuracy (percent) among 12 candidate authors}\label{tab:length}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Passage length (words) & Test chunks & Burrows Delta & Cosine Delta & Linear SVM \\
+\midrule
+50 & 360 & 10.6 & 53.6 & 37.5 \\
+100 & 360 & 36.1 & 62.8 & 48.3 \\
+250 & 360 & 74.2 & 77.2 & 71.9 \\
+500 & 355 & 86.6 & 90.0 & 89.7 \\
+1,000 & 306 & 95.8 & 95.8 & 96.8 \\
+2,000 & 257 & 97.7 & 98.6 & 99.4 \\
+5,000 & 124 & 100.0 & 100.0 & 100.0 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Mean over the 9 held-out books of the share of chunks attributed to the true author; 150 most frequent words; chance = 8.3 percent.\end{minipage}
+\end{table}

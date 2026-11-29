@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Extreme daily rainfall return levels: peaks-over-threshold versus annual maxima for a 48-year record}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Design of drainage and flood defences requires estimates of rare rainfall. Peaks-over-threshold (POT) models use more data than annual-maximum models, which should give more precise estimates.
+
+\noindent\textbf{Methods.} We analysed \RNDays{} daily rainfall totals from a site in south-west England (\RNYears{} years), the classic dataset of \citet{coles2001introduction}. A generalised Pareto distribution (GPD) was fitted to exceedances of \RU{} mm chosen from threshold-stability diagnostics, with and without runs declustering, and a generalised extreme value (GEV) distribution to annual maxima. Return levels for 10, 50 and 100 years received year-block bootstrap intervals.
+
+\noindent\textbf{Results.} \RNExc{} exceedances (\RNClusters{} clusters) gave shape $\xi = \RXi$ (scale \RSigma; exponential tail rejected, $p = \RLrP$); the GEV shape was \RGevXi. The 100-year daily rainfall was \RRlGpdOneZeroZero{} mm by GPD (95\% CI \RRlciGpdOneZeroZero) and \RRlGevOneZeroZero{} mm by GEV (\RRlciGevOneZeroZero); the GEV interval was \RWidthRatio{} times as wide.
+
+\noindent\textbf{Conclusions.} POT and block-maxima estimates agreed, POT was more precise, and a heavy tail implies return levels well above extrapolations from lighter-tailed models. Uncertainty for 100-year events from 48 years of data remains large.
+\end{abstract}
+
+\keywords{extreme value theory; generalised Pareto; peaks over threshold; GEV; return levels; rainfall}
+
+\section{Introduction}
+
+Extreme value theory justifies the GEV distribution for block maxima and the GPD for threshold exceedances \citep{pickands1975statistical, davison1990models}. Using all large values rather than one per year can improve precision, at the cost of threshold choice and dependence between exceedances \citep{coles2001introduction}. We compare the approaches on a standard rainfall series.
+
+\section{Methods}
+
+Daily totals (mm) were analysed. GPD fits across thresholds of 10--40 mm were compared for stability of the shape and the modified scale $\sigma_u - \xi u$, together with a mean residual life plot. The GPD was fitted by maximum likelihood to excesses over the chosen threshold, and annualised return levels were $z_T = u + (\sigma/\xi)\{(T\lambda)^\xi - 1\}$, with $\lambda$ the yearly exceedance rate. Runs declustering (clusters separated by at least one day below the threshold) checked sensitivity to dependence. The GEV was fitted to maxima of consecutive 365.25-day blocks. Intervals came from 1,000 bootstrap resamples of years (GPD) or annual maxima (GEV). Annual maxima were plotted at Gringorten positions \citep{gringorten1963plotting}. Analyses used Python with SciPy.
+
+\section{Results}
+
+\input{generated/thresholds.tex}
+
+The mean excess increased roughly linearly from about 20 to 45 mm before becoming erratic where few exceedances remain, and shape estimates were stable between 30 and 35 mm (Table~\ref{tab:thresholds}; Figure~\ref{fig:evt}, left), supporting $u = \RU$ mm as in \citet{coles2001introduction}.
+
+\input{generated/returns.tex}
+
+Return levels agreed closely across methods (Table~\ref{tab:returns}; Figure~\ref{fig:evt}, right), and declustering changed them by about 1 mm because few exceedances occurred on consecutive days. POT intervals were narrower than GEV intervals, especially at long return periods. The largest observed daily total, \RMaxRain{} mm, lies between the 10- and 50-year estimates.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{evt}
+\caption{Left: mean residual life plot with the chosen threshold. Right: GPD and GEV return-level curves with annual maxima.}
+\label{fig:evt}
+\end{figure}
+
+\section{Discussion}
+
+The positive shape parameter indicates a heavy tail: assuming an exponential tail would underestimate long-period return levels. POT made better use of the data and gave tighter intervals, but threshold choice involves judgement and the GPD shape was unstable at high thresholds. Limitations: the series ended in 1962 and assumes stationarity, which climate change undermines; seasonality was ignored; and the bootstrap intervals for $T = 100$ from 48 years are themselves uncertain.
+
+\section{Conclusions}
+
+For this record, a GPD fitted above 30 mm gives a 100-year daily rainfall of about 106 mm with substantial uncertainty. POT methods are preferable to annual maxima when daily data are available.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{rain} from the R \texttt{texmex} package (data from Coles, 2001), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public environmental data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{A one-line rule matches machine learning: label drift and the limits of classifying Seattle daily weather}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} The Seattle weather dataset is a popular classification exercise: predict a daily label (sun, rain, fog, drizzle, snow) from precipitation, temperature and wind. We audit the labels and compare models with a simple rule.
+
+\noindent\textbf{Methods.} We analysed \RNDays{} days (2012--2015). Labels were tabulated by year and against precipitation. A rule (wet day: rain, or snow if maximum temperature $\le$ 2\,\textdegree C; dry day: sun) was compared with multinomial logistic regression and LightGBM using random cross-validation and a 2015 hold-out.
+
+\noindent\textbf{Results.} Fog days rose from \RFogTwoZeroOneTwo{} in 2012 to \RFogTwoZeroOneFive{} in 2015 and drizzle days fell from \RDrizzleTwoZeroOneTwo{} to \RDrizzleTwoZeroOneFive{} ($\chi^2 = \RChiLabels$), while every drizzle and fog day had zero precipitation. The rule achieved \RHoRule\% accuracy in 2015, matching logistic regression (\RHoLr\%) and LightGBM (\RHoGbm\%); balanced accuracy was about 50\% for all. LightGBM recalled \RFogRecall\% of fog days, labelling \RFogAsSun\% as sun.
+
+\noindent\textbf{Conclusions.} With these features the task reduces to whether it rained; the remaining labels are inseparable and drift over time. Benchmarks on such data should report simple rules and audit label consistency.
+\end{abstract}
+
+\keywords{classification; label noise; concept drift; baselines; weather data; machine learning evaluation}
+
+\section{Introduction}
+
+Teaching datasets shape how practitioners judge models. Simple rules often perform nearly as well as complex classifiers \citep{holte1993very}, label noise limits attainable accuracy \citep{frenay2014classification}, labels whose meaning changes over time invalidate random cross-validation \citep{gama2014survey}, and evaluation pitfalls are common in applied machine learning \citep{kapoor2023leakage}. We examine a widely used weather dataset in this light.
+
+\section{Methods}
+
+The data contain daily precipitation, maximum and minimum temperature, wind speed and a weather label for Seattle from 2012 to 2015. Features were today's measurements, the diurnal range, a wet-day indicator, seasonal Fourier terms and yesterday's precipitation and range. We tested independence of the dry-day labels (sun, fog, drizzle) from year by a $\chi^2$ test. Models were evaluated by random stratified five-fold cross-validation and by training on 2012--2014 and testing on 2015, with accuracy, balanced accuracy and macro-F1. Analyses used Python with scikit-learn and LightGBM.
+
+\section{Results}
+
+\input{generated/labels.tex}
+
+Labels followed precipitation almost deterministically: all fog, drizzle and sun days were dry, and only \RPctDryRain\% of rain days were (Table~\ref{tab:labels}; Figure~\ref{fig:lab}). Among dry days, the split between sun, fog and drizzle changed sharply between years ($p = \RPLabels$).
+
+\input{generated/models.tex}
+
+All methods reached about 82--85\% accuracy, and the rule was as good as either model in both evaluations (Table~\ref{tab:models}). Balanced accuracy near 50\% shows that no method recognised fog or drizzle; in 2015, the most common dry-day label accounted for \RDryMajorityTwoZeroOneFive\% of dry days, which bounds what any classifier using these features can do.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{labels}
+\caption{Share of days with each weather label by year.}
+\label{fig:lab}
+\end{figure}
+
+\section{Discussion}
+
+Daily precipitation, temperature and wind cannot distinguish fog or drizzle from sunny dry days, and inconsistent labelling over years makes these classes moving targets. High headline accuracy merely reflects the rain/no-rain split. The source of the labels is undocumented, which is itself a reason for caution. Visibility, humidity or cloud observations would be needed for a meaningful classifier.
+
+\section{Conclusions}
+
+For the Seattle weather dataset, a one-line rule matches machine learning. Evaluations should include trivial baselines, temporal hold-outs and label audits.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{seattle-weather.csv} from the \texttt{vega/vega-datasets} GitHub repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public environmental data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

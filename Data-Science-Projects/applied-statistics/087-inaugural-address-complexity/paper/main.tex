@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Have inaugural addresses become simpler? Sentence length, readability and the collective voice in US inaugurals, \RYearMin--\RYearMax}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Presidential rhetoric is widely said to have become simpler. Readability scores depend on sentence segmentation and syllable counting, and claims about \emph{when} the change happened are rarely tested.
+
+\noindent\textbf{Methods.} We analysed all \RNAddr{} US inaugural addresses in the NLTK corpus (\RYearMin--\RYearMax; \RNWords{} words). Measures were words per sentence and per clause, Flesch--Kincaid grade, the share of words with three or more syllables, moving-average type--token ratio, and the rate of first-person plural pronouns. Syllable counts were validated against the CMU Pronouncing Dictionary. Trends were summarised by rank correlation, and timing by a continuous broken-line regression with a profile-likelihood set for the break year.
+
+\noindent\textbf{Results.} Mean sentence length fell from \RMslFirst{} words in 1789--1849 to \RMslLast{} in 2000--2025 (Spearman $\rho=\RRhoMsl$). Clause length also fell, from \RMslcFirst{} to \RMslcLast{}, so the decline is not only a change in punctuation. The Flesch--Kincaid grade fell from \RFkFirst{} to \RFkLast{} ($\rho=\RRhoFk$). Address length showed no trend ($\rho=\RRhoLen$), and lexical diversity changed little ($\rho=\RRhoMattr$). Use of ``we/us/our'' rose from \RWeFirst{} to \RWeLast{} per 1{,}000 words. The best-fitting break for sentence length was \RTauMsl{}, but its profile set spanned \RTauloMsl--\RTauhiMsl{}. The decline was steady through the nineteenth century and has been flat since about the mid-twentieth. The rise in collective pronouns began after about \RTauWe{} (set \RTauloWe--\RTauhiWe).
+
+\noindent\textbf{Conclusions.} Inaugural addresses have become much simpler syntactically, and markedly more collective in voice. The change was gradual, not a break at a single date, and it had largely run its course by the 1950s.
+\end{abstract}
+
+\keywords{readability; presidential rhetoric; inaugural addresses; Flesch--Kincaid; change point; corpus linguistics}
+
+\section{Introduction}
+
+Students of the ``rhetorical presidency'' argue that presidents increasingly address the public directly rather than Congress and elites \citep{tulis1987rhetorical}. Corpus studies report that presidential language has become simpler, more assertive and more conversational \citep{lim2002five}. Readability formulas such as the Flesch--Kincaid grade \citep{flesch1948new, kincaid1975derivation} make the first claim measurable. However, they combine sentence length, which depends on punctuation conventions, with syllable counts, which software usually estimates. Claims that the change happened at a particular time also need a formal test.
+
+We ask whether inaugural addresses have become simpler, which dimensions changed, and whether the change can be dated.
+
+\section{Methods}
+
+\paragraph{Data.} The NLTK inaugural corpus \citep{bird2009nltk} contains \RNAddr{} addresses from Washington (1789) to \RYearMax. Only Washington's 1793 address is shorter than 500 words.
+
+\paragraph{Segmentation and syllables.} Sentences were split at terminal punctuation followed by a capitalised word, protecting common abbreviations. Clauses were additionally split at semicolons and colons, because early writers often joined independent clauses with them. Syllables were counted with a vowel-group heuristic. On the \RSylCov\% of word tokens found in the CMU Pronouncing Dictionary, the heuristic matched one of the dictionary pronunciations for \RSylAgree\% of tokens. Flesch--Kincaid grades computed with dictionary syllables correlated \RFkCorr{} with the heuristic version.
+
+\paragraph{Measures.} Words per sentence and per clause; Flesch--Kincaid grade, $0.39\,(\text{words}/\text{sentences}) + 11.8\,(\text{syllables}/\text{words}) - 15.59$; the percentage of words with at least three syllables; the moving-average type--token ratio (MATTR) with a 500-word window, which removes the dependence of lexical diversity on length \citep{covington2010cutting}; and first-person plural pronouns per 1{,}000 words.
+
+\paragraph{Timing.} For each measure we fitted a continuous piecewise-linear regression on year with one unknown hinge \citep{muggeo2003estimating}, profiled over 1820--1990. Change-point likelihoods are irregular \citep{hinkley1970inference}, so the set of hinge years with a likelihood-ratio statistic below 3.84 is reported only as an indication of precision.
+
+\section{Results}
+
+Table~\ref{tab:eras} summarises the measures by era. Sentences were longest in the early republic: the maximum was \RMslMax{} words per sentence in \RMslMaxYear{}, and the minimum \RMslMin{} in \RMslMinYear. Mean sentence length more than halved between 1789--1849 and 2000--2025, and the grade level fell by about eleven. Clause length fell almost as much, so the decline does not simply reflect the replacement of semicolons by full stops. The share of long words fell less, from about 17\% to 11--12\% by the late twentieth century, and has drifted up slightly since. Addresses did not become shorter.
+
+\input{generated/eras.tex}
+
+Table~\ref{tab:trends} and Figure~\ref{fig:trends} give the trend analysis. Sentence length and grade level had strong negative rank correlations with year. The broken-line model placed the flattening of sentence length at \RTauMsl{}, with a slope of \RBeforeMsl{} words per century before and \RAfterMsl{} after. The improvement over a straight line was small, however, and the profile set covered \RTauloMsl--\RTauhiMsl, so the data do not identify a sharp transition. The same holds for the grade level (break \RTauFk, set \RTauloFk--\RTauhiFk). By contrast, collective pronouns show a clearer change of regime. Usage was flat through the mid-nineteenth century, then rose steadily: \RBeforeWe{} per 1{,}000 words per century before the break and \RAfterWe{} after it. Lexical diversity showed only a weak decline ($\rho=\RRhoMattr$, $p=\RPMattr$).
+
+\input{generated/trends.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{trends}
+\caption{Four measures by inaugural address with the continuous broken-line fit (line) and its estimated hinge (dotted).}
+\label{fig:trends}
+\end{figure}
+
+\section{Discussion}
+
+The answer to whether inaugural addresses have become simpler is yes, and mostly in syntax. Sentences and clauses shortened greatly while vocabulary diversity barely changed, so addresses became easier to parse rather than less rich in vocabulary. The decline was gradual from the founding to the mid-twentieth century and has since levelled off at about 20 words per sentence and a grade level near 9. That timing argues against explanations tied to a single technology, such as radio (1920s) or television (1950s). It fits better with long-run changes in written prose and audience. The rise of ``we'' from the late nineteenth century matches the shift towards presidents speaking to and for the people that \citet{tulis1987rhetorical} and \citet{lim2002five} describe.
+
+\paragraph{Limitations.} Readability formulas measure surface features, not comprehension. Our sentence splitter is rule-based, although the clause-level analysis and dictionary-based syllables give the same picture. With 60 addresses and substantial variation between presidents, the timing of any transition is imprecise. Each address is also a single, often collaboratively drafted, text.
+
+\section{Conclusions}
+
+Over \RYearMin--\RYearMax, inaugural addresses lost about half their sentence length and eleven grade levels of Flesch--Kincaid difficulty, and became far more collective in voice. The simplification was gradual and largely complete by the 1950s.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} NLTK \texttt{inaugural} and \texttt{cmudict} corpora. Download URLs and SHA-256 checksums are recorded by the analysis code; per-address measures are in \texttt{reports/addresses.csv}.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public-domain speeches.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

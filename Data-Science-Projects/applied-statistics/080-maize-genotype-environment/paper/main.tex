@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Genotype, environment and stability in unbalanced Texas maize hybrid trials, 2000--2010}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Commercial hybrid trials are highly unbalanced because hybrids are replaced every few years, complicating estimates of genetic variance and stability.
+
+\noindent\textbf{Methods.} We analysed \RNPlots{} plots of \RNGen{} hybrids in \RNEnv{} environments (\RNLoc{} locations, \RYearMin--\RYearMax). A REML mixed model on genotype--environment means with fixed environments and random hybrids gave variance components and entry-mean heritability. Environment indices from the model's fixed effects were used for Finlay--Wilkinson regressions of \RNFw{} hybrids tested in at least 20 environments.
+
+\noindent\textbf{Results.} \RPctGenOneEnv\% of hybrids appeared in a single environment (median \RMedianEnvPerGen). Genotypic variance was \RSTwog, genotype-by-environment variance \RSTwoge{} and plot error \RSTwoe{} (Mg/ha)$^2$. Entry-mean heritability was \RHTwoOne{} for one environment and \RHTwoOneZero{} for ten. Environment effects spanned \REnvRange{} Mg/ha, with location explaining \RPctEnvLoc\% and year \RPctEnvYear\% of their variance. Finlay--Wilkinson slopes ranged from \RFwMin{} to \RFwMax; a naive environment index ignoring the unbalance was \RNaiveIdxSdRatio{} times as variable and would have inflated all slopes.
+
+\noindent\textbf{Conclusions.} Genetic differences among commercial hybrids were substantial relative to interaction, so a handful of environments gives reliable rankings; widely tested hybrids showed average stability. Environment indices in unbalanced trials must be estimated with a model.
+\end{abstract}
+
+\keywords{multi-environment trials; genotype by environment interaction; heritability; Finlay--Wilkinson; mixed models; maize}
+
+\section{Introduction}
+
+Variety trials estimate genetic merit and stability across environments \citep{finlay1963analysis, eberhart1966stability}. AMMI and GGE analyses require balanced data \citep{gauch2006statistical}, whereas mixed models handle unbalanced commercial trials \citep{piepho2008computing}. We analyse the Texas maize performance tests described by \citet{barrero2013combining}.
+
+\section{Methods}
+
+Replicate plots gave the plot-error variance as the pooled within-cell variance. Genotype--environment cell means were modelled with environment fixed effects and hybrid random effects (REML); the residual variance minus plot error divided by the mean number of replicates estimated genotype-by-environment variance. Entry-mean heritability was $\sigma^2_g/(\sigma^2_g + \sigma^2_{ge}/e + \sigma^2_\varepsilon/(e r))$. Environment indices were the centred fixed environment effects, which adjust for the set of hybrids tested; their variance was split between location and year by two-way ANOVA. For hybrids in at least 20 environments, cell means were regressed on the index (Finlay--Wilkinson slope; deviation variance as a second stability measure). Analyses used Python with statsmodels.
+
+\section{Results}
+
+\input{generated/components.tex}
+
+Genotypic variance was about twice the interaction variance (Table~\ref{tab:components}), so heritability rose quickly with the number of environments (Figure~\ref{fig:fw}, right). Environments differed greatly, mostly because of location.
+
+\input{generated/fw.tex}
+
+Slopes of the twelve most widely tested hybrids were close to one (Table~\ref{tab:fw}; Figure~\ref{fig:fw}, left), with modest differences in responsiveness and deviation variance; higher-yielding hybrids were not systematically less stable.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fw}
+\caption{Left: Finlay--Wilkinson lines for the six highest-yielding widely tested hybrids. Right: entry-mean heritability by number of test environments.}
+\label{fig:fw}
+\end{figure}
+
+\section{Discussion}
+
+The dominant location effects and comparatively small interaction suggest that hybrid rankings are fairly consistent across Texas environments. A methodological lesson is that simple environment means of genotype-centred data are biased towards zero when many genotypes appear only once, inflating Finlay--Wilkinson slopes; model-based indices avoid this. Limitations: hybrids were not randomly sampled; the genotype set changed over time, confounding genetic gain with years; and AMMI or factor-analytic models of interaction were not fitted because of unbalance.
+
+\section{Conclusions}
+
+In unbalanced commercial trials, mixed models give sensible variance components and environment indices; genetic variance exceeded interaction variance, and widely tested hybrids showed average stability.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{barrero.maize} from the R \texttt{agridat} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public agricultural trial data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

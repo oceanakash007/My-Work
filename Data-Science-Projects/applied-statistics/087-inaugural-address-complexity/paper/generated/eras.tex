@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Inaugural addresses by era: length and complexity}\label{tab:eras}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Era & Addresses & Median words & Words per sentence & Words per clause & Flesch-Kincaid grade & Words with 3+ syllables (\%) & MATTR & We/us/our per 1,000 words \\
+\midrule
+1789--1849 & 16 & 1,948 & 43.2 & 32.9 & 20.2 & 17.3 & 0.509 & 17.6 \\
+1850--1899 & 12 & 2,662 & 31.5 & 28.8 & 15.4 & 15.9 & 0.503 & 18.3 \\
+1900--1949 & 13 & 1,881 & 23.5 & 21.0 & 11.7 & 14.1 & 0.491 & 44.9 \\
+1950--1999 & 12 & 1,964 & 20.6 & 18.1 & 9.4 & 10.7 & 0.486 & 59.7 \\
+2000--2025 & 7 & 2,107 & 18.9 & 16.2 & 9.2 & 12.0 & 0.503 & 62.9 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Clauses split additionally at semicolons and colons. MATTR: moving-average type-token ratio, window 500 words; addresses shorter than the window are excluded from MATTR.\end{minipage}
+\end{table}

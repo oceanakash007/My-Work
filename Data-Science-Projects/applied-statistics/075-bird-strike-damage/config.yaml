@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:openintro/birds
+analysis:
+  test_from: 1997
+  lightgbm: {n_estimators: 300, learning_rate: 0.03, num_leaves: 31, min_child_samples: 30, subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.8, n_jobs: 2, verbose: -1}

@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Linear, not asymptotic: otolith growth of juvenile inanga (\textit{Galaxias maculatus}) in two New Zealand rivers and the non-identifiability of von Bertalanffy curves}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Daily otolith increments record the growth histories of larval and juvenile fish, and von Bertalanffy (VB) curves are routinely fitted to such data. We examine whether VB parameters are meaningful for juvenile inanga and compare growth between two rivers.
+
+\noindent\textbf{Methods.} We analysed \RNIncr{} daily increments from \RNFish{} juvenile inanga (whitebait) caught in the Hutt (\RNHutt) and Wainuiomata (\RNWainuiomata) rivers (median age \RAgeMedian{} days). VB curves were fitted to each fish's otolith radius-at-age; model-free growth measures and a mixed model of log increment width on log age compared the rivers.
+
+\noindent\textbf{Results.} Growth was nearly linear over the juvenile period: VB fits had small residual error (median RMSE \RMedianRmse{} \textmu m) but \RPctLinfBound\% of asymptotic sizes hit the upper bound and $L_\infty$ and $k$ were almost perfectly negatively correlated (Spearman \RRhoLinfK). Increment widths were nearly constant (\RHuttWOneThreeZero{} \textmu m per day in the first month, \RHuttWLastThreeZero{} in the last month in the Hutt). Rivers did not differ in radius at day 100 (\RHuttROneZeroZero{} vs \RWaiROneZeroZero{} \textmu m; $p = \RPROneZeroZero$) or in growth decline (mixed-model slope difference \RMmSlopeDiff, $p = \RMmPDiff$).
+
+\noindent\textbf{Conclusions.} Juvenile otolith growth in inanga is effectively linear, so VB parameters are not identifiable; model-free growth rates should be reported instead. Growth did not differ between the rivers.
+\end{abstract}
+
+\keywords{otolith microstructure; von Bertalanffy; growth curves; identifiability; Galaxias maculatus; whitebait; mixed models}
+
+\section{Introduction}
+
+Daily increments in otoliths allow age and growth histories of young fish to be reconstructed \citep{campana1985microstructure}. The VB curve \citep{vonbertalanffy1938quantitative} assumes growth slows towards an asymptote; its parameters are notoriously correlated \citep{ratkowsky1986statistical}, and estimating an asymptote requires data near it. Inanga, the main whitebait species in New Zealand \citep{mcdowall1968galaxias}, spend their first months at sea before returning to rivers. We test whether VB fits to their juvenile otoliths are informative and compare two rivers.
+
+\section{Methods}
+
+For each fish, otolith radius (distance of each increment from the core, \textmu m) was available by increment count (age in days). Fish with at least 100 increments were analysed. VB curves $L(t) = L_\infty\{1 - e^{-k(t - t_0)}\}$ were fitted by nonlinear least squares with $L_\infty$ bounded at 20 times the observed maximum. Model-free measures were radius at day 100 and mean increment widths in days 1--30, 61--90 and the last 30 days. River differences were tested by Welch $t$-tests, and log increment width was modelled on log age with river interaction and fish-level random intercepts and slopes \citep{pinheiro2000mixed} in a random subset of \RMmN{} fish. Analyses used Python with SciPy and statsmodels.
+
+\section{Results}
+
+Mean otolith radius increased almost linearly with age in both rivers, and mean increment width declined only slightly (Figure~\ref{fig:g}). Consequently the VB fits were degenerate: asymptotes ran to the boundary for half of the fish, growth coefficients were tiny (median $k$ \RHuttK{} per day in the Hutt), and $L_\infty$ and $k$ traded off almost perfectly.
+
+\input{generated/sites.tex}
+
+The rivers did not differ in any growth measure (Table~\ref{tab:sites}); Wainuiomata fish were caught slightly older. The mixed model found a near-zero average slope of log width on log age (\RMmSlope) and no river difference.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{growth}
+\caption{Left: mean otolith radius by age. Right: mean daily increment width (7-day moving average) by age, by river.}
+\label{fig:g}
+\end{figure}
+
+\section{Discussion}
+
+Juvenile inanga were still in a phase of near-constant otolith growth when caught, far from any asymptote, so VB parameters are not estimable and should not be interpreted as biological rates. Simple growth rates, or flexible curves, describe these data better. Similar growth in both rivers suggests that marine conditions shared by fish entering both rivers dominate juvenile growth. Limitations: otolith size is a proxy for body size; the first increment includes the core; and fish caught at different dates experienced different conditions.
+
+\section{Conclusions}
+
+For juvenile otolith series that have not approached an asymptote, report growth rates rather than von Bertalanffy parameters.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{juvenile\_growth} and \texttt{juveniles} from the R \texttt{fishdata} package, via the Rdatasets repository; download URLs and SHA-256 checksums are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of published fisheries data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

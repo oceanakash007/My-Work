@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:bayesrules/bird_counts"
+      },
+      "analysis": {
+        "start": 1970,
+        "min_years_present": 15,
+        "fdr": 0.05
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 1.4
+    }
+  },
+  "scalars": {
+    "n_species_all": {
+      "value": 199,
+      "text": "199",
+      "note": ""
+    },
+    "year_min": {
+      "value": 1921,
+      "text": "1921",
+      "note": ""
+    },
+    "year_max": {
+      "value": 2017,
+      "text": "2017",
+      "note": ""
+    },
+    "hours_early": {
+      "value": 52.0,
+      "text": "52",
+      "note": ""
+    },
+    "hours_late": {
+      "value": 202.1825,
+      "text": "202",
+      "note": ""
+    },
+    "n_species": {
+      "value": 108,
+      "text": "108",
+      "note": ""
+    },
+    "n_fit": {
+      "value": 108,
+      "text": "108",
+      "note": ""
+    },
+    "n_up": {
+      "value": 56,
+      "text": "56",
+      "note": ""
+    },
+    "n_down": {
+      "value": 25,
+      "text": "25",
+      "note": ""
+    },
+    "median_trend": {
+      "value": 19.24605242295633,
+      "text": "+19.2",
+      "note": ""
+    },
+    "tau": {
+      "value": 65.84709892892585,
+      "text": "66",
+      "note": ""
+    },
+    "effort_elasticity": {
+      "value": 0.17200358829907714,
+      "text": "0.17",
+      "note": ""
+    },
+    "effort_elasticity_ci": {
+      "value": "-0.24 to 0.59",
+      "text": "-0.24 to 0.59",
+      "note": ""
+    },
+    "median_trend_alt": {
+      "value": 21.242186951587307,
+      "text": "+21.2",
+      "note": ""
+    },
+    "rho_alt": {
+      "value": 0.9908066344660702,
+      "text": "0.99",
+      "note": ""
+    },
+    "hours_1970": {
+      "value": 190.9,
+      "text": "191",
+      "note": ""
+    },
+    "hours_2010": {
+      "value": 206.76000000000005,
+      "text": "207",
+      "note": ""
+    },
+    "worst_species": {
+      "value": "Evening Grosbeak",
+      "text": "Evening Grosbeak",
+      "note": ""
+    },
+    "worst_pct": {
+      "value": -76.82809317729743,
+      "text": "-77",
+      "note": ""
+    },
+    "best_species": {
+      "value": "Trumpeter Swan",
+      "text": "Trumpeter Swan",
+      "note": ""
+    },
+    "best_pct": {
+      "value": 751.9922921958723,
+      "text": "+752",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.02333333333333333,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "trends": {
+      "caption": "Steepest declines and increases, 1970-2017 (negative binomial with log-hours offset)",
+      "rows": [
+        {
+          "Species": "Evening Grosbeak",
+          "Mean count per year": 29.1666666667,
+          "Trend (% per decade)": -79.2406268148,
+          "Shrunken trend (%)": -76.8280931773,
+          "p": 4.027457954e-20,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Ruffed Grouse",
+          "Mean count per year": 7.2291666667,
+          "Trend (% per decade)": -73.106827044,
+          "Shrunken trend (%)": -71.8812794268,
+          "p": 1.101320098e-29,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Ring-necked Pheasant",
+          "Mean count per year": 22.1875,
+          "Trend (% per decade)": -73.9853326732,
+          "Shrunken trend (%)": -70.7322838315,
+          "p": 0.0,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Pine Grosbeak",
+          "Mean count per year": 20.75,
+          "Trend (% per decade)": -59.2081063879,
+          "Shrunken trend (%)": -48.1211515112,
+          "p": 0.0118094841,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Common Grackle",
+          "Mean count per year": 1.9583333333,
+          "Trend (% per decade)": -47.3940573449,
+          "Shrunken trend (%)": -46.0391975444,
+          "p": 6.25e-08,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Bonaparte's Gull",
+          "Mean count per year": 3.3958333333,
+          "Trend (% per decade)": -52.1107571121,
+          "Shrunken trend (%)": -42.8926204979,
+          "p": 0.0231757395,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "European Starling",
+          "Mean count per year": 28434.375,
+          "Trend (% per decade)": -39.9397387598,
+          "Shrunken trend (%)": -39.4947479418,
+          "p": 0.0,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Purple Finch",
+          "Mean count per year": 12.6666666667,
+          "Trend (% per decade)": -39.6762000885,
+          "Shrunken trend (%)": -38.032318244,
+          "p": 0.0001717476,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Black Scoter",
+          "Mean count per year": 5.2708333333,
+          "Trend (% per decade)": 297.1655860412,
+          "Shrunken trend (%)": 250.9788367193,
+          "p": 5e-10,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Double-crested Cormorant",
+          "Mean count per year": 17.6875,
+          "Trend (% per decade)": 290.1286819702,
+          "Shrunken trend (%)": 281.1139683652,
+          "p": 1.56724239e-48,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Ring-necked Duck",
+          "Mean count per year": 31.0416666667,
+          "Trend (% per decade)": 313.4943491344,
+          "Shrunken trend (%)": 284.0526353691,
+          "p": 6.927668037e-18,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Red-bellied Woodpecker",
+          "Mean count per year": 19.1875,
+          "Trend (% per decade)": 367.9015629654,
+          "Shrunken trend (%)": 363.5229935654,
+          "p": 8.527740683e-176,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Wild Turkey",
+          "Mean count per year": 16.3125,
+          "Trend (% per decade)": 406.5867646906,
+          "Shrunken trend (%)": 400.1731581505,
+          "p": 1.104548881e-151,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Ruddy Duck",
+          "Mean count per year": 156.4166666667,
+          "Trend (% per decade)": 425.5552374359,
+          "Shrunken trend (%)": 404.8871949642,
+          "p": 5.80192323e-52,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Surf Scoter",
+          "Mean count per year": 32.9375,
+          "Trend (% per decade)": 602.9769354395,
+          "Shrunken trend (%)": 526.9679237254,
+          "p": 1.112431609e-29,
+          "FDR significant": "yes"
+        },
+        {
+          "Species": "Trumpeter Swan",
+          "Mean count per year": 46.5833333333,
+          "Trend (% per decade)": 828.9345920768,
+          "Shrunken trend (%)": 751.9922921959,
+          "p": 6.419687215e-59,
+          "FDR significant": "yes"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "trends": "reports/figures/trends.pdf"
+  }
+}

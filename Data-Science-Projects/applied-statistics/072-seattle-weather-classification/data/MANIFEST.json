@@ -1,0 +1,10 @@
+{
+  "https://raw.githubusercontent.com/vega/vega-datasets/main/data/seattle-weather.csv": {
+    "bytes": 48219,
+    "documentation": null,
+    "file": "raw/seattle-weather.csv",
+    "retrieved_utc": "2026-11-28T22:06:50Z",
+    "sha256": "0845078a290b48e3149ab8639966824110a251db4e06fc144c06ebb534af23be",
+    "url": "https://raw.githubusercontent.com/vega/vega-datasets/main/data/seattle-weather.csv"
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "nltk:movie_reviews",
+        "target": [
+          "nltk:product_reviews_1",
+          "nltk:product_reviews_2"
+        ],
+        "lexicon": "nltk:opinion_lexicon"
+      },
+      "analysis": {
+        "target_budgets": [
+          0,
+          50,
+          100,
+          250,
+          500,
+          1000
+        ],
+        "n_repeats": 10,
+        "test_frac": 0.5
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 24.6,
+      "total_seconds": 32.6
+    }
+  },
+  "scalars": {
+    "n_movie": {
+      "value": 2000,
+      "text": "2,000",
+      "note": ""
+    },
+    "n_sent": {
+      "value": 3630,
+      "text": "3,630",
+      "note": ""
+    },
+    "n_products": {
+      "value": 13,
+      "text": "13",
+      "note": ""
+    },
+    "pct_pos_target": {
+      "value": 63.691460055096414,
+      "text": "64",
+      "note": ""
+    },
+    "movie_len": {
+      "value": 791.91,
+      "text": "792",
+      "note": ""
+    },
+    "sent_len": {
+      "value": 20.363636363636363,
+      "text": "20",
+      "note": ""
+    },
+    "acc_movie_cv": {
+      "value": 87.79999999999998,
+      "text": "87.8",
+      "note": ""
+    },
+    "pct_lex_ties": {
+      "value": 26.611570247933887,
+      "text": "27",
+      "note": ""
+    },
+    "bal_t_50": {
+      "value": 53.94846335635046,
+      "text": "53.9",
+      "note": ""
+    },
+    "bal_c_50": {
+      "value": 63.8117057641281,
+      "text": "63.8",
+      "note": ""
+    },
+    "bal_t_100": {
+      "value": 58.529717411602114,
+      "text": "58.5",
+      "note": ""
+    },
+    "bal_c_100": {
+      "value": 65.75761332285343,
+      "text": "65.8",
+      "note": ""
+    },
+    "bal_t_250": {
+      "value": 62.46250046157337,
+      "text": "62.5",
+      "note": ""
+    },
+    "bal_c_250": {
+      "value": 66.59867910892604,
+      "text": "66.6",
+      "note": ""
+    },
+    "bal_t_500": {
+      "value": 66.27999567439824,
+      "text": "66.3",
+      "note": ""
+    },
+    "bal_c_500": {
+      "value": 68.07875364642952,
+      "text": "68.1",
+      "note": ""
+    },
+    "bal_t_1000": {
+      "value": 71.45089650734033,
+      "text": "71.5",
+      "note": ""
+    },
+    "bal_c_1000": {
+      "value": 72.68136536037011,
+      "text": "72.7",
+      "note": ""
+    },
+    "bal_src": {
+      "value": 66.04336679520387,
+      "text": "66.0",
+      "note": ""
+    },
+    "auc_src": {
+      "value": 0.7155745401410568,
+      "text": "0.716",
+      "note": ""
+    },
+    "acc_src": {
+      "value": 63.30578512396694,
+      "text": "63.3",
+      "note": ""
+    },
+    "bal_srcpm": {
+      "value": 64.93044748877716,
+      "text": "64.9",
+      "note": ""
+    },
+    "auc_srcpm": {
+      "value": 0.7155745401410568,
+      "text": "0.716",
+      "note": ""
+    },
+    "acc_srcpm": {
+      "value": 67.4931129476584,
+      "text": "67.5",
+      "note": ""
+    },
+    "bal_lex": {
+      "value": 65.40936281776028,
+      "text": "65.4",
+      "note": ""
+    },
+    "auc_lex": {
+      "value": 0.7580603896206659,
+      "text": "0.758",
+      "note": ""
+    },
+    "acc_lex": {
+      "value": 72.72727272727273,
+      "text": "72.7",
+      "note": ""
+    },
+    "bal_ind": {
+      "value": 76.69390828669245,
+      "text": "76.7",
+      "note": ""
+    },
+    "auc_ind": {
+      "value": 0.8557497533879485,
+      "text": "0.856",
+      "note": ""
+    },
+    "acc_ind": {
+      "value": 78.89807162534436,
+      "text": "78.9",
+      "note": ""
+    },
+    "n_pool": {
+      "value": 1815,
+      "text": "1,815",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.5433333333333333,
+      "text": "0.5",
+      "note": ""
+    }
+  },
+  "tables": {
+    "models": {
+      "caption": "Sentiment of 1,815 held-out product-review sentences",
+      "rows": [
+        {
+          "Model": "Movie-trained logistic (threshold 0.5)",
+          "Target labels": 0,
+          "Accuracy (%)": 63.305785124,
+          "Balanced accuracy (%)": 66.0433667952,
+          "AUC": 0.7155745401
+        },
+        {
+          "Model": "Movie-trained logistic (prior-matched threshold)",
+          "Target labels": 0,
+          "Accuracy (%)": 67.4931129477,
+          "Balanced accuracy (%)": 64.9304474888,
+          "AUC": 0.7155745401
+        },
+        {
+          "Model": "Opinion lexicon (Hu and Liu)",
+          "Target labels": 0,
+          "Accuracy (%)": 72.7272727273,
+          "Balanced accuracy (%)": 65.4093628178,
+          "AUC": 0.7580603896
+        },
+        {
+          "Model": "In-domain logistic (all pool labels)",
+          "Target labels": 1815,
+          "Accuracy (%)": 78.8980716253,
+          "Balanced accuracy (%)": 76.6939082867,
+          "AUC": 0.8557497534
+        }
+      ]
+    }
+  },
+  "figures": {
+    "curve": "reports/figures/curve.pdf"
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:openintro/comics"
+      },
+      "analysis": {
+        "century_pivot": 39
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 0.6
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 21821,
+      "text": "21,821",
+      "note": ""
+    },
+    "pct_year_missing": {
+      "value": 3.0933504422345446,
+      "text": "3.1",
+      "note": ""
+    },
+    "pct_gender_missing": {
+      "value": 3.904495669309381,
+      "text": "3.9",
+      "note": ""
+    },
+    "n_analysis": {
+      "value": 20267,
+      "text": "20,267",
+      "note": ""
+    },
+    "pct_female": {
+      "value": 26.160753934968174,
+      "text": "26",
+      "note": ""
+    },
+    "year_min": {
+      "value": 1935,
+      "text": "1935",
+      "note": ""
+    },
+    "year_max": {
+      "value": 2013,
+      "text": "2013",
+      "note": ""
+    },
+    "fem_1960": {
+      "value": 14.72668810289389,
+      "text": "15",
+      "note": ""
+    },
+    "fem_2000": {
+      "value": 32.38425925925926,
+      "text": "32",
+      "note": ""
+    },
+    "or_decade": {
+      "value": 1.232970987006047,
+      "text": "1.23",
+      "note": ""
+    },
+    "or_decade_ci": {
+      "value": "1.21-1.26",
+      "text": "1.21-1.26",
+      "note": ""
+    },
+    "p_pub_trend": {
+      "value": 0.022748411095704767,
+      "text": "0.02",
+      "note": ""
+    },
+    "or_dc": {
+      "value": 1.162793833341294,
+      "text": "1.16",
+      "note": ""
+    },
+    "bad_male": {
+      "value": 53.653831314144604,
+      "text": "54",
+      "note": ""
+    },
+    "bad_female": {
+      "value": 32.30769230769231,
+      "text": "32",
+      "note": ""
+    },
+    "eff_bad": {
+      "value": 0.4260273509698173,
+      "text": "0.43",
+      "note": ""
+    },
+    "effci_bad": {
+      "value": "0.40-0.46",
+      "text": "0.40-0.46",
+      "note": ""
+    },
+    "eff_dead": {
+      "value": 0.7523330709650436,
+      "text": "0.75",
+      "note": ""
+    },
+    "effci_dead": {
+      "value": "0.70-0.81",
+      "text": "0.70-0.81",
+      "note": ""
+    },
+    "eff_app": {
+      "value": 1.4244250162544019,
+      "text": "1.42",
+      "note": ""
+    },
+    "effci_app": {
+      "value": "1.36-1.49",
+      "text": "1.36-1.49",
+      "note": ""
+    },
+    "dead_male": {
+      "value": 25.826929502171737,
+      "text": "26",
+      "note": ""
+    },
+    "dead_female": {
+      "value": 20.27536778574123,
+      "text": "20",
+      "note": ""
+    },
+    "med_app_male": {
+      "value": 4.0,
+      "text": "4",
+      "note": ""
+    },
+    "med_app_female": {
+      "value": 5.0,
+      "text": "5",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.01,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "decades": {
+      "caption": "Female share of new characters by decade of first appearance",
+      "rows": [
+        {
+          "Decade": "1930s",
+          "Marvel characters": 63,
+          "Marvel female (%)": 14.2857142857,
+          "DC characters": 41,
+          "DC female (%)": 21.9512195122
+        },
+        {
+          "Decade": "1940s",
+          "Marvel characters": 1370,
+          "Marvel female (%)": 10.2919708029,
+          "DC characters": 257,
+          "DC female (%)": 12.8404669261
+        },
+        {
+          "Decade": "1950s",
+          "Marvel characters": 274,
+          "Marvel female (%)": 18.9781021898,
+          "DC characters": 119,
+          "DC female (%)": 13.4453781513
+        },
+        {
+          "Decade": "1960s",
+          "Marvel characters": 1131,
+          "Marvel female (%)": 13.0857648099,
+          "DC characters": 424,
+          "DC female (%)": 19.1037735849
+        },
+        {
+          "Decade": "1970s",
+          "Marvel characters": 2001,
+          "Marvel female (%)": 20.8395802099,
+          "DC characters": 395,
+          "DC female (%)": 20.5063291139
+        },
+        {
+          "Decade": "1980s",
+          "Marvel characters": 2160,
+          "Marvel female (%)": 27.2222222222,
+          "DC characters": 1503,
+          "DC female (%)": 32.8010645376
+        },
+        {
+          "Decade": "1990s",
+          "Marvel characters": 3217,
+          "Marvel female (%)": 28.2561392602,
+          "DC characters": 1644,
+          "DC female (%)": 30.5352798054
+        },
+        {
+          "Decade": "2000s",
+          "Marvel characters": 2770,
+          "Marvel female (%)": 31.6245487365,
+          "DC characters": 1550,
+          "DC female (%)": 33.7419354839
+        },
+        {
+          "Decade": "2010s",
+          "Marvel characters": 933,
+          "Marvel female (%)": 32.2615219721,
+          "DC characters": 415,
+          "DC female (%)": 29.6385542169
+        }
+      ]
+    },
+    "outcomes": {
+      "caption": "Character outcomes for female vs male characters (adjusted for first-appearance year and publisher)",
+      "rows": [
+        {
+          "Outcome": "Villain (vs hero/neutral)",
+          "Female vs male": 0.426027351,
+          "95% CI": "0.40-0.46",
+          "p-value": 1.633152898e-118
+        },
+        {
+          "Outcome": "Deceased",
+          "Female vs male": 0.752333071,
+          "95% CI": "0.70-0.81",
+          "p-value": 0.0
+        },
+        {
+          "Outcome": "Appearances (rate ratio)",
+          "Female vs male": 1.4244250163,
+          "95% CI": "1.36-1.49",
+          "p-value": 6.849842423e-52
+        }
+      ]
+    }
+  },
+  "figures": {
+    "trend": "reports/figures/trend.pdf"
+  }
+}

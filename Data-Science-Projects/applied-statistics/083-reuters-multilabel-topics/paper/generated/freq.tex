@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Per-label F1 by label frequency}\label{tab:freq}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Training documents per label & Labels & Mean F1 (default) & Mean F1 (tuned) \\
+\midrule
+1-9 & 30 & 0.030 & 0.226 \\
+10-49 & 34 & 0.401 & 0.605 \\
+50-199 & 18 & 0.697 & 0.773 \\
+200+ & 8 & 0.865 & 0.869 \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering\small
+\caption{One-vs-rest linear SVM on Reuters-21578 ModApte (90 categories, 3,019 test documents)}\label{tab:rules}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Decision rule & Micro-F1 & Macro-F1 & Documents with no label (\%) \\
+\midrule
+Default threshold (0) & 0.855 & 0.378 & 9.7 \\
+Per-label tuned thresholds & 0.835 & 0.536 & 1.5 \\
+Tuned + at least one label & 0.838 & 0.540 & 0.0 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Per-label thresholds chosen to maximise F1 in 3-fold cross-validation on the training set.\end{minipage}
+\end{table}

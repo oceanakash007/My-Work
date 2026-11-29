@@ -1,0 +1,10 @@
+{
+  "rd:openintro/comics": {
+    "bytes": 2089024,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/comics.html",
+    "file": "raw/openintro__comics.csv",
+    "retrieved_utc": "2026-11-28T18:43:38Z",
+    "sha256": "e3e2403392a17b1d363a315f3ea8788201c16f5fb7c91e21ba50f050ecdf9636",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/openintro/comics.csv"
+  }
+}

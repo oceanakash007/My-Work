@@ -1,0 +1,10 @@
+{
+  "rd:openintro/us_temperature": {
+    "bytes": 1668863,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/us_temperature.html",
+    "file": "raw/openintro__us_temperature.csv",
+    "retrieved_utc": "2026-11-28T22:14:51Z",
+    "sha256": "85c05351264f8f4a6d65128168e9a565c067764cb30b3d01f6f639cbe64f1ffa",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/openintro/us_temperature.csv"
+  }
+}

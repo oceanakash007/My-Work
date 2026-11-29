@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:fivethirtyeight/congress_age"
+      },
+      "analysis": {
+        "early": [
+          80,
+          84
+        ],
+        "late": [
+          109,
+          113
+        ]
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 1.0
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 18631,
+      "text": "18,631",
+      "note": ""
+    },
+    "n_members": {
+      "value": 3192,
+      "text": "3,192",
+      "note": ""
+    },
+    "first_year": {
+      "value": 1947,
+      "text": "1947",
+      "note": ""
+    },
+    "last_year": {
+      "value": 2013,
+      "text": "2013",
+      "note": ""
+    },
+    "early_house": {
+      "value": 52.08174496644296,
+      "text": "52.1",
+      "note": ""
+    },
+    "late_house": {
+      "value": 56.36368967072621,
+      "text": "56.4",
+      "note": ""
+    },
+    "chg_house": {
+      "value": 4.281944704283248,
+      "text": "+4.3",
+      "note": ""
+    },
+    "newe_house": {
+      "value": 46.04529411764706,
+      "text": "46.0",
+      "note": ""
+    },
+    "newl_house": {
+      "value": 49.17089337175792,
+      "text": "49.2",
+      "note": ""
+    },
+    "seventyl_house": {
+      "value": 8.615245827695084,
+      "text": "8.6",
+      "note": ""
+    },
+    "seventye_house": {
+      "value": 5.906040268456376,
+      "text": "5.9",
+      "note": ""
+    },
+    "early_senate": {
+      "value": 56.78531073446328,
+      "text": "56.8",
+      "note": ""
+    },
+    "late_senate": {
+      "value": 61.7498076923077,
+      "text": "61.7",
+      "note": ""
+    },
+    "chg_senate": {
+      "value": 4.964496957844418,
+      "text": "+5.0",
+      "note": ""
+    },
+    "newe_senate": {
+      "value": 53.80526315789475,
+      "text": "53.8",
+      "note": ""
+    },
+    "newl_senate": {
+      "value": 53.271739130434774,
+      "text": "53.3",
+      "note": ""
+    },
+    "seventyl_senate": {
+      "value": 22.115384615384613,
+      "text": "22.1",
+      "note": ""
+    },
+    "seventye_senate": {
+      "value": 12.617702448210924,
+      "text": "12.6",
+      "note": ""
+    },
+    "trend_decade": {
+      "value": 0.5693697187246853,
+      "text": "+0.57",
+      "note": ""
+    },
+    "trend_ci": {
+      "value": "+0.39 to +0.75",
+      "text": "+0.39 to +0.75",
+      "note": ""
+    },
+    "rep_vs_dem": {
+      "value": -0.42669998922555197,
+      "text": "-0.4",
+      "note": ""
+    },
+    "trend_newcomer": {
+      "value": 0.5234163551689559,
+      "text": "+0.52",
+      "note": ""
+    },
+    "prior_early": {
+      "value": 0.867579908675799,
+      "text": "0.87",
+      "note": ""
+    },
+    "prior_late": {
+      "value": 5.512239678480087,
+      "text": "5.51",
+      "note": ""
+    },
+    "pct_newcomers_early": {
+      "value": 17.955676164631388,
+      "text": "18",
+      "note": ""
+    },
+    "pct_newcomers_late": {
+      "value": 14.358786993058093,
+      "text": "14",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.016666666666666666,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "summary": {
+      "caption": "Age of members of Congress, 1947-1957 (80th-84th) vs 2005-2013 (109th-113th Congresses)",
+      "rows": [
+        {
+          "Chamber": "House",
+          "Mean age 1947-57": 52.0817449664,
+          "Mean age 2005-13": 56.3636896707,
+          "Change": 4.2819447043,
+          "Newcomer age 1947-57": 46.0452941176,
+          "Newcomer age 2005-13": 49.1708933718,
+          "Prior congresses 2005-13": 4.9327920613,
+          "Aged 70+ 2005-13 (%)": 8.6152458277,
+          "Aged 70+ 1947-57 (%)": 5.9060402685
+        },
+        {
+          "Chamber": "Senate",
+          "Mean age 1947-57": 56.7853107345,
+          "Mean age 2005-13": 61.7498076923,
+          "Change": 4.9644969578,
+          "Newcomer age 1947-57": 53.8052631579,
+          "Newcomer age 2005-13": 53.2717391304,
+          "Prior congresses 2005-13": 7.9826923077,
+          "Aged 70+ 2005-13 (%)": 22.1153846154,
+          "Aged 70+ 1947-57 (%)": 12.6177024482
+        }
+      ]
+    }
+  },
+  "figures": {
+    "ages": "reports/figures/ages.pdf"
+  }
+}
