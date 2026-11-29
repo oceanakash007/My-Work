@@ -4,6 +4,7 @@
 !**/data/.gitkeep
 !**/data/README.md
 *.csv
+!**/reports/*.csv
 *.npy
 *.h5
 *.keras

@@ -70,6 +70,6 @@ jobs:
           exit $missing
       - name: No datasets or large binaries committed
         run: |
-          bad=$(git ls-files | grep -Ei '\.(csv|npy|h5|keras|pkl|joblib|mat|zip)$' || true)
+          bad=$(git ls-files | grep -Ei '\.(csv|npy|h5|keras|pkl|joblib|mat|zip)$' | grep -Ev '/reports/[^/]+\.csv$' || true)
           big=$(git ls-files -z | xargs -0 du -k | awk '$1 > 20000 {print $2}')
           [ -z "$bad$big" ] || { echo "Remove these files:"; echo "$bad"; echo "$big"; exit 1; }
