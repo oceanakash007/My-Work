@@ -17,7 +17,7 @@ python-dotenv>=1.0
 
 # Notebooks & apps
 jupyterlab>=4.1
-ipywidgets>=8.1
+ipywidgets>=8.1.9
 nbconvert>=7.16
 streamlit>=1.35
 
