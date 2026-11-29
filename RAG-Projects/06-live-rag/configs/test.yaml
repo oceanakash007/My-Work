@@ -1,0 +1,14 @@
+observability:
+  log_level: WARNING
+  log_json: false
+bus:
+  provider: memory
+  block_ms: 0
+  backoff_base_seconds: 0.01
+  backoff_max_seconds: 0.05
+store:
+  provider: memory
+ingest:
+  # The tests drive the poller explicitly against a local fixture server; a
+  # configured source here would make every test depend on a port being free.
+  sources: []

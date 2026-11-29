@@ -1,0 +1,22 @@
+# Test overlay: deterministic offline providers only, quiet logs, isolated index.
+# Everything here must run with no network and no API keys.
+index:
+  dir: "var/index-test"
+
+embedding:
+  provider: hashing
+  dimensions: 512
+
+llm:
+  provider: extractive
+
+retrieval:
+  rerank_model: lexical
+
+observability:
+  log_level: WARNING
+  log_json: false
+  otel_exporter: none
+
+security:
+  rate_limit_per_minute: 100000

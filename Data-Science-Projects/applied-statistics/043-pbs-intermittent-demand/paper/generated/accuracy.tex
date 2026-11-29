@@ -1,0 +1,21 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Accuracy of 12-month-ahead forecasts (907 series-origins; 50 intermittent or lumpy)}\label{tab:accuracy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & MASE (all) & RMSSE (all) & MASE (int./lumpy) & Median MASE (int./lumpy) & RMSSE (int./lumpy) & Scaled bias (int./lumpy) \\
+\midrule
+Zero & 7.170 & 4.772 & 7.885 & 0.269 & 2.051 & -7.885 \\
+Naive & 2.134 & 1.554 & 2.859 & 0.307 & 1.040 & -1.968 \\
+Seasonal naive & 1.213 & 0.816 & 5.263 & 0.251 & 1.444 & -4.491 \\
+Mean of last 12 & 2.269 & 1.457 & 5.241 & 0.304 & 1.364 & -4.491 \\
+SES & 2.195 & 1.584 & 3.511 & 0.342 & 1.152 & -2.895 \\
+Damped ETS (seasonal) & 1.031 & 0.699 & 4.248 & 0.299 & 1.176 & +1.186 \\
+Croston & 2.407 & 1.520 & 7.107 & 0.369 & 1.775 & -6.458 \\
+SBA & 2.469 & 1.569 & 7.138 & 0.356 & 1.783 & -6.530 \\
+TSB & 2.355 & 1.507 & 6.188 & 0.354 & 1.546 & -5.482 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize MASE and RMSSE scale errors by the in-sample one-step naive error; scaled bias is the mean forecast minus actual over the MASE scale (positive = over-forecast). Lower MASE/RMSSE is better.\end{minipage}
+\end{table}

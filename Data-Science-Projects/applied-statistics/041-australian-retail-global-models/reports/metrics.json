@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:tsibbledata/aus_retail"
+      },
+      "analysis": {
+        "start": "2000-01-01",
+        "origins": [
+          "2015-12-01",
+          "2016-12-01",
+          "2017-09-01"
+        ],
+        "horizon": 12,
+        "n_lags": 24,
+        "n_boot": 1000,
+        "lightgbm": {
+          "n_estimators": 500,
+          "learning_rate": 0.03,
+          "num_leaves": 31,
+          "min_child_samples": 50,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "n_jobs": 2
+        }
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 191.0,
+      "total_seconds": 192.4
+    }
+  },
+  "scalars": {
+    "n_series": {
+      "value": 148,
+      "text": "148",
+      "note": ""
+    },
+    "first": {
+      "value": "2000-01",
+      "text": "2000-01",
+      "note": ""
+    },
+    "last": {
+      "value": "2018-12",
+      "text": "2018-12",
+      "note": ""
+    },
+    "mase_snaive": {
+      "value": 0.671705640930605,
+      "text": "0.672",
+      "note": ""
+    },
+    "mase_ets": {
+      "value": 0.5539073979546505,
+      "text": "0.554",
+      "note": ""
+    },
+    "mase_sarima": {
+      "value": 0.5454405186491793,
+      "text": "0.545",
+      "note": ""
+    },
+    "mase_gbm": {
+      "value": 0.6354978995563119,
+      "text": "0.635",
+      "note": ""
+    },
+    "mase_comb": {
+      "value": 0.5480463904216148,
+      "text": "0.548",
+      "note": ""
+    },
+    "diff_gbm_ets": {
+      "value": 0.08159050160166148,
+      "text": "+0.082",
+      "note": ""
+    },
+    "diff_gbm_ets_lo": {
+      "value": 0.05496878550206016,
+      "text": "+0.055",
+      "note": ""
+    },
+    "diff_gbm_ets_hi": {
+      "value": 0.10911042077024641,
+      "text": "+0.109",
+      "note": ""
+    },
+    "diff_gbm_ets_ci": {
+      "value": null,
+      "text": "+0.082 (95% CI +0.055 to +0.109)",
+      "note": ""
+    },
+    "diff_comb_ets": {
+      "value": -0.005861007533035461,
+      "text": "-0.006",
+      "note": ""
+    },
+    "diff_comb_ets_lo": {
+      "value": -0.01884543595085787,
+      "text": "-0.019",
+      "note": ""
+    },
+    "diff_comb_ets_hi": {
+      "value": 0.007085370998085338,
+      "text": "+0.007",
+      "note": ""
+    },
+    "diff_comb_ets_ci": {
+      "value": null,
+      "text": "-0.006 (95% CI -0.019 to +0.007)",
+      "note": ""
+    },
+    "diff_gbm_sarima": {
+      "value": 0.09005738090713257,
+      "text": "+0.090",
+      "note": ""
+    },
+    "diff_gbm_sarima_lo": {
+      "value": 0.06800910126504381,
+      "text": "+0.068",
+      "note": ""
+    },
+    "diff_gbm_sarima_hi": {
+      "value": 0.1118039602545251,
+      "text": "+0.112",
+      "note": ""
+    },
+    "diff_gbm_sarima_ci": {
+      "value": null,
+      "text": "+0.090 (95% CI +0.068 to +0.112)",
+      "note": ""
+    },
+    "gbm_win_noisy": {
+      "value": 29.25170068027211,
+      "text": "29",
+      "note": ""
+    },
+    "gbm_win_smooth": {
+      "value": 34.66666666666667,
+      "text": "35",
+      "note": ""
+    },
+    "gbm_win_small": {
+      "value": 40.666666666666664,
+      "text": "41",
+      "note": ""
+    },
+    "gbm_win_large": {
+      "value": 27.2108843537415,
+      "text": "27",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 3.2066666666666666,
+      "text": "3.2",
+      "note": ""
+    }
+  },
+  "tables": {
+    "accuracy": {
+      "caption": "Accuracy of 12-month-ahead retail turnover forecasts (148 series, 3 origins)",
+      "rows": [
+        {
+          "Method": "Seasonal naive",
+          "Mean MASE": 0.6717056409,
+          "Lower 95%": 0.638375633,
+          "Upper 95%": 0.7057421607,
+          "Median MASE": 0.5776388534,
+          "Share of series-origins best": null
+        },
+        {
+          "Method": "Damped ETS (local)",
+          "Mean MASE": 0.553907398,
+          "Lower 95%": 0.5225242758,
+          "Upper 95%": 0.5857921859,
+          "Median MASE": 0.4590938538,
+          "Share of series-origins best": 0.3603603604
+        },
+        {
+          "Method": "Airline SARIMA (local)",
+          "Mean MASE": 0.5454405186,
+          "Lower 95%": 0.5177294711,
+          "Upper 95%": 0.5730074291,
+          "Median MASE": 0.4755876382,
+          "Share of series-origins best": 0.3130630631
+        },
+        {
+          "Method": "LightGBM (global)",
+          "Mean MASE": 0.6354978996,
+          "Lower 95%": 0.6099579439,
+          "Upper 95%": 0.66312695,
+          "Median MASE": 0.5559980183,
+          "Share of series-origins best": 0.1779279279
+        },
+        {
+          "Method": "Mean of ETS and LightGBM",
+          "Mean MASE": 0.5480463904,
+          "Lower 95%": 0.5213435407,
+          "Upper 95%": 0.5772118658,
+          "Median MASE": 0.477728308,
+          "Share of series-origins best": 0.1486486486
+        }
+      ]
+    },
+    "by_group": {
+      "caption": "Mean MASE by series size and volatility tercile",
+      "rows": [
+        {
+          "Grouping": "Turnover size",
+          "Group": "Small",
+          "Damped ETS (local)": 0.6729881887,
+          "Airline SARIMA (local)": 0.6493675861,
+          "LightGBM (global)": 0.7298755728,
+          "Global better (%)": 40.6666666667
+        },
+        {
+          "Grouping": "Turnover size",
+          "Group": "Medium",
+          "Damped ETS (local)": 0.5641925806,
+          "Airline SARIMA (local)": 0.550285293,
+          "LightGBM (global)": 0.6299566788,
+          "Global better (%)": 35.3741496599
+        },
+        {
+          "Grouping": "Turnover size",
+          "Group": "Large",
+          "Damped ETS (local)": 0.4221112044,
+          "Airline SARIMA (local)": 0.4345477163,
+          "LightGBM (global)": 0.5447353721,
+          "Global better (%)": 27.2108843537
+        },
+        {
+          "Grouping": "Month-to-month volatility",
+          "Group": "Smooth",
+          "Damped ETS (local)": 0.4426967834,
+          "Airline SARIMA (local)": 0.4618060628,
+          "LightGBM (global)": 0.5118140885,
+          "Global better (%)": 34.6666666667
+        },
+        {
+          "Grouping": "Month-to-month volatility",
+          "Group": "Medium noise",
+          "Damped ETS (local)": 0.5713099131,
+          "Airline SARIMA (local)": 0.5389226004,
+          "LightGBM (global)": 0.613157479,
+          "Global better (%)": 39.4557823129
+        },
+        {
+          "Grouping": "Month-to-month volatility",
+          "Group": "Noisy",
+          "Damped ETS (local)": 0.6499851017,
+          "Airline SARIMA (local)": 0.6372997183,
+          "LightGBM (global)": 0.7840462906,
+          "Global better (%)": 29.2517006803
+        }
+      ]
+    }
+  },
+  "figures": {
+    "horizon": "reports/figures/horizon.pdf"
+  }
+}

@@ -1,0 +1,7 @@
+seed: 2026
+data:
+  source: rd:stevedata/wvs_justifbribe
+analysis:
+  z: 1.96
+  powers: [0.25, 4.0]     # monotone rescorings y^p used to probe mean-ranking reversals
+  n_boot: 1000

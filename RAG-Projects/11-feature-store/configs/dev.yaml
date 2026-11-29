@@ -1,0 +1,7 @@
+# Development: chatty logs, a local online store, everything else as strict as
+# production. The strictness is the point -- a developer who never sees the
+# bitemporal error will write the source that triggers it in production.
+observability:
+  log_level: INFO
+online:
+  sqlite_path: var/online-dev.sqlite

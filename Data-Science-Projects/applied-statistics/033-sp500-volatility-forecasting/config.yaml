@@ -1,0 +1,9 @@
+seed: 2026
+data:
+  source: rd:openintro/sp500_1950_2018
+analysis:
+  test_start: "1990-01-01"
+  refit_every: 250
+  hs_window: 500
+  ewma_lambda: 0.94
+  alphas: [0.01, 0.05]

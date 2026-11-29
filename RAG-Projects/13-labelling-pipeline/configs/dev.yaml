@@ -1,0 +1,7 @@
+# Development. Fewer bootstrap resamples so `lq batch` returns while somebody is watching; the
+# interval is still computed, because a pipeline where the interval only appears in CI is a
+# pipeline whose developers never see the number the gate uses.
+quality:
+  bootstrap_resamples: 400
+observability:
+  log_level: INFO

@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Effect of being covered by the husband's health insurance on the wife's weekly hours}\label{tab:estimates}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Model & Effect of spousal coverage (hours/week) & Lower 95\% & Upper 95\% & Notes \\
+\midrule
+Difference in means & -5.12 & -5.60 & -4.63 &  \\
+OLS with controls & -4.92 & -5.39 & -4.44 &  \\
+Weighted OLS (survey weights) & -5.19 & -5.74 & -4.65 &  \\
+Tobit (average effect on hours) & -5.06 & -5.67 & -4.44 & latent coefficient -6.33 \\
+2SLS (instrument: husband insured through own job) & -1.68 & -2.32 & -1.04 & first-stage F = 35,705 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Controls: race, Hispanic, education, potential experience (quadratic), children under 6 and 6-18, husband's income, region. Robust SEs; Tobit SE from a bootstrap.\end{minipage}
+\end{table}

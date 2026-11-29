@@ -1,0 +1,625 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:dslabs/us_contagious_diseases"
+      },
+      "analysis": {
+        "min_weeks_reporting": 10,
+        "measles": {
+          "start": 1928,
+          "end": 1980,
+          "intervention": 1963,
+          "phase_in_years": 2
+        },
+        "polio": {
+          "start": 1928,
+          "end": 1968,
+          "intervention": 1955,
+          "phase_in_years": 2
+        },
+        "pertussis": {
+          "start": 1938,
+          "end": 1980,
+          "intervention": 1963,
+          "phase_in_years": 2
+        },
+        "n_boot": 200,
+        "window_years": 12
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "bootstrap_seconds": 23.53,
+      "total_seconds": 26.6
+    }
+  },
+  "scalars": {
+    "primary_spec": {
+      "value": "plus or minus 12 years, linear trend",
+      "text": "plus or minus 12 years, linear trend",
+      "note": ""
+    },
+    "n_passing": {
+      "value": 1,
+      "text": "1",
+      "note": ""
+    },
+    "neg_fl": {
+      "value": 0.36998700391920264,
+      "text": "0.37",
+      "note": ""
+    },
+    "neg_fl_lo": {
+      "value": 0.23142916258160887,
+      "text": "0.23",
+      "note": ""
+    },
+    "neg_fl_hi": {
+      "value": 0.5915001443296345,
+      "text": "0.59",
+      "note": ""
+    },
+    "neg_fl_ci": {
+      "value": null,
+      "text": "0.37 (95% CI 0.23 to 0.59)",
+      "note": ""
+    },
+    "neg_fq": {
+      "value": 0.2967261331415611,
+      "text": "0.30",
+      "note": ""
+    },
+    "neg_fq_lo": {
+      "value": 0.13934222991741826,
+      "text": "0.14",
+      "note": ""
+    },
+    "neg_fq_hi": {
+      "value": 0.6318716023227451,
+      "text": "0.63",
+      "note": ""
+    },
+    "neg_fq_ci": {
+      "value": null,
+      "text": "0.30 (95% CI 0.14 to 0.63)",
+      "note": ""
+    },
+    "neg_wl": {
+      "value": 0.45044636980493363,
+      "text": "0.45",
+      "note": ""
+    },
+    "neg_wl_lo": {
+      "value": 0.1715595310375901,
+      "text": "0.17",
+      "note": ""
+    },
+    "neg_wl_hi": {
+      "value": 1.182691109280227,
+      "text": "1.18",
+      "note": ""
+    },
+    "neg_wl_ci": {
+      "value": null,
+      "text": "0.45 (95% CI 0.17 to 1.18)",
+      "note": ""
+    },
+    "neg_wq": {
+      "value": 4.2374761146732544e-08,
+      "text": "0.00",
+      "note": ""
+    },
+    "neg_wq_lo": {
+      "value": 6.449164343749915e-11,
+      "text": "0.00",
+      "note": ""
+    },
+    "neg_wq_hi": {
+      "value": 2.7842682966868757e-05,
+      "text": "0.00",
+      "note": ""
+    },
+    "neg_wq_ci": {
+      "value": null,
+      "text": "0.00 (95% CI 0.00 to 0.00)",
+      "note": ""
+    },
+    "window_years": {
+      "value": 12,
+      "text": "12",
+      "note": ""
+    },
+    "rr_measles_2": {
+      "value": 0.34048486077693074,
+      "text": "0.34",
+      "note": ""
+    },
+    "rr_measles_2_lo": {
+      "value": 0.28385180327378756,
+      "text": "0.28",
+      "note": ""
+    },
+    "rr_measles_2_hi": {
+      "value": 0.4084171355658656,
+      "text": "0.41",
+      "note": ""
+    },
+    "rr_measles_2_ci": {
+      "value": null,
+      "text": "0.34 (95% CI 0.28 to 0.41)",
+      "note": ""
+    },
+    "rr_measles_5": {
+      "value": 0.21889855300282207,
+      "text": "0.22",
+      "note": ""
+    },
+    "rr_measles_5_lo": {
+      "value": 0.1764172660812691,
+      "text": "0.18",
+      "note": ""
+    },
+    "rr_measles_5_hi": {
+      "value": 0.2716093360422889,
+      "text": "0.27",
+      "note": ""
+    },
+    "rr_measles_5_ci": {
+      "value": null,
+      "text": "0.22 (95% CI 0.18 to 0.27)",
+      "note": ""
+    },
+    "rr_measles_10": {
+      "value": 0.1048297857232919,
+      "text": "0.10",
+      "note": ""
+    },
+    "rr_measles_10_lo": {
+      "value": 0.07187292067863468,
+      "text": "0.07",
+      "note": ""
+    },
+    "rr_measles_10_hi": {
+      "value": 0.15289880905115386,
+      "text": "0.15",
+      "note": ""
+    },
+    "rr_measles_10_ci": {
+      "value": null,
+      "text": "0.10 (95% CI 0.07 to 0.15)",
+      "note": ""
+    },
+    "n_measles": {
+      "value": 2572,
+      "text": "2,572",
+      "note": ""
+    },
+    "states_measles": {
+      "value": 51,
+      "text": "51",
+      "note": ""
+    },
+    "alpha_measles": {
+      "value": 0.8565383227319978,
+      "text": "0.86",
+      "note": ""
+    },
+    "pre_trend_measles": {
+      "value": 0.6679708999063412,
+      "text": "0.67",
+      "note": ""
+    },
+    "rr_polio_2": {
+      "value": 0.10921769998771831,
+      "text": "0.11",
+      "note": ""
+    },
+    "rr_polio_2_lo": {
+      "value": 0.08892002520933746,
+      "text": "0.09",
+      "note": ""
+    },
+    "rr_polio_2_hi": {
+      "value": 0.13414870230327638,
+      "text": "0.13",
+      "note": ""
+    },
+    "rr_polio_2_ci": {
+      "value": null,
+      "text": "0.11 (95% CI 0.09 to 0.13)",
+      "note": ""
+    },
+    "rr_polio_5": {
+      "value": 0.019164203855979365,
+      "text": "0.02",
+      "note": ""
+    },
+    "rr_polio_5_lo": {
+      "value": 0.015541491370320178,
+      "text": "0.02",
+      "note": ""
+    },
+    "rr_polio_5_hi": {
+      "value": 0.023631368488542175,
+      "text": "0.02",
+      "note": ""
+    },
+    "rr_polio_5_ci": {
+      "value": null,
+      "text": "0.02 (95% CI 0.02 to 0.02)",
+      "note": ""
+    },
+    "rr_polio_10": {
+      "value": 0.0010539508886200765,
+      "text": "0.00",
+      "note": ""
+    },
+    "rr_polio_10_lo": {
+      "value": 0.0007677981891978094,
+      "text": "0.00",
+      "note": ""
+    },
+    "rr_polio_10_hi": {
+      "value": 0.001446750580101809,
+      "text": "0.00",
+      "note": ""
+    },
+    "rr_polio_10_ci": {
+      "value": null,
+      "text": "0.00 (95% CI 0.00 to 0.00)",
+      "note": ""
+    },
+    "n_polio": {
+      "value": 1816,
+      "text": "1,816",
+      "note": ""
+    },
+    "states_polio": {
+      "value": 51,
+      "text": "51",
+      "note": ""
+    },
+    "alpha_polio": {
+      "value": 0.47776314720536345,
+      "text": "0.48",
+      "note": ""
+    },
+    "pre_trend_polio": {
+      "value": 4.100382122777821,
+      "text": "4.10",
+      "note": ""
+    },
+    "rr_pertussis_2": {
+      "value": 0.7813117948774622,
+      "text": "0.78",
+      "note": ""
+    },
+    "rr_pertussis_2_lo": {
+      "value": 0.227710669648808,
+      "text": "0.23",
+      "note": ""
+    },
+    "rr_pertussis_2_hi": {
+      "value": 2.6808059620399827,
+      "text": "2.68",
+      "note": ""
+    },
+    "rr_pertussis_2_ci": {
+      "value": null,
+      "text": "0.78 (95% CI 0.23 to 2.68)",
+      "note": ""
+    },
+    "rr_pertussis_5": {
+      "value": 0.45044636980493363,
+      "text": "0.45",
+      "note": ""
+    },
+    "rr_pertussis_5_lo": {
+      "value": 0.1715595310375901,
+      "text": "0.17",
+      "note": ""
+    },
+    "rr_pertussis_5_hi": {
+      "value": 1.182691109280227,
+      "text": "1.18",
+      "note": ""
+    },
+    "rr_pertussis_5_ci": {
+      "value": null,
+      "text": "0.45 (95% CI 0.17 to 1.18)",
+      "note": ""
+    },
+    "rr_pertussis_10": {
+      "value": 0.17989024323774058,
+      "text": "0.18",
+      "note": ""
+    },
+    "rr_pertussis_10_lo": {
+      "value": 0.0749547259115393,
+      "text": "0.07",
+      "note": ""
+    },
+    "rr_pertussis_10_hi": {
+      "value": 0.4317339463068007,
+      "text": "0.43",
+      "note": ""
+    },
+    "rr_pertussis_10_ci": {
+      "value": null,
+      "text": "0.18 (95% CI 0.07 to 0.43)",
+      "note": ""
+    },
+    "n_pertussis": {
+      "value": 1012,
+      "text": "1,012",
+      "note": ""
+    },
+    "states_pertussis": {
+      "value": 50,
+      "text": "50",
+      "note": ""
+    },
+    "alpha_pertussis": {
+      "value": 0.19474160070501526,
+      "text": "0.19",
+      "note": ""
+    },
+    "pre_trend_pertussis": {
+      "value": 0.7730870370469412,
+      "text": "0.77",
+      "note": ""
+    },
+    "averted_millions": {
+      "value": 1.4500184601375563,
+      "text": "1.5",
+      "note": ""
+    },
+    "averted_millions_lo": {
+      "value": 0.8761501260292248,
+      "text": "0.9",
+      "note": ""
+    },
+    "averted_millions_hi": {
+      "value": 2.0378028787956755,
+      "text": "2.0",
+      "note": ""
+    },
+    "averted_millions_ci": {
+      "value": null,
+      "text": "1.5 (95% CI 0.9 to 2.0)",
+      "note": ""
+    },
+    "observed_post_thousands": {
+      "value": 571.686,
+      "text": "572",
+      "note": ""
+    },
+    "cf_post_millions": {
+      "value": 2.0217044601375562,
+      "text": "2.0",
+      "note": ""
+    },
+    "averted_from": {
+      "value": 1965,
+      "text": "1965",
+      "note": ""
+    },
+    "averted_to": {
+      "value": 1969,
+      "text": "1969",
+      "note": ""
+    },
+    "n_boot": {
+      "value": 200,
+      "text": "200",
+      "note": ""
+    },
+    "pre_rate_mean": {
+      "value": 319.42579109815125,
+      "text": "319",
+      "note": ""
+    },
+    "late_rate_mean": {
+      "value": 13.640497635770203,
+      "text": "13.6",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.44333333333333336,
+      "text": "0.4",
+      "note": ""
+    }
+  },
+  "tables": {
+    "specifications": {
+      "caption": "Rate ratio five years after the intervention year under four model specifications",
+      "rows": [
+        {
+          "Specification": "Full period, linear trend",
+          "Disease": "Measles",
+          "Rate ratio at 5 years": 0.1662917504,
+          "Lower 95%": 0.1441873084,
+          "Upper 95%": 0.1917848843
+        },
+        {
+          "Specification": "Full period, linear trend",
+          "Disease": "Polio",
+          "Rate ratio at 5 years": 0.036014242,
+          "Lower 95%": 0.0296332664,
+          "Upper 95%": 0.0437692426
+        },
+        {
+          "Specification": "Full period, linear trend",
+          "Disease": "Pertussis",
+          "Rate ratio at 5 years": 0.3699870039,
+          "Lower 95%": 0.2314291626,
+          "Upper 95%": 0.5915001443
+        },
+        {
+          "Specification": "Full period, quadratic trend",
+          "Disease": "Measles",
+          "Rate ratio at 5 years": 0.1754866757,
+          "Lower 95%": 0.1408338324,
+          "Upper 95%": 0.2186660182
+        },
+        {
+          "Specification": "Full period, quadratic trend",
+          "Disease": "Polio",
+          "Rate ratio at 5 years": 0.0095605409,
+          "Lower 95%": 0.0069285791,
+          "Upper 95%": 0.0131923069
+        },
+        {
+          "Specification": "Full period, quadratic trend",
+          "Disease": "Pertussis",
+          "Rate ratio at 5 years": 0.2967261331,
+          "Lower 95%": 0.1393422299,
+          "Upper 95%": 0.6318716023
+        },
+        {
+          "Specification": "+/-12 years, linear trend",
+          "Disease": "Measles",
+          "Rate ratio at 5 years": 0.218898553,
+          "Lower 95%": 0.1764172661,
+          "Upper 95%": 0.271609336
+        },
+        {
+          "Specification": "+/-12 years, linear trend",
+          "Disease": "Polio",
+          "Rate ratio at 5 years": 0.0191642039,
+          "Lower 95%": 0.0155414914,
+          "Upper 95%": 0.0236313685
+        },
+        {
+          "Specification": "+/-12 years, linear trend",
+          "Disease": "Pertussis",
+          "Rate ratio at 5 years": 0.4504463698,
+          "Lower 95%": 0.171559531,
+          "Upper 95%": 1.1826911093
+        },
+        {
+          "Specification": "+/-12 years, quadratic trend",
+          "Disease": "Measles",
+          "Rate ratio at 5 years": 0.0508048952,
+          "Lower 95%": 0.019138889,
+          "Upper 95%": 0.1348634911
+        },
+        {
+          "Specification": "+/-12 years, quadratic trend",
+          "Disease": "Polio",
+          "Rate ratio at 5 years": 0.0895522257,
+          "Lower 95%": 0.0464599029,
+          "Upper 95%": 0.1726133857
+        },
+        {
+          "Specification": "+/-12 years, quadratic trend",
+          "Disease": "Pertussis",
+          "Rate ratio at 5 years": 4.24e-08,
+          "Lower 95%": 1e-10,
+          "Upper 95%": 2.78427e-05
+        }
+      ]
+    },
+    "effects": {
+      "caption": "Rate ratios (observed vs projected without the intervention), primary specification: +/-12 years, linear trend",
+      "rows": [
+        {
+          "Disease": "Measles",
+          "Intervention year": 1963,
+          "Years after": 2,
+          "Rate ratio": 0.3404848608,
+          "Lower 95%": 0.2838518033,
+          "Upper 95%": 0.4084171356
+        },
+        {
+          "Disease": "Measles",
+          "Intervention year": 1963,
+          "Years after": 5,
+          "Rate ratio": 0.218898553,
+          "Lower 95%": 0.1764172661,
+          "Upper 95%": 0.271609336
+        },
+        {
+          "Disease": "Measles",
+          "Intervention year": 1963,
+          "Years after": 10,
+          "Rate ratio": 0.1048297857,
+          "Lower 95%": 0.0718729207,
+          "Upper 95%": 0.1528988091
+        },
+        {
+          "Disease": "Polio",
+          "Intervention year": 1955,
+          "Years after": 2,
+          "Rate ratio": 0.1092177,
+          "Lower 95%": 0.0889200252,
+          "Upper 95%": 0.1341487023
+        },
+        {
+          "Disease": "Polio",
+          "Intervention year": 1955,
+          "Years after": 5,
+          "Rate ratio": 0.0191642039,
+          "Lower 95%": 0.0155414914,
+          "Upper 95%": 0.0236313685
+        },
+        {
+          "Disease": "Polio",
+          "Intervention year": 1955,
+          "Years after": 10,
+          "Rate ratio": 0.0010539509,
+          "Lower 95%": 0.0007677982,
+          "Upper 95%": 0.0014467506
+        },
+        {
+          "Disease": "Pertussis",
+          "Intervention year": 1963,
+          "Years after": 2,
+          "Rate ratio": 0.7813117949,
+          "Lower 95%": 0.2277106696,
+          "Upper 95%": 2.680805962
+        },
+        {
+          "Disease": "Pertussis",
+          "Intervention year": 1963,
+          "Years after": 5,
+          "Rate ratio": 0.4504463698,
+          "Lower 95%": 0.171559531,
+          "Upper 95%": 1.1826911093
+        },
+        {
+          "Disease": "Pertussis",
+          "Intervention year": 1963,
+          "Years after": 10,
+          "Rate ratio": 0.1798902432,
+          "Lower 95%": 0.0749547259,
+          "Upper 95%": 0.4317339463
+        }
+      ]
+    }
+  },
+  "figures": {
+    "national": "reports/figures/national.pdf",
+    "heatmap": "reports/figures/heatmap.pdf",
+    "controls": "reports/figures/controls.pdf"
+  }
+}

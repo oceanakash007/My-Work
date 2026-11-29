@@ -1,0 +1,25 @@
+{
+  "cases": 48,
+  "failures": [],
+  "gate": "PASSED",
+  "metrics": {
+    "anchor_accuracy": 1.0,
+    "answer_accuracy": 1.0,
+    "citation_integrity": 1.0,
+    "field_accuracy": 1.0,
+    "routing_accuracy": 1.0,
+    "source_accuracy": 1.0,
+    "validation_recall": 1.0
+  },
+  "passed": 48,
+  "regressions": [],
+  "thresholds": {
+    "anchor_accuracy": 1.0,
+    "answer_accuracy": 0.9,
+    "citation_integrity": 1.0,
+    "field_accuracy": 0.95,
+    "routing_accuracy": 1.0,
+    "source_accuracy": 1.0,
+    "validation_recall": 1.0
+  }
+}

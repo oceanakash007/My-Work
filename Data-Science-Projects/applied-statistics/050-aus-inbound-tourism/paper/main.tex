@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Lunar New Year, seasonality and forecasting of short-term visitor arrivals to Australia by country of residence, 2005--2019}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} International visitor arrivals vary strongly by season, and source markets differ in their calendars. For East Asian markets, the Lunar New Year moves between January and February, which fixed monthly seasonal patterns cannot capture.
+
+\noindent\textbf{Methods.} Monthly short-term visitor arrivals to Australia from \RNCountries{} countries or regions of residence (\RFirst--\RLast) were decomposed with robust STL to measure seasonal and trend strength. The effect of the Lunar New Year was estimated for each market with an airline seasonal ARIMA model including the share of a 15-day Spring Festival window falling in each month. Twelve-month-ahead forecasts from four origins (December 2015--2018) compared seasonal naive, damped Holt--Winters, airline SARIMA and airline SARIMA with the Lunar New Year regressor, using MASE.
+
+\noindent\textbf{Results.} China was the fastest-growing major market (\RGrowthChina\% a year, 2010--2019). Arrivals in a month containing the festival were higher by \RLnyciChinaCi\% from China, \RLnyciHongCi\% from Hong Kong, \RLnyciSingaporeCi\% from Singapore and \RLnyciMalaysiaCi\% from Malaysia, but lower by \RLnyciSouthCi\% from South Korea; Western markets showed no effect. For China, the January share of January--February arrivals tracked the festival timing (correlation \RChinaCorr). Adding the regressor reduced January--February MASE in the Lunar New Year markets from \RMaseLnyjfSarima{} to \RMaseLnyjfLny{} (difference \RDLnySarimaLnyjfCi) and had no effect elsewhere (\RDLnySarimaOthjfCi).
+
+\noindent\textbf{Conclusions.} Moving-holiday regressors substantially improve forecasts of arrivals from Chinese-diaspora markets in the months affected, while fixed seasonal models misallocate demand between January and February.
+\end{abstract}
+
+\keywords{tourism demand; moving holidays; Lunar New Year; seasonality; STL; seasonal ARIMA; forecast evaluation}
+
+\section{Introduction}
+
+Forecasts of international arrivals support airline capacity, accommodation and destination marketing \citep{song2008tourism, athanasopoulos2011tourism}. Monthly arrivals are dominated by seasonality, which standard models represent as a fixed pattern of month effects \citep{hyndman2021forecasting}. Holidays whose dates move between months break that assumption. Easter is the familiar example in Western data; for East Asian markets the most important is the Lunar New Year (Spring Festival), which falls between late January and mid-February.
+
+China became one of Australia's largest sources of visitors in the 2010s. We describe the seasonal and trend characteristics of arrivals from each source market, quantify the Lunar New Year effect market by market, and test whether a simple moving-holiday regressor improves forecasts.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data give monthly short-term (less than one year) visitor arrivals to Australia by country or region of residence and purpose of travel, from Tourism Research Australia \citep{hyndman2021forecasting}. We summed over the \RNPurposes{} purposes to obtain \RNCountries{} market series from \RFirst{} to \RLast. Months from 2020 were excluded because COVID-19 travel restrictions on arrivals from China began on 1 February 2020. In 2019 there were \RTotalTwoZeroOneNine{} million arrivals, \RChinaShareTwoZeroOneNine\% of them from China.
+
+\subsection{Features}
+
+Each log series was decomposed with robust STL \citep{cleveland1990stl}. Seasonal strength was $\max(0, 1 - \mathrm{Var}(R)/\mathrm{Var}(S + R))$ and trend strength $\max(0, 1 - \mathrm{Var}(R)/\mathrm{Var}(T + R))$, where $T$, $S$ and $R$ are the trend, seasonal and remainder components \citep{wang2006characteristic}. We also report the peak month (2015--2019 averages) and annual growth from 2010 to 2019.
+
+\subsection{Lunar New Year regressor}
+
+Spring Festival dates were taken from the \texttt{holidays} Python package. For each month, the regressor was the share of the 15-day window from seven days before to seven days after the festival that fell in that month; it sums to one each year and splits the effect between January and February when the window straddles them. For each market, the effect was estimated as the coefficient of this regressor in an airline SARIMA$(0,1,1)(0,1,1)_{12}$ model for log arrivals \citep{box2015time} and expressed as the percentage change in arrivals for a month containing the whole window. The markets expected a priori to respond were China, Hong Kong, Singapore, Malaysia and South Korea (where the lunar new year, Seollal, is also a major holiday).
+
+\subsection{Forecast evaluation}
+
+Forecasts were made from December 2015, 2016, 2017 and 2018 for the following 12 months with seasonal naive, damped Holt--Winters with additive seasonality on logs, airline SARIMA, and airline SARIMA with the Lunar New Year regressor (whose future values are known). Errors were scaled by the in-sample seasonal naive mean absolute error (MASE) \citep{hyndman2006another} and summarised overall, for the five Lunar New Year markets and for the rest, separately for January--February. Paired differences were given 95\% bootstrap intervals resampling market--origin blocks. Analyses used Python with statsmodels (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Seasonality and growth}
+
+Table~\ref{tab:features} summarises the markets. Seasonality was strong for all, ranging from \RSeasMin{} (\RSeasMinCountry) to \RSeasMax{} (\RSeasMaxCountry). Most markets peaked in December, while China peaked in February, Japan in August and New Zealand in October. Growth from 2010 to 2019 was fastest from China (\RGrowthChina\% a year) and India and slowest from the United Kingdom (\RGrowthUnited\%).
+
+\input{generated/features.tex}
+
+\subsection{Lunar New Year effects}
+
+The Lunar New Year raised arrivals from Hong Kong (\RLnyciHongCi\%), China (\RLnyciChinaCi\%), Singapore (\RLnyciSingaporeCi\%) and Malaysia (\RLnyciMalaysiaCi\%), and from the residual Other Asia group (Figure~\ref{fig:lny}, left). Contrary to expectation, arrivals from South Korea were lower in festival months (\RLnyciSouthCi\%). Western markets showed no effect, for example the USA (\RLnyciUsaCi\%) and New Zealand (\RLnyciNewCi\%). For China, the share of January--February arrivals occurring in January rose almost linearly with the share of the festival window in January (correlation \RChinaCorr; Figure~\ref{fig:lny}, right).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{lny}
+\caption{Left: estimated Lunar New Year effect with 95\% confidence intervals by market; pre-specified Lunar New Year markets in orange. Right: for China, the January share of January--February arrivals against the share of the Spring Festival window falling in January, 2006--2019.}
+\label{fig:lny}
+\end{figure}
+
+\subsection{Forecast accuracy}
+
+Table~\ref{tab:accuracy} reports forecast accuracy. Airline SARIMA improved on seasonal naive overall (difference \RDSarimaSnaiveCi). The Lunar New Year regressor made a large difference where expected: in January and February for the five markets, MASE fell from \RMaseLnyjfSarima{} to \RMaseLnyjfLny{} (difference \RDLnySarimaLnyjfCi), while for other markets the change was negligible (\RDLnySarimaOthjfCi). Over all months for the Lunar New Year markets the improvement was smaller and less certain (\RDLnySarimaLnymCi), because the regressor affects only two months a year.
+
+\input{generated/accuracy.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Seasonality dominates arrivals to Australia from every market, but its timing differs by culture and hemisphere. For Chinese-diaspora markets, the moving Lunar New Year shifts a large share of arrivals between January and February, and a one-parameter regressor captures it, reducing January--February forecast errors for those markets by about two-fifths.
+
+\subsection{Interpretation}
+
+Fixed seasonal models average over years in which the festival falls in January or February, so they systematically misplace demand in both months. The negative effect for South Korea suggests that Seollal, a family-centred holiday, reduces outbound long-haul travel in its month, or that Korean travel peaks at other times; this deserves investigation with purpose-of-travel detail. The positive effect in the Other Asia group probably reflects Taiwan and Vietnam, which also celebrate the lunar new year.
+
+\subsection{Strengths and limitations}
+
+Strengths: market-level analysis of all source regions, a transparent and pre-specified regressor, a placebo comparison with non-lunar markets, and exclusion of the COVID-19 period. Limitations: the window width was fixed at 15 days; aggregate markets (Other Asia, Other Europe) mix calendars; only four forecast origins were used; the effect was assumed constant over time despite rapid growth of the Chinese market; and purpose-specific effects were not modelled.
+
+\section{Conclusions}
+
+Forecasting systems for tourism arrivals from East Asian markets should include moving-holiday regressors for the Lunar New Year. The improvement is concentrated in January and February, precisely where fixed seasonal models fail.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{aus\_inbound} from the R \texttt{fpp3} package (Tourism Research Australia data), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public aggregate statistics; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

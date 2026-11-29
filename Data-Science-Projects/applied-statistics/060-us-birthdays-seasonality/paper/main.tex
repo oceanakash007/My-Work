@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{When are Americans born? Weekday, holiday and seasonal effects in 70 million US births, 1969--1988}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} The timing of births reflects both biology and obstetric scheduling. Daily birth counts reveal the second through weekend and holiday deficits.
+
+\noindent\textbf{Methods.} We modelled \RNDays{} daily national birth counts (\RTotalBirths{} million births, 1969--1988) with a quasi-Poisson regression including year effects, decade-specific day-of-week effects, ten pairs of Fourier terms for seasonality, and indicators for public holidays and other special days.
+
+\noindent\textbf{Results.} Relative to the weekday average, births were \RSunEarly\% lower on Sundays in 1969--1978 and \RSunLate\% lower in 1979--1988; the Saturday deficit grew from \RSatEarly\% to \RSatLate\%. Births fell on public holidays by \RSpJulyFour\% (Independence Day) to \RSpThanksgiving\% (Thanksgiving) and \RSpChristmas\% (Christmas), with a rebound of \RSpXmasWeek\% in the following week. Smaller effects were seen on Friday the 13th (\RSpFriOneThree\%), other 13ths (\RSpDayOneThree\%), Halloween (\RSpHalloween\%) and Valentine's Day (\RSpValentine\%). Seasonality peaked in September (amplitude \RSeasonAmp\%).
+
+\noindent\textbf{Conclusions.} Weekend and holiday deficits of 12--20\%, growing over time, indicate substantial discretionary scheduling of births; small effects on culturally salient days suggest that even perceived auspiciousness shifts birth timing.
+\end{abstract}
+
+\keywords{births; seasonality; day-of-week effects; holidays; obstetric scheduling; quasi-Poisson regression}
+
+\section{Introduction}
+
+Births are not evenly distributed through the week or year. Weekend deficits, documented since the 1970s \citep{macfarlane1978variations}, reflect scheduled inductions and caesarean deliveries; seasonal patterns reflect conception timing \citep{lam1991seasonality}; and births are less frequent on holidays and on days considered unlucky \citep{levy2011holidays}. The US daily births series is a classic example for decomposition models \citep{gelman2013bayesian}. We quantify these effects jointly in a single regression and examine how the weekend deficit changed between the 1970s and 1980s.
+
+\section{Methods}
+
+Daily births by state from 1969 to 1988 were summed to national totals (\RNDays{} days; mean \RMeanDaily{} births per day). We fitted a quasi-Poisson regression with year fixed effects, day-of-week effects allowed to differ between 1969--1978 and 1979--1988, ten Fourier pairs in day of year, and indicators for New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving, Christmas Eve, Christmas Day, 26--31 December, Halloween, Valentine's Day, Friday the 13th, other 13ths and 29 February. Holiday dates came from the \texttt{holidays} Python package. Effects are percentage differences from an otherwise similar day; weekday effects are expressed relative to the Monday--Friday mean. Analyses used Python with statsmodels.
+
+\section{Results}
+
+The model fitted closely (mean absolute percentage error \RMapeFit\%; dispersion \RDispersion). Weekend births were much lower than weekday births, and the deficit grew (Table~\ref{tab:weekday}).
+
+\input{generated/weekday.tex}
+
+\input{generated/special.tex}
+
+All major holidays reduced births by 12--20\% (Table~\ref{tab:special}; Figure~\ref{fig:ss}, right), with the largest deficits on Thanksgiving (\RSpThanksgiving\%, \RSpciThanksgiving) and Christmas (\RSpChristmas\%), followed by a surplus between 26 and 31 December (\RSpXmasWeek\%). Friday the 13th had \RSpFriOneThree\% fewer births (\RSpciFriOneThree), more than other 13ths (\RSpDayOneThree\%); Halloween had \RSpHalloween\% fewer and Valentine's Day \RSpValentine\% more. The seasonal component peaked in late summer and early autumn (maximum around \RSeasonPeakDay) and was lowest in spring (around \RSeasonTroughDay), a range of \RSeasonAmp\% (Figure~\ref{fig:ss}, left).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{season_special}
+\caption{Left: estimated seasonal effect by day of year. Right: special-day effects (percentage difference from an otherwise similar day).}
+\label{fig:ss}
+\end{figure}
+
+\section{Discussion}
+
+Holiday and weekend deficits of this size cannot arise from spontaneous labour and indicate that a substantial share of births was scheduled; the growth of the weekend deficit between the two decades is consistent with rising rates of induction and caesarean delivery reported for the period \citep{martin2009births}. The deficits on Friday the 13th and Halloween and the surplus on Valentine's Day are small but precisely estimated and match earlier findings that culturally salient days shift births \citep{levy2011holidays}. Limitations: the data are aggregate counts without information on delivery method; holiday effects are assumed constant over the period; neighbouring days other than late December were not modelled, so some displaced births are absorbed by the seasonal terms; and the flexible seasonal curve may partly absorb fixed-date effects in September.
+
+\section{Conclusions}
+
+Daily US births in 1969--1988 show large, growing weekend and holiday deficits and small effects of culturally salient dates, evidence of extensive discretionary timing of delivery.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{Birthdays} from the R \texttt{mosaicData} package (US National Center for Health Statistics data), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public aggregate statistics.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

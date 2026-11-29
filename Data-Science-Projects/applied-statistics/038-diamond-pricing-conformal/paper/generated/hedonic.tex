@@ -1,0 +1,29 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Hedonic log-price model: price premium of each grade relative to the lowest grade, holding carat fixed}\label{tab:hedonic}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Attribute & Level (vs worst) & Price premium (\%) & 95\% CI \\
+\midrule
+Cut & Good & 8.9 & 7.6 to 10.3 \\
+Cut & Very Good & 12.6 & 11.3 to 14.0 \\
+Cut & Premium & 15.1 & 13.7 to 16.5 \\
+Cut & Ideal & 17.6 & 16.2 to 19.0 \\
+Color & I & 15.1 & 14.1 to 16.2 \\
+Color & H & 30.1 & 29.0 to 31.2 \\
+Color & G & 42.4 & 41.2 to 43.5 \\
+Color & F & 51.9 & 50.6 to 53.1 \\
+Color & E & 58.1 & 56.8 to 59.4 \\
+Color & D & 67.2 & 65.7 to 68.8 \\
+Clarity & SI2 & 51.6 & 48.3 to 55.0 \\
+Clarity & SI1 & 78.9 & 75.0 to 82.8 \\
+Clarity & VS2 & 108.2 & 103.7 to 112.8 \\
+Clarity & VS1 & 122.6 & 117.8 to 127.6 \\
+Clarity & VVS2 & 155.5 & 149.8 to 161.3 \\
+Clarity & VVS1 & 173.0 & 166.9 to 179.3 \\
+Clarity & IF & 201.2 & 194.0 to 208.5 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize OLS of log price on log carat (elasticity 1.89) and grade indicators; HC1 CIs; R2 = 0.983.\end{minipage}
+\end{table}

@@ -1,0 +1,9 @@
+seed: 2026
+data:
+  source: rd:gt/pizzaplace
+analysis:
+  test_days: 56
+  n_perm: 1000
+  fdr: 0.05
+  min_support: 0.01
+  n_boot: 1000

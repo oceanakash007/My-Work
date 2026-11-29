@@ -1,0 +1,4 @@
+node_modules/
+.env
+last-result.json
+.DS_Store

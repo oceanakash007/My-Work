@@ -1,0 +1,59 @@
+# A local stack: the feature service, plus the two things you need in order to
+# believe its telemetry. `docker compose up` is enough to see a metric move.
+
+services:
+  fstore:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      # `staging` rather than `prod` so the image can start without a real signing
+      # key — and `staging` inherits production's guard, so a misconfiguration is
+      # still caught here rather than in production.
+      FS_ENV: staging
+      FS_AUTH__JWT_SECRET: ${FS_JWT_SECRET:?set FS_JWT_SECRET, even locally — the prod guard refuses the default}
+      FS_ONLINE__SQLITE_PATH: /var/lib/fstore/online.sqlite
+      FS_OBSERVABILITY__TRACING: otlp
+      FS_OBSERVABILITY__OTLP_ENDPOINT: http://otel-collector:4318/v1/traces
+    volumes:
+      # The online store, and the source data mounted read-only: the service reads
+      # the sources and must never be the thing that rewrites them.
+      - online:/var/lib/fstore
+      - ./data:/app/data:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Materialisation as its own one-shot service rather than something the server
+  # does on a timer. A serving process that also runs batch jobs is a serving
+  # process whose p99 depends on a cron schedule.
+  materialise:
+    build: .
+    command: ["materialise", "--env", "staging"]
+    environment:
+      FS_ENV: staging
+      FS_AUTH__JWT_SECRET: ${FS_JWT_SECRET:?set FS_JWT_SECRET}
+      FS_ONLINE__SQLITE_PATH: /var/lib/fstore/online.sqlite
+    volumes:
+      - online:/var/lib/fstore
+      - ./data:/app/data:ro
+    depends_on:
+      fstore:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    ports: ["9090:9090"]
+    volumes:
+      - ./docs/examples/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.104.0
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes:
+      - ./docs/examples/otel-collector.yaml:/etc/otel/config.yaml:ro
+    ports: ["4318:4318"]
+
+volumes:
+  online:

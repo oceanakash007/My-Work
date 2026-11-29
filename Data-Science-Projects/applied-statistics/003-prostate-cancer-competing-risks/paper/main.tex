@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{How much does ignoring competing mortality overstate cancer-specific risk? Kaplan--Meier, Aalen--Johansen, cause-specific and Fine--Gray analyses of a conservatively managed prostate cancer cohort}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} In older patients, death from other causes often outnumbers death from the disease of interest. Estimating disease-specific risk with the complement of the Kaplan--Meier estimator, treating other deaths as censored, then overstates absolute risk, and the choice between cause-specific and subdistribution hazard models changes what regression coefficients mean.
+
+\noindent\textbf{Methods.} We analysed \RN{} men aged 66 years or older with localised prostate cancer managed without curative treatment, in a dataset simulated from the detailed competing-risk curves of a population-based SEER--Medicare study and distributed for teaching and methods research. Outcomes were prostate cancer death (\RNPcDeaths{} deaths) and death from other causes (\RNOtherDeaths{}). We compared naive $1-\mathrm{KM}$ with Aalen--Johansen cumulative incidence overall and in 24 grade--stage--age cells, and fitted cause-specific Cox models and a Fine--Gray subdistribution model, the latter implemented from first principles and validated against known identities.
+
+\noindent\textbf{Results.} The nine-year cumulative incidence of prostate cancer death, in per cent, was \RCifPcNinePctCi{}, whereas naive $1-\mathrm{KM}$ gave \RNaivePcNinePctCi{}; the relative overstatement, in per cent, was \RRelOverstatementNineCi{}. Across cells the overstatement ranged from \RCellRelMin{}\% to \RCellRelMax{}\% and rose with competing mortality (Spearman $\rho=\RCorrOtherRelbias{}$). Poor differentiation had a cause-specific hazard ratio for prostate cancer death of \RCsOneGradePoorCi{} and a subdistribution hazard ratio of \RFgGradePoorCi{}. Stage T2 was not clearly associated with the cause-specific hazard (\RCsOneStageTTwoCi{}) but was associated with the subdistribution hazard (\RFgStageTTwoCi{}), because men with T2 disease had a lower hazard of dying from other causes.
+
+\noindent\textbf{Conclusions.} Naive Kaplan--Meier risk estimates should not be used when competing mortality is common; the error is largest exactly where it matters most for counselling, in older men with aggressive tumours. Cause-specific and subdistribution models answer different questions and should be reported together.
+\end{abstract}
+
+\keywords{competing risks; cumulative incidence; Aalen--Johansen; Fine--Gray; cause-specific hazard; prostate cancer; conservative management}
+
+\section{Introduction}
+
+For an older man with localised prostate cancer, the question ``what is my chance of dying of this cancer within ten years?'' is central to the decision between active treatment and conservative management. Its answer depends not only on how aggressive the tumour is but on how likely he is to die of something else first. A man who dies of heart disease at 78 cannot die of prostate cancer at 80.
+
+This dependence is the competing-risks problem \citep{putter2007tutorial, austin2016introduction}. The Kaplan--Meier estimator \citep{kaplan1958nonparametric}, applied to one cause with deaths from other causes treated as censored, estimates the risk in a hypothetical world where the other causes have been removed. Under that construction $1-\mathrm{KM}$ always exceeds the probability of the event in the actual population, which is the cumulative incidence function (CIF) estimated nonparametrically by the Aalen--Johansen estimator \citep{aalen1978empirical}. The size of the overstatement grows with the incidence of the competing event.
+
+Regression models face a parallel choice. The cause-specific hazard, modelled by an ordinary Cox model \citep{cox1972regression} with competing events censored, describes the instantaneous rate of the event among those still alive; it is the natural quantity for aetiological questions. The subdistribution hazard of \citet{fine1999proportional} is constructed so that covariate effects act directly on the CIF; it is the natural quantity for prediction of absolute risk. The two can disagree in size and even in statistical significance when a covariate also affects the competing hazard \citep{lau2009competing}.
+
+Population-based outcomes of conservatively managed prostate cancer were reported by \citet{luyao2009outcomes}, who emphasised that competing mortality dominates in this population. A dataset simulated from that study's detailed competing-risk curves is distributed with \citet{moore2016applied} for teaching and methods research. Because it reproduces the main features of the real data while being freely shareable, it is well suited to a transparent, fully reproducible demonstration. We use it to quantify the bias of naive estimation across clinically relevant subgroups and to illustrate how cause-specific and subdistribution analyses differ. We stress that, because the data are simulated, the numerical results are illustrative and not clinical estimates.
+
+\section{Methods}
+
+\subsection{Data}
+
+The dataset contains \RN{} men aged 66 years or older with localised (stage T1a/b, T1c or T2) prostate cancer managed conservatively, with tumour grade (moderately or poorly differentiated), stage, four age groups (66--69, 70--74, 75--79, 80+), survival time in months (maximum 119) and cause of death. It was generated by simulation from the competing-risk survival curves reported by \citet{luyao2009outcomes}, as documented in the R package accompanying \citet{moore2016applied}, and was obtained from the Rdatasets mirror; the file is identified by its SHA-256 checksum in the accompanying repository. Survival times of zero months (\RNZeroTime{} men) were set to half a month so that events could be placed after time zero.
+
+\subsection{Estimands}
+
+For cause $k$ (1: prostate cancer death; 2: other death), the cumulative incidence function is $F_k(t)=P(T\le t, \text{cause}=k)$. The naive estimator $1-\hat S_k^{\mathrm{KM}}(t)$ treats deaths from the other cause as censoring. The Aalen--Johansen estimator is
+\[
+\hat F_k(t)=\sum_{s\le t}\hat S(s^-)\,\frac{d_k(s)}{n(s)},
+\]
+where $\hat S$ is the all-cause Kaplan--Meier survival, $d_k(s)$ the number of cause-$k$ deaths at $s$ and $n(s)$ the number at risk. The primary horizon was 9 years (108 months), the latest horizon with adequate follow-up, with 5 years as a secondary horizon. Relative overstatement was defined as $(1-\hat S_k^{\mathrm{KM}})/\hat F_k-1$.
+
+\subsection{Regression models}
+
+Cause-specific Cox models were fitted for each cause, censoring the other. The Fine--Gray model for prostate cancer death was fitted as a weighted Cox model on a counting-process dataset: men dying of other causes remain in the risk set after their death with time-varying weights $\hat G(t)/\hat G(T_j)$, where $\hat G$ is the Kaplan--Meier estimate of the censoring distribution \citep{geskus2011cause}. Because every covariate is categorical, identical rows were aggregated with summed weights, which leaves the weighted partial likelihood unchanged. Predicted CIFs were obtained from a weighted Breslow estimate of the cumulative baseline subdistribution hazard. Covariates were grade, stage (reference T1a/b) and age group (reference 66--69).
+
+\subsection{Verification of the implementation}
+
+Because the Fine--Gray model and the Aalen--Johansen estimator were implemented directly rather than called from a specialised package, the implementation was verified by automated tests: the Aalen--Johansen estimator reproduces an independent implementation on untied data; the CIFs and overall survival sum to one; naive and Aalen--Johansen estimates coincide when there are no competing events; with no competing events the Fine--Gray estimate equals the ordinary Cox estimate (to within differences in tie handling) and its predicted risk matches Kaplan--Meier; and, in simulated data with competing events, Fine--Gray predicted CIFs match the nonparametric CIF within each covariate group.
+
+\subsection{Statistical inference}
+
+Intervals for overall CIFs and for the relative overstatement are 95\% percentile intervals from \num{300} bootstrap resamples of men. Cause-specific hazard ratios have model-based Wald intervals. Fine--Gray intervals are 95\% percentile intervals from \RNBootFg{} bootstrap refits, because robust sandwich variances were not available in the software used. The agreement between the Fine--Gray model and the data was assessed by comparing model-predicted 9-year CIFs with cell-specific Aalen--Johansen estimates. Analyses used Python with lifelines \citep{davidsonpilon2019lifelines}; the whole analysis runs in under a minute (\RRuntimeMin{} minutes) and all reported numbers are generated by the code.
+
+\section{Results}
+
+\subsection{Cohort}
+
+Table~\ref{tab:table1} summarises the cohort. Over a median follow-up of \RMedianFu{} months there were \RNOtherDeaths{} deaths from other causes and \RNPcDeaths{} from prostate cancer, a ratio of \RRatioOtherPc{} to 1. Competing mortality rose steeply with age; at 9 years the cumulative incidence of other-cause death was \RCifOtherNine{}\% overall (Figure~\ref{fig:stack}).
+
+\input{generated/table1.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{stacked_cif}
+\caption{Stacked Aalen--Johansen cumulative incidence of prostate cancer death and other-cause death by age group. The white area above the stack is the probability of being alive.}
+\label{fig:stack}
+\end{figure}
+
+\subsection{Overstatement by the naive estimator}
+
+At 5 years, the cumulative incidence of prostate cancer death was \RCifPcFive{}\% and naive $1-\mathrm{KM}$ gave \RNaivePcFive{}\%. At 9 years, the values in per cent were \RCifPcNinePctCi{} and \RNaivePcNinePctCi{}, a relative overstatement of \RRelOverstatementNineCi{} per cent.
+
+Table~\ref{tab:cells} and Figure~\ref{fig:naive} show the 24 covariate cells. Among the \RNCellsRel{} cells with a 9-year CIF of at least 1\%, the relative overstatement ranged from \RCellRelMin{}\% to \RCellRelMax{}\%, and it was strongly correlated with the cell's cumulative incidence of other-cause death (Spearman $\rho=\RCorrOtherRelbias{}$, $P<0.001$). The largest absolute error, \RCellAbsMax{} percentage points, occurred for \RWorstCell{}: \RWorstNaive{}\% by the naive method against \RWorstAj{}\% by Aalen--Johansen. This cell is small, so its estimates are imprecise, but the direction of the error is guaranteed by construction.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.62\linewidth]{naive_vs_aj}
+\caption{Nine-year risk of prostate cancer death in 24 grade--stage--age cells: naive $1-\mathrm{KM}$ against Aalen--Johansen. Point area is proportional to the number of men. The dotted line marks agreement; every cell lies on or above it.}
+\label{fig:naive}
+\end{figure}
+
+\input{generated/cells.tex}
+
+\subsection{Cause-specific and subdistribution hazards}
+
+Table~\ref{tab:regression} reports both model types. Poor differentiation was strongly associated with prostate cancer death on both scales (cause-specific \RCsOneGradePoorCi{}; subdistribution \RFgGradePoorCi{}) and only weakly with other-cause death (\RCsTwoGradePoorCi{}). Older age increased both hazards: for men aged 80 or older the cause-specific hazard ratio was \RCsOneAgeEightZeroCi{} for prostate cancer death and \RCsTwoAgeEightZeroCi{} for other death, while the subdistribution hazard ratio, which reflects both, was smaller at \RFgAgeEightZeroCi{}.
+
+Stage illustrates how the two scales can diverge. Compared with T1a/b, stage T2 was not clearly associated with the cause-specific hazard of prostate cancer death (\RCsOneStageTTwoCi{}) but was associated with a lower hazard of other-cause death (\RCsTwoStageTTwoCi{}). More men with T2 disease therefore survive long enough to die of their cancer, and the subdistribution hazard ratio was \RFgStageTTwoCi{}. Stage T1c, typically detected by PSA testing, was associated with lower hazards of both causes.
+
+\input{generated/regression.tex}
+
+\subsection{Agreement of the Fine--Gray model with the data}
+
+Figure~\ref{fig:fgcal} compares Fine--Gray predicted 9-year CIFs with cell-specific Aalen--Johansen estimates. The size-weighted mean absolute difference was \RFgCellMae{} percentage points; the largest deviation, \RFgCellMaxdev{} points, occurred in a small cell. The model contains no interactions, so departures in small cells reflect both sampling variability and any grade--stage--age interaction it does not represent.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.6\linewidth]{fg_calibration}
+\caption{Nine-year risk of prostate cancer death predicted by the Fine--Gray model against the cell-specific Aalen--Johansen estimate. Point area is proportional to cell size.}
+\label{fig:fgcal}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+In a cohort in which other-cause deaths outnumbered cancer deaths four to one, treating other deaths as censored overstated the nine-year risk of dying of prostate cancer by about two fifths overall and by up to nearly double in individual subgroups. The overstatement was largest where competing mortality was highest, in the oldest men, and in absolute terms in men with poorly differentiated tumours, whose cancer-specific risk is highest. These are precisely the men for whom the choice between treatment and conservative management is hardest.
+
+\subsection{Interpretation of the two regression scales}
+
+The cause-specific and subdistribution analyses agreed on the dominant role of grade but disagreed on stage. This is not a contradiction. The cause-specific hazard ratio answers an aetiological question: among men still alive, is T2 disease associated with a higher rate of dying from prostate cancer? The subdistribution hazard ratio answers a prognostic question: does T2 disease raise the probability of eventually dying from prostate cancer in this population? Because T2 was associated with lower other-cause mortality, the second answer can be yes while the first is uncertain. Reporting both, as recommended by \citet{lau2009competing} and \citet{austin2016introduction}, prevents either from being misread as the other.
+
+\subsection{Strengths and limitations}
+
+Strengths are the use of a freely shareable dataset with realistic competing-risk structure, a transparent implementation verified against analytical identities, bootstrap inference throughout, and a pipeline that reproduces every number. The principal limitation is that the data are simulated: they reproduce the marginal competing-risk curves reported by \citet{luyao2009outcomes} but not necessarily the joint distribution of covariates and outcomes, and they should not be used for clinical estimates. Small cells, particularly among men with poorly differentiated tumours aged 66--69, give imprecise estimates. Follow-up ends at 119 months, so risks beyond nine years cannot be estimated. Fine--Gray intervals relied on the bootstrap rather than a sandwich variance.
+
+\subsection{Implications}
+
+Absolute risks presented to patients and used in decision aids should be cumulative incidences that account for competing mortality. Cause-specific hazard ratios should be used to describe associations with the rate of disease death, and subdistribution hazard ratios or, better, model-based cumulative incidences to describe absolute risk. Where analysts are unable to use specialised software, the weighted counting-process construction used here is straightforward to implement and verify.
+
+\section{Conclusions}
+
+When competing mortality is common, $1-\mathrm{KM}$ substantially overstates disease-specific risk, by an amount that grows with competing mortality. Cumulative incidence should be reported, and cause-specific and subdistribution regression results should be presented together with an explanation of what each estimates.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} The simulated dataset is distributed with the R package accompanying \citet{moore2016applied} and is available through the Rdatasets repository (\url{https://vincentarelbundock.github.io/Rdatasets/}). The download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code, including the competing-risks estimators and their tests, is provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of simulated data; no human participants. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

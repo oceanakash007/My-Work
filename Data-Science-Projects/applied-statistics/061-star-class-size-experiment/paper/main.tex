@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Small classes and early achievement: a reanalysis of the Tennessee STAR experiment by grade and subgroup}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Project STAR randomly assigned Tennessee kindergarten pupils and teachers to small or regular classes, providing the most cited evidence on class size. We reanalyse the public multilevel extract to estimate effects by grade and subgroup with appropriate clustering.
+
+\noindent\textbf{Methods.} We analysed \RNObs{} student-year records (\RNStudents{} students, \RNSchools{} schools, \RNTeachers{} teachers) in kindergarten through grade 3. Reading and mathematics scores were standardised against regular classes within each grade. Small-class effects were estimated with school fixed effects, an indicator for regular classes with an aide, and teacher-clustered standard errors. We checked balance on pre-determined characteristics and estimated subgroup effects in kindergarten.
+
+\noindent\textbf{Results.} Small classes raised average scores by \REffAverGkCi{} standard deviations in kindergarten and \REffAverGOneCi{} in grade 1, with effects of \REffAverGTwoCi{} in grade 2 and \REffAverGThreeCi{} in grade 3. Kindergarten groups were balanced, but in later grades small classes had fewer free-lunch pupils, reflecting entry and movement after randomisation; adjusting for characteristics changed estimates little. Kindergarten effects were \RHetBlack{} SD for Black and \RHetWhite{} for other pupils (interaction $p = \RPIntBlack$), and \RHetFree{} for free-lunch and \RHetNo{} for other pupils ($p = \RPIntLunch$).
+
+\noindent\textbf{Conclusions.} Small classes produced gains of about 0.2 standard deviations that appeared in kindergarten and persisted through grade 3, with somewhat larger point estimates for disadvantaged pupils. Later-grade comparisons are weakened by non-random entry and transfers.
+\end{abstract}
+
+\keywords{class size; randomised experiment; Project STAR; education; achievement; heterogeneity; cluster-robust inference}
+
+\section{Introduction}
+
+Project STAR (Student/Teacher Achievement Ratio), which began in 1985, randomly assigned pupils entering kindergarten in participating Tennessee schools to small classes (13--17 pupils), regular classes (22--25) or regular classes with a teacher's aide, with teachers also randomly assigned \citep{finn1990answers}. Analyses found gains of about 0.2 standard deviations from small classes \citep{krueger1999experimental} and long-run effects of classroom quality \citep{chetty2011how}, while critics questioned the persistence of effects and the integrity of randomisation after kindergarten \citep{hanushek1999some}. We reanalyse the multilevel teaching extract with attention to the within-school design and clustering by teacher.
+
+\section{Methods}
+
+\subsection{Data}
+
+The extract contains Stanford Achievement Test reading and mathematics scaled scores for each student and grade, class type, teacher and school identifiers, teacher characteristics, and pupil sex, race and free-lunch status. Only \RPctGThreeFromK\% of third-grade records belong to pupils who were in the study in kindergarten, reflecting attrition and new entrants, who were assigned to classes on entry.
+
+\subsection{Analysis}
+
+Within each grade, scores were standardised using the mean and SD of regular-class pupils. Because randomisation was within schools, effects were estimated by OLS with school fixed effects, the small-class indicator and an aide indicator (regular classes are the reference), with standard errors clustered by teacher (classroom). Adjusted models added sex, race and free-lunch status. Balance was assessed by regressing these characteristics on class type with school fixed effects. Kindergarten heterogeneity was estimated within subgroups and tested by interactions. Analyses used Python with statsmodels.
+
+\section{Results}
+
+\input{generated/effects.tex}
+
+Small classes improved reading and mathematics in every grade (Table~\ref{tab:effects}; Figure~\ref{fig:eff}). The average effect was \REffAverGk{} SD in kindergarten, \REffAverGOne{} in grade 1, \REffAverGTwo{} in grade 2 and \REffAverGThree{} in grade 3; adjustment for pupil characteristics changed estimates by at most 0.02 SD.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\linewidth]{effects}
+\caption{Small-class effects on reading and mathematics by grade with 95\% confidence intervals (teacher-clustered).}
+\label{fig:eff}
+\end{figure}
+
+\input{generated/balance.tex}
+
+In kindergarten, small and regular classes were balanced on sex, race and free-lunch status (Table~\ref{tab:balance}). From grade 1, small classes had 3--4 percentage points fewer free-lunch pupils (smallest $p = \RBalMinPAll$), consistent with non-random entry or movement after the initial assignment.
+
+\input{generated/het.tex}
+
+In kindergarten, point estimates were larger for Black pupils (\RHetBlack{} vs \RHetWhite{} SD) and free-lunch pupils (\RHetFree{} vs \RHetNo), but the differences were not statistically significant (interaction $p = \RPIntBlack$ and $\RPIntLunch$); effects were larger for boys than girls (Table~\ref{tab:het}).
+
+\section{Discussion}
+
+The reanalysis reproduces the central STAR finding: assignment to a small class raised achievement by about a fifth of a standard deviation \citep{krueger1999experimental}. Effects emerged in kindergarten, were largest in grade 1, when many pupils had their first year in a small class, and persisted. Later-grade estimates mix cumulative effects for continuing pupils with first-year effects for entrants and are vulnerable to the imbalances we found, so kindergarten provides the cleanest estimate. Larger point estimates for disadvantaged pupils agree with earlier work but were imprecise. Teacher clustering matters because outcomes are correlated within classrooms \citep{nye2004large}.
+
+Limitations: the extract lacks assignment histories needed for intention-to-treat analysis across grades; missing scores (about 8--9\%) may not be random; and standardised scaled scores differ across grades.
+
+\section{Conclusions}
+
+In Project STAR, small classes produced robust gains of about 0.2 SD in the early grades. Analyses beyond kindergarten should account for attrition, entry and class switching.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{star} from the R \texttt{mlmRev} package (Project STAR), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of anonymised public data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

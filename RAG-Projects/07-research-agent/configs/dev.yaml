@@ -1,0 +1,7 @@
+# A laptop: readable logs, no network providers, generous console tracing.
+observability:
+  log_json: false
+  log_level: DEBUG
+  trace_exporter: none
+auth:
+  require_auth: false

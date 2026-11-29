@@ -1,0 +1,15 @@
+# `build_settings` refuses to start if any development default survives here.
+extraction:
+  provider: openai
+  model: gpt-4o-mini
+observability:
+  trace_exporter: otlp
+  log_json: true
+auth:
+  require_auth: true
+  log_access: true
+  rate_limit_per_minute: 120
+redaction:
+  redact_exports: true
+store:
+  hash_chain: true

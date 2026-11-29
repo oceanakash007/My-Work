@@ -1,0 +1,421 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:openintro/mn_police_use_of_force"
+      },
+      "analysis": {
+        "break_month": "2020-06-01",
+        "second_break": "2020-09-01",
+        "exclude_months": [
+          "2020-05-01"
+        ],
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 0.7
+    }
+  },
+  "scalars": {
+    "n_actions": {
+      "value": 12925,
+      "text": "12,925",
+      "note": ""
+    },
+    "first": {
+      "value": "January 2016",
+      "text": "January 2016",
+      "note": ""
+    },
+    "last": {
+      "value": "August 2021",
+      "text": "August 2021",
+      "note": ""
+    },
+    "n_incidents": {
+      "value": 5310,
+      "text": "5,310",
+      "note": ""
+    },
+    "actions_per_incident": {
+      "value": 2.434086629001883,
+      "text": "2.43",
+      "note": ""
+    },
+    "pct_bodily": {
+      "value": 72.95938104448743,
+      "text": "73",
+      "note": ""
+    },
+    "pct_chemical": {
+      "value": 12.324951644100581,
+      "text": "12",
+      "note": ""
+    },
+    "pct_taser": {
+      "value": 10.11218568665377,
+      "text": "10",
+      "note": ""
+    },
+    "pct_race_missing": {
+      "value": 7.922630560928432,
+      "text": "8",
+      "note": ""
+    },
+    "pct_black": {
+      "value": 64.26350726829678,
+      "text": "64",
+      "note": ""
+    },
+    "pct_white": {
+      "value": 26.29190824300479,
+      "text": "26",
+      "note": ""
+    },
+    "pct_native": {
+      "value": 6.587681707419544,
+      "text": "7",
+      "note": ""
+    },
+    "irr_summer": {
+      "value": 0.5173106760724542,
+      "text": "0.52",
+      "note": ""
+    },
+    "irr_summer_lo": {
+      "value": 0.4046316015411154,
+      "text": "0.40",
+      "note": ""
+    },
+    "irr_summer_hi": {
+      "value": 0.6613678579707949,
+      "text": "0.66",
+      "note": ""
+    },
+    "irr_summer_ci": {
+      "value": null,
+      "text": "0.52 (95% CI 0.40 to 0.66)",
+      "note": ""
+    },
+    "irr_later": {
+      "value": 2.640461443872632,
+      "text": "2.64",
+      "note": ""
+    },
+    "irr_later_lo": {
+      "value": 2.33303651622657,
+      "text": "2.33",
+      "note": ""
+    },
+    "irr_later_hi": {
+      "value": 2.988395847251652,
+      "text": "2.99",
+      "note": ""
+    },
+    "irr_later_ci": {
+      "value": null,
+      "text": "2.64 (95% CI 2.33 to 2.99)",
+      "note": ""
+    },
+    "irr_pretrend": {
+      "value": 0.9088078469610309,
+      "text": "0.91",
+      "note": ""
+    },
+    "irr_pretrend_lo": {
+      "value": 0.8802914252200497,
+      "text": "0.88",
+      "note": ""
+    },
+    "irr_pretrend_hi": {
+      "value": 0.938248038132921,
+      "text": "0.94",
+      "note": ""
+    },
+    "irr_pretrend_ci": {
+      "value": null,
+      "text": "0.91 (95% CI 0.88 to 0.94)",
+      "note": ""
+    },
+    "nb_alpha": {
+      "value": 0.006436618389769647,
+      "text": "0.006",
+      "note": ""
+    },
+    "mean_pre_year": {
+      "value": 61.36363636363637,
+      "text": "61",
+      "note": ""
+    },
+    "mean_summer": {
+      "value": 31.0,
+      "text": "31",
+      "note": ""
+    },
+    "mean_later": {
+      "value": 135.16666666666666,
+      "text": "135",
+      "note": ""
+    },
+    "may2020": {
+      "value": 79.0,
+      "text": "79",
+      "note": ""
+    },
+    "aug2020": {
+      "value": 37.0,
+      "text": "37",
+      "note": ""
+    },
+    "sep2020": {
+      "value": 174.0,
+      "text": "174",
+      "note": ""
+    },
+    "api_pre": {
+      "value": 2.468430034129693,
+      "text": "2.47",
+      "note": ""
+    },
+    "api_later": {
+      "value": 2.3292231812577064,
+      "text": "2.33",
+      "note": ""
+    },
+    "taser_2016": {
+      "value": 5.537902859736723,
+      "text": "6",
+      "note": ""
+    },
+    "black_2016": {
+      "value": 65.5550262029538,
+      "text": "66",
+      "note": ""
+    },
+    "chem_2016": {
+      "value": 23.740354062641853,
+      "text": "24",
+      "note": ""
+    },
+    "taser_2017": {
+      "value": 7.005708354955891,
+      "text": "7",
+      "note": ""
+    },
+    "black_2017": {
+      "value": 62.7906976744186,
+      "text": "63",
+      "note": ""
+    },
+    "chem_2017": {
+      "value": 18.266735858847948,
+      "text": "18",
+      "note": ""
+    },
+    "taser_2018": {
+      "value": 7.581967213114754,
+      "text": "8",
+      "note": ""
+    },
+    "black_2018": {
+      "value": 61.313076505697225,
+      "text": "61",
+      "note": ""
+    },
+    "chem_2018": {
+      "value": 13.473360655737704,
+      "text": "13",
+      "note": ""
+    },
+    "taser_2019": {
+      "value": 8.114794656110837,
+      "text": "8",
+      "note": ""
+    },
+    "black_2019": {
+      "value": 66.55948553054662,
+      "text": "67",
+      "note": ""
+    },
+    "chem_2019": {
+      "value": 11.627906976744185,
+      "text": "12",
+      "note": ""
+    },
+    "taser_2020": {
+      "value": 10.72156543008561,
+      "text": "11",
+      "note": ""
+    },
+    "black_2020": {
+      "value": 66.35730858468676,
+      "text": "66",
+      "note": ""
+    },
+    "chem_2020": {
+      "value": 6.196494088870771,
+      "text": "6",
+      "note": ""
+    },
+    "taser_2021": {
+      "value": 20.050654284508234,
+      "text": "20",
+      "note": ""
+    },
+    "black_2021": {
+      "value": 62.66156055528961,
+      "text": "63",
+      "note": ""
+    },
+    "chem_2021": {
+      "value": 2.8704094554664414,
+      "text": "3",
+      "note": ""
+    },
+    "n_nbhd": {
+      "value": 86,
+      "text": "86",
+      "note": ""
+    },
+    "gini_nbhd": {
+      "value": 0.6456599078179492,
+      "text": "0.65",
+      "note": ""
+    },
+    "top_ten_share": {
+      "value": 53.183873398643556,
+      "text": "53",
+      "note": ""
+    },
+    "top_nbhd": {
+      "value": "Downtown West",
+      "text": "Downtown West",
+      "note": ""
+    },
+    "top_nbhd_share": {
+      "value": 23.492840994724943,
+      "text": "23",
+      "note": ""
+    },
+    "rho_nbhd_prepost": {
+      "value": 0.8693149027587025,
+      "text": "0.87",
+      "note": ""
+    },
+    "pct_injury_recorded": {
+      "value": 23.806576402321085,
+      "text": "24",
+      "note": ""
+    },
+    "inj_bodily": {
+      "value": 54.05632618747372,
+      "text": "54",
+      "note": ""
+    },
+    "inj_taser": {
+      "value": 53.41614906832298,
+      "text": "53",
+      "note": ""
+    },
+    "inj_chemical": {
+      "value": 23.837209302325583,
+      "text": "24",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.011666666666666665,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "annual": {
+      "caption": "Use of force by year (2021: January-August only)",
+      "rows": [
+        {
+          "Year": 2016,
+          "Incidents": 951,
+          "Force actions": 2203,
+          "Bodily force (%)": 66.2278710849,
+          "Chemical irritant (%)": 23.7403540626,
+          "Taser (%)": 5.5379028597,
+          "Black subjects (%)": 65.555026203,
+          "Race missing (%)": 4.7208352247
+        },
+        {
+          "Year": 2017,
+          "Incidents": 846,
+          "Force actions": 1927,
+          "Bodily force (%)": 69.9014011417,
+          "Chemical irritant (%)": 18.2667358588,
+          "Taser (%)": 7.005708355,
+          "Black subjects (%)": 62.7906976744,
+          "Race missing (%)": 4.0477426051
+        },
+        {
+          "Year": 2018,
+          "Incidents": 762,
+          "Force actions": 1952,
+          "Bodily force (%)": 73.8729508197,
+          "Chemical irritant (%)": 13.4733606557,
+          "Taser (%)": 7.5819672131,
+          "Black subjects (%)": 61.3130765057,
+          "Race missing (%)": 5.5840163934
+        },
+        {
+          "Year": 2019,
+          "Incidents": 734,
+          "Force actions": 2021,
+          "Bodily force (%)": 76.2493814943,
+          "Chemical irritant (%)": 11.6279069767,
+          "Taser (%)": 8.1147946561,
+          "Black subjects (%)": 66.5594855305,
+          "Race missing (%)": 7.6694705591
+        },
+        {
+          "Year": 2020,
+          "Incidents": 1079,
+          "Force actions": 2453,
+          "Bodily force (%)": 77.7007745618,
+          "Chemical irritant (%)": 6.1964940889,
+          "Taser (%)": 10.7215654301,
+          "Black subjects (%)": 66.3573085847,
+          "Race missing (%)": 12.1483897269
+        },
+        {
+          "Year": 2021,
+          "Incidents": 938,
+          "Force actions": 2369,
+          "Bodily force (%)": 73.2376530182,
+          "Chemical irritant (%)": 2.8704094555,
+          "Taser (%)": 20.0506542845,
+          "Black subjects (%)": 62.6615605553,
+          "Race missing (%)": 11.8193330519
+        }
+      ]
+    }
+  },
+  "figures": {
+    "trend_mix": "reports/figures/trend_mix.pdf"
+  }
+}

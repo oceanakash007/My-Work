@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Predicting hotel room rates at booking time: time-based validation halves the apparent accuracy of machine-learning models}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Revenue management depends on predicting what guests will pay for rooms. Booking records contain rich information, but naive validation and fields recorded after booking can make predictive models look better than they will be in use.
+
+\noindent\textbf{Methods.} We analysed \RN{} bookings at a Lisbon resort hotel with arrivals from \RFirst{} to \RLast, predicting the average daily rate from information available at booking. Models were trained on arrivals before May 2017 (\RNTrain) and tested on later arrivals (\RNTest): last year's rate for the same date, ridge regression with one-hot categories and seasonal splines, and LightGBM. We compared time-based and random splits, and added post-booking fields (assigned room type, booking changes) to assess leakage.
+
+\noindent\textbf{Results.} The median rate was EUR \RAdrMed{}. Last year's rate for the date gave a mean absolute error (MAE) of EUR \RMaeHistCi. Ridge regression reduced this to \RMaeRidgeCi{} and LightGBM to \RMaeGbmCi{} (MAPE \RMapeGbm\%), a further \RDiffGbmRidgeCi{} improvement. A random 75/25 split gave an MAE of \RMaeRandom{} for the same model, about half the time-based error. Adding post-booking fields changed the MAE only slightly (\RMaeLeak). Last year's rate, reserved room type, lead time and travel agent were the most important features.
+
+\noindent\textbf{Conclusions.} Booking-time models substantially improve on historical rates, but random-split validation overstates their accuracy by a factor of two because rates drift over time. Time-based validation and explicit audits of when each field becomes known should be standard in hospitality analytics.
+\end{abstract}
+
+\keywords{hotel revenue management; average daily rate; gradient boosting; time-based validation; data leakage; forecasting}
+
+\section{Introduction}
+
+Hotels adjust room prices continually to match demand, and revenue management systems rely on forecasts of demand and rates \citep{kimes1989basics, weatherford2003hotel}. Public booking datasets from two Portuguese hotels \citep{antonio2019hotel} are widely used to develop such models. They contain fields recorded at different times: some are known when a guest books (lead time, room type requested, distribution channel), others only later (room actually assigned, number of changes to the booking).
+
+Two evaluation problems can make predictive models look better than they are. Random cross-validation on time-ordered data lets models learn from bookings close in time to those they predict \citep{bergmeir2012use, roberts2017cross}. Fields recorded after the prediction time leak information about the outcome \citep{kaufman2012leakage, kapoor2023leakage}. We quantify both for predicting the average daily rate at booking.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data, from the R \texttt{modeldata} package, contain \RN{} bookings at the ``Resort Hotel'' in Lisbon \citep{antonio2019hotel}, filtered by the package authors to arrivals after the first half of 2016, with the average daily rate (EUR), lead time, length of stay by weekend and weekday nights, numbers of adults, children and babies, meal plan, country, market segment, distribution channel, guest history, reserved and assigned room type, booking changes, waiting-list days, agent and company (anonymised), customer type, parking and special requests, holiday indicators and the hotel's historical average rate for the same date in 2016. In \RPctUpgraded\% of bookings the assigned room differed from the reserved room.
+
+\subsection{Models and validation}
+
+The test set comprised arrivals from 1 May 2017; models were trained on earlier arrivals. Predictors were those known at booking; categories with fewer than 30 training bookings were pooled. Models were: (1) the historical rate for the arrival date multiplied by the median ratio of rate to historical rate in training; (2) ridge regression of log rate with one-hot categories, a periodic spline in day of year and standardised numeric variables; (3) LightGBM \citep{ke2017lightgbm} with absolute-error loss and native categorical handling. To assess leakage, LightGBM was refitted with assigned room type and booking changes added. To assess validation design, LightGBM was refitted on a random 75\% of all bookings and evaluated on the other 25\%. Importance was measured by the increase in test MAE when a feature was permuted \citep{fisher2019all}. Confidence intervals came from a bootstrap over arrival dates. Analyses used Python with scikit-learn and LightGBM (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Accuracy}
+
+Table~\ref{tab:accuracy} summarises test-set accuracy. Last year's rate for the date had an MAE of EUR \RMaeHistCi{} (MAPE \RMapeHist\%). Ridge regression reduced the MAE to \RMaeRidgeCi{} and LightGBM to \RMaeGbmCi{} (MAPE \RMapeGbm\%), \RDiffGbmRidgeCi{} below ridge. Figure~\ref{fig:test} shows that LightGBM tracked daily mean rates through the 2017 summer season.
+
+\input{generated/accuracy.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{test_period}
+\caption{Observed and predicted daily mean average daily rate for test-period arrivals (May--August 2017).}
+\label{fig:test}
+\end{figure}
+
+\subsection{Validation design and leakage}
+
+With a random split, the same LightGBM specification had an MAE of EUR \RMaeRandom{} (MAPE \RMapeRandom\%), roughly half the time-based error. Adding post-booking fields reduced the time-based MAE only from \RMaeGbm{} to \RMaeLeak{}.
+
+\subsection{Important features}
+
+The historical rate for the date was by far the most important feature (permutation increase in MAE EUR \RTopFeatImp), followed by reserved room type, lead time, travel agent and meal plan (Table~\ref{tab:importance}).
+
+\input{generated/importance.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Booking-time information allowed rates to be predicted with a typical error of about 13\%, much better than last year's rate for the same date. The choice of validation design mattered far more than the choice of model or the inclusion of leaky fields: a random split halved the apparent error.
+
+\subsection{Interpretation}
+
+Rates for the same arrival dates and similar bookings are strongly correlated, so a random split places near-duplicates of test bookings in the training data. In use, a model must predict rates for future dates whose price level has not yet been observed, which time-based validation mimics \citep{bergmeir2012use, roberts2017cross}. The small effect of post-booking fields in this dataset, despite one in five guests being upgraded, suggests that room assignment adds little beyond the reserved type; in other datasets leakage can be much more damaging \citep{kaufman2012leakage}. The dominance of the historical rate reflects strong seasonality in resort pricing.
+
+\subsection{Strengths and limitations}
+
+Strengths include a strict time-based design, a transparent baseline, explicit comparison of validation designs and leakage, and bootstrap intervals that respect clustering by date. Limitations: one hotel and one test period (a single summer season); the package's filtering of bookings defines the population, which may not represent all demand; competitors' prices and occupancy are not available; agent and company names are anonymised; and model hyperparameters were not tuned.
+
+\section{Conclusions}
+
+Machine-learning models can predict resort hotel rates at booking time with errors around 13\%, but only time-based validation gives realistic estimates. Analysts should audit when each field becomes available and validate on future periods.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{hotel\_rates} from the R \texttt{modeldata} package \citep{antonio2019hotel}, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of public, anonymised booking data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

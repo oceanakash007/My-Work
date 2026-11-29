@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Does gradient boosting improve motor insurance pricing over generalised linear models? An out-of-sample comparison on Australian vehicle policies}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Generalised linear models (GLMs) are the industry standard for insurance pricing because they are transparent and easy to regulate. Gradient boosting machines can capture interactions and nonlinearities and have been reported to improve risk segmentation, but their advantage depends on the richness of rating information.
+
+\noindent\textbf{Methods.} We used \RN{} one-year vehicle policies (\RExposure{} policy-years of exposure, \RNClaims{} claims) from the de Jong--Heller data. On a 75\%/25\% split, we compared a Poisson frequency and gamma severity GLM, a Tweedie GLM for loss cost, a Tweedie LightGBM model, and a Poisson LightGBM frequency model combined with GLM severity. Rating factors were vehicle value, body type and age, driver sex and age category, and area. Models were assessed by the normalised Gini index of the ordered Lorenz curve with bootstrap intervals, calibration of total losses, lift by decile and Poisson deviance for frequency.
+
+\noindent\textbf{Results.} Claim frequency was \RFreq{} per policy-year and mean severity \$\RMeanSev{}. All models had weak discrimination: the frequency--severity GLM had a Gini of \RGiniGlmfsCi{} and the Tweedie LightGBM \RGiniGbmCi{} (difference \RGiniDiffCi{}). Boosting did not improve frequency deviance (\RDevGbm{} vs \RDevGlm{} for the GLM and \RDevNull{} for the null model) and the Tweedie LightGBM under-predicted total losses (ratio \RAeGbm{}). The GLM identified young drivers (relativity \RRelAgeOne{}) and coupes as higher risk.
+
+\noindent\textbf{Conclusions.} With a small set of coarse rating factors, gradient boosting offers no improvement over a well-specified GLM, and both rank risks only weakly. The value of machine learning in pricing depends on richer rating information, and GLMs remain a sound baseline.
+\end{abstract}
+
+\keywords{insurance pricing; generalised linear model; Tweedie; gradient boosting; Gini index; frequency--severity; actuarial science}
+
+\section{Introduction}
+
+Non-life insurance premiums are usually set with GLMs: a Poisson model for claim frequency with exposure as offset and a gamma model for claim severity, or a single Tweedie model for loss cost \citep{jorgensen1994fitting, ohlsson2010non, goldburd2016generalized}. GLMs produce multiplicative tariffs that are easy to explain and file with regulators. Tree-based gradient boosting can model interactions automatically and has been shown to improve premium prediction in some portfolios \citep{yang2018insurance, henckaerts2021boosting}.
+
+Model comparison in pricing is usually based on the Gini index of the ordered Lorenz curve, which measures how well a model separates high- and low-loss policies \citep{frees2014insurance}, together with calibration of total premium. We compare GLM and boosting approaches on a widely used public motor dataset \citep{dejong2008generalized} to ask whether boosting improves risk ranking when rating information is limited.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data, from the R \texttt{insuranceData} package, describe \RN{} one-year vehicle insurance policies taken out in 2004 or 2005, with exposure, number of claims and total claim cost, vehicle value, body type and age (four categories), driver sex, driver age (six categories) and area (six categories) \citep{dejong2008generalized}. In total there were \RNClaims{} claims over \RExposure{} policy-years (\RPctClaim\% of policies had a claim); the 99th percentile of claim cost was \$\RSevPNineNine{} and the maximum \$\RSevMax{}. Vehicle value was banded for the GLMs, and body types with fewer than 500 policies were grouped. Policies were randomly split into training (\RNTrain{}) and test (\RNTest{}) sets.
+
+\subsection{Models}
+
+(1) \emph{Frequency--severity GLM}: Poisson regression of claim counts with log exposure offset and gamma regression (log link) of average claim size weighted by the number of claims; the pure premium is their product. (2) \emph{Tweedie GLM}: loss cost per unit exposure with variance power 1.6, weighted by exposure. (3) \emph{Tweedie LightGBM} \citep{ke2017lightgbm} on loss cost with exposure weights, using vehicle value as a continuous feature and the other factors as categorical, with 400 trees, learning rate 0.02, 15 leaves and minimum leaf size 200, fixed in advance. (4) \emph{Poisson LightGBM} for frequency multiplied by the GLM severity.
+
+\subsection{Evaluation}
+
+On the test set, policies were ordered by predicted loss cost and the normalised Gini index computed from the exposure-weighted ordered Lorenz curve of claim costs \citep{frees2014insurance}, with 95\% intervals from \num{300} bootstrap resamples of policies and a paired interval for the difference between boosting and GLM. We also report the ratio of predicted to observed total losses, observed loss cost by decile of predicted risk, and Poisson deviance of frequency predictions. Analyses used Python with statsmodels and LightGBM (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Portfolio}
+
+Claim frequency was \RFreq{} per policy-year, mean severity \$\RMeanSev{} and loss cost \$\RLossCost{} per policy-year. The frequency GLM found \RNSigRel{} statistically significant relativities (Table~\ref{tab:relativities}): drivers in the youngest age category had \RRelAgeOne{} times the reference frequency and the oldest \RRelAgeSix{}, coupes were riskier and utility vehicles less risky. Severity varied little by rating factor (\RSevNSig{} of \RSevNPar{} coefficients significant).
+
+\input{generated/relativities.tex}
+
+\subsection{Model comparison}
+
+Discrimination was weak for all models (Table~\ref{tab:ranking}). The frequency--severity GLM had a Gini of \RGiniGlmfsCi{}, the Tweedie GLM \RGiniTweglmCi{}, the Tweedie LightGBM \RGiniGbmCi{} and the hybrid \RGiniGbmfsCi{}. The difference between Tweedie LightGBM and the frequency--severity GLM was \RGiniDiffCi{}. Frequency deviance was almost the same for all models (null \RDevNull{}, GLM \RDevGlm{}, LightGBM \RDevGbm{}). The GLMs and the hybrid reproduced total losses closely (ratio \RAeGlmfs{}), whereas the Tweedie LightGBM under-predicted them (\RAeGbm{}). Lift charts (Figure~\ref{fig:lift}) show a modest gradient in observed loss cost across GLM deciles, with substantial noise.
+
+\input{generated/ranking.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{lift}
+\caption{Observed and predicted loss cost per policy-year by decile of predicted risk in the test set for the frequency--severity GLM and the Tweedie LightGBM.}
+\label{fig:lift}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+In this portfolio, gradient boosting did not improve on GLMs for pricing. Both approaches separated risks only weakly, with Gini indices below 0.1, and the Tweedie boosting model was less well calibrated.
+
+\subsection{Interpretation}
+
+The available rating factors are few and coarse, mostly categorical with a handful of levels, so there is little nonlinear structure for boosting to exploit and many opportunities to fit noise in rare, highly skewed claim costs. Reported gains from boosting come from portfolios with richer information, such as continuous driver ages, vehicle characteristics, bonus--malus histories and geography \citep{henckaerts2021boosting, yang2018insurance}. Calibration matters as much as ranking for pricing, and Gini comparisons alone can be misleading if models are not auto-calibrated \citep{wuthrich2023model}; here the GLMs had both comparable ranking and better calibration.
+
+\subsection{Strengths and limitations}
+
+Strengths include an out-of-sample design, several standard pricing models, bootstrap inference for the Gini index and attention to calibration. Limitations: a single random split; hyperparameters were fixed rather than tuned; the data are from 2004--2005 and include only basic rating factors; large claims were not capped or modelled separately; and Gini intervals are wide because claims are rare.
+
+\section{Conclusions}
+
+With limited rating information, a well-specified frequency--severity GLM is as good as gradient boosting for motor insurance pricing and is better calibrated and easier to explain. Investment in richer rating data is likely to matter more than model choice.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{dataCar} from the R \texttt{insuranceData} package \citep{dejong2008generalized}, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of public, de-identified policy data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

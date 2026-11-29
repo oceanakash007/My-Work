@@ -1,0 +1,500 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:causaldata/mortgages"
+      },
+      "analysis": {
+        "bandwidth": 12,
+        "bandwidths": [
+          4,
+          6,
+          8,
+          10,
+          12,
+          16,
+          20,
+          24
+        ],
+        "placebo_cutoffs": [
+          -24,
+          -20,
+          -16,
+          -12,
+          -8,
+          8,
+          12
+        ],
+        "donut": 1
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 6.1
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 214144,
+      "text": "214,144",
+      "note": ""
+    },
+    "n_states": {
+      "value": 52,
+      "text": "52",
+      "note": ""
+    },
+    "n_quarters": {
+      "value": 84,
+      "text": "84",
+      "note": ""
+    },
+    "x_min": {
+      "value": -54.5,
+      "text": "-54.5",
+      "note": ""
+    },
+    "x_max": {
+      "value": 28.5,
+      "text": "28.5",
+      "note": ""
+    },
+    "pct_vet": {
+      "value": 49.69413105200239,
+      "text": "49.7",
+      "note": ""
+    },
+    "pct_own": {
+      "value": 40.02400254034668,
+      "text": "40.0",
+      "note": ""
+    },
+    "pct_vet_early": {
+      "value": 76.22432958613327,
+      "text": "76",
+      "note": ""
+    },
+    "pct_vet_late": {
+      "value": 0.0,
+      "text": "0",
+      "note": ""
+    },
+    "n_window": {
+      "value": 56901,
+      "text": "56,901",
+      "note": ""
+    },
+    "vet_left": {
+      "value": 50.249728555917486,
+      "text": "50",
+      "note": ""
+    },
+    "vet_right": {
+      "value": 38.437569552637434,
+      "text": "38",
+      "note": ""
+    },
+    "fs": {
+      "value": -12.132268015193102,
+      "text": "-12.1",
+      "note": ""
+    },
+    "fs_lo": {
+      "value": -17.313283546506113,
+      "text": "-17.3",
+      "note": ""
+    },
+    "fs_hi": {
+      "value": -6.951252483880091,
+      "text": "-7.0",
+      "note": ""
+    },
+    "fs_ci": {
+      "value": null,
+      "text": "-12.1 (95% CI -17.3 to -7.0)",
+      "note": ""
+    },
+    "rf": {
+      "value": -2.26036519492733,
+      "text": "-2.3",
+      "note": ""
+    },
+    "rf_lo": {
+      "value": -3.714297725746168,
+      "text": "-3.7",
+      "note": ""
+    },
+    "rf_hi": {
+      "value": -0.8064326641084927,
+      "text": "-0.8",
+      "note": ""
+    },
+    "rf_ci": {
+      "value": null,
+      "text": "-2.3 (95% CI -3.7 to -0.8)",
+      "note": ""
+    },
+    "fz": {
+      "value": 18.63101929578451,
+      "text": "18.6",
+      "note": ""
+    },
+    "fz_lo": {
+      "value": 4.658984960046977,
+      "text": "4.7",
+      "note": ""
+    },
+    "fz_hi": {
+      "value": 32.60305363152205,
+      "text": "32.6",
+      "note": ""
+    },
+    "fz_ci": {
+      "value": null,
+      "text": "18.6 (95% CI 4.7 to 32.6)",
+      "note": ""
+    },
+    "fs_t": {
+      "value": -4.589688096100373,
+      "text": "-4.6",
+      "note": ""
+    },
+    "fz_se_ratio": {
+      "value": 1.0188340036065875,
+      "text": "1.0",
+      "note": ""
+    },
+    "fz_cov": {
+      "value": 17.58772193682842,
+      "text": "17.6",
+      "note": ""
+    },
+    "fz_cov_lo": {
+      "value": 3.3414465451620385,
+      "text": "3.3",
+      "note": ""
+    },
+    "fz_cov_hi": {
+      "value": 31.8339973284948,
+      "text": "31.8",
+      "note": ""
+    },
+    "fz_cov_ci": {
+      "value": null,
+      "text": "17.6 (95% CI 3.3 to 31.8)",
+      "note": ""
+    },
+    "bal_nonwhite": {
+      "value": 0.12850381911786826,
+      "text": "0.1",
+      "note": ""
+    },
+    "bal_nonwhite_lo": {
+      "value": -0.8698240119567155,
+      "text": "-0.9",
+      "note": ""
+    },
+    "bal_nonwhite_hi": {
+      "value": 1.1268316501924522,
+      "text": "1.1",
+      "note": ""
+    },
+    "bal_nonwhite_ci": {
+      "value": null,
+      "text": "0.1 (95% CI -0.9 to 1.1)",
+      "note": ""
+    },
+    "dens": {
+      "value": -1.643430834637316,
+      "text": "-1.6",
+      "note": ""
+    },
+    "dens_lo": {
+      "value": -7.087265733160978,
+      "text": "-7.1",
+      "note": ""
+    },
+    "dens_hi": {
+      "value": 3.800404063886345,
+      "text": "3.8",
+      "note": ""
+    },
+    "dens_ci": {
+      "value": null,
+      "text": "-1.6 (95% CI -7.1 to 3.8)",
+      "note": ""
+    },
+    "kink_vet": {
+      "value": -1.8005549175425226,
+      "text": "-1.80",
+      "note": ""
+    },
+    "kink_vet_t": {
+      "value": -3.150457775210462,
+      "text": "-3.2",
+      "note": ""
+    },
+    "kink_own": {
+      "value": -0.0526640469250673,
+      "text": "-0.05",
+      "note": ""
+    },
+    "kink_own_lo": {
+      "value": -0.41849089928061406,
+      "text": "-0.42",
+      "note": ""
+    },
+    "kink_own_hi": {
+      "value": 0.3131628054304795,
+      "text": "0.31",
+      "note": ""
+    },
+    "kink_own_ci": {
+      "value": null,
+      "text": "-0.05 (95% CI -0.42 to 0.31)",
+      "note": ""
+    },
+    "rkd_lo": {
+      "value": -17.392571722160966,
+      "text": "-17",
+      "note": ""
+    },
+    "rkd_hi": {
+      "value": 23.242329084401884,
+      "text": "23",
+      "note": ""
+    },
+    "rkd": {
+      "value": 2.924878681120459,
+      "text": "2.9",
+      "note": ""
+    },
+    "slope_vet_left": {
+      "value": -0.8908473212414639,
+      "text": "-0.89",
+      "note": ""
+    },
+    "quad": {
+      "value": 48.62048968181692,
+      "text": "48.6",
+      "note": ""
+    },
+    "donut_est": {
+      "value": 12.475787345382681,
+      "text": "12.5",
+      "note": ""
+    },
+    "white_est": {
+      "value": 20.616943573404154,
+      "text": "20.6",
+      "note": ""
+    },
+    "nonwhite_est": {
+      "value": -8.807317772841564,
+      "text": "-8.8",
+      "note": ""
+    },
+    "nonwhite_lo": {
+      "value": -35.340263233855076,
+      "text": "-35.3",
+      "note": ""
+    },
+    "nonwhite_hi": {
+      "value": 17.725627688171947,
+      "text": "17.7",
+      "note": ""
+    },
+    "bw_min": {
+      "value": 15.903789712128072,
+      "text": "15.9",
+      "note": ""
+    },
+    "bw_max": {
+      "value": 71.23262116582283,
+      "text": "71.2",
+      "note": ""
+    },
+    "bw_small_lo": {
+      "value": -18.647636057796426,
+      "text": "-18.6",
+      "note": ""
+    },
+    "bw_small_fs": {
+      "value": -2.754260368379324,
+      "text": "-2.8",
+      "note": ""
+    },
+    "bw_small_est": {
+      "value": 71.23262116582283,
+      "text": "71.2",
+      "note": ""
+    },
+    "bw_big_min": {
+      "value": 15.903789712128072,
+      "text": "15.9",
+      "note": ""
+    },
+    "bw_big_max": {
+      "value": 18.63101929578451,
+      "text": "18.6",
+      "note": ""
+    },
+    "bw_small_hi": {
+      "value": 161.1128783894421,
+      "text": "161.1",
+      "note": ""
+    },
+    "n_placebo_sig": {
+      "value": 2,
+      "text": "2",
+      "note": ""
+    },
+    "n_placebo": {
+      "value": 7,
+      "text": "7",
+      "note": ""
+    },
+    "placebo_max_abs": {
+      "value": 1.6330853257048306,
+      "text": "1.6",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.10166666666666666,
+      "text": "0.1",
+      "note": ""
+    }
+  },
+  "tables": {
+    "robustness": {
+      "caption": "Fuzzy RD estimates of the effect of veteran status on home ownership",
+      "rows": [
+        {
+          "Specification": "Main: linear, triangular, h = 12",
+          "n": 56901,
+          "First stage (pp)": -12.1322680152,
+          "Effect of veteran status (pp)": 18.6310192958,
+          "Lower 95%": 4.65898496,
+          "Upper 95%": 32.6030536315
+        },
+        {
+          "Specification": "Main + state fixed effects and race",
+          "n": 56901,
+          "First stage (pp)": -12.1322680152,
+          "Effect of veteran status (pp)": 17.5877219368,
+          "Lower 95%": 3.3414465452,
+          "Upper 95%": 31.8339973285
+        },
+        {
+          "Specification": "Quadratic, h = 12",
+          "n": 56901,
+          "First stage (pp)": -4.9764760375,
+          "Effect of veteran status (pp)": 48.6204896818,
+          "Lower 95%": 0.1028118349,
+          "Upper 95%": 97.1381675287
+        },
+        {
+          "Specification": "Uniform kernel, h = 12",
+          "n": 56901,
+          "First stage (pp)": -15.352812499,
+          "Effect of veteran status (pp)": 15.4249766733,
+          "Lower 95%": 5.2124928607,
+          "Upper 95%": 25.637460486
+        },
+        {
+          "Specification": "Donut: drop |x| < 1",
+          "n": 52402,
+          "First stage (pp)": -17.6140238354,
+          "Effect of veteran status (pp)": 12.4757873454,
+          "Lower 95%": 2.6424818369,
+          "Upper 95%": 22.3090928538
+        },
+        {
+          "Specification": "White men",
+          "n": 50841,
+          "First stage (pp)": -12.6146441999,
+          "Effect of veteran status (pp)": 20.6169435734,
+          "Lower 95%": 4.3059949427,
+          "Upper 95%": 36.9278922041
+        },
+        {
+          "Specification": "Nonwhite men",
+          "n": 6060,
+          "First stage (pp)": -8.1226031385,
+          "Effect of veteran status (pp)": -8.8073177728,
+          "Lower 95%": -35.3402632339,
+          "Upper 95%": 17.7256276882
+        }
+      ]
+    },
+    "placebo": {
+      "caption": "Reduced-form jumps in home ownership at placebo cutoffs",
+      "rows": [
+        {
+          "Placebo cutoff": -24,
+          "Jump in ownership (pp)": -1.3965856797,
+          "Lower 95%": -2.7525487235,
+          "Upper 95%": -0.0406226359
+        },
+        {
+          "Placebo cutoff": -20,
+          "Jump in ownership (pp)": -0.522845916,
+          "Lower 95%": -1.6122482483,
+          "Upper 95%": 0.5665564163
+        },
+        {
+          "Placebo cutoff": -16,
+          "Jump in ownership (pp)": 0.5627503685,
+          "Lower 95%": -0.6501292116,
+          "Upper 95%": 1.7756299485
+        },
+        {
+          "Placebo cutoff": -12,
+          "Jump in ownership (pp)": 0.2418671115,
+          "Lower 95%": -1.5228614789,
+          "Upper 95%": 2.0065957019
+        },
+        {
+          "Placebo cutoff": -8,
+          "Jump in ownership (pp)": 1.3981736459,
+          "Lower 95%": -1.1020391122,
+          "Upper 95%": 3.8983864039
+        },
+        {
+          "Placebo cutoff": 8,
+          "Jump in ownership (pp)": 1.6330853257,
+          "Lower 95%": 0.426293909,
+          "Upper 95%": 2.8398767424
+        },
+        {
+          "Placebo cutoff": 12,
+          "Jump in ownership (pp)": -0.5196445922,
+          "Lower 95%": -1.8041995349,
+          "Upper 95%": 0.7649103505
+        }
+      ]
+    }
+  },
+  "figures": {
+    "rd_plots": "reports/figures/rd_plots.pdf",
+    "bandwidth": "reports/figures/bandwidth.pdf"
+  }
+}

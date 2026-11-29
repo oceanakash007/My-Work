@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:bayesrules/pop_vs_soda
+analysis:
+  k_clusters: 4
+  n_boot: 1000

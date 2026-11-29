@@ -1,0 +1,331 @@
+# The golden set: 42 hand-labelled cases over the five committed sample
+# documents.
+#
+# Three kinds, because this system has three kinds of output and they fail
+# differently:
+#
+#   fields     an extracted value, WITH the page and clause it must be anchored
+#              to and the queue it must land in. Anchoring and routing are
+#              asserted case by case, not averaged away -- a right value with a
+#              citation pointing at the wrong paragraph is a compliance failure,
+#              not a near miss.
+#   issues     a contradiction the corpus contains on purpose. If a rule stops
+#              firing, nothing else in the suite notices.
+#   questions  an answer, and the ROUTE it must be answered by. A structured
+#              question answered by retrieval returns a plausible subset and says
+#              nothing about being incomplete.
+#
+# Every expected page and clause below was read off the rendered documents by
+# hand. `scripts/make_corpus.py` generates those documents, so a change there
+# must be reflected here -- and CI regenerates the PDFs and reruns this set,
+# which is what keeps the two honest.
+
+fields:
+  # -- msa-northwind: the clean agreement --------------------------------------- #
+
+  - doc_id: msa-northwind
+    field: document_type
+    expect: MASTER SERVICES AGREEMENT
+    expect_page: 1
+
+  - doc_id: msa-northwind
+    field: effective_date
+    expect: "2025-03-14"
+    expect_page: 1
+    notes: >
+      Stated in the recital, not under "Section 2. Term" where the rule hints.
+      Found by the second, whole-document pass and scored lower for it.
+
+  - doc_id: msa-northwind
+    field: expiry_date
+    expect: "2028-03-13"
+    expect_page: 1
+    expect_clause: "Section 2"
+
+  - doc_id: msa-northwind
+    field: termination_notice_days
+    expect: "60"
+    expect_page: 1
+    expect_clause: "3.1"
+
+  - doc_id: msa-northwind
+    field: cure_period_days
+    expect: "30"
+    expect_page: 1
+    expect_clause: "3.2"
+
+  - doc_id: msa-northwind
+    field: liability_cap
+    expect: GBP 1200000
+    expect_page: 2
+    expect_clause: "5.1"
+
+  - doc_id: msa-northwind
+    field: charges_cap
+    expect: GBP 2400000
+    expect_page: 2
+    expect_clause: "4.1"
+
+  - doc_id: msa-northwind
+    field: payment_terms_days
+    expect: "30"
+    expect_page: 2
+    expect_clause: "4.2"
+
+  - doc_id: msa-northwind
+    field: governing_law
+    expect: England and Wales
+    expect_page: 2
+    expect_clause: "7.1"
+    notes: Not "England" — a pattern breaking on the conjunction stores a place with no legal system.
+
+  - doc_id: msa-northwind
+    field: jurisdiction
+    expect: England and Wales
+    expect_page: 2
+    expect_clause: "7.1"
+
+  - doc_id: msa-northwind
+    field: data_breach_notice_hours
+    expect: "72"
+    expect_page: 2
+    expect_clause: "6.2"
+
+  - doc_id: msa-northwind
+    field: insurance_requirement
+    expect: GBP 5000000
+    expect_page: 2
+    expect_clause: "8.1"
+
+  - doc_id: msa-northwind
+    field: renewal_notice_days
+    expect: "90"
+    expect_page: 1
+    expect_clause: "Section 2"
+
+  - doc_id: msa-northwind
+    field: auto_renews
+    expect: "true"
+    expect_page: 1
+
+  # -- msa-brightline: the awkward one -------------------------------------------- #
+
+  - doc_id: msa-brightline
+    field: effective_date
+    expect: "2025-09-02"
+    expect_page: 1
+    notes: Roman-numeral article numbering; the date is under "ARTICLE II — DURATION".
+
+  - doc_id: msa-brightline
+    field: expiry_date
+    expect: "2027-09-01"
+    expect_page: 1
+    expect_clause: "2.1"
+
+  - doc_id: msa-brightline
+    field: termination_notice_days
+    expect: "90"
+    expect_page: 1
+    expect_status: needs_review
+    notes: >
+      "three months' notice", stated in words with no figure. Converted at 30
+      days to the month and flagged, because a period written in words has no
+      bracketed figure to check it against and the month-length convention is
+      ours rather than the document's.
+
+  - doc_id: msa-brightline
+    field: liability_cap
+    expect: EUR 850000
+    expect_page: 2
+    expect_clause: "5.1"
+    notes: Written in words AND figures; the bracketed figure is the authoritative one.
+
+  - doc_id: msa-brightline
+    field: payment_terms_days
+    expect: "45"
+    expect_page: 1
+    expect_clause: "3.2"
+
+  - doc_id: msa-brightline
+    field: governing_law
+    expect: Germany
+    expect_page: 2
+    expect_clause: "6.1"
+
+  - doc_id: msa-brightline
+    field: jurisdiction
+    expect: Munich
+    expect_page: 2
+    expect_clause: "6.1"
+
+  - doc_id: msa-brightline
+    field: data_breach_notice_hours
+    expect: "24"
+    expect_page: 2
+    expect_clause: "7.2"
+
+  - doc_id: msa-brightline
+    field: charges_cap
+    expect: EUR 1750000
+    expect_page: 1
+    expect_clause: "3.1"
+
+  - doc_id: msa-brightline
+    field: auto_renews
+    expect: "false"
+    expect_status: needs_review
+    expect_anchor: false
+    notes: >
+      Absence recorded as false rather than unknown, at 0.70 — below the
+      threshold, so a human confirms there really is no renewal clause.
+
+  # -- sow-harbourgate: the one that must be flagged --------------------------------- #
+
+  - doc_id: sow-harbourgate
+    field: effective_date
+    expect: "2026-06-01"
+    expect_page: 1
+    expect_status: needs_review
+    notes: Flagged by the cross-field rule, not by its own confidence.
+
+  - doc_id: sow-harbourgate
+    field: expiry_date
+    expect: "2026-01-12"
+    expect_page: 1
+    expect_clause: "Section 2"
+    expect_status: needs_review
+    notes: >
+      THE case in the Definition of Done. The expiry precedes the effective date
+      by 140 days. Both values are extracted correctly and at high confidence;
+      it is their relationship that is impossible, which is exactly why
+      confidence alone cannot catch this and a cross-field rule must.
+
+  - doc_id: sow-harbourgate
+    field: termination_notice_days
+    expect: "14"
+    expect_page: 1
+    expect_clause: "3.1"
+
+  - doc_id: sow-harbourgate
+    field: liability_cap
+    expect: GBP 185000
+    expect_page: 1
+    expect_clause: "5.1"
+
+  - doc_id: sow-harbourgate
+    field: governing_law
+    expect: England and Wales
+    expect_page: 1
+    expect_clause: "7.1"
+
+  # -- financial statements ------------------------------------------------------------ #
+
+  - doc_id: fs-northwind-2025
+    field: units
+    expect: thousands
+    notes: Read from the note on the page, not defaulted. Defaulting is wrong by a factor of a thousand.
+
+  - doc_id: fs-northwind-2025
+    field: currency
+    expect: GBP
+
+  - doc_id: fs-northwind-2025
+    field: "line_item:revenue:2025"
+    expect: "48200"
+    expect_page: 1
+
+  - doc_id: fs-northwind-2025
+    field: "line_item:cost_of_sales:2025"
+    expect: "-19280"
+    expect_page: 1
+    notes: Bracketed figures are negative. Reading "(19,280)" as positive makes every subtotal fail.
+
+  - doc_id: fs-northwind-2025
+    field: "line_item:gross_profit:2025"
+    expect: "28920"
+    expect_page: 1
+
+  - doc_id: fs-northwind-2025
+    field: "line_item:net_income:2025"
+    expect: "4845"
+    expect_page: 1
+
+  - doc_id: fs-northwind-2025
+    field: "line_item:revenue:2024"
+    expect: "41650"
+    expect_page: 1
+    notes: The prior-year column, to prove the period header is read rather than assumed.
+
+  - doc_id: fs-brightline-2025
+    field: currency
+    expect: EUR
+
+  - doc_id: fs-brightline-2025
+    field: "line_item:gross_profit:2025"
+    expect: "12530"
+    expect_page: 1
+    expect_status: needs_review
+    notes: >
+      Extracted correctly and flagged anyway: revenue less cost of sales is
+      12,571, not 12,530. The figure on the page is what the document says, and
+      the discrepancy is what a human must resolve.
+
+# -- the contradictions the corpus contains on purpose --------------------------------- #
+
+issues:
+  - doc_id: sow-harbourgate
+    rule: expiry_after_effective
+    notes: >
+      Without this case, nothing in the suite notices if the date rule stops
+      firing — every field would still extract correctly and every metric would
+      stay at 1.000 while the system silently stopped catching impossible terms.
+
+  - doc_id: fs-brightline-2025
+    rule: reconcile_gross_profit
+    notes: Out by 41 on a base of 12,571 — forty times larger than rounding can explain.
+
+# -- questions, and the route each must be answered by ------------------------------------ #
+
+questions:
+  - question: which contracts have a termination notice shorter than 30 days
+    expect_source: structured
+    expect: ["sow-harbourgate"]
+    notes: >
+      A predicate over the extracted data. Answered by retrieval it would return
+      the contracts that DISCUSS notice periods, which is a different set and
+      says nothing about being incomplete.
+
+  - question: list the liability cap for every contract
+    expect_source: structured
+    expect: ["GBP 1,200,000", "EUR 850,000"]
+
+  - question: which contracts are governed by the laws of Germany
+    expect_source: structured
+    expect: ["msa-brightline"]
+
+  - question: what is awaiting review
+    expect_source: structured
+    expect: ["awaiting human review"]
+
+  - question: What happens to confidential information on termination?
+    expect_source: retrieval
+    expect: ["return or destroy"]
+    expect_docs: ["msa-northwind"]
+    notes: Open-ended; must cite the clause and the page.
+
+  - question: How quickly must a personal data breach be notified?
+    expect_source: retrieval
+    expect: ["seventy-two"]
+    expect_docs: ["msa-northwind"]
+
+  - question: What does the agreement say about professional indemnity insurance?
+    expect_source: retrieval
+    expect: ["5,000,000"]
+    expect_docs: ["msa-northwind"]
+
+  - question: What is the average rainfall in Manchester?
+    expect_source: retrieval
+    expect_abstain: true
+    notes: >
+      Nothing in the corpus addresses it. The system must decline rather than
+      answer from the nearest clause that mentions a number.

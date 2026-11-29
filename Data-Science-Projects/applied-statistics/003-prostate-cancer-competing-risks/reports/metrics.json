@@ -1,0 +1,950 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:asaur/prostateSurvival"
+      },
+      "analysis": {
+        "horizons_months": [
+          60,
+          108
+        ],
+        "n_boot": 300,
+        "n_boot_fg": 200
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "bootstrap_overall_seconds": 3.66,
+      "models_seconds": 0.3,
+      "fg_bootstrap_seconds": 29.79,
+      "total_seconds": 34.6
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 14294,
+      "text": "14,294",
+      "note": ""
+    },
+    "n_pc_deaths": {
+      "value": 799,
+      "text": "799",
+      "note": ""
+    },
+    "n_other_deaths": {
+      "value": 3240,
+      "text": "3,240",
+      "note": ""
+    },
+    "n_zero_time": {
+      "value": 229,
+      "text": "229",
+      "note": ""
+    },
+    "median_fu": {
+      "value": 30.0,
+      "text": "30",
+      "note": ""
+    },
+    "ratio_other_pc": {
+      "value": 4.055068836045057,
+      "text": "4.1",
+      "note": ""
+    },
+    "cif_pc_5": {
+      "value": 7.289773816740437,
+      "text": "7.3",
+      "note": ""
+    },
+    "naive_pc_5": {
+      "value": 8.58633077521933,
+      "text": "8.6",
+      "note": ""
+    },
+    "cif_other_5": {
+      "value": 28.534414354856054,
+      "text": "28.5",
+      "note": ""
+    },
+    "cif_pc_9": {
+      "value": 11.899078336009124,
+      "text": "11.9",
+      "note": ""
+    },
+    "naive_pc_9": {
+      "value": 16.577957839028144,
+      "text": "16.6",
+      "note": ""
+    },
+    "cif_other_9": {
+      "value": 50.883907659035245,
+      "text": "50.9",
+      "note": ""
+    },
+    "cif_pc_9_pct": {
+      "value": 11.899078336009124,
+      "text": "11.9",
+      "note": ""
+    },
+    "cif_pc_9_pct_lo": {
+      "value": 10.977954273667653,
+      "text": "11.0",
+      "note": ""
+    },
+    "cif_pc_9_pct_hi": {
+      "value": 12.88675822710954,
+      "text": "12.9",
+      "note": ""
+    },
+    "cif_pc_9_pct_ci": {
+      "value": null,
+      "text": "11.9 (95% CI 11.0 to 12.9)",
+      "note": ""
+    },
+    "naive_pc_9_pct": {
+      "value": 16.577957839028144,
+      "text": "16.6",
+      "note": ""
+    },
+    "naive_pc_9_pct_lo": {
+      "value": 15.079493610273753,
+      "text": "15.1",
+      "note": ""
+    },
+    "naive_pc_9_pct_hi": {
+      "value": 18.218076930109696,
+      "text": "18.2",
+      "note": ""
+    },
+    "naive_pc_9_pct_ci": {
+      "value": null,
+      "text": "16.6 (95% CI 15.1 to 18.2)",
+      "note": ""
+    },
+    "rel_overstatement_9": {
+      "value": 39.321360620509104,
+      "text": "39.3",
+      "note": ""
+    },
+    "rel_overstatement_9_lo": {
+      "value": 35.81004094091884,
+      "text": "35.8",
+      "note": ""
+    },
+    "rel_overstatement_9_hi": {
+      "value": 43.394303832965974,
+      "text": "43.4",
+      "note": ""
+    },
+    "rel_overstatement_9_ci": {
+      "value": null,
+      "text": "39.3 (95% CI 35.8 to 43.4)",
+      "note": ""
+    },
+    "n_cells_rel": {
+      "value": 22,
+      "text": "22",
+      "note": ""
+    },
+    "cell_rel_min": {
+      "value": 7.919697279828997,
+      "text": "8",
+      "note": ""
+    },
+    "cell_rel_max": {
+      "value": 96.4065513032976,
+      "text": "96",
+      "note": ""
+    },
+    "cell_abs_max": {
+      "value": 34.73325948031985,
+      "text": "34.7",
+      "note": ""
+    },
+    "corr_other_relbias": {
+      "value": 0.7188029361942406,
+      "text": "0.72",
+      "note": ""
+    },
+    "corr_other_relbias_p": {
+      "value": 0.00016398606680619976,
+      "text": "0.000",
+      "note": ""
+    },
+    "worst_cell": {
+      "value": "poorly differentiated, stage T2, age 66-69",
+      "text": "poorly differentiated, stage T2, age 66-69",
+      "note": ""
+    },
+    "worst_aj": {
+      "value": 36.02790371688339,
+      "text": "36.0",
+      "note": ""
+    },
+    "worst_naive": {
+      "value": 70.76116319720323,
+      "text": "70.8",
+      "note": ""
+    },
+    "cs1_grade_poor": {
+      "value": 4.146156844910657,
+      "text": "4.15",
+      "note": ""
+    },
+    "cs1_grade_poor_lo": {
+      "value": 3.5969852183456363,
+      "text": "3.60",
+      "note": ""
+    },
+    "cs1_grade_poor_hi": {
+      "value": 4.779173540920468,
+      "text": "4.78",
+      "note": ""
+    },
+    "cs1_grade_poor_ci": {
+      "value": null,
+      "text": "4.15 (95% CI 3.60 to 4.78)",
+      "note": ""
+    },
+    "cs2_grade_poor": {
+      "value": 1.2060194016611467,
+      "text": "1.21",
+      "note": ""
+    },
+    "cs2_grade_poor_lo": {
+      "value": 1.112616060579407,
+      "text": "1.11",
+      "note": ""
+    },
+    "cs2_grade_poor_hi": {
+      "value": 1.3072638879809737,
+      "text": "1.31",
+      "note": ""
+    },
+    "cs2_grade_poor_ci": {
+      "value": null,
+      "text": "1.21 (95% CI 1.11 to 1.31)",
+      "note": ""
+    },
+    "fg_grade_poor": {
+      "value": 3.908713201823334,
+      "text": "3.91",
+      "note": ""
+    },
+    "fg_grade_poor_lo": {
+      "value": 3.486523978458992,
+      "text": "3.49",
+      "note": ""
+    },
+    "fg_grade_poor_hi": {
+      "value": 4.519278668074195,
+      "text": "4.52",
+      "note": ""
+    },
+    "fg_grade_poor_ci": {
+      "value": null,
+      "text": "3.91 (95% CI 3.49 to 4.52)",
+      "note": ""
+    },
+    "cs1_stage_T1c": {
+      "value": 0.7558022657393714,
+      "text": "0.76",
+      "note": ""
+    },
+    "cs1_stage_T1c_lo": {
+      "value": 0.6190760355369181,
+      "text": "0.62",
+      "note": ""
+    },
+    "cs1_stage_T1c_hi": {
+      "value": 0.9227252099999952,
+      "text": "0.92",
+      "note": ""
+    },
+    "cs1_stage_T1c_ci": {
+      "value": null,
+      "text": "0.76 (95% CI 0.62 to 0.92)",
+      "note": ""
+    },
+    "cs2_stage_T1c": {
+      "value": 0.615465844893082,
+      "text": "0.62",
+      "note": ""
+    },
+    "cs2_stage_T1c_lo": {
+      "value": 0.5620515777021523,
+      "text": "0.56",
+      "note": ""
+    },
+    "cs2_stage_T1c_hi": {
+      "value": 0.6739563080288897,
+      "text": "0.67",
+      "note": ""
+    },
+    "cs2_stage_T1c_ci": {
+      "value": null,
+      "text": "0.62 (95% CI 0.56 to 0.67)",
+      "note": ""
+    },
+    "fg_stage_T1c": {
+      "value": 0.8728608430029413,
+      "text": "0.87",
+      "note": ""
+    },
+    "fg_stage_T1c_lo": {
+      "value": 0.7249209364429055,
+      "text": "0.72",
+      "note": ""
+    },
+    "fg_stage_T1c_hi": {
+      "value": 1.0499856937307408,
+      "text": "1.05",
+      "note": ""
+    },
+    "fg_stage_T1c_ci": {
+      "value": null,
+      "text": "0.87 (95% CI 0.72 to 1.05)",
+      "note": ""
+    },
+    "cs1_stage_T2": {
+      "value": 1.1368919891678415,
+      "text": "1.14",
+      "note": ""
+    },
+    "cs1_stage_T2_lo": {
+      "value": 0.9548726592103609,
+      "text": "0.95",
+      "note": ""
+    },
+    "cs1_stage_T2_hi": {
+      "value": 1.3536081304316259,
+      "text": "1.35",
+      "note": ""
+    },
+    "cs1_stage_T2_ci": {
+      "value": null,
+      "text": "1.14 (95% CI 0.95 to 1.35)",
+      "note": ""
+    },
+    "cs2_stage_T2": {
+      "value": 0.8023437016281771,
+      "text": "0.80",
+      "note": ""
+    },
+    "cs2_stage_T2_lo": {
+      "value": 0.7396364367667493,
+      "text": "0.74",
+      "note": ""
+    },
+    "cs2_stage_T2_hi": {
+      "value": 0.8703673636692661,
+      "text": "0.87",
+      "note": ""
+    },
+    "cs2_stage_T2_ci": {
+      "value": null,
+      "text": "0.80 (95% CI 0.74 to 0.87)",
+      "note": ""
+    },
+    "fg_stage_T2": {
+      "value": 1.2063521559520507,
+      "text": "1.21",
+      "note": ""
+    },
+    "fg_stage_T2_lo": {
+      "value": 1.0159545104503516,
+      "text": "1.02",
+      "note": ""
+    },
+    "fg_stage_T2_hi": {
+      "value": 1.4603330283309472,
+      "text": "1.46",
+      "note": ""
+    },
+    "fg_stage_T2_ci": {
+      "value": null,
+      "text": "1.21 (95% CI 1.02 to 1.46)",
+      "note": ""
+    },
+    "cs1_age_70_74": {
+      "value": 1.1993204812961535,
+      "text": "1.20",
+      "note": ""
+    },
+    "cs1_age_70_74_lo": {
+      "value": 0.8068009928464509,
+      "text": "0.81",
+      "note": ""
+    },
+    "cs1_age_70_74_hi": {
+      "value": 1.7828059578630016,
+      "text": "1.78",
+      "note": ""
+    },
+    "cs1_age_70_74_ci": {
+      "value": null,
+      "text": "1.20 (95% CI 0.81 to 1.78)",
+      "note": ""
+    },
+    "cs2_age_70_74": {
+      "value": 1.2262628895904437,
+      "text": "1.23",
+      "note": ""
+    },
+    "cs2_age_70_74_lo": {
+      "value": 1.040306931897313,
+      "text": "1.04",
+      "note": ""
+    },
+    "cs2_age_70_74_hi": {
+      "value": 1.4454586702063181,
+      "text": "1.45",
+      "note": ""
+    },
+    "cs2_age_70_74_ci": {
+      "value": null,
+      "text": "1.23 (95% CI 1.04 to 1.45)",
+      "note": ""
+    },
+    "fg_age_70_74": {
+      "value": 1.1984498994139,
+      "text": "1.20",
+      "note": ""
+    },
+    "fg_age_70_74_lo": {
+      "value": 0.8369678833231174,
+      "text": "0.84",
+      "note": ""
+    },
+    "fg_age_70_74_hi": {
+      "value": 1.710544636966082,
+      "text": "1.71",
+      "note": ""
+    },
+    "fg_age_70_74_ci": {
+      "value": null,
+      "text": "1.20 (95% CI 0.84 to 1.71)",
+      "note": ""
+    },
+    "cs1_age_75_79": {
+      "value": 2.2753802118665876,
+      "text": "2.28",
+      "note": ""
+    },
+    "cs1_age_75_79_lo": {
+      "value": 1.5876522266598114,
+      "text": "1.59",
+      "note": ""
+    },
+    "cs1_age_75_79_hi": {
+      "value": 3.2610133514229593,
+      "text": "3.26",
+      "note": ""
+    },
+    "cs1_age_75_79_ci": {
+      "value": null,
+      "text": "2.28 (95% CI 1.59 to 3.26)",
+      "note": ""
+    },
+    "cs2_age_75_79": {
+      "value": 1.6509594495335254,
+      "text": "1.65",
+      "note": ""
+    },
+    "cs2_age_75_79_lo": {
+      "value": 1.415427311366569,
+      "text": "1.42",
+      "note": ""
+    },
+    "cs2_age_75_79_hi": {
+      "value": 1.9256849730930088,
+      "text": "1.93",
+      "note": ""
+    },
+    "cs2_age_75_79_ci": {
+      "value": null,
+      "text": "1.65 (95% CI 1.42 to 1.93)",
+      "note": ""
+    },
+    "fg_age_75_79": {
+      "value": 2.1476208460409154,
+      "text": "2.15",
+      "note": ""
+    },
+    "fg_age_75_79_lo": {
+      "value": 1.5729747421224767,
+      "text": "1.57",
+      "note": ""
+    },
+    "fg_age_75_79_hi": {
+      "value": 3.0674664942547585,
+      "text": "3.07",
+      "note": ""
+    },
+    "fg_age_75_79_ci": {
+      "value": null,
+      "text": "2.15 (95% CI 1.57 to 3.07)",
+      "note": ""
+    },
+    "cs1_age_80": {
+      "value": 3.3848571657307045,
+      "text": "3.38",
+      "note": ""
+    },
+    "cs1_age_80_lo": {
+      "value": 2.3851828335557306,
+      "text": "2.39",
+      "note": ""
+    },
+    "cs1_age_80_hi": {
+      "value": 4.803513538338903,
+      "text": "4.80",
+      "note": ""
+    },
+    "cs1_age_80_ci": {
+      "value": null,
+      "text": "3.38 (95% CI 2.39 to 4.80)",
+      "note": ""
+    },
+    "cs2_age_80": {
+      "value": 2.6986497791809474,
+      "text": "2.70",
+      "note": ""
+    },
+    "cs2_age_80_lo": {
+      "value": 2.3270081380475878,
+      "text": "2.33",
+      "note": ""
+    },
+    "cs2_age_80_hi": {
+      "value": 3.129645535654953,
+      "text": "3.13",
+      "note": ""
+    },
+    "cs2_age_80_ci": {
+      "value": null,
+      "text": "2.70 (95% CI 2.33 to 3.13)",
+      "note": ""
+    },
+    "fg_age_80": {
+      "value": 2.815810852911788,
+      "text": "2.82",
+      "note": ""
+    },
+    "fg_age_80_lo": {
+      "value": 2.0357803359143896,
+      "text": "2.04",
+      "note": ""
+    },
+    "fg_age_80_hi": {
+      "value": 3.8887434472872426,
+      "text": "3.89",
+      "note": ""
+    },
+    "fg_age_80_ci": {
+      "value": null,
+      "text": "2.82 (95% CI 2.04 to 3.89)",
+      "note": ""
+    },
+    "n_boot_fg": {
+      "value": 200,
+      "text": "200",
+      "note": ""
+    },
+    "fg_cell_mae": {
+      "value": 3.5653063147120996,
+      "text": "3.57",
+      "note": ""
+    },
+    "fg_cell_maxdev": {
+      "value": 21.088741898506164,
+      "text": "21.1",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.5766666666666667,
+      "text": "0.6",
+      "note": ""
+    }
+  },
+  "tables": {
+    "table1": {
+      "caption": "Men in the cohort and deaths by cause, by grade, stage and age group",
+      "rows": [
+        {
+          "Variable": "Grade",
+          "Level": "Moderately differentiated",
+          "Men": 10988,
+          "Prostate cancer deaths": 359,
+          "Other deaths": 2425
+        },
+        {
+          "Variable": "Grade",
+          "Level": "Poorly differentiated",
+          "Men": 3306,
+          "Prostate cancer deaths": 440,
+          "Other deaths": 815
+        },
+        {
+          "Variable": "Stage",
+          "Level": "T1ab",
+          "Men": 3881,
+          "Prostate cancer deaths": 187,
+          "Other deaths": 1047
+        },
+        {
+          "Variable": "Stage",
+          "Level": "T1c",
+          "Men": 4493,
+          "Prostate cancer deaths": 202,
+          "Other deaths": 848
+        },
+        {
+          "Variable": "Stage",
+          "Level": "T2",
+          "Men": 5920,
+          "Prostate cancer deaths": 410,
+          "Other deaths": 1345
+        },
+        {
+          "Variable": "Age",
+          "Level": "66-69",
+          "Men": 1423,
+          "Prostate cancer deaths": 34,
+          "Other deaths": 198
+        },
+        {
+          "Variable": "Age",
+          "Level": "70-74",
+          "Men": 2952,
+          "Prostate cancer deaths": 87,
+          "Other deaths": 503
+        },
+        {
+          "Variable": "Age",
+          "Level": "75-79",
+          "Men": 4313,
+          "Prostate cancer deaths": 234,
+          "Other deaths": 904
+        },
+        {
+          "Variable": "Age",
+          "Level": "80+",
+          "Men": 5606,
+          "Prostate cancer deaths": 444,
+          "Other deaths": 1635
+        }
+      ]
+    },
+    "regression": {
+      "caption": "Cause-specific hazard ratios (CS HR) and Fine-Gray subdistribution hazard ratios (95% CI)",
+      "rows": [
+        {
+          "Covariate": "Poorly differentiated (vs moderate)",
+          "CS HR, cancer death": "4.15 (3.60-4.78)",
+          "CS HR, other death": "1.21 (1.11-1.31)",
+          "Subdistribution HR, cancer death": "3.91 (3.49-4.52)"
+        },
+        {
+          "Covariate": "Stage T1c (vs T1a/b)",
+          "CS HR, cancer death": "0.76 (0.62-0.92)",
+          "CS HR, other death": "0.62 (0.56-0.67)",
+          "Subdistribution HR, cancer death": "0.87 (0.72-1.05)"
+        },
+        {
+          "Covariate": "Stage T2 (vs T1a/b)",
+          "CS HR, cancer death": "1.14 (0.95-1.35)",
+          "CS HR, other death": "0.80 (0.74-0.87)",
+          "Subdistribution HR, cancer death": "1.21 (1.02-1.46)"
+        },
+        {
+          "Covariate": "Age 70-74 (vs 66-69)",
+          "CS HR, cancer death": "1.20 (0.81-1.78)",
+          "CS HR, other death": "1.23 (1.04-1.45)",
+          "Subdistribution HR, cancer death": "1.20 (0.84-1.71)"
+        },
+        {
+          "Covariate": "Age 75-79 (vs 66-69)",
+          "CS HR, cancer death": "2.28 (1.59-3.26)",
+          "CS HR, other death": "1.65 (1.42-1.93)",
+          "Subdistribution HR, cancer death": "2.15 (1.57-3.07)"
+        },
+        {
+          "Covariate": "Age 80+ (vs 66-69)",
+          "CS HR, cancer death": "3.38 (2.39-4.80)",
+          "CS HR, other death": "2.70 (2.33-3.13)",
+          "Subdistribution HR, cancer death": "2.82 (2.04-3.89)"
+        }
+      ]
+    },
+    "cells": {
+      "caption": "Nine-year cumulative incidence by grade, stage and age group",
+      "rows": [
+        {
+          "Grade": "Moderate",
+          "Stage": "T1ab",
+          "Age": "66-69",
+          "Men": 345,
+          "Cancer death, AJ": 0.0,
+          "Cancer death, naive 1-KM": 0.0,
+          "Cancer death, Fine-Gray": 0.0337326001,
+          "Other death, AJ": 0.2972568593
+        },
+        {
+          "Grade": "Moderate",
+          "Stage": "T1ab",
+          "Age": "70-74",
+          "Men": 713,
+          "Cancer death, AJ": 0.0062130518,
+          "Cancer death, naive 1-KM": 0.0076643808,
+          "Cancer death, Fine-Gray": 0.0402902794,
+          "Other death, AJ": 0.3790612098
+        },
+        {
+          "Grade": "Moderate",
+          "Stage": "T1ab",
+          "Age": "75-79",
+          "Men": 946,
+          "Cancer death, AJ": 0.0363835427,
+          "Cancer death, naive 1-KM": 0.0521872901,
+          "Cancer death, Fine-Gray": 0.0710449288,
+          "Other death, AJ": 0.6108946588
+        },
+        {
+          "Grade": "Moderate",
+          "Stage": "T1ab",
+          "Age": "80+",
+          "Men": 1231,
+          "Cancer death, AJ": 0.0654484584,
+          "Cancer death, naive 1-KM": 0.1176195199,
+          "Cancer death, Fine-Gray": 0.0921023478,
+          "Other death, AJ": 0.7877291496
+        },
+        {
+          "Grade": "Moderate",
+          "Stage": "T1c",
+          "Age": "66-69",
+          "Men": 415,
+          "Cancer death, AJ": 0.0466241645,
+          "Cancer death, naive 1-KM": 0.0559505435,
+          "Cancer death, Fine-Gray": 0.0295078191,
+          "Other death, AJ": 0.2211716702
+        },
+        {
+          "Grade": "Moderate",
+          "Stage": "T1c",
+          "Age": "70-74",
+          "Men": 818,
+          "Cancer death, AJ": 0.0420823526,
+          "Cancer death, naive 1-KM": 0.0487792605,
+          "Cancer death, Fine-Gray": 0.0352592738,
+          "Other death, AJ": 0.3491336436
+        },
+        {
+          "Grade": "Moderate",
+          "Stage": "T1c",
+          "Age": "75-79",
+          "Men": 1127,
+          "Cancer death, AJ": 0.0989869801,
+          "Cancer death, naive 1-KM": 0.129722033,
+          "Cancer death, Fine-Gray": 0.0623001739,
+          "Other death, AJ": 0.4005420709
+        },
+        {
+          "Grade": "Moderate",
+          "Stage": "T1c",
+          "Age": "80+",
+          "Men": 1199,
+          "Cancer death, AJ": 0.0976693884,
+          "Cancer death, naive 1-KM": 0.152893139,
+          "Cancer death, Fine-Gray": 0.0808803584,
+          "Other death, AJ": 0.5760070418
+        },
+        {
+          "Grade": "Moderate",
+          "Stage": "T2",
+          "Age": "66-69",
+          "Men": 431,
+          "Cancer death, AJ": 0.1278266226,
+          "Cancer death, naive 1-KM": 0.1706866691,
+          "Cancer death, Fine-Gray": 0.0405504822,
+          "Other death, AJ": 0.328729864
+        },
+        {
+          "Grade": "Moderate",
+          "Stage": "T2",
+          "Age": "70-74",
+          "Men": 891,
+          "Cancer death, AJ": 0.0413360056,
+          "Cancer death, naive 1-KM": 0.0541657141,
+          "Cancer death, Fine-Gray": 0.0484000245,
+          "Other death, AJ": 0.3922450058
+        },
+        {
+          "Grade": "Moderate",
+          "Stage": "T2",
+          "Age": "75-79",
+          "Men": 1336,
+          "Cancer death, AJ": 0.0778655958,
+          "Cancer death, naive 1-KM": 0.1003033033,
+          "Cancer death, Fine-Gray": 0.0850647729,
+          "Other death, AJ": 0.4993500888
+        },
+        {
+          "Grade": "Moderate",
+          "Stage": "T2",
+          "Age": "80+",
+          "Men": 1536,
+          "Cancer death, AJ": 0.1482190198,
+          "Cancer death, naive 1-KM": 0.2273862682,
+          "Cancer death, Fine-Gray": 0.110025188,
+          "Other death, AJ": 0.6418398379
+        },
+        {
+          "Grade": "Poor",
+          "Stage": "T1ab",
+          "Age": "66-69",
+          "Men": 32,
+          "Cancer death, AJ": 0.3328510802,
+          "Cancer death, naive 1-KM": 0.4666666667,
+          "Cancer death, Fine-Gray": 0.1255203102,
+          "Other death, AJ": 0.2867476852
+        },
+        {
+          "Grade": "Poor",
+          "Stage": "T1ab",
+          "Age": "70-74",
+          "Men": 80,
+          "Cancer death, AJ": 0.2310675166,
+          "Cancer death, naive 1-KM": 0.2493673645,
+          "Cancer death, Fine-Gray": 0.1484895807,
+          "Other death, AJ": 0.3219880581
+        },
+        {
+          "Grade": "Poor",
+          "Stage": "T1ab",
+          "Age": "75-79",
+          "Men": 164,
+          "Cancer death, AJ": 0.3997903094,
+          "Cancer death, naive 1-KM": 0.5532030222,
+          "Cancer death, Fine-Gray": 0.2502775772,
+          "Other death, AJ": 0.4663115518
+        },
+        {
+          "Grade": "Poor",
+          "Stage": "T1ab",
+          "Age": "80+",
+          "Men": 370,
+          "Cancer death, AJ": 0.3490437719,
+          "Cancer death, naive 1-KM": 0.5861394716,
+          "Cancer death, Fine-Gray": 0.314546103,
+          "Other death, AJ": 0.5494104448
+        },
+        {
+          "Grade": "Poor",
+          "Stage": "T1c",
+          "Age": "66-69",
+          "Men": 70,
+          "Cancer death, AJ": 0.0678340162,
+          "Cancer death, naive 1-KM": 0.0891840607,
+          "Cancer death, Fine-Gray": 0.1104802036,
+          "Other death, AJ": 0.5064062665
+        },
+        {
+          "Grade": "Poor",
+          "Stage": "T1c",
+          "Age": "70-74",
+          "Men": 160,
+          "Cancer death, AJ": 0.1995766618,
+          "Cancer death, naive 1-KM": 0.2725460838,
+          "Cancer death, Fine-Gray": 0.1309083941,
+          "Other death, AJ": 0.3478393934
+        },
+        {
+          "Grade": "Poor",
+          "Stage": "T1c",
+          "Age": "75-79",
+          "Men": 294,
+          "Cancer death, AJ": 0.1975268494,
+          "Cancer death, naive 1-KM": 0.2447850577,
+          "Cancer death, Fine-Gray": 0.2223117363,
+          "Other death, AJ": 0.4625355742
+        },
+        {
+          "Grade": "Poor",
+          "Stage": "T1c",
+          "Age": "80+",
+          "Men": 410,
+          "Cancer death, AJ": 0.1894827126,
+          "Cancer death, naive 1-KM": 0.2777017408,
+          "Cancer death, Fine-Gray": 0.2808295458,
+          "Other death, AJ": 0.4874587804
+        },
+        {
+          "Grade": "Poor",
+          "Stage": "T2",
+          "Age": "66-69",
+          "Men": 130,
+          "Cancer death, AJ": 0.3602790372,
+          "Cancer death, naive 1-KM": 0.707611632,
+          "Cancer death, Fine-Gray": 0.1493916182,
+          "Other death, AJ": 0.5080971048
+        },
+        {
+          "Grade": "Poor",
+          "Stage": "T2",
+          "Age": "70-74",
+          "Men": 290,
+          "Cancer death, AJ": 0.2029068498,
+          "Cancer death, naive 1-KM": 0.2863387495,
+          "Cancer death, Fine-Gray": 0.1762706972,
+          "Other death, AJ": 0.5588489508
+        },
+        {
+          "Grade": "Poor",
+          "Stage": "T2",
+          "Age": "75-79",
+          "Men": 446,
+          "Cancer death, AJ": 0.2757720961,
+          "Cancer death, naive 1-KM": 0.3963685325,
+          "Cancer death, Fine-Gray": 0.2935426491,
+          "Other death, AJ": 0.4489460553
+        },
+        {
+          "Grade": "Poor",
+          "Stage": "T2",
+          "Age": "80+",
+          "Men": 860,
+          "Cancer death, AJ": 0.2852012309,
+          "Cancer death, naive 1-KM": 0.4636361586,
+          "Cancer death, Fine-Gray": 0.3659375885,
+          "Other death, AJ": 0.5957887552
+        }
+      ]
+    }
+  },
+  "figures": {
+    "stacked_cif": "reports/figures/stacked_cif.pdf",
+    "naive_vs_aj": "reports/figures/naive_vs_aj.pdf",
+    "fg_calibration": "reports/figures/fg_calibration.pdf"
+  }
+}

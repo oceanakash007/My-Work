@@ -1,0 +1,332 @@
+{
+  "trace_id": "74921cee5b9f",
+  "question": "how quickly must a breach be reported?",
+  "steps": [
+    {
+      "index": 0,
+      "state": "plan",
+      "next_state": "retrieve",
+      "note": "retrieval needed; 0 tool(s) queued",
+      "reflections": [
+        {
+          "kind": "isret",
+          "verdict": "needed",
+          "confidence": 0.9,
+          "reason": "internal markers ['report']; corpus has a candidate match (1.00)",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [],
+      "query": "",
+      "seconds": 0.00035,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 1,
+      "state": "retrieve",
+      "next_state": "grade",
+      "note": "attempt 1: 6 passage(s), 6 total",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [
+        "contract-northwind \u00a7 4. Termination",
+        "policy-security \u00a7 Incident response",
+        "policy-expenses \u00a7 Approval thresholds",
+        "report-q3-fy2025 \u00a7 Outlook",
+        "runbook-oncall \u00a7 Escalation",
+        "report-q3-fy2025 \u00a7 Revenue"
+      ],
+      "query": "how quickly must a breach be reported?",
+      "seconds": 0.0002,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 2,
+      "state": "grade",
+      "next_state": "rewrite",
+      "note": "AMBIGUOUS: rewriting the query and retrying",
+      "reflections": [
+        {
+          "kind": "isrel",
+          "verdict": "relevant",
+          "confidence": 0.333,
+          "reason": "covers 33% of the query's content terms",
+          "judge": "heuristic",
+          "target": "contract-northwind \u00a7 4. Termination"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "relevant",
+          "confidence": 0.333,
+          "reason": "covers 33% of the query's content terms",
+          "judge": "heuristic",
+          "target": "policy-security \u00a7 Incident response"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "irrelevant",
+          "confidence": 0.0,
+          "reason": "covers 0% of the query's content terms",
+          "judge": "heuristic",
+          "target": "policy-expenses \u00a7 Approval thresholds"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "irrelevant",
+          "confidence": 0.0,
+          "reason": "covers 0% of the query's content terms",
+          "judge": "heuristic",
+          "target": "report-q3-fy2025 \u00a7 Outlook"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "irrelevant",
+          "confidence": 0.0,
+          "reason": "covers 0% of the query's content terms",
+          "judge": "heuristic",
+          "target": "runbook-oncall \u00a7 Escalation"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "irrelevant",
+          "confidence": 0.0,
+          "reason": "covers 0% of the query's content terms",
+          "judge": "heuristic",
+          "target": "report-q3-fy2025 \u00a7 Revenue"
+        },
+        {
+          "kind": "crag",
+          "verdict": "ambiguous",
+          "confidence": 0.333,
+          "reason": "2/6 relevant, best 0.33 \u2014 partial match, worth a rewrite",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [
+        "contract-northwind \u00a7 4. Termination",
+        "policy-security \u00a7 Incident response"
+      ],
+      "query": "",
+      "seconds": 0.00051,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 3,
+      "state": "rewrite",
+      "next_state": "retrieve",
+      "note": "add_vocabulary: added discriminating corpus terms ['termination', 'incident', 'response']",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [],
+      "query": "how quickly must a breach be reported? termination incident response",
+      "seconds": 0.00027,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 4,
+      "state": "retrieve",
+      "next_state": "grade",
+      "note": "attempt 2: 6 passage(s), 7 total",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [
+        "policy-security \u00a7 Incident response",
+        "contract-northwind \u00a7 4. Termination",
+        "policy-security \u00a7 Data classification",
+        "runbook-oncall \u00a7 Escalation",
+        "policy-expenses \u00a7 Approval thresholds",
+        "report-q3-fy2025 \u00a7 Outlook"
+      ],
+      "query": "how quickly must a breach be reported? termination incident response",
+      "seconds": 0.00043,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 5,
+      "state": "grade",
+      "next_state": "rewrite",
+      "note": "AMBIGUOUS: rewriting the query and retrying",
+      "reflections": [
+        {
+          "kind": "isrel",
+          "verdict": "relevant",
+          "confidence": 0.333,
+          "reason": "covers 33% of the query's content terms",
+          "judge": "heuristic",
+          "target": "policy-security \u00a7 Incident response"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "irrelevant",
+          "confidence": 0.0,
+          "reason": "covers 0% of the query's content terms",
+          "judge": "heuristic",
+          "target": "policy-security \u00a7 Data classification"
+        },
+        {
+          "kind": "crag",
+          "verdict": "ambiguous",
+          "confidence": 0.333,
+          "reason": "2/7 relevant, best 0.33 \u2014 partial match, worth a rewrite",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [
+        "contract-northwind \u00a7 4. Termination",
+        "policy-security \u00a7 Incident response"
+      ],
+      "query": "",
+      "seconds": 0.00016,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 6,
+      "state": "rewrite",
+      "next_state": "retrieve",
+      "note": "narrow_to_entities: kept names, identifiers and content nouns only",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [],
+      "query": "quickly breach reported",
+      "seconds": 0.00018,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 7,
+      "state": "retrieve",
+      "next_state": "grade",
+      "note": "attempt 3: 6 passage(s), 7 total",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [
+        "contract-northwind \u00a7 4. Termination",
+        "policy-security \u00a7 Incident response",
+        "policy-expenses \u00a7 Approval thresholds",
+        "report-q3-fy2025 \u00a7 Outlook",
+        "runbook-oncall \u00a7 Escalation",
+        "report-q3-fy2025 \u00a7 Revenue"
+      ],
+      "query": "quickly breach reported",
+      "seconds": 0.00032,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 8,
+      "state": "grade",
+      "next_state": "generate",
+      "note": "AMBIGUOUS but no retrieval budget left: answering with what was found",
+      "reflections": [
+        {
+          "kind": "isrel",
+          "verdict": "irrelevant",
+          "confidence": 0.0,
+          "reason": "covers 0% of the query's content terms",
+          "judge": "heuristic",
+          "target": "report-q3-fy2025 \u00a7 Revenue"
+        },
+        {
+          "kind": "crag",
+          "verdict": "ambiguous",
+          "confidence": 0.333,
+          "reason": "2/7 relevant, best 0.33 \u2014 partial match, worth a rewrite",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [
+        "contract-northwind \u00a7 4. Termination",
+        "policy-security \u00a7 Incident response"
+      ],
+      "query": "",
+      "seconds": 0.00012,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 9,
+      "state": "generate",
+      "next_state": "critique",
+      "note": "2 claim(s) from 2 passage(s) and 0 tool result(s)",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [
+        "contract-northwind \u00a7 4. Termination",
+        "policy-security \u00a7 Incident response"
+      ],
+      "query": "",
+      "seconds": 0.00019,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 10,
+      "state": "critique",
+      "next_state": "finish",
+      "note": "supported and useful; finishing",
+      "reflections": [
+        {
+          "kind": "issup",
+          "verdict": "fully_supported",
+          "confidence": 1.0,
+          "reason": "2/2 sentences traceable to a single passage",
+          "judge": "heuristic",
+          "target": ""
+        },
+        {
+          "kind": "isuse",
+          "verdict": "useful",
+          "confidence": 0.667,
+          "reason": "covers 67% of the question's content terms",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [],
+      "query": "",
+      "seconds": 0.00021,
+      "tokens": 0,
+      "cost_usd": 0.0
+    }
+  ],
+  "scratchpad": [],
+  "usage": {
+    "tokens": 180,
+    "cost_usd": 5.895e-05,
+    "tool_calls": 0,
+    "retrievals": 3,
+    "steps": 11,
+    "seconds": 0.0033
+  },
+  "stop_reason": "answered",
+  "started_at": "2026-09-17T08:24:32.280040Z",
+  "path": [
+    "plan",
+    "retrieve",
+    "grade",
+    "rewrite",
+    "retrieve",
+    "grade",
+    "rewrite",
+    "retrieve",
+    "grade",
+    "generate",
+    "critique",
+    "finish"
+  ]
+}

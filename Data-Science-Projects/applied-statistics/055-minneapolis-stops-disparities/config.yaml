@@ -1,0 +1,10 @@
+seed: 2026
+data:
+  source: rd:carData/MplsStops
+analysis:
+  lat: 44.98
+  lon: -93.27
+  tz: America/Chicago
+  window_start_hour: 16.5   # inter-twilight period (local clock hours)
+  window_end_hour: 21.5
+  n_boot: 1000

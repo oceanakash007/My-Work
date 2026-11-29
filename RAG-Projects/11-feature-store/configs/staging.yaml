@@ -1,0 +1,11 @@
+# Staging mirrors production, including the guard, so that a configuration
+# mistake is found here rather than there. The only differences are the store
+# path and that tracing is on -- staging is where a trace is actually read.
+online:
+  sqlite_path: var/online-staging.sqlite
+observability:
+  log_level: INFO
+  log_json: true
+  tracing: otlp
+serving:
+  offline_fallback: true

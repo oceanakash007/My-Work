@@ -1,0 +1,336 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:causaldata/restaurant_inspections"
+      },
+      "analysis": {
+        "poor_threshold": 90,
+        "n_boot": 500
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 22.2
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 27178,
+      "text": "27,178",
+      "note": ""
+    },
+    "n_bus": {
+      "value": 1618,
+      "text": "1,618",
+      "note": ""
+    },
+    "years": {
+      "value": "2000-2019",
+      "text": "2000-2019",
+      "note": ""
+    },
+    "missing_years": {
+      "value": "2010, 2011, 2012, 2013, 2014",
+      "text": "2010, 2011, 2012, 2013, 2014",
+      "note": ""
+    },
+    "pct_perfect": {
+      "value": 27.643682390168518,
+      "text": "28",
+      "note": ""
+    },
+    "mean_score": {
+      "value": 93.64346162337185,
+      "text": "93.6",
+      "note": ""
+    },
+    "pct_below90": {
+      "value": 23.07013025241004,
+      "text": "23.1",
+      "note": ""
+    },
+    "min_score": {
+      "value": 66,
+      "text": "66",
+      "note": ""
+    },
+    "n_weekend": {
+      "value": 210,
+      "text": "210",
+      "note": ""
+    },
+    "corr_nloc_rows": {
+      "value": 0.9655360878952902,
+      "text": "0.97",
+      "note": ""
+    },
+    "ratio_nloc_rows": {
+      "value": 1.5454545454545454,
+      "text": "1.55",
+      "note": ""
+    },
+    "mcd_rows": {
+      "value": 349,
+      "text": "349",
+      "note": ""
+    },
+    "mcd_nloc": {
+      "value": 646,
+      "text": "646",
+      "note": ""
+    },
+    "single_site_median_nloc": {
+      "value": 38.0,
+      "text": "38",
+      "note": ""
+    },
+    "mean_early": {
+      "value": 93.53158412594293,
+      "text": "93.5",
+      "note": ""
+    },
+    "mean_late": {
+      "value": 93.78639068130394,
+      "text": "93.8",
+      "note": ""
+    },
+    "perfect_early": {
+      "value": 28.094457199081667,
+      "text": "28",
+      "note": ""
+    },
+    "perfect_late": {
+      "value": 27.06779518980977,
+      "text": "27",
+      "note": ""
+    },
+    "vc_between_sd": {
+      "value": 4.261716112260672,
+      "text": "4.26",
+      "note": ""
+    },
+    "vc_within_sd": {
+      "value": 4.386644046354906,
+      "text": "4.39",
+      "note": ""
+    },
+    "icc": {
+      "value": 0.48555773938224733,
+      "text": "0.49",
+      "note": ""
+    },
+    "rel_one": {
+      "value": 0.48555773938224733,
+      "text": "0.49",
+      "note": ""
+    },
+    "rel_five": {
+      "value": 0.8251523187527727,
+      "text": "0.83",
+      "note": ""
+    },
+    "weekend": {
+      "value": -0.0818664426879001,
+      "text": "-0.08",
+      "note": ""
+    },
+    "weekend_lo": {
+      "value": -1.2756185408979734,
+      "text": "-1.28",
+      "note": ""
+    },
+    "weekend_hi": {
+      "value": 1.1118856555221732,
+      "text": "1.11",
+      "note": ""
+    },
+    "weekend_ci": {
+      "value": null,
+      "text": "-0.08 (95% CI -1.28 to 1.11)",
+      "note": ""
+    },
+    "weekend_raw": {
+      "value": 2.096547583732388,
+      "text": "2.10",
+      "note": ""
+    },
+    "n_pairs": {
+      "value": 9091,
+      "text": "9,091",
+      "note": ""
+    },
+    "n_poor": {
+      "value": 770,
+      "text": "770",
+      "note": ""
+    },
+    "poor_obs": {
+      "value": 5.523194388131746,
+      "text": "5.5",
+      "note": ""
+    },
+    "poor_pred": {
+      "value": 1.513978778469061,
+      "text": "1.5",
+      "note": ""
+    },
+    "poor_excess": {
+      "value": 4.009215609662684,
+      "text": "4.01",
+      "note": ""
+    },
+    "poor_excess_lo": {
+      "value": 3.640433922005228,
+      "text": "3.64",
+      "note": ""
+    },
+    "poor_excess_hi": {
+      "value": 4.390519230149984,
+      "text": "4.39",
+      "note": ""
+    },
+    "poor_excess_ci": {
+      "value": null,
+      "text": "4.01 (95% CI 3.64 to 4.39)",
+      "note": ""
+    },
+    "pct_rtm": {
+      "value": 27.4112890490022,
+      "text": "27",
+      "note": ""
+    },
+    "other_excess": {
+      "value": 1.1331066955437405,
+      "text": "1.13",
+      "note": ""
+    },
+    "excess_diff": {
+      "value": 2.8761089141189435,
+      "text": "2.88",
+      "note": ""
+    },
+    "excess_diff_lo": {
+      "value": 2.4747945268541796,
+      "text": "2.47",
+      "note": ""
+    },
+    "excess_diff_hi": {
+      "value": 3.3084241235244747,
+      "text": "3.31",
+      "note": ""
+    },
+    "excess_diff_ci": {
+      "value": null,
+      "text": "2.88 (95% CI 2.47 to 3.31)",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.37,
+      "text": "0.4",
+      "note": ""
+    }
+  },
+  "tables": {
+    "audit": {
+      "caption": "The six most frequently inspected business names: reported number of locations versus inspection records",
+      "rows": [
+        {
+          "Business name": "MCDONALD'S",
+          "Inspections in data": 349,
+          "Reported 'number of locations'": 646,
+          "Years observed": 15
+        },
+        {
+          "Business name": "SICILY'S PIZZA",
+          "Inspections in data": 187,
+          "Reported 'number of locations'": 323,
+          "Years observed": 15
+        },
+        {
+          "Business name": "PEKING WOK",
+          "Inspections in data": 162,
+          "Reported 'number of locations'": 271,
+          "Years observed": 13
+        },
+        {
+          "Business name": "GALLO'S MEXICAN RESTAURANT",
+          "Inspections in data": 161,
+          "Reported 'number of locations'": 274,
+          "Years observed": 14
+        },
+        {
+          "Business name": "DING HOW RESTAURANT",
+          "Inspections in data": 125,
+          "Reported 'number of locations'": 196,
+          "Years observed": 13
+        },
+        {
+          "Business name": "DRAGON RESTAURANT",
+          "Inspections in data": 124,
+          "Reported 'number of locations'": 191,
+          "Years observed": 13
+        }
+      ]
+    },
+    "rtm": {
+      "caption": "Score changes after a business-year compared with the change expected from regression to the mean",
+      "rows": [
+        {
+          "Group": "Poor year (mean < 90)",
+          "Business-years": 770,
+          "Current mean": 86.2573667113,
+          "Next mean": 91.7805610995,
+          "Observed change": 5.5231943881,
+          "Change expected from regression to the mean": 1.5139787785,
+          "Excess improvement": 4.0092156097,
+          "Lower 95%": 3.640433922,
+          "Upper 95%": 4.3905192301
+        },
+        {
+          "Group": "Other years",
+          "Business-years": 8321,
+          "Current mean": 97.4037798601,
+          "Next mean": 96.9072212987,
+          "Observed change": -0.4965585615,
+          "Change expected from regression to the mean": -1.629665257,
+          "Excess improvement": 1.1331066955,
+          "Lower 95%": 1.0378898375,
+          "Upper 95%": 1.2197262958
+        },
+        {
+          "Group": "All",
+          "Business-years": 9091,
+          "Current mean": 96.4596881073,
+          "Next mean": 96.472997522,
+          "Observed change": 0.0133094147,
+          "Change expected from regression to the mean": -1.3634012698,
+          "Excess improvement": 1.3767106845,
+          "Lower 95%": 1.3004994786,
+          "Upper 95%": 1.4542884677
+        }
+      ]
+    }
+  },
+  "figures": {
+    "scores": "reports/figures/scores.pdf"
+  }
+}

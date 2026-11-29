@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:causaldata/ccdrug"
+      },
+      "analysis": {
+        "n_boot": 100
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 78.9
+    }
+  },
+  "scalars": {
+    "n_cases": {
+      "value": 16973,
+      "text": "16,973",
+      "note": ""
+    },
+    "pct_male": {
+      "value": 92.71784599069109,
+      "text": "93",
+      "note": ""
+    },
+    "custody_male": {
+      "value": 56.75795895024465,
+      "text": "56.8",
+      "note": ""
+    },
+    "custody_female": {
+      "value": 34.22330097087379,
+      "text": "34.2",
+      "note": ""
+    },
+    "raw_gap": {
+      "value": 22.53465797937086,
+      "text": "+22.5",
+      "note": ""
+    },
+    "pct_prev_missing": {
+      "value": 63.942732575266604,
+      "text": "64",
+      "note": ""
+    },
+    "n_first_with_prev": {
+      "value": 3566,
+      "text": "3,566",
+      "note": ""
+    },
+    "n_factors": {
+      "value": 37,
+      "text": "37",
+      "note": ""
+    },
+    "pct_female_lesser": {
+      "value": 51.61812297734628,
+      "text": "52",
+      "note": ""
+    },
+    "pct_male_lesser": {
+      "value": 29.802376564783632,
+      "text": "30",
+      "note": ""
+    },
+    "ame_raw": {
+      "value": 22.5346579793717,
+      "text": "+22.5",
+      "note": ""
+    },
+    "or_raw": {
+      "value": 2.5227299492968673,
+      "text": "2.52",
+      "note": ""
+    },
+    "ame_offence": {
+      "value": 20.03711841167813,
+      "text": "+20.0",
+      "note": ""
+    },
+    "or_offence": {
+      "value": 3.107291338356256,
+      "text": "3.11",
+      "note": ""
+    },
+    "ame_record": {
+      "value": 18.35518938025895,
+      "text": "+18.4",
+      "note": ""
+    },
+    "or_record": {
+      "value": 2.940144910661953,
+      "text": "2.94",
+      "note": ""
+    },
+    "ame_full": {
+      "value": 13.18602687060724,
+      "text": "+13.2",
+      "note": ""
+    },
+    "or_full": {
+      "value": 2.7232812275222016,
+      "text": "2.72",
+      "note": ""
+    },
+    "ame_full_b": {
+      "value": 13.18602687060724,
+      "text": "+13.2",
+      "note": ""
+    },
+    "ame_full_b_lo": {
+      "value": 11.073405815828142,
+      "text": "+11.1",
+      "note": ""
+    },
+    "ame_full_b_hi": {
+      "value": 15.272628992372866,
+      "text": "+15.3",
+      "note": ""
+    },
+    "ame_full_b_ci": {
+      "value": null,
+      "text": "+13.2 (95% CI +11.1 to +15.3)",
+      "note": ""
+    },
+    "pct_explained": {
+      "value": 41.485569105695895,
+      "text": "41",
+      "note": ""
+    },
+    "lpm_t": {
+      "value": 11.717263216426423,
+      "text": "11.7",
+      "note": ""
+    },
+    "partial_rtwo": {
+      "value": 0.8050893581712805,
+      "text": "0.81",
+      "note": ""
+    },
+    "rv_one": {
+      "value": 8.612339237603619,
+      "text": "8.6",
+      "note": ""
+    },
+    "rv_alpha": {
+      "value": 7.225794175122706,
+      "text": "7.2",
+      "note": ""
+    },
+    "bench_culp_r2y": {
+      "value": 3.379271697210222,
+      "text": "3.4",
+      "note": ""
+    },
+    "bench_record_r2y": {
+      "value": 1.0100691447759813,
+      "text": "1.0",
+      "note": ""
+    },
+    "n_cc": {
+      "value": 6120,
+      "text": "6,120",
+      "note": ""
+    },
+    "ame_cc": {
+      "value": 8.329608422787775,
+      "text": "+8.3",
+      "note": ""
+    },
+    "het_lesser": {
+      "value": 13.740325085470165,
+      "text": "+13.7",
+      "note": ""
+    },
+    "het_signif": {
+      "value": 11.105840890273596,
+      "text": "+11.1",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 1.3150000000000002,
+      "text": "1.3",
+      "note": ""
+    }
+  },
+  "tables": {
+    "models": {
+      "caption": "Association between being male and immediate custody (n = 16,973)",
+      "rows": [
+        {
+          "Model": "Sex only",
+          "Odds ratio (male)": 2.5227299493,
+          "95% CI": "2.23-2.85",
+          "AME (pp)": 22.5346579794,
+          "LPM coefficient (pp)": 22.5346579794,
+          "Pseudo R2": 0.0100840225
+        },
+        {
+          "Model": "+ offence, drug class, culpability",
+          "Odds ratio (male)": 3.1072913384,
+          "95% CI": "2.68-3.60",
+          "AME (pp)": 20.0371184117,
+          "LPM coefficient (pp)": 19.3176642303,
+          "Pseudo R2": 0.2218579965
+        },
+        {
+          "Model": "+ age, first offence, previous convictions",
+          "Odds ratio (male)": 2.9401449107,
+          "95% CI": "2.52-3.42",
+          "AME (pp)": 18.3551893803,
+          "LPM coefficient (pp)": 17.4622963946,
+          "Pseudo R2": 0.2491365226
+        },
+        {
+          "Model": "+ 37 aggravating and mitigating factors",
+          "Odds ratio (male)": 2.7232812275,
+          "95% CI": "2.29-3.24",
+          "AME (pp)": 13.1860268706,
+          "LPM coefficient (pp)": 13.3026344472,
+          "Pseudo R2": 0.4033012426
+        }
+      ]
+    },
+    "het": {
+      "caption": "Gender gap in custody by culpability and drug class",
+      "rows": [
+        {
+          "Subgroup": "Culpability: Lesser role",
+          "Cases": 5328,
+          "Women": 638,
+          "Raw gap (pp)": 17.5875436967,
+          "Adjusted AME (pp)": 13.7403250855
+        },
+        {
+          "Subgroup": "Culpability: Significant role",
+          "Cases": 11194,
+          "Women": 580,
+          "Raw gap (pp)": 20.263802525,
+          "Adjusted AME (pp)": 11.1058408903
+        },
+        {
+          "Subgroup": "Drug: Cannabis or Cannabis resin",
+          "Cases": 8459,
+          "Women": 536,
+          "Raw gap (pp)": 22.8672521527,
+          "Adjusted AME (pp)": 15.8818407894
+        },
+        {
+          "Subgroup": "Drug: Cocaine",
+          "Cases": 4185,
+          "Women": 278,
+          "Raw gap (pp)": 24.7114108048,
+          "Adjusted AME (pp)": 11.8490389945
+        },
+        {
+          "Subgroup": "Drug: Heroin",
+          "Cases": 2539,
+          "Women": 238,
+          "Raw gap (pp)": 27.7477092532,
+          "Adjusted AME (pp)": 7.0952540259
+        },
+        {
+          "Subgroup": "Drug: Other Class B",
+          "Cases": 1020,
+          "Women": 109,
+          "Raw gap (pp)": 22.0465462895,
+          "Adjusted AME (pp)": 16.7480345536
+        }
+      ]
+    }
+  },
+  "figures": {
+    "gap": "reports/figures/gap.pdf"
+  }
+}

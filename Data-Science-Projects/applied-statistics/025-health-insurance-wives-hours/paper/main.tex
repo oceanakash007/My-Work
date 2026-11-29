@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Spousal health insurance and married women's working hours: least squares, Tobit and instrumental-variable estimates from the 1993 Current Population Survey}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} In the United States, health insurance has been tied mainly to employment. A wife who can obtain coverage through her husband's employer may need to work less to secure insurance. Simple comparisons may overstate this effect, however, because women who work full time obtain their own coverage.
+
+\noindent\textbf{Methods.} We analysed \RN{} married women in the 1993 Current Population Survey, as assembled by Olson. The outcome was usual weekly hours (\RPctZero\% zero). We estimated the effect of being covered by the husband's employer insurance by ordinary least squares (OLS), Tobit and two-stage least squares (2SLS), using whether the husband had insurance through his own job as an instrument, and examined the extensive and intensive margins and heterogeneity by family structure.
+
+\noindent\textbf{Results.} Wives covered by their husband's insurance worked \RRawCi{} fewer hours per week. Adjusting for demographics, education, experience, children, husband's income and region gave \ROlsCi{} hours by OLS and \RTobitCi{} hours by Tobit; spousal coverage was associated with an \RExtCi{} percentage-point lower probability of working and \RIntCi{} fewer hours among workers. The instrument was strong (first-stage F \RFsF{}), and 2SLS gave a much smaller effect of \RIvCi{} hours; exogeneity of coverage was rejected ($p=\RHausmanP{}$). Associations were largest among wives without children.
+
+\noindent\textbf{Conclusions.} Spousal health insurance is associated with substantially fewer hours worked, but most of the association appears to reflect reverse causation, as working wives obtain their own coverage. The instrumental-variable estimate of under two hours per week depends on the assumption that a husband's own-job coverage affects his wife's hours only through spousal coverage.
+\end{abstract}
+
+\keywords{health insurance; labour supply; married women; Tobit; instrumental variables; job lock; Current Population Survey}
+
+\section{Introduction}
+
+Because most working-age Americans obtain health insurance through an employer, insurance can influence labour market decisions, a phenomenon studied as job lock and employment lock \citep{gruber2002health}. For married women, coverage through a husband's employer reduces the need to work in a job that offers insurance, and may reduce hours worked \citep{buchmueller1999effect, wellington1997effects}.
+
+Estimating this effect is difficult. Coverage through a husband's plan is partly a choice: a wife who works full time in a job with benefits will often use her own plan, so a negative association between spousal coverage and hours arises even without any effect of insurance on labour supply. Hours are also censored at zero for women who do not work \citep{tobin1958estimation, killingsworth1986female}. \citet{olson1998comparison} compared parametric and semiparametric estimates using a 1993 Current Population Survey sample.
+
+We reanalyse Olson's data using OLS, Tobit and instrumental-variable estimators, separate effects on whether wives work and on hours among workers, and examine heterogeneity by family structure.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data, distributed in the R \texttt{Ecdat} package, are a 1993 cross-section of \RN{} married women from the Current Population Survey \citep{olson1998comparison}. Variables are the wife's usual weekly hours, whether she is covered by her husband's health insurance, whether she has insurance through her own job, whether the husband has insurance through his own job, education (six categories), race, Hispanic origin, potential experience, numbers of children under six and aged 6--18, husband's income, region and a sampling weight.
+
+\subsection{Estimation}
+
+The treatment was coverage by the husband's insurance (\RPctHhi\% of wives). Controls were race, Hispanic origin, education, potential experience and its square, numbers of children, husband's income and region. We estimated: the unadjusted difference; OLS with controls and robust standard errors, unweighted and with survey weights; a linear probability model for working at all and OLS for hours among working wives; and a Tobit model censored at zero, reporting the average effect on expected observed hours with a bootstrap standard error.
+
+\subsection{Instrumental variables}
+
+To address reverse causation, spousal coverage was instrumented by whether the husband had insurance through his own job (\RPctHhiTwo\% of husbands). Spousal coverage is possible only if the husband has such insurance: \RPctHhiGivenHhiTwo\% of wives with insured husbands, and \RPctHhiGivenNohhiTwo\% of others, were covered. The exclusion restriction requires that the husband's own-job coverage affects the wife's hours only through her coverage, conditional on husband's income and the other controls. We estimated 2SLS with robust standard errors, a Wu--Hausman test, and a control-function Tobit that adds the first-stage residual \citep{smith1986exogeneity, wooldridge2010econometric}. Analyses used Python with statsmodels and linearmodels (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Descriptive comparison}
+
+Wives covered by their husband's insurance worked \RHoursHhi{} hours a week on average, compared with \RHoursNohhi{} for other wives, and were less likely to work at all (\RWorkHhi\% vs \RWorkNohhi\%). The distribution of hours was bimodal, with peaks at zero and 40 hours (Figure~\ref{fig:hours}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{hours}
+\caption{Distribution of wives' usual weekly hours by coverage through the husband's health insurance.}
+\label{fig:hours}
+\end{figure}
+
+\subsection{Estimates}
+
+Table~\ref{tab:estimates} and Figure~\ref{fig:est} show the estimates. Controls barely changed the association: OLS gave \ROlsCi{} hours, weighted OLS \RWlsCi{}, and the Tobit average effect \RTobitCi{} (latent coefficient \RTobitLatent{}). Both margins contributed: spousal coverage was associated with an \RExtCi{} percentage-point lower probability of working and \RIntCi{} fewer hours among working wives.
+
+\input{generated/estimates.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{estimates}
+\caption{Estimated effect of spousal health insurance coverage on wives' weekly hours across estimators.}
+\label{fig:est}
+\end{figure}
+
+The first stage was very strong: a husband's own-job coverage raised the probability of spousal coverage by \RFsCoef{} percentage points (F \RFsF{}). The 2SLS estimate was \RIvCi{} hours, about a third of the OLS estimate, and the Wu--Hausman test rejected exogeneity ($p=\RHausmanP{}$). The control-function Tobit gave a similar average effect (\RCfAme{} hours), with a strongly significant first-stage residual ($t=\RCfVT{}$).
+
+\subsection{Family structure}
+
+The association was largest for wives without children (\RHetNone{} hours) and smaller for wives with children aged 6--18 only (\RHetOlder{}) or with a child under six (\RHetYoung{}) (Table~\ref{tab:heterogeneity}).
+
+\input{generated/heterogeneity.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Married women covered by their husband's health insurance worked about five fewer hours a week, both because fewer worked at all and because those who worked had shorter hours. Instrumenting coverage with the husband's own-job insurance reduced the estimate to under two hours, and exogeneity of coverage was clearly rejected.
+
+\subsection{Interpretation}
+
+The gap between OLS and IV estimates is consistent with reverse causation: wives who work full time in jobs with benefits take their own coverage instead of their husband's, which mechanically produces a negative association. The IV estimate isolates variation from husbands' access to insurance and suggests a modest effect of spousal coverage on hours, in line with the literature on health insurance and labour supply \citep{buchmueller1999effect, gruber2002health}. The exclusion restriction is, however, debatable: men with employer insurance work in different kinds of jobs, with different hours, stability and family-friendly policies, which could influence their wives' labour supply even after controlling for income. If such channels operate and raise wives' hours, the IV estimate would understate the true effect; if they lower them, it would overstate it.
+
+\subsection{Strengths and limitations}
+
+Strengths include a large national sample, estimators that address censoring and endogeneity, separation of margins and analysis by family structure. Limitations: the data are from 1993, before major insurance reforms; the exclusion restriction cannot be tested with a single instrument; the Tobit model assumes normal, homoskedastic errors; the extract lacks details of husbands' jobs, insurance costs and wives' wages; and the bootstrap for the Tobit used only \num{50} resamples.
+
+\section{Conclusions}
+
+Spousal health insurance is associated with markedly fewer hours worked by married women, but most of this association reflects women's own employment choices. Under an instrumental-variable assumption, the causal effect is modest, at under two hours a week.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{HI} from the R \texttt{Ecdat} package (Olson 1998, Journal of Applied Econometrics data archive), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of public, de-identified survey data. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

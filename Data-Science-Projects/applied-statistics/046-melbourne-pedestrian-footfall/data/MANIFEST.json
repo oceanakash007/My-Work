@@ -1,0 +1,10 @@
+{
+  "rd:tsibble/pedestrian": {
+    "bytes": 4515280,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/tsibble/pedestrian.html",
+    "file": "raw/tsibble__pedestrian.csv",
+    "retrieved_utc": "2026-11-21T21:50:37Z",
+    "sha256": "1f2441c60ef76b894673509fa942a663520c8b644b652a845ffe83c173d7ea11",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/tsibble/pedestrian.csv"
+  }
+}

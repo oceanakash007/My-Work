@@ -1,0 +1,10 @@
+{
+  "rd:Ecdat/DoctorContacts": {
+    "bytes": 2000241,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/DoctorContacts.html",
+    "file": "raw/Ecdat__DoctorContacts.csv",
+    "retrieved_utc": "2026-11-21T17:59:21Z",
+    "sha256": "79a01959561d6460cb0f0026b27bbc14c273fc3ed59347bbe7ddaca6809ba62f",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/Ecdat/DoctorContacts.csv"
+  }
+}

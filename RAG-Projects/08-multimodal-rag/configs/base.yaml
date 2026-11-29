@@ -1,0 +1,55 @@
+ingest:
+  corpus_dir: data/corpus
+  cache_dir: var/cache
+  parser: layout
+  paragraph_gap: 6.0
+  heading_size_ratio: 1.25
+  min_column_gap: 18.0
+  max_columns: 3
+  caption_max_gap: 36.0
+  caption_min_overlap: 0.45
+  min_figure_area: 4000.0
+  save_crops: true
+
+chunk:
+  target_words: 120
+  overlap_words: 25
+  respect_blocks: true
+
+vision:
+  provider: offline
+  min_chart_confidence: 0.5
+  describe_on_ingest: true
+
+embeddings:
+  text_provider: hashing
+  joint_provider: hashing
+  dim: 384
+
+retrieval:
+  top_k: 8
+  candidates_per_modality: 12
+  weight_text: 1.0
+  weight_table: 0.9
+  weight_figure: 0.85
+  rrf_k: 60
+  min_figures_when_visual: 1
+  rerank: true
+  rerank_candidates: 10
+
+generation:
+  provider: offline
+  max_context_chunks: 6
+  max_images: 3
+  require_citations: true
+  inline_images: base64
+
+auth:
+  require_auth: false
+  rate_limit_per_minute: 30
+
+observability:
+  log_level: INFO
+  log_json: true
+  trace_exporter: none
+  service_name: multirag

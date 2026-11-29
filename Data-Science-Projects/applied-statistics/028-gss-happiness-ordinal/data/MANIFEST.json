@@ -1,0 +1,10 @@
+{
+  "rd:wooldridge/happiness": {
+    "bytes": 2478145,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/wooldridge/happiness.html",
+    "file": "raw/wooldridge__happiness.csv",
+    "retrieved_utc": "2026-11-21T20:14:13Z",
+    "sha256": "8d066950a078d1b91c4ed759086aee49242b83605a91e7c9e1d735c4c8140f4f",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/wooldridge/happiness.csv"
+  }
+}

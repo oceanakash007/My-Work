@@ -1,0 +1,5 @@
+seed: 2026
+data:
+  source: rd:mlmRev/Chem97
+analysis:
+  top_share: 0.1

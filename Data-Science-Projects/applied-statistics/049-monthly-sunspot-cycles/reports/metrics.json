@@ -1,0 +1,594 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "https://raw.githubusercontent.com/jbrownlee/Datasets/master/monthly-sunspots.csv"
+      },
+      "analysis": {
+        "origins_from": 1900,
+        "origins_to": 1972,
+        "max_h": 11,
+        "max_ar": 12,
+        "period": 11.0,
+        "nnar_lags": 9,
+        "nnar_size": 6,
+        "nnar_reps": 10,
+        "analog_window": 11,
+        "analog_k": 5,
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 102.42,
+      "total_seconds": 104.1
+    }
+  },
+  "scalars": {
+    "n_months": {
+      "value": 2820,
+      "text": "2,820",
+      "note": ""
+    },
+    "first_year": {
+      "value": 1749,
+      "text": "1749",
+      "note": ""
+    },
+    "last_year": {
+      "value": 1983,
+      "text": "1983",
+      "note": ""
+    },
+    "mean_annual": {
+      "value": 51.265957446808514,
+      "text": "51.3",
+      "note": ""
+    },
+    "max_annual": {
+      "value": 189.85,
+      "text": "189.8",
+      "note": ""
+    },
+    "max_year": {
+      "value": 1957,
+      "text": "1957",
+      "note": ""
+    },
+    "spec_period": {
+      "value": 11.19047619047619,
+      "text": "11.2",
+      "note": ""
+    },
+    "n_origins": {
+      "value": 73,
+      "text": "73",
+      "note": ""
+    },
+    "ar_order_median": {
+      "value": 9.0,
+      "text": "9",
+      "note": ""
+    },
+    "mae_clim": {
+      "value": 37.74910798588374,
+      "text": "37.7",
+      "note": ""
+    },
+    "maeone_clim": {
+      "value": 36.20950267378259,
+      "text": "36.2",
+      "note": ""
+    },
+    "maesix_clim": {
+      "value": 36.36578718508167,
+      "text": "36.4",
+      "note": ""
+    },
+    "maeeleven_clim": {
+      "value": 41.263930979221804,
+      "text": "41.3",
+      "note": ""
+    },
+    "skill_clim": {
+      "value": 0.0,
+      "text": "+0",
+      "note": ""
+    },
+    "mae_naive": {
+      "value": 45.93440224159403,
+      "text": "45.9",
+      "note": ""
+    },
+    "maeone_naive": {
+      "value": 20.86107305936073,
+      "text": "20.9",
+      "note": ""
+    },
+    "maesix_naive": {
+      "value": 67.86712328767123,
+      "text": "67.9",
+      "note": ""
+    },
+    "maeeleven_naive": {
+      "value": 23.619063926940637,
+      "text": "23.6",
+      "note": ""
+    },
+    "skill_naive": {
+      "value": -21.683411059067083,
+      "text": "-22",
+      "note": ""
+    },
+    "mae_cyc": {
+      "value": 23.06314860938149,
+      "text": "23.1",
+      "note": ""
+    },
+    "maeone_cyc": {
+      "value": 23.571575342465753,
+      "text": "23.6",
+      "note": ""
+    },
+    "maesix_cyc": {
+      "value": 22.114954337899544,
+      "text": "22.1",
+      "note": ""
+    },
+    "maeeleven_cyc": {
+      "value": 23.619063926940637,
+      "text": "23.6",
+      "note": ""
+    },
+    "skill_cyc": {
+      "value": 38.90412293184268,
+      "text": "+39",
+      "note": ""
+    },
+    "mae_ar": {
+      "value": 20.287054647016017,
+      "text": "20.3",
+      "note": ""
+    },
+    "maeone_ar": {
+      "value": 11.969455352206737,
+      "text": "12.0",
+      "note": ""
+    },
+    "maesix_ar": {
+      "value": 20.48082417759149,
+      "text": "20.5",
+      "note": ""
+    },
+    "maeeleven_ar": {
+      "value": 24.80369798690997,
+      "text": "24.8",
+      "note": ""
+    },
+    "skill_ar": {
+      "value": 46.25818799585317,
+      "text": "+46",
+      "note": ""
+    },
+    "mae_harm": {
+      "value": 26.001155045116413,
+      "text": "26.0",
+      "note": ""
+    },
+    "maeone_harm": {
+      "value": 13.197629739947631,
+      "text": "13.2",
+      "note": ""
+    },
+    "maesix_harm": {
+      "value": 27.088614336207584,
+      "text": "27.1",
+      "note": ""
+    },
+    "maeeleven_harm": {
+      "value": 30.869572547486676,
+      "text": "30.9",
+      "note": ""
+    },
+    "skill_harm": {
+      "value": 31.12114051850038,
+      "text": "+31",
+      "note": ""
+    },
+    "mae_nnar": {
+      "value": 20.200781585323288,
+      "text": "20.2",
+      "note": ""
+    },
+    "maeone_nnar": {
+      "value": 11.476846415677237,
+      "text": "11.5",
+      "note": ""
+    },
+    "maesix_nnar": {
+      "value": 19.66546316821171,
+      "text": "19.7",
+      "note": ""
+    },
+    "maeeleven_nnar": {
+      "value": 24.556710542616752,
+      "text": "24.6",
+      "note": ""
+    },
+    "skill_nnar": {
+      "value": 46.48673130798916,
+      "text": "+46",
+      "note": ""
+    },
+    "mae_analog": {
+      "value": 24.400348981845248,
+      "text": "24.4",
+      "note": ""
+    },
+    "maeone_analog": {
+      "value": 16.78437677884061,
+      "text": "16.8",
+      "note": ""
+    },
+    "maesix_analog": {
+      "value": 23.618714883084593,
+      "text": "23.6",
+      "note": ""
+    },
+    "maeeleven_analog": {
+      "value": 32.03654888793899,
+      "text": "32.0",
+      "note": ""
+    },
+    "skill_analog": {
+      "value": 35.36178658587179,
+      "text": "+35",
+      "note": ""
+    },
+    "mae_comb": {
+      "value": 20.384945438956347,
+      "text": "20.4",
+      "note": ""
+    },
+    "maeone_comb": {
+      "value": 11.44044258772924,
+      "text": "11.4",
+      "note": ""
+    },
+    "maesix_comb": {
+      "value": 20.10655413600373,
+      "text": "20.1",
+      "note": ""
+    },
+    "maeeleven_comb": {
+      "value": 24.941799935178214,
+      "text": "24.9",
+      "note": ""
+    },
+    "skill_comb": {
+      "value": 45.998868512126734,
+      "text": "+46",
+      "note": ""
+    },
+    "best": {
+      "value": "NNAR",
+      "text": "NNAR",
+      "note": ""
+    },
+    "useful_h": {
+      "value": 11,
+      "text": "11",
+      "note": ""
+    },
+    "first_nonsig_h": {
+      "value": 12,
+      "text": "12",
+      "note": ""
+    },
+    "skill_comb_h1": {
+      "value": 68.40486131279381,
+      "text": "+68",
+      "note": ""
+    },
+    "skill_comb_h1_lo": {
+      "value": 47.575858162513576,
+      "text": "+48",
+      "note": ""
+    },
+    "skill_comb_h1_hi": {
+      "value": 96.53858300479172,
+      "text": "+97",
+      "note": ""
+    },
+    "skill_comb_h1_ci": {
+      "value": null,
+      "text": "+68 (95% CI +48 to +97)",
+      "note": ""
+    },
+    "skill_comb_h3": {
+      "value": 46.74675825334208,
+      "text": "+47",
+      "note": ""
+    },
+    "skill_comb_h3_lo": {
+      "value": 37.869089174134714,
+      "text": "+38",
+      "note": ""
+    },
+    "skill_comb_h3_hi": {
+      "value": 61.39480152345183,
+      "text": "+61",
+      "note": ""
+    },
+    "skill_comb_h3_ci": {
+      "value": null,
+      "text": "+47 (95% CI +38 to +61)",
+      "note": ""
+    },
+    "skill_comb_h5": {
+      "value": 45.52464540640183,
+      "text": "+46",
+      "note": ""
+    },
+    "skill_comb_h5_lo": {
+      "value": 38.04568568102146,
+      "text": "+38",
+      "note": ""
+    },
+    "skill_comb_h5_hi": {
+      "value": 58.566663228564536,
+      "text": "+59",
+      "note": ""
+    },
+    "skill_comb_h5_ci": {
+      "value": null,
+      "text": "+46 (95% CI +38 to +59)",
+      "note": ""
+    },
+    "skill_comb_h8": {
+      "value": 39.81988696546601,
+      "text": "+40",
+      "note": ""
+    },
+    "skill_comb_h8_lo": {
+      "value": 31.67905973371781,
+      "text": "+32",
+      "note": ""
+    },
+    "skill_comb_h8_hi": {
+      "value": 51.72160849802287,
+      "text": "+52",
+      "note": ""
+    },
+    "skill_comb_h8_ci": {
+      "value": null,
+      "text": "+40 (95% CI +32 to +52)",
+      "note": ""
+    },
+    "skill_comb_h11": {
+      "value": 39.55544383850026,
+      "text": "+40",
+      "note": ""
+    },
+    "skill_comb_h11_lo": {
+      "value": 30.270170770343316,
+      "text": "+30",
+      "note": ""
+    },
+    "skill_comb_h11_hi": {
+      "value": 50.105278759979704,
+      "text": "+50",
+      "note": ""
+    },
+    "skill_comb_h11_ci": {
+      "value": null,
+      "text": "+40 (95% CI +30 to +50)",
+      "note": ""
+    },
+    "d_comb_ar": {
+      "value": 0.09789079194032968,
+      "text": "+0.1",
+      "note": ""
+    },
+    "d_comb_ar_lo": {
+      "value": -0.4895193842630328,
+      "text": "-0.5",
+      "note": ""
+    },
+    "d_comb_ar_hi": {
+      "value": 0.621640942212124,
+      "text": "+0.6",
+      "note": ""
+    },
+    "d_comb_ar_ci": {
+      "value": null,
+      "text": "+0.1 (95% CI -0.5 to +0.6)",
+      "note": ""
+    },
+    "skillcyc_comb_h1": {
+      "value": 51.46509123164745,
+      "text": "+51",
+      "note": ""
+    },
+    "skillcyc_comb_h1_lo": {
+      "value": 24.88978981134348,
+      "text": "+25",
+      "note": ""
+    },
+    "skillcyc_comb_h1_hi": {
+      "value": 71.34884425634533,
+      "text": "+71",
+      "note": ""
+    },
+    "skillcyc_comb_h1_ci": {
+      "value": null,
+      "text": "+51 (95% CI +25 to +71)",
+      "note": ""
+    },
+    "skillcyc_comb_h5": {
+      "value": 11.71695923920698,
+      "text": "+12",
+      "note": ""
+    },
+    "skillcyc_comb_h5_lo": {
+      "value": -25.360252886317305,
+      "text": "-25",
+      "note": ""
+    },
+    "skillcyc_comb_h5_hi": {
+      "value": 48.806533289121475,
+      "text": "+49",
+      "note": ""
+    },
+    "skillcyc_comb_h5_ci": {
+      "value": null,
+      "text": "+12 (95% CI -25 to +49)",
+      "note": ""
+    },
+    "skillcyc_comb_h11": {
+      "value": -5.600289716515065,
+      "text": "-6",
+      "note": ""
+    },
+    "skillcyc_comb_h11_lo": {
+      "value": -31.546108735341996,
+      "text": "-32",
+      "note": ""
+    },
+    "skillcyc_comb_h11_hi": {
+      "value": 46.92687467678805,
+      "text": "+47",
+      "note": ""
+    },
+    "skillcyc_comb_h11_ci": {
+      "value": null,
+      "text": "-6 (95% CI -32 to +47)",
+      "note": ""
+    },
+    "d_nnar_ar": {
+      "value": -0.08627306169272816,
+      "text": "-0.1",
+      "note": ""
+    },
+    "d_nnar_ar_lo": {
+      "value": -0.9819572396757063,
+      "text": "-1.0",
+      "note": ""
+    },
+    "d_nnar_ar_hi": {
+      "value": 0.8401288736454566,
+      "text": "+0.8",
+      "note": ""
+    },
+    "d_nnar_ar_ci": {
+      "value": null,
+      "text": "-0.1 (95% CI -1.0 to +0.8)",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 1.7349999999999999,
+      "text": "1.7",
+      "note": ""
+    }
+  },
+  "tables": {
+    "accuracy": {
+      "caption": "Mean absolute error of annual sunspot-number forecasts (73 origins, 1900-1972)",
+      "rows": [
+        {
+          "Method": "Climatology",
+          "MAE h=1": 36.2095026738,
+          "MAE h=3": 35.9016393129,
+          "MAE h=6": 36.3657871851,
+          "MAE h=11": 41.2639309792,
+          "MAE (all h)": 37.7491079859,
+          "Skill vs climatology (%)": 0.0
+        },
+        {
+          "Method": "Naive",
+          "MAE h=1": 20.8610730594,
+          "MAE h=3": 53.0818493151,
+          "MAE h=6": 67.8671232877,
+          "MAE h=11": 23.6190639269,
+          "MAE (all h)": 45.9344022416,
+          "Skill vs climatology (%)": -21.6834110591
+        },
+        {
+          "Method": "Cycle naive (11 years earlier)",
+          "MAE h=1": 23.5715753425,
+          "MAE h=3": 23.2546803653,
+          "MAE h=6": 22.1149543379,
+          "MAE h=11": 23.6190639269,
+          "MAE (all h)": 23.0631486094,
+          "Skill vs climatology (%)": 38.9041229318
+        },
+        {
+          "Method": "AR (AIC)",
+          "MAE h=1": 11.9694553522,
+          "MAE h=3": 18.7877524991,
+          "MAE h=6": 20.4808241776,
+          "MAE h=11": 24.8036979869,
+          "MAE (all h)": 20.287054647,
+          "Skill vs climatology (%)": 46.2581879959
+        },
+        {
+          "Method": "Harmonic + AR(2)",
+          "MAE h=1": 13.1976297399,
+          "MAE h=3": 24.0421632756,
+          "MAE h=6": 27.0886143362,
+          "MAE h=11": 30.8695725475,
+          "MAE (all h)": 26.0011550451,
+          "Skill vs climatology (%)": 31.1211405185
+        },
+        {
+          "Method": "NNAR",
+          "MAE h=1": 11.4768464157,
+          "MAE h=3": 19.8876551005,
+          "MAE h=6": 19.6654631682,
+          "MAE h=11": 24.5567105426,
+          "MAE (all h)": 20.2007815853,
+          "Skill vs climatology (%)": 46.486731308
+        },
+        {
+          "Method": "Analog (nearest neighbours)",
+          "MAE h=1": 16.7843767788,
+          "MAE h=3": 22.0711301191,
+          "MAE h=6": 23.6187148831,
+          "MAE h=11": 32.0365488879,
+          "MAE (all h)": 24.4003489818,
+          "Skill vs climatology (%)": 35.3617865859
+        },
+        {
+          "Method": "Combination (AR, harmonic, NNAR)",
+          "MAE h=1": 11.4404425877,
+          "MAE h=3": 19.1187867743,
+          "MAE h=6": 20.106554136,
+          "MAE h=11": 24.9417999352,
+          "MAE (all h)": 20.384945439,
+          "Skill vs climatology (%)": 45.9988685121
+        }
+      ]
+    }
+  },
+  "figures": {
+    "skill_example": "reports/figures/skill_example.pdf"
+  }
+}

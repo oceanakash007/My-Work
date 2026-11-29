@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Report a leaked secret or security problem (private)
+    url: https://github.com/oceanakash007/My-Work/security/advisories/new
+    about: Please report leaked keys or personal data privately, not in a public issue.

@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{How much can school league tables tell us? Raw and value-added school effects in A-level chemistry}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} School performance tables rank institutions on pupils' results. Raw results conflate intake with school contribution, and estimates for small schools are noisy.
+
+\noindent\textbf{Methods.} We analysed \RN{} pupils taking A-level chemistry in 1997 in \RNSchools{} schools and colleges in England (median \RMedianSize{} pupils per school). Random-intercept models estimated school effects on the A-level score (0--10) without adjustment, with adjustment for prior GCSE attainment, sex and age (value-added), and additionally for school mean GCSE (contextual). We compared rankings and quantified uncertainty with posterior standard deviations.
+
+\noindent\textbf{Results.} Schools accounted for \RIccRaw\% of the variance in raw scores and \RIccVa\% after adjusting for prior attainment. Raw and value-added school effects were only moderately correlated (Spearman \RRhoRawVa), and only \RPctTopOverlap\% of the top tenth of schools on raw results were also in the top tenth on value-added. Only \RSigVa\% of all schools, and \RPctBigSig\% of schools with at least 20 pupils, could be distinguished from the average; for the latter the median 95\% interval for rank spanned \RMedianRankWidthPct\% of the table.
+
+\noindent\textbf{Conclusions.} Adjusting for intake changes school rankings substantially, and most schools cannot be reliably distinguished from average. League tables should be presented with uncertainty and value-added adjustment.
+\end{abstract}
+
+\keywords{school effectiveness; value-added; multilevel models; league tables; ranking uncertainty; A-level}
+
+\section{Introduction}
+
+Institutional league tables are widely used and widely criticised \citep{goldstein1996league}. Pupils' attainment depends heavily on prior attainment, so raw results reward selective intakes, and school effects estimated from small numbers of pupils are uncertain \citep{raudenbush1995methodological, leckie2009limitations}. The A-level chemistry data distributed with the R \texttt{mlmRev} package, analysed in multilevel modelling courses \citep{goldstein2011multilevel, yang1999multilevel}, allow both problems to be quantified.
+
+\section{Methods}
+
+Each record gives a pupil's A-level chemistry score (0--10), centred average GCSE score, sex, age (months, centred) and school and local education authority. Random-intercept models were fitted by REML: (i) raw, intercept only; (ii) value-added, with GCSE (linear and quadratic), sex and age; (iii) contextual, adding the school mean GCSE. School effects were the best linear unbiased predictions with posterior standard deviations $\sqrt{\tau^2\sigma^2/(n_j\tau^2+\sigma^2)}$. A school was ``distinguishable'' if its effect lay more than 1.96 posterior SDs from zero. For the \RNBig{} schools with at least 20 pupils, rank intervals were obtained by simulating effects from their approximate posteriors. Analyses used Python with statsmodels.
+
+\section{Results}
+
+The mean score was \RMeanScore{}, and A-level and GCSE scores correlated \RCorrGcse. \RPctSmall\% of schools had fewer than ten chemistry candidates.
+
+\input{generated/models.tex}
+
+Schools accounted for \RIccRaw\% of the raw variance and \RIccVa\% after adjusting for prior attainment (Table~\ref{tab:models}); adding the school mean GCSE changed little (\RIccCtx\%; rank correlation with value-added \RRhoVaCtx). Raw and value-added effects correlated \RRhoRawVa{} (Figure~\ref{fig:va}, left), and the top tenth of schools overlapped by only \RPctTopOverlap\%. Most school effects were imprecise: \RSigVa\% of all schools and \RPctBigSig\% of schools with 20 or more pupils differed from the average, and the median rank interval among those larger schools covered \RMedianRankWidthPct\% of the possible ranks (Figure~\ref{fig:va}, right).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{va}
+\caption{Left: raw versus value-added school effects. Right: value-added effects with 95\% intervals for schools with at least 20 pupils, in rank order.}
+\label{fig:va}
+\end{figure}
+
+\section{Discussion}
+
+About a quarter of the raw variation in A-level chemistry results lies between schools, but a large part reflects intake. Value-added adjustment reorders schools substantially, so raw tables are a poor guide to school contribution. Even with adjustment, the majority of schools are statistically indistinguishable from average, and ranks are highly uncertain, confirming earlier warnings \citep{goldstein1996league, leckie2009limitations}. Limitations: a single subject and year; GCSE is an imperfect measure of intake; selection into taking chemistry differs between schools; and the random-intercept model assumes a common GCSE slope.
+
+\section{Conclusions}
+
+School comparisons should adjust for prior attainment and report uncertainty; for most schools, the data do not support a meaningful rank.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{Chem97} from the R \texttt{mlmRev} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of anonymised public data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

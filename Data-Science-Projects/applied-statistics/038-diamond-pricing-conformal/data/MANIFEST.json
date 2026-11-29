@@ -1,0 +1,10 @@
+{
+  "rd:ggplot2/diamonds": {
+    "bytes": 2761026,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/ggplot2/diamonds.html",
+    "file": "raw/ggplot2__diamonds.csv",
+    "retrieved_utc": "2026-11-21T20:50:02Z",
+    "sha256": "974c2ce1c1ce245508bd357ca11a7fba2b37813ecf0f1158808a9249ebff67a1",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/ggplot2/diamonds.csv"
+  }
+}

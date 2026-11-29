@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{How much does claims history improve the prediction of future claims? Poisson--gamma credibility on a longitudinal motor insurance portfolio}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} A priori rating factors explain only part of the variation in claim frequency between policyholders. Experience rating uses each policy's claim history to adjust premiums, and credibility theory determines how much weight that history should receive.
+
+\noindent\textbf{Methods.} We used a longitudinal motor insurance dataset of \RNPol{} policies observed for three periods (\RNRec{} records), simulated by de Jong and Heller to resemble a real portfolio. A Poisson generalised linear model (GLM) with driver age and vehicle value categories was fitted to periods 1--2, and a gamma frailty shape was estimated by maximum likelihood on two-period claim totals. Period-3 claims were predicted with the overall mean, the GLM alone, past claims alone and the Poisson--gamma credibility posterior mean, and compared by Poisson deviance, predictive log score and Gini index.
+
+\noindent\textbf{Results.} Claims were strongly overdispersed (variance-to-mean ratio \RDisp) and correlated across periods ($r=\RCorrOneTwo$--\RCorrTwoThree). The estimated frailty shape was \RK{} (coefficient of variation of latent risk \RCvFrailty), so a typical policy's own experience received a credibility weight of \RZTyp. Rating factors alone barely improved on the overall mean (deviance \RDevGlm{} vs \RDevMean{}; Gini \RGiniGlm). Credibility predictions roughly halved deviance (\RDevCred) and raised the Gini to \RGiniCred{} (gain \RGiniGainCi). The implied premium factor was \RBmZero{} for policies without past claims and \RBmOne{} after one claim, close to observed period-3 ratios (\RObsZero{} and \RObsOne{}).
+
+\noindent\textbf{Conclusions.} When unobserved risk heterogeneity is large, claims history is far more informative than a priori rating factors, and Poisson--gamma credibility provides well-calibrated experience-rating factors. Because the data are simulated, the size of the gain should not be generalised to real portfolios.
+\end{abstract}
+
+\keywords{credibility; experience rating; bonus--malus; negative binomial; frailty; motor insurance; longitudinal data}
+
+\section{Introduction}
+
+A priori rating uses observable characteristics such as driver age and vehicle value, but much of the variation in claim frequency stems from unobserved factors such as driving behaviour. Experience rating, formalised by credibility theory \citep{buhlmann1967experience, buhlmann2005course}, combines a policy's own claims history with the a priori estimate. In the Poisson--gamma model, unobserved heterogeneity is a gamma-distributed multiplicative frailty, the marginal distribution of claims is negative binomial, and the posterior mean gives an explicit premium adjustment \citep{dionne1988automobile, denuit2007actuarial}. These ideas underlie bonus--malus systems \citep{lemaire1995bonus} and connect to longitudinal random-effects models \citep{frees1999longitudinal}.
+
+We quantify how much claims history improves the prediction of next-period claims relative to rating factors alone, using a publicly available longitudinal portfolio.
+
+\section{Methods}
+
+\subsection{Data}
+
+The \texttt{ClaimsLong} dataset in the R \texttt{insuranceData} package is documented as \emph{simulated}, based on the car insurance data of \citet{dejong2008generalized}. It contains \RNPol{} policies over three periods with driver age category, vehicle value category (two categories are recoded in the source) and the number of claims. The mean number of claims per period was \RMeanClaims{}, \RPctAny\% of policy-periods had a claim and the maximum was \RMaxClaims.
+
+\subsection{Models}
+
+A Poisson GLM with categorical driver age and vehicle value was fitted to periods 1--2, giving expected counts $\mu_{it}$. With a gamma frailty $\Theta_i$ (mean 1, shape $k$), the total of past claims $N_i$ given expected total $\mu_i^{(12)}$ is negative binomial, and $k$ was estimated by maximising this likelihood. The posterior mean of period-3 claims is
+\[
+E(N_{i3}\mid N_i) = \mu_{i3}\,\frac{k + N_i}{k + \mu_i^{(12)}},
+\]
+equivalent to a credibility weight $Z_i = \mu_i^{(12)}/(\mu_i^{(12)}+k)$ on the policy's observed-to-expected ratio \citep{buhlmann2005course}. The predictive distribution is negative binomial with shape $k+N_i$.
+
+\subsection{Evaluation}
+
+Period-3 claims were predicted by the overall mean, the GLM, the mean of past claims, and the credibility posterior. We report Poisson deviance, the mean log score (a proper scoring rule \citep{gneiting2007strictly}), the Gini index of the ordered Lorenz curve \citep{frees2014insurance} with a bootstrap interval for the gain, and the share of period-3 claims among the 10\% of policies with the highest predictions. Analyses used Python with statsmodels and SciPy (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Heterogeneity}
+
+Claims were overdispersed (variance-to-mean ratio \RDisp) and correlated between periods ($r=\RCorrOneTwo$ for periods 1 and 2, \RCorrTwoThree{} for 2 and 3). The estimated frailty shape was \RK{}, a coefficient of variation of latent risk of \RCvFrailty, so a policy with median expected claims gave its own experience a credibility weight of \RZTyp.
+
+\subsection{Prediction}
+
+Table~\ref{tab:prediction} compares the predictors. Rating factors alone hardly improved on the overall mean (Gini \RGiniGlm). Past claims alone ranked policies well (Gini \RGiniPast) but were poorly calibrated, with a worse deviance than the overall mean. The credibility posterior combined both: deviance fell from \RDevGlm{} to \RDevCred{}, the mean log score improved from \RLsGlm{} to \RLsCred{}, and the Gini rose to \RGiniCred{} (gain over the GLM \RGiniGainCi). The top 10\% of policies by credibility prediction accounted for \RTopCred\% of period-3 claims.
+
+\input{generated/prediction.tex}
+
+\subsection{Experience-rating factors}
+
+For a policy with median expected claims, credibility implied a premium factor of \RBmZero{} after two claim-free periods, \RBmOne{} after one claim and \RBmTwo{} after two (Table~\ref{tab:bonus_malus}); \RPctClaimfree\% of policies were claim-free. These factors matched observed period-3 experience closely for policies with claims, while claim-free policies had somewhat higher observed frequency than predicted (\RObsZero{} vs \RBmZero). Figure~\ref{fig:cal} shows that the GLM alone ignores the strong gradient by past claims.
+
+\input{generated/bonus_malus.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{calibration}
+\caption{Mean period-3 claims by number of claims in periods 1--2: observed, rating-factor GLM and credibility posterior (log scale).}
+\label{fig:cal}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+In this portfolio, claims history was much more predictive than rating factors, and the Poisson--gamma credibility model converted it into well-calibrated premium adjustments, halving the deviance of next-period predictions.
+
+\subsection{Interpretation}
+
+The large gain reflects the strong latent heterogeneity built into the simulation (shape \RK), which is greater than typically found in real motor portfolios, where bonus--malus systems produce more modest adjustments \citep{lemaire1995bonus, denuit2007actuarial}. The methodological conclusions, that history should be weighted by credibility rather than used raw, and that the negative binomial posterior provides both point and distributional predictions, apply generally. The under-prediction for claim-free policies suggests that a single gamma frailty does not capture all the structure, for example a mixture of risk-free and risky drivers.
+
+\subsection{Strengths and limitations}
+
+Strengths include a large longitudinal panel, a transparent model with closed-form experience rating, proper scoring rules and calibration checks. Limitations: the data are simulated, so absolute gains are illustrative; exposure is assumed constant across periods; frailty is assumed constant over time; only two rating factors are available; and claim amounts are not modelled.
+
+\section{Conclusions}
+
+Poisson--gamma credibility is a simple, well-calibrated way to use claims history. Where latent risk heterogeneity is substantial, it improves prediction far more than additional a priori rating factors.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{ClaimsLong} from the R \texttt{insuranceData} package (simulated by \citet{dejong2008generalized}), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Simulated data; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

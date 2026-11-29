@@ -1,0 +1,15 @@
+services:
+  jupyter:
+    build:
+      context: .
+      args:
+        EXTRAS: "0"          # set to "1" for TensorFlow / OpenCV / Azure SDKs
+    ports:
+      - "127.0.0.1:8888:8888"   # JupyterLab (bound to localhost only: no token is set)
+      - "127.0.0.1:8501:8501"   # Streamlit app (housing project)
+      - "127.0.0.1:8000:8000"   # FastAPI services (FDE / RAG projects)
+    volumes:
+      - .:/workspace
+    env_file:
+      - path: .env
+        required: false

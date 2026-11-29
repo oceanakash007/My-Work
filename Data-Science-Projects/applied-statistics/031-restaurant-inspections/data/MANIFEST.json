@@ -1,0 +1,10 @@
+{
+  "rd:causaldata/restaurant_inspections": {
+    "bytes": 1225920,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/causaldata/restaurant_inspections.html",
+    "file": "raw/causaldata__restaurant_inspections.csv",
+    "retrieved_utc": "2026-11-21T20:25:03Z",
+    "sha256": "107a6678184fb42802e842a8e6ece3e38d3f44b7d97d114466a05577fba097b0",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/restaurant_inspections.csv"
+  }
+}

@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Price sensitivity, brand loyalty and substitution in canned tuna: conditional and nested logit models of household scanner data}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Retail pricing decisions depend on how price changes shift purchases between brands. Discrete choice models estimate own- and cross-price elasticities from household purchase records, but simple specifications impose restrictive substitution patterns and ignore repeat purchasing.
+
+\noindent\textbf{Methods.} We analysed \RN{} canned tuna purchases by \RNHh{} households among five products (StarKist and Chicken of the Sea in water and in oil, and a private label in water). We estimated conditional logit models with brand constants and price, added a brand-loyalty term (whether the product was bought on the household's previous purchase), and fitted a nested logit with water and oil nests, with household-clustered standard errors. Models were compared by likelihood, a Hausman--McFadden test of independence of irrelevant alternatives (IIA) and prediction of each household's final purchase.
+
+\noindent\textbf{Results.} \RPctRepeat\% of purchases repeated the previous product. Adding loyalty improved the log-likelihood from \RLlP{} to \RLlPl{} and holdout accuracy from \RHitP\% to \RHitPl\%; repeating a product multiplied its odds by \RLoyaltyOr{}. The price coefficient was \RBetaPl{} per dollar. IIA was rejected ($\chi^2=\RHmStat{}$), and the nested logit fitted better (likelihood ratio \RLrNl{}), with dissimilarity \RLamWater{} for water products and \RLamOil{} for oil. Own-price elasticities ranged from \ROwnNlSkw{} for StarKist water to \ROwnNlPw{} for the private label; a StarKist water price rise shifted share most strongly towards the private label (cross elasticity \RCrossNlPwSkw{}).
+
+\noindent\textbf{Conclusions.} Tuna purchases are strongly habitual and moderately price-elastic, and substitution is greater within water-packed products. Models that ignore repeat purchasing understate the price coefficient and badly mispredict choices, although the loyalty term may partly reflect persistent preferences.
+\end{abstract}
+
+\keywords{discrete choice; conditional logit; nested logit; price elasticity; brand loyalty; scanner data; IIA}
+
+\section{Introduction}
+
+Household scanner panels allow brand choice to be modelled at the level of individual purchases \citep{guadagni1983logit}. The conditional logit model \citep{mcfadden1974conditional} relates the probability of choosing each brand to its price and attributes, and yields own- and cross-price elasticities that inform pricing. Its independence of irrelevant alternatives (IIA) property, however, implies that a price increase draws share from all competitors in proportion to their shares, which is implausible when some products are closer substitutes \citep{hausman1984specification, train2009discrete}. Nested logit models relax this for groups of similar products \citep{berry1994estimating}.
+
+Repeat purchasing is another feature of scanner data. Consumers often buy the same brand again, either because of genuine state dependence (habit, switching costs) or because of persistent heterogeneity in preferences \citep{heckman1981heterogeneity, keane1997modeling, dube2010state}. Ignoring it can bias price sensitivity.
+
+Using the tuna data of \citet{kim1995modeling}, we estimate price sensitivity and substitution patterns, quantify repeat purchasing, test IIA, and compare models by out-of-sample prediction.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data, distributed in the R \texttt{Ecdat} package, record \RN{} purchases of canned tuna by \RNHh{} households, with the chosen product and the shelf prices of all five products at the time of purchase. Market shares were \RShareSkw\% StarKist water, \RShareCosw\% Chicken of the Sea water, \RSharePw\% private-label water, \RShareSko\% StarKist oil and \RShareCoso\% Chicken of the Sea oil; average prices ranged from \RPricePw{} to \RPriceCosw{} cents. Purchases were ordered within household by purchase identifier.
+
+\subsection{Models}
+
+For purchase $i$ and product $j$, utility was $U_{ij} = \alpha_j + \beta p_{ij} + \gamma L_{ij} + \varepsilon_{ij}$, with product constants $\alpha_j$ (StarKist water as reference), price $p_{ij}$ in dollars and $L_{ij}=1$ if product $j$ was bought on the household's previous purchase. With extreme-value errors this gives the conditional logit. The nested logit placed water products in one nest and oil products in another, with dissimilarity parameters $\lambda$; $\lambda=1$ corresponds to the conditional logit. Models were estimated by maximum likelihood on purchases with a previous purchase, excluding each household's final purchase when it had at least three (\RNTrain{} estimation and \RNTest{} holdout purchases). Standard errors were clustered by household.
+
+\subsection{Tests and prediction}
+
+IIA was tested with the Hausman--McFadden test, re-estimating the loyalty model without the private-label alternative and comparing the price and loyalty coefficients \citep{hausman1984specification}. The nested logit was compared with the conditional logit by a likelihood-ratio test. Holdout performance was measured by the mean log probability of the chosen product and the hit rate. Average price elasticities were computed numerically from predicted probabilities. Analyses used Python with NumPy and SciPy (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Repeat purchasing and price}
+
+\RPctRepeat\% of purchases repeated the household's previous product. Table~\ref{tab:models} compares the models. Without loyalty, the price coefficient was \RBetaP{} (SE \RBetaSeP{}); adding loyalty increased it in magnitude to \RBetaPl{} (SE \RBetaSePl{}), improved the log-likelihood from \RLlP{} to \RLlPl{}, and increased the holdout hit rate from \RHitP\% to \RHitPl\%. The loyalty coefficient was \RLoyalty{}, so buying a product last time multiplied the odds of buying it again by \RLoyaltyOr{}.
+
+\input{generated/models.tex}
+
+\subsection{Substitution patterns}
+
+The Hausman--McFadden test rejected IIA ($\chi^2_2=\RHmStat{}$, $p=\RHmP{}$; price coefficient \RBetaRestricted{} without the private label). The nested logit improved the fit (likelihood ratio \RLrNl{}, $p=\RLrNlP{}$), with a dissimilarity parameter of \RLamWater{} for water products, indicating correlated preferences within the nest, and \RLamOil{} for oil products. Holdout performance was slightly better (log score \RScoreNl{} vs \RScorePl{}).
+
+Own-price elasticities from the nested logit ranged from \ROwnNlSkw{} for the market leader to \ROwnNlPw{} for the private label (Table~\ref{tab:elasticities}, Figure~\ref{fig:el}). Cross-price elasticities with respect to StarKist water's price were largest for the private label (\RCrossNlPwSkw{}), followed by Chicken of the Sea water (\RCrossNlCoswSkw{}) and StarKist oil (\RCrossNlSkoSkw{}).
+
+\input{generated/elasticities.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\linewidth]{elasticities}
+\caption{Average price elasticities of choice shares from the nested logit model. Rows: share of; columns: price of.}
+\label{fig:el}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Tuna purchases were strongly habitual: three-quarters repeated the previous product, and a model including this tendency predicted held-out purchases much better. Choice shares were moderately price-elastic, more so for smaller brands and the private label, and substitution was stronger among water-packed products than between water and oil.
+
+\subsection{Interpretation}
+
+Including the previous purchase raised the estimated price sensitivity, consistent with loyalty otherwise masking responses to price. The loyalty coefficient cannot distinguish true state dependence from persistent household preferences \citep{heckman1981heterogeneity, dube2010state}; models with household-level random coefficients would be needed for that \citep{allenby1998marketing, kim1995modeling}. The private label's high own- and cross-price elasticities suggest that it attracts price-sensitive shoppers who move readily when national brands change price, which has implications for promotional pricing.
+
+\subsection{Strengths and limitations}
+
+Strengths include a large household panel, models that relax IIA and include repeat purchasing, clustered inference and out-of-sample evaluation. Limitations: the data contain no information on promotions, displays, package sizes or store, so price may be correlated with unobserved promotional activity; purchase order is inferred from identifiers; the loyalty term conflates state dependence and heterogeneity; and the first purchase of each household is used only as the initial condition.
+
+\section{Conclusions}
+
+Household tuna purchases show strong habit, moderate price sensitivity and closer substitution within water-packed products. Brand choice models for scanner data should account for repeat purchasing and relax IIA.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{Tuna} from the R \texttt{Ecdat} package \citep{kim1995modeling}, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public, de-identified purchase data. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

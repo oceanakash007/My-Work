@@ -1,0 +1,78 @@
+# The API, the ingestion worker, Redis Streams and Qdrant.
+#
+# The worker is a SEPARATE service from the API on purpose. That is the whole
+# reason for the queue: they scale independently, either can restart without
+# the other, and a slow embedding provider does not become the API's latency.
+# It is also why Qdrant runs in server mode — embedded Qdrant takes an
+# exclusive lock and the second process to start would simply fail.
+
+x-app: &app
+  build: .
+  environment: &app-env
+    LIVE_ENV: ${LIVE_ENV:-prod}
+    LIVE_JWT_SECRET: ${LIVE_JWT_SECRET:-local-compose-only-do-not-use-in-production-0123456789}
+    LIVE_AUTH__WEBHOOK_SECRET: ${LIVE_AUTH__WEBHOOK_SECRET:-local-compose-webhook-secret-0123456789abcdef}
+    LIVE_AUTH__REQUIRE_AUTH: ${LIVE_AUTH__REQUIRE_AUTH:-false}
+    LIVE_BUS__PROVIDER: redis
+    LIVE_BUS__URL: redis://redis:6379/0
+    LIVE_STORE__PROVIDER: qdrant
+    LIVE_STORE__URL: http://qdrant:6333
+    LIVE_OBSERVABILITY__TRACE_EXPORTER: ${LIVE_OBSERVABILITY__TRACE_EXPORTER:-none}
+    LIVE_INGEST__SOURCES: '[{"name":"internal-wiki","url":"http://wiki:8181/wiki/helios","kind":"wiki","interval_seconds":5}]'
+  depends_on:
+    redis: {condition: service_healthy}
+    qdrant: {condition: service_started}
+
+services:
+  api:
+    <<: *app
+    ports: ["8000:8000"]
+    environment:
+      <<: *app-env
+      # Each bus consumer needs a distinct name, or two processes claim the
+      # same one and XAUTOCLAIM fights itself.
+      LIVE_BUS__CONSUMER: api-1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=4).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+  worker:
+    <<: *app
+    command: ["lr", "ingest"]
+    environment:
+      <<: *app-env
+      LIVE_BUS__CONSUMER: worker-1
+    restart: unless-stopped
+
+  wiki:
+    build: .
+    command: ["python", "scripts/mock_wiki_server.py", "--host", "0.0.0.0", "--port", "8181"]
+    ports: ["8181:8181"]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    # Streams are in-memory; a bound plus an eviction policy that refuses to
+    # drop them is better than an OOM kill halfway through a backlog.
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "512mb", "--maxmemory-policy", "noeviction"]
+    ports: ["6379:6379"]
+    volumes: ["redis-data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.11.0
+    ports: ["6333:6333"]
+    volumes: ["qdrant-data:/qdrant/storage"]
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  qdrant-data:

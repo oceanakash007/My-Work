@@ -1,0 +1,10 @@
+{
+  "rd:carData/MplsStops": {
+    "bytes": 5863405,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/carData/MplsStops.html",
+    "file": "raw/carData__MplsStops.csv",
+    "retrieved_utc": "2026-11-22T00:51:58Z",
+    "sha256": "ae1c24a80a2c407eaa3c4e8afe4bb40dc59af351e0ebe44deb842cb2403316a7",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/carData/MplsStops.csv"
+  }
+}

@@ -1,0 +1,14 @@
+# Development: readable logs, auth off, generous limits.
+# `require_auth: false` makes the API trust x-dev-* headers and logs a warning
+# on every request. It is off in every other environment and prod refuses to
+# start with the sample signing key at all.
+auth:
+  require_auth: false
+  rate_limit_per_minute: 6000
+
+observability:
+  log_level: DEBUG
+  log_json: false
+
+governance:
+  audit_fsync: false

@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bluetooth Volume & Acoustic Safety Utility</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card-bg: rgba(22, 29, 44, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover-border: rgba(0, 240, 181, 0.3);
+      --accent-cyan: #00f0b5;
+      --accent-cyan-glow: rgba(0, 240, 181, 0.25);
+      --accent-amber: #ffb800;
+      --accent-red: #ff4757;
+      --accent-blue: #38bdf8;
+      --accent-purple: #c084fc;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dark: #64748b;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(0, 240, 181, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.06) 0%, transparent 40%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #00f0b5 0%, #0284c7 100%);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px var(--accent-cyan-glow);
+    }
+
+    .logo-badge svg {
+      width: 26px;
+      height: 26px;
+      fill: #0b0f17;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 40%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-link {
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+    }
+
+    .pill-link:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .pill-link.primary {
+      background: rgba(0, 240, 181, 0.12);
+      color: var(--accent-cyan);
+      border-color: rgba(0, 240, 181, 0.3);
+    }
+
+    .pill-link.primary:hover {
+      background: rgba(0, 240, 181, 0.2);
+      box-shadow: 0 0 16px var(--accent-cyan-glow);
+    }
+
+    /* Grid Layout */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 992px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--card-hover-border);
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title-icon {
+      color: var(--accent-cyan);
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-badge.connected {
+      background: rgba(0, 240, 181, 0.15);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 240, 181, 0.4);
+    }
+
+    .status-badge.disconnected {
+      background: rgba(255, 71, 87, 0.15);
+      color: var(--accent-red);
+      border: 1px solid rgba(255, 71, 87, 0.4);
+    }
+
+    /* Device Selector & Controls */
+    .device-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .select-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .device-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .meta-label {
+      font-size: 10px;
+      color: var(--text-dark);
+      text-transform: uppercase;
+    }
+
+    .meta-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Action Buttons Row */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan) 0%, #0284c7 100%);
+      color: #0b0f17;
+      box-shadow: 0 4px 14px var(--accent-cyan-glow);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-danger {
+      background: rgba(255, 71, 87, 0.15);
+      color: var(--accent-red);
+      border: 1px solid rgba(255, 71, 87, 0.3);
+    }
+
+    .btn-danger:hover {
+      background: rgba(255, 71, 87, 0.25);
+    }
+
+    /* Acoustic Spl Gauge */
+    .acoustic-hero {
+      background: radial-gradient(circle at 50% 30%, rgba(0, 240, 181, 0.1) 0%, rgba(0, 0, 0, 0.2) 70%);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .spl-display {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spl-number {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #fff;
+    }
+
+    .spl-unit {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin-left: 4px;
+    }
+
+    .spl-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .who-dose-box {
+      text-align: right;
+    }
+
+    .dose-number {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .dose-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Slider Rows */
+    .slider-group {
+      margin-bottom: 16px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .slider-title {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .slider-value {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      cursor: pointer;
+      box-shadow: 0 0 10px var(--accent-cyan-glow);
+    }
+
+    /* Terminal Trace */
+    .terminal-box {
+      background: #06090e;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #94a3b8;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .trace-line {
+      margin-bottom: 6px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .trace-line::before {
+      content: "›";
+      color: var(--accent-cyan);
+      font-weight: bold;
+    }
+
+    .highlight-green {
+      color: #4ade80;
+    }
+
+    .highlight-cyan {
+      color: #38bdf8;
+    }
+
+    .highlight-amber {
+      color: #fbbf24;
+    }
+
+    /* Stream Grid */
+    .stream-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stream-card {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stream-card-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .stream-card-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .stream-card-sub {
+      font-size: 11px;
+      color: var(--text-dark);
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-group">
+        <div class="logo-badge">
+          <svg viewBox="0 0 24 24"><path d="M14.88 16.29L13 18.17V14.41M13 5.83l1.88 1.88-1.88 1.88M17.71 7.71L12 2h-1v7.59L6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29 4.3-4.29z"/></svg>
+        </div>
+        <div>
+          <h1>Bluetooth Volume Fatigue Utility</h1>
+          <div class="tagline">Acoustic attenuation, WHO safe listening engine & real-time telemetry agent</div>
+        </div>
+      </div>
+      <div class="header-links">
+        <a href="/docs" target="_blank" class="pill-link primary">Swagger Docs (API)</a>
+        <a href="/openapi.json" target="_blank" class="pill-link">OpenAPI JSON</a>
+        <a href="/health" target="_blank" class="pill-link">Health API</a>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+      <!-- Left Column: Controls & Device -->
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">
+            <span class="card-title-icon">⚡</span> Bluetooth Accessory Session
+          </div>
+          <span id="linkStateBadge" class="status-badge connected">CONNECTED</span>
+        </div>
+
+        <div class="device-box">
+          <label class="select-label" for="deviceSelect">Select Registered Accessory Profile (500 Profiles Loaded)</label>
+          <select id="deviceSelect" onchange="onDeviceSelected()">
+            <option value="">Loading profiles...</option>
+          </select>
+
+          <div class="device-meta-grid">
+            <div class="meta-item">
+              <div class="meta-label">Class</div>
+              <div class="meta-val" id="metaClass">EARBUDS</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Vendor</div>
+              <div class="meta-val" id="metaVendor">Aurelion</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">AVRCP Mode</div>
+              <div class="meta-val" id="metaAvrcp">ABSOLUTE</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connection actions -->
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="dispatchTelemetry('CONNECTED')">
+            Connect & Evaluate
+          </button>
+          <button class="btn btn-outline" onclick="toggleCallState()">
+            <span id="callBtnText">Active Call Ducking: OFF</span>
+          </button>
+          <button class="btn btn-danger" onclick="dispatchTelemetry('DISCONNECTED')">
+            Disconnect (Restore Defaults)
+          </button>
+        </div>
+
+        <!-- Ambient Noise Microphone Simulator -->
+        <div class="device-box" style="margin-top: 10px;">
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-title">Ambient Cabin/City Noise (Microphone RMS)</span>
+              <span class="slider-value" id="ambientNoiseVal">55 dBA</span>
+            </div>
+            <input type="range" id="ambientSlider" min="35" max="95" value="55" oninput="onAmbientSlider(this.value)">
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+            <span style="font-size:12px; color:var(--text-muted);">Real-Time WebSocket Stream:</span>
+            <button class="btn btn-outline" id="wsToggleBtn" style="padding:6px 14px; font-size:11px;" onclick="toggleWebSocket()">
+              Enable WebSocket Push
+            </button>
+          </div>
+        </div>
+
+        <!-- Per-Stream Platform Targets -->
+        <div class="card-title" style="margin-top: 20px; margin-bottom: 14px;">
+          <span>Per-Stream Hardware Volume Targets</span>
+        </div>
+        <div class="stream-grid">
+          <div class="stream-card">
+            <div class="stream-card-title">Media (Music)</div>
+            <div class="stream-card-val" id="streamMediaVal">--%</div>
+            <div class="stream-card-sub" id="streamMediaSub">-- dBFS • -- dBA</div>
+          </div>
+          <div class="stream-card">
+            <div class="stream-card-title">Ring & Notification</div>
+            <div class="stream-card-val" id="streamNotifVal">--%</div>
+            <div class="stream-card-sub" id="streamNotifSub">-- dBFS • -- dBA</div>
+          </div>
+          <div class="stream-card">
+            <div class="stream-card-title">In-Call Voice</div>
+            <div class="stream-card-val" id="streamVoiceVal">--%</div>
+            <div class="stream-card-sub" id="streamVoiceSub">-- dBFS • -- dBA</div>
+          </div>
+          <div class="stream-card">
+            <div class="stream-card-title">System & Navigation</div>
+            <div class="stream-card-val" id="streamAlertVal">--%</div>
+            <div class="stream-card-sub" id="streamAlertSub">-- dBFS • -- dBA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Acoustics, WHO Ledger & Trace -->
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">
+            <span class="card-title-icon">🎧</span> Acoustic Pressure & Hearing Safety
+          </div>
+          <span id="riskBadge" class="status-badge connected">WHO: LOW</span>
+        </div>
+
+        <div class="acoustic-hero">
+          <div class="spl-display">
+            <div>
+              <span class="spl-number" id="splHeroNumber">78.5</span>
+              <span class="spl-unit">dBA</span>
+            </div>
+            <span class="spl-sub">Estimated Ear-Canal Sound Pressure Level</span>
+          </div>
+          <div class="who-dose-box">
+            <div class="dose-number" id="doseHeroNumber">0.0%</div>
+            <div class="dose-label">7-Day WHO Budget Consumed</div>
+          </div>
+        </div>
+
+        <!-- Ramping & Diagnostics -->
+        <div class="device-box" style="margin-bottom: 20px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <span style="font-size:12px; font-weight:600; color:var(--text-muted);">Asymmetric Ramp Plan:</span>
+            <span style="font-size:12px; font-family:'JetBrains Mono', monospace; color:var(--accent-cyan);" id="rampPlanText">Enabled: 30ms step-down</span>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span style="font-size:12px; font-weight:600; color:var(--text-muted);">Engine Processing Latency:</span>
+            <span style="font-size:12px; font-family:'JetBrains Mono', monospace; color:var(--accent-cyan);" id="latencyText">0.25 ms</span>
+          </div>
+        </div>
+
+        <!-- Decision Trace Terminal -->
+        <div class="card-title" style="margin-bottom: 12px;">
+          <span class="card-title-icon">›_</span> Real-Time Engine Decision Trace
+        </div>
+        <div class="terminal-box" id="terminalTrace">
+          <div class="trace-line">System initialized. Connected to FastAPI Engine on port 8000.</div>
+          <div class="trace-line">Loaded 500 Bluetooth profiles from SQLite persistence.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let profilesList = [];
+    let selectedProfile = null;
+    let activeCallState = false;
+    let ws = null;
+    let currentAmbientDba = 55;
+
+    // Fetch initial profiles from the API
+    async function loadProfiles() {
+      try {
+        const res = await fetch('/api/v1/profiles?page=1&page_size=50', {
+          headers: {'X-API-Key': 'dev-btvol-key-change-me'}
+        });
+        const data = await res.json();
+        profilesList = data.data || [];
+        const select = document.getElementById('deviceSelect');
+        select.innerHTML = '';
+        profilesList.forEach((p, idx) => {
+          const opt = document.createElement('option');
+          opt.value = p.mac_address;
+          opt.textContent = `${p.custom_device_name} (${p.mac_address}) [${p.device_class}]`;
+          select.appendChild(opt);
+        });
+        if (profilesList.length > 0) {
+          selectedProfile = profilesList[0];
+          updateMetaUI(selectedProfile);
+          dispatchTelemetry('CONNECTED');
+        }
+      } catch (err) {
+        console.error('Failed to load profiles:', err);
+      }
+    }
+
+    function onDeviceSelected() {
+      const mac = document.getElementById('deviceSelect').value;
+      selectedProfile = profilesList.find(p => p.mac_address === mac);
+      if (selectedProfile) {
+        updateMetaUI(selectedProfile);
+        dispatchTelemetry('CONNECTED');
+      }
+    }
+
+    function updateMetaUI(p) {
+      document.getElementById('metaClass').textContent = p.device_class.replace('_', ' ');
+      document.getElementById('metaVendor').textContent = p.manufacturer.vendor_name;
+      document.getElementById('metaAvrcp').textContent = p.manufacturer.supports_absolute_volume ? 'ABSOLUTE' : 'GAIN';
+    }
+
+    async function dispatchTelemetry(eventType) {
+      if (!selectedProfile) return;
+      const mac = selectedProfile.mac_address;
+      const now = new Date().toISOString();
+      const payload = {
+        event_id: '00000000-0000-4000-8000-' + Date.now().toString().padStart(12, '0'),
+        event_type: eventType,
+        mac_address: mac,
+        device_timestamp: now,
+        platform: 'ANDROID',
+        os_version: '15',
+        agent_version: '2.0.0',
+        current_levels: { media: 80, notification: 50, in_call_voice: 60, system_alert: 50 },
+        ambient_noise_dba: currentAmbientDba,
+        active_call: activeCallState,
+        hci_to_agent_latency_ms: 22.5
+      };
+
+      try {
+        const res = await fetch('/api/v1/telemetry/event', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-API-Key': 'dev-btvol-key-change-me'
+          },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        renderResult(result);
+      } catch (err) {
+        console.error('Telemetry event error:', err);
+      }
+    }
+
+    function renderResult(res) {
+      // Link badge
+      const badge = document.getElementById('linkStateBadge');
+      badge.textContent = res.link_state;
+      badge.className = 'status-badge ' + (res.link_state === 'CONNECTED' ? 'connected' : 'disconnected');
+
+      // Targets
+      const t = res.targets || {};
+      if (t.media) {
+        document.getElementById('streamMediaVal').textContent = `${t.media.percent}%`;
+        document.getElementById('streamMediaSub').textContent = `${t.media.gain_dbfs} dBFS • ${t.media.estimated_spl_dba || '--'} dBA`;
+        document.getElementById('splHeroNumber').textContent = t.media.estimated_spl_dba || '--';
+      }
+      if (t.notification) {
+        document.getElementById('streamNotifVal').textContent = `${t.notification.percent}%`;
+        document.getElementById('streamNotifSub').textContent = `${t.notification.gain_dbfs} dBFS • ${t.notification.estimated_spl_dba || '--'} dBA`;
+      }
+      if (t.in_call_voice) {
+        document.getElementById('streamVoiceVal').textContent = `${t.in_call_voice.percent}%`;
+        document.getElementById('streamVoiceSub').textContent = `${t.in_call_voice.gain_dbfs} dBFS • ${t.in_call_voice.estimated_spl_dba || '--'} dBA`;
+      }
+      if (t.system_alert) {
+        document.getElementById('streamAlertVal').textContent = `${t.system_alert.percent}%`;
+        document.getElementById('streamAlertSub').textContent = `${t.system_alert.gain_dbfs} dBFS • ${t.system_alert.estimated_spl_dba || '--'} dBA`;
+      }
+
+      // Exposure
+      if (res.exposure) {
+        document.getElementById('doseHeroNumber').textContent = `${res.exposure.weekly_dose_percent.toFixed(1)}%`;
+        const risk = document.getElementById('riskBadge');
+        risk.textContent = `WHO: ${res.exposure.risk_level}`;
+        risk.className = 'status-badge ' + (res.exposure.risk_level === 'EXCEEDED' ? 'disconnected' : 'connected');
+      }
+
+      // Ramp
+      if (res.ramp) {
+        document.getElementById('rampPlanText').textContent = res.ramp.enabled
+          ? `Ramping ${res.ramp.from_percent}% → ${res.ramp.to_percent}% in ${res.ramp.duration_ms}ms (${res.ramp.step_interval_ms}ms/step)`
+          : 'Instant step (no ramp)';
+      }
+
+      // Latency
+      if (res.diagnostics) {
+        document.getElementById('latencyText').textContent = `${res.diagnostics.processing_ms.toFixed(3)} ms`;
+      }
+
+      // Trace terminal
+      const term = document.getElementById('terminalTrace');
+      term.innerHTML = '';
+      (res.decision_trace || []).forEach(line => {
+        const div = document.createElement('div');
+        div.className = 'trace-line';
+        div.textContent = line;
+        term.appendChild(div);
+      });
+      term.scrollTop = term.scrollHeight;
+    }
+
+    function toggleCallState() {
+      activeCallState = !activeCallState;
+      document.getElementById('callBtnText').textContent = `Active Call Ducking: ${activeCallState ? 'ON (-12dB)' : 'OFF'}`;
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'CALL_STATE', active_call: activeCallState }));
+      } else {
+        dispatchTelemetry('AUDIO_ROUTE_CHANGED');
+      }
+    }
+
+    function onAmbientSlider(val) {
+      currentAmbientDba = parseFloat(val);
+      document.getElementById('ambientNoiseVal').textContent = `${val} dBA`;
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'AMBIENT_UPDATE', ambient_noise_dba: currentAmbientDba }));
+      }
+    }
+
+    function toggleWebSocket() {
+      const btn = document.getElementById('wsToggleBtn');
+      if (ws) {
+        ws.close();
+        ws = null;
+        btn.textContent = 'Enable WebSocket Push';
+        btn.className = 'btn btn-outline';
+      } else {
+        if (!selectedProfile) return;
+        const mac = selectedProfile.mac_address;
+        const host = window.location.host;
+        const wsUrl = `ws://${host}/api/v1/telemetry/ws/${mac}`;
+        ws = new WebSocket(wsUrl);
+
+        ws.onopen = () => {
+          btn.textContent = 'Streaming Live Telemetry';
+          btn.className = 'btn btn-primary';
+        };
+
+        ws.onmessage = (event) => {
+          const msg = JSON.parse(event.data);
+          if (msg.type === 'VOLUME_ADJUSTMENT') {
+            renderResult(msg);
+          }
+        };
+
+        ws.onclose = () => {
+          btn.textContent = 'Enable WebSocket Push';
+          btn.className = 'btn btn-outline';
+          ws = null;
+        };
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', loadProfiles);
+  </script>
+</body>
+</html>

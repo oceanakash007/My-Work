@@ -1,0 +1,44 @@
+# Settings shared by every environment.
+#
+# Anything that changes between environments belongs in the per-environment
+# file; anything secret belongs in the environment, never here.
+
+corpus_dir: data/corpus
+embedding_provider: hashing
+embedding_dim: 384
+
+chunk:
+  target_chars: 1200
+  overlap_chars: 150
+  min_chars: 200
+
+extraction:
+  extractor: auto
+  min_confidence: 0.30
+  gleaning_rounds: 1
+
+resolution:
+  fuzzy_accept: 94.0
+  fuzzy_reject: 62.0
+  embedding_accept: 0.88
+  require_same_type: true
+  allow_acronyms: true
+
+graph:
+  backend: memory
+  store_path: var/graph
+  min_relation_support: 1
+
+community:
+  resolution: 1.0
+  levels: 3
+  seed: 20260913
+  min_community_size: 2
+
+retrieval:
+  hops: 2
+  global_level: 1
+  include_source_chunks: true
+
+llm:
+  provider: extractive

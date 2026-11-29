@@ -1,0 +1,20 @@
+{
+  "metrics": {
+    "answer_relevancy": 0.757,
+    "citation_coverage": 1.0,
+    "citation_precision": 0.9839,
+    "contradiction_recall": 1.0,
+    "correctness": 1.0,
+    "examples": 32,
+    "faithfulness": 1.0,
+    "freshness_accuracy": 1.0,
+    "freshness_gain": 0.6667,
+    "known_gaps": 1,
+    "mean_evidence_age_hours": 645.3464,
+    "mean_ingest_lag_seconds": 0.0044,
+    "p95_ingest_lag_seconds": 0.0069,
+    "passed": 31,
+    "scored": 31,
+    "staleness_flagging": 1.0
+  }
+}

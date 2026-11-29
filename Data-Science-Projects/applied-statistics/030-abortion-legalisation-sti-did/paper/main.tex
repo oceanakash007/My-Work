@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Early abortion legalisation and gonorrhoea among Black teenage women: an event-study difference-in-differences reanalysis with inference for five treated states}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Five US states repealed abortion prohibitions around 1970, three years before \emph{Roe v.\ Wade} legalised abortion nationally. If legalisation changed the circumstances of children born afterwards, cohorts born in repeal states in 1971--1973 should differ in adolescence from cohorts in other states, with the difference disappearing once post-\emph{Roe} cohorts reached the same ages. Cunningham and Cornwell used this logic to study gonorrhoea among teenagers.
+
+\noindent\textbf{Methods.} Using state--year data for \RNStates{} states (\RYearMin--\RYearMax), we estimated an event-study difference-in-differences model for the log gonorrhoea rate among Black women aged 15--19, with state and year fixed effects and controls, and a triple-difference model using Black women aged 25--29 as a within-state comparison. Because only \RNRepeal{} states were treated, we compared state-clustered confidence intervals with a wild cluster bootstrap and randomisation inference.
+
+\noindent\textbf{Results.} Gonorrhoea rates among Black teenage women in repeal states were lower than expected in every year from 1986 to 1992, when affected cohorts were aged 15--19, and the difference faded after 1992, as predicted. The pooled 1986--1992 difference-in-differences estimate was \RDidCi{} (about \RDidPct\%), and the triple-difference estimate \RDddCi{}. Inference was fragile: the wild cluster bootstrap gave $p=\RDidPWild{}$ (difference-in-differences) and \RDddPWild{} (triple difference), and randomisation inference $p=\RDidPRi{}$.
+
+\noindent\textbf{Conclusions.} The timing of the gonorrhoea differences matches the predicted pattern for exposed cohorts, but with only five treated states the evidence is suggestive rather than conclusive. Analyses of policies adopted by few units should report inference methods designed for that setting.
+\end{abstract}
+
+\keywords{difference-in-differences; triple differences; event study; abortion legalisation; sexually transmitted infections; few treated clusters; randomisation inference}
+
+\section{Introduction}
+
+Legal access to abortion changed fertility in the United States in the early 1970s \citep{levine1999roe} and, through selection on which pregnancies were carried to term, may have changed the circumstances of children born afterwards \citep{gruber1999abortion}. Studies have linked these changes to later outcomes such as crime \citep{donohue2001impact}. \citet{cunningham2013long} studied gonorrhoea among teenagers as a marker of risky sexual behaviour, exploiting the fact that five states (Alaska, California, Hawaii, New York and Washington) repealed abortion prohibitions around 1970, before national legalisation in 1973.
+
+The design makes a distinctive prediction. Cohorts born in repeal states between about 1971 and 1973 were exposed to legal abortion while those born in other states were not; these cohorts were aged 15--19 between roughly 1986 and 1992. After 1992, teenagers in all states had been born after \emph{Roe}, so differences should disappear. This ``rise and fall'' pattern helps distinguish an effect of legalisation from other differences between states \citep{cunningham2021causal}.
+
+With only five treated states, inference is a serious challenge \citep{conley2011inference, mackinnon2017wild, mackinnon2020randomization}. We reanalyse the data with event-study and triple-difference designs and compare conventional and few-cluster inference.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data, distributed in the R \texttt{causaldata} package, are state--year cells for 1985--2000 by age group, race and sex, with log gonorrhoea cases per 100,000, population and state characteristics: AIDS mortality, incarceration, a crack cocaine index, alcohol consumption, income, unemployment and poverty \citep{cunningham2013long}. The primary sample was Black women aged 15--19 (\RNDid{} state--years); the triple-difference sample added Black women aged 25--29 (\RNDdd{} cells). Cells with missing rates or zero population were excluded.
+
+\subsection{Models}
+
+The event-study difference-in-differences model was
+\[
+\ln r_{st} = \sum_{k\neq 1985} \delta_k \,\mathbf{1}(\text{repeal}_s)\mathbf{1}(t=k) + x_{st}'\gamma + \alpha_s + \tau_t + \varepsilon_{st},
+\]
+weighted by population, with state-clustered standard errors. The pooled estimate replaced the year interactions with a single indicator for repeal states in 1986--1992. The triple-difference model compared women aged 15--19 with women aged 25--29 in the same state and year, with state-by-year, state-by-age and year-by-age fixed effects \citep{olden2022triple}, so that any state-specific shock affecting both age groups is removed.
+
+\subsection{Inference}
+
+In addition to state-clustered intervals, we computed wild cluster bootstrap-$t$ $p$-values (Rademacher weights, null imposed, \num{999} replications) \citep{cameron2008bootstrap} and, for the pooled difference-in-differences estimate, randomisation inference: repeal status was reassigned to five randomly chosen states \num{2000} times and the observed estimate compared with this distribution \citep{mackinnon2020randomization}. Analyses used Python with NumPy and pandas (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Event study}
+
+Figure~\ref{fig:event} and Table~\ref{tab:event} show the event-study estimates. In the difference-in-differences model, the log gonorrhoea rate among Black teenage women in repeal states was below its expected level in each of the \RNWindow{} years from 1986 to 1992, with the largest gap in 1989, and all \RNWindowSig{} of these state-clustered intervals excluded zero. After 1992 the coefficients returned towards zero (mean \RLateMean{} in 1993--2000). The triple-difference estimates were negative from 1986 to 1989 and near zero or positive afterwards.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{event}
+\caption{Event-study estimates of the difference in log gonorrhoea rates for Black women aged 15--19 in early-repeal states, relative to 1985, from difference-in-differences and triple-difference models (95\% state-clustered intervals). Shading marks years in which exposed cohorts were aged 15--19.}
+\label{fig:event}
+\end{figure}
+
+\input{generated/event.tex}
+
+\subsection{Pooled estimates and inference}
+
+The pooled 1986--1992 difference-in-differences estimate was \RDidCi{}, a reduction of about \RDidPct\%. The conventional $t$ statistic was \RDidT{}, but the wild cluster bootstrap $p$-value was \RDidPWild{}, and randomisation inference gave $p=\RDidPRi{}$. The triple-difference estimate was \RDddCi{} (about \RDddPct\%), with a wild cluster bootstrap $p$-value of \RDddPWild{}.
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Gonorrhoea rates among Black teenage women in states that legalised abortion early were lower in the years when the exposed cohorts were teenagers, and the gap closed when later cohorts, exposed everywhere, reached the same age. This timing is what the legalisation hypothesis predicts. However, with five treated states, inference designed for few treated clusters does not support firm conclusions.
+
+\subsection{Interpretation}
+
+The event-study pattern is the strongest part of the evidence, because alternative explanations would have to produce a temporary gap that coincides with the exposed cohorts' teenage years. The triple difference, which removes state-specific shocks shared with older women, shows a similar but shorter and smaller early reduction, and some positive later coefficients, which complicates interpretation. Conventional cluster-robust intervals with five treated states are known to be too narrow \citep{conley2011inference, mackinnon2017wild}; the wild bootstrap can itself be unreliable when treated clusters are very few, which is why randomisation inference is a useful complement \citep{mackinnon2020randomization}. Its $p$-value near 0.07 summarises the evidence as suggestive. Modern concerns about heterogeneous treatment timing in difference-in-differences \citep{roth2023whats} matter less here, because treatment timing is common across the five states.
+
+\subsection{Strengths and limitations}
+
+Strengths include a design with a sharp, testable prediction, event-study and triple-difference estimates, and three forms of inference. Limitations: the data are aggregated state--year cells; reported gonorrhoea depends on testing and reporting practices that may differ by state; the five repeal states differ from others in many ways; we follow the published sample and controls rather than re-deriving exposure by single birth cohort; and the analysis is restricted to Black women, the group emphasised in the original study.
+
+\section{Conclusions}
+
+The timing of lower gonorrhoea rates among Black teenage women in early-repeal states is consistent with an effect of abortion legalisation, but with five treated states the statistical evidence remains weak. Studies of policies adopted by few units should report few-cluster inference alongside conventional intervals.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{abortion} from the R \texttt{causaldata} package \citep{cunningham2013long}, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public aggregate surveillance data; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

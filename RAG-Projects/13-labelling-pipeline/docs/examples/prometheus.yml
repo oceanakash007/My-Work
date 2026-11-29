@@ -1,0 +1,37 @@
+# Enough to watch the numbers that matter: what the gate is concluding, and whether the guideline
+# changed underneath it.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: labelq
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["labelq:8000"]
+
+# Suggested alerts, written as the queries rather than as rules, because the thresholds belong to
+# your project and not to this repository.
+#
+#   a guideline edit reached production:
+#     count(count by (guideline) (labelq_annotations_total)) > 1
+#     Page on this during a batch. Annotations against two versions are answers to two different
+#     questions, and every coefficient computed across the edit measures the edit.
+#
+#   the unresolved share:
+#     sum(rate(labelq_gold_labels_total{resolution="unresolved"}[1h]))
+#       / sum(rate(labelq_gold_labels_total[1h]))
+#     A rising number is a guideline ambiguity arriving slowly. Work `lq queue` in order.
+#
+#   agreement, as the gate sees it:
+#     labelq_agreement_alpha_lower
+#     The LOWER bound, not `labelq_agreement_alpha`. The point estimate is not what ships a batch,
+#     and alerting on it is how a dashboard disagrees with the pipeline.
+#
+#   suspensions by reason:
+#     sum by (flag) (increase(labelq_suspensions_total[1d]))
+#     `failed_honeypots` is absolute and worth paging on. A rise in `straight_lining` across many
+#     annotators at once is usually a task whose items became trivial, not a workforce that turned.
+#
+#   annotations the tool could not submit:
+#     increase(labelq_annotations_rejected_total[15m]) > 0
+#     An out-of-schema label or an unknown item means the annotation tool and the corpus disagree.

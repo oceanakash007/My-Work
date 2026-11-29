@@ -1,0 +1,10 @@
+{
+  "rd:stevedata/DJIA": {
+    "bytes": 946880,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/stevedata/DJIA.html",
+    "file": "raw/stevedata__DJIA.csv",
+    "retrieved_utc": "2026-11-21T20:33:02Z",
+    "sha256": "3b9c0eea57ebb6a4443498798e5ec0b2fb49d2f406edd665ed973779ac15c526",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/stevedata/DJIA.csv"
+  }
+}

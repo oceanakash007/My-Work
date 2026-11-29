@@ -1,0 +1,98 @@
+# Base configuration. Every environment inherits this; `LQ_*` environment variables override
+# it.
+#
+# The `quality` block is the interesting one. Every number in it is a choice with a cost, which
+# is why each is named and documented rather than buried in the code — a quality bar whose
+# constants cannot be argued with is a quality bar nobody trusts, and the first thing anybody
+# does with a failing batch is lower the constant they cannot see the reason for.
+
+quality:
+  # Krippendorff's own guidance: 0.8 for firm conclusions, 0.667 as the lowest defensible bar
+  # for tentative ones. This is the number to argue about. It is not the number to lower when a
+  # batch fails — that is the naive rule with extra steps.
+  min_alpha: 0.667
+  # Gate on the interval's LOWER BOUND, not the point estimate. A batch of forty items whose
+  # alpha is 0.71 [0.52, 0.86] has not demonstrated 0.667.
+  require_interval: true
+  interval_confidence: 0.95
+  bootstrap_resamples: 1000
+  # Three, not two. Two annotators who disagree give you no way to resolve it, so a two-way
+  # pipeline either sends every disagreement to a human or promotes a coin flip.
+  min_annotations_per_item: 3
+  min_coverage: 0.95
+  # Strictly above 0.5: at exactly 0.5 a two-two split resolves to whichever label the
+  # tie-break favours, and a tie-break is not evidence.
+  min_majority_support: 0.6
+  # Not zero. Zero means forcing a label onto every genuinely ambiguous item, which is the
+  # failure `Resolution.UNRESOLVED` exists to prevent. A large share means the guideline is
+  # ambiguous, which is the signal this threshold raises.
+  max_unresolved_share: 0.15
+  # Off, deliberately: the weights would be estimated from the same corpus they are applied to,
+  # so a confident majority partly reinforces itself. Worth turning on when the scores come
+  # from an independent honeypot history.
+  weighted_vote: false
+  allow_single_annotation_gold: false
+
+spam:
+  # Every check below fires on a CONJUNCTION. A single-signal check suspends the fastest good
+  # annotator on the team, and a week later somebody switches it off — which is worse than
+  # having none, because now nobody is looking.
+  min_items_to_judge: 20
+  max_label_entropy_bits: 0.35
+  min_seconds_ratio: 0.35
+  min_honeypot_accuracy: 0.6
+  min_honeypots_to_judge: 5
+  # Avoiding suspension is a low bar; overturning the majority is a high one. An annotator whose
+  # labels agree with nobody is only believed over the consensus on a clearly strong record.
+  disputed_honeypot_accuracy: 0.9
+  disputed_min_honeypots: 10
+  # Chance-corrected, not raw: on a corpus that is 78% one class, an annotator who always
+  # picks that class agrees with the consensus 78% of the time. Below zero -- worse than their
+  # own habits applied at random -- suspends; below this, flags.
+  min_leave_one_out_kappa: 0.35
+  # At or below chance, their labels say nothing about the consensus. Suspends -- unless the
+  # honeypots say otherwise, in which case the consensus is the suspect.
+  no_signal_kappa: 0.1
+
+store:
+  corpus_path: data/corpus.jsonl
+  annotations_path: data/annotations.jsonl
+  gold_path: var/gold.jsonl
+
+redaction:
+  # An annotation queue is the widest audience the raw text will ever have.
+  redact_pii: true
+  # A honeypot whose answer is in the payload measures nothing. Configurable only so the
+  # ablation suite can prove the gate notices when it is off.
+  hide_honeypot_answers: true
+  raw_text_scope: items:raw
+
+auth:
+  require_auth: true
+  jwt_secret: dev-only-not-a-secret-000000000000
+  jwt_algorithm: HS256
+  jwt_audience: labelq
+  jwt_issuer: labelq-dev
+  rate_limit_per_minute: 600
+
+eval:
+  golden_path: eval/golden/golden_set.yaml
+  baseline_path: eval_baseline.json
+  regression_tolerance: 0.0
+  # No tolerance on the coefficients or the verdicts: an agreement number that is wrong is not
+  # partially useful, and a batch shipped on a wrong verdict is a dataset nobody can trust.
+  min_coefficient_accuracy: 1.0
+  min_verdict_accuracy: 1.0
+  min_circularity_detection: 1.0
+  min_spam_detection: 1.0
+  # The metric that keeps the spam checks honest. A check that suspends everybody catches every
+  # spammer, so the gate measures how often a GOOD annotator is suspended.
+  max_false_suspension_rate: 0.05
+  min_redaction: 1.0
+
+observability:
+  log_level: INFO
+  log_json: false
+  tracing: none
+  otlp_endpoint: ""
+  service_name: labelq

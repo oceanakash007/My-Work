@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{MASE by sensor}\label{tab:by_sensor}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Sensor & Mean hourly count & Hours & Same hour last week & Mean of last 4 weeks & LightGBM (no holiday features) & LightGBM (global, with holidays) \\
+\midrule
+Birrarung Marr & 435 & 3,430 & 0.655 & 0.587 & 0.573 & 0.563 \\
+Bourke Street Mall (North) & 1,428 & 4,342 & 1.437 & 1.246 & 1.279 & 1.270 \\
+QV Market-Elizabeth St (West) & 544 & 4,342 & 1.060 & 0.900 & 0.894 & 0.880 \\
+Southern Cross Station & 548 & 4,342 & 1.077 & 1.037 & 0.836 & 0.743 \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

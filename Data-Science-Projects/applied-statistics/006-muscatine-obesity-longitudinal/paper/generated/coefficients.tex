@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Log-odds coefficients (robust or model-based SE): marginal GEE models and the random-intercept logistic model}\label{tab:coefficients}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Term & GEE independence & GEE exchangeable & GEE AR(1) & GLMM (subject-specific) & Ratio GEE/GLMM \\
+\midrule
+Intercept (boys, age 12) & -1.213 (0.055) & -1.212 (0.051) & -1.206 (0.051) & -2.986 (0.154) & 0.41 \\
+Female & 0.096 (0.077) & 0.117 (0.071) & 0.105 (0.071) & 0.271 (0.165) & 0.43 \\
+Age (per 2 years from 12) & 0.065 (0.031) & 0.076 (0.027) & 0.083 (0.027) & 0.178 (0.058) & 0.43 \\
+Age squared & -0.073 (0.016) & -0.071 (0.014) & -0.072 (0.014) & -0.162 (0.029) & 0.44 \\
+Female x age & -0.009 (0.043) & 0.014 (0.037) & 0.005 (0.037) & 0.041 (0.081) & 0.34 \\
+Female x age squared & 0.015 (0.023) & 0.017 (0.019) & 0.014 (0.019) & 0.036 (0.041) & 0.46 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize GLMM random-intercept SD 3.62; the approximate theoretical ratio of marginal to subject-specific coefficients is 0.43.\end{minipage}
+\end{table}

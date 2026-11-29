@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Runtime state. `var/` holds whatever a process wrote down about a deployment; it is
+# never the source of truth -- `registry/models.yaml` is, and the last known good
+# deployment is held in memory precisely so a rollback does not need a file.
+#
+# `eval_baseline.json` is the opposite and IS committed: it is the previous run's
+# scores, and a diff on it is how a regression becomes visible in review.
+var/
+.env
+.DS_Store

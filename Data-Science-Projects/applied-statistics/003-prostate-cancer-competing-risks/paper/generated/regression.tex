@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Cause-specific hazard ratios (CS HR) and Fine-Gray subdistribution hazard ratios (95\% CI)}\label{tab:regression}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Covariate & CS HR, cancer death & CS HR, other death & Subdistribution HR, cancer death \\
+\midrule
+Poorly differentiated (vs moderate) & 4.15 (3.60-4.78) & 1.21 (1.11-1.31) & 3.91 (3.49-4.52) \\
+Stage T1c (vs T1a/b) & 0.76 (0.62-0.92) & 0.62 (0.56-0.67) & 0.87 (0.72-1.05) \\
+Stage T2 (vs T1a/b) & 1.14 (0.95-1.35) & 0.80 (0.74-0.87) & 1.21 (1.02-1.46) \\
+Age 70-74 (vs 66-69) & 1.20 (0.81-1.78) & 1.23 (1.04-1.45) & 1.20 (0.84-1.71) \\
+Age 75-79 (vs 66-69) & 2.28 (1.59-3.26) & 1.65 (1.42-1.93) & 2.15 (1.57-3.07) \\
+Age 80+ (vs 66-69) & 3.38 (2.39-4.80) & 2.70 (2.33-3.13) & 2.82 (2.04-3.89) \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Cause-specific intervals are model-based; subdistribution intervals are percentile bootstrap (200 resamples of men).\end{minipage}
+\end{table}

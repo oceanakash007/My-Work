@@ -1,0 +1,34 @@
+{
+  "examples": 32,
+  "failures": [],
+  "gate": "PASSED",
+  "known_gaps": [],
+  "metrics": {
+    "citation_integrity": 1.0,
+    "claim_grounding": 1.0,
+    "clean_stop_rate": 1.0,
+    "conflict_recall": 1.0,
+    "consensus_accuracy": 1.0,
+    "gap_reported": 1.0,
+    "mean_claims": 23.312,
+    "mean_seconds": 0.053,
+    "mean_sources": 7.781,
+    "plan_coverage": 1.0,
+    "source_diversity": 1.0,
+    "source_recall": 1.0,
+    "uncited_sentences": 0.0
+  },
+  "passed": 32,
+  "regressions": [],
+  "scored": 32,
+  "seconds": 1.721,
+  "thresholds": {
+    "citation_integrity": 1.0,
+    "claim_grounding": 0.95,
+    "conflict_recall": 0.8,
+    "consensus_accuracy": 0.8,
+    "plan_coverage": 0.9,
+    "source_diversity": 0.6,
+    "uncited_sentences": 0.0
+  }
+}

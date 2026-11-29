@@ -1,0 +1,7 @@
+observability:
+  log_json: false
+auth:
+  require_auth: false
+store:
+  sqlite_path: var/docint-dev.sqlite
+  audit_path: var/audit-dev.jsonl

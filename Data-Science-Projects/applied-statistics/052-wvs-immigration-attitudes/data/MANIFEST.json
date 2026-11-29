@@ -1,0 +1,10 @@
+{
+  "rd:stevedata/wvs_immig": {
+    "bytes": 10664352,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/stevedata/wvs_immig.html",
+    "file": "raw/stevedata__wvs_immig.csv",
+    "retrieved_utc": "2026-11-21T22:16:02Z",
+    "sha256": "ea50f9677e9a24b51c87a9d7c8c1d56b6b8230c60b390df444fd050e2b9d0673",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/stevedata/wvs_immig.csv"
+  }
+}

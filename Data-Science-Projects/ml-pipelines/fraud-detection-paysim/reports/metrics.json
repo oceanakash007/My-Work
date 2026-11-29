@@ -1,0 +1,218 @@
+{
+  "version": "1.0.0",
+  "data_path": "data/paysim_sample.csv",
+  "synthetic_sample": true,
+  "rows": 300000,
+  "splits": {
+    "train": {
+      "rows": 180219,
+      "frauds": 930,
+      "fraud_rate": 0.0051603881943635245,
+      "first_step": 1,
+      "last_step": 447
+    },
+    "val": {
+      "rows": 59962,
+      "frauds": 300,
+      "fraud_rate": 0.005003168673493212,
+      "first_step": 448,
+      "last_step": 595
+    },
+    "test": {
+      "rows": 59819,
+      "frauds": 292,
+      "fraud_rate": 0.004881392199802739,
+      "first_step": 596,
+      "last_step": 744
+    }
+  },
+  "fp_review_cost": 500.0,
+  "no_model_cost_test": 232435890.63,
+  "primary_model": "LightGBM (pre-auth)",
+  "results": {
+    "Rule: isFlaggedFraud": {
+      "pr_auc": 0.011697273075146555,
+      "pr_auc_ci95": [
+        0.004662816162088968,
+        0.021880413333843222
+      ],
+      "roc_auc": 0.5034246575342466,
+      "brier": 0.004847958006653405,
+      "at_alert_budget": {
+        "alerts": 299,
+        "precision": 0.006688963210702341,
+        "recall": 0.00684931506849315
+      },
+      "cost": {
+        "threshold": 0.0,
+        "alerts": 59819,
+        "true_positives": 292,
+        "false_positives": 59527,
+        "missed_fraud_amount": 0.0,
+        "total_cost": 29763500.0,
+        "precision": 0.004881392199802739,
+        "recall": 1.0
+      }
+    },
+    "Rule: drains account": {
+      "pr_auc": 0.02561779897487354,
+      "pr_auc_ci95": [
+        0.02188558528026912,
+        0.028814873053768196
+      ],
+      "roc_auc": 0.8411801620583822,
+      "brier": 0.12618064494558584,
+      "at_alert_budget": {
+        "alerts": 299,
+        "precision": 0.020066889632107024,
+        "recall": 0.02054794520547945
+      },
+      "cost": {
+        "threshold": 0.0,
+        "alerts": 59819,
+        "true_positives": 292,
+        "false_positives": 59527,
+        "missed_fraud_amount": 0.0,
+        "total_cost": 29763500.0,
+        "precision": 0.004881392199802739,
+        "recall": 1.0
+      }
+    },
+    "Logistic (pre-auth)": {
+      "pr_auc": 0.5060134964134149,
+      "pr_auc_ci95": [
+        0.44504489901627176,
+        0.55681325817324
+      ],
+      "roc_auc": 0.9888519564392444,
+      "brier": 0.06917162239551544,
+      "at_alert_budget": {
+        "alerts": 299,
+        "precision": 0.4782608695652174,
+        "recall": 0.4897260273972603
+      },
+      "cost": {
+        "threshold": 0.4448718726634979,
+        "alerts": 7472,
+        "true_positives": 291,
+        "false_positives": 7181,
+        "missed_fraud_amount": 4834840.47,
+        "total_cost": 8425340.469999999,
+        "precision": 0.03894539614561028,
+        "recall": 0.9965753424657534
+      }
+    },
+    "LightGBM (pre-auth)": {
+      "pr_auc": 0.7475737439903385,
+      "pr_auc_ci95": [
+        0.7063898670169754,
+        0.78214871938546
+      ],
+      "roc_auc": 0.9964148880524113,
+      "brier": 0.0022627176293312087,
+      "at_alert_budget": {
+        "alerts": 299,
+        "precision": 0.6956521739130435,
+        "recall": 0.7123287671232876
+      },
+      "cost": {
+        "threshold": 0.005130178775560494,
+        "alerts": 2724,
+        "true_positives": 286,
+        "false_positives": 2438,
+        "missed_fraud_amount": 950479.25,
+        "total_cost": 2169479.25,
+        "precision": 0.10499265785609398,
+        "recall": 0.9794520547945206
+      }
+    },
+    "LightGBM (pre-auth, no history)": {
+      "pr_auc": 0.6647218076162673,
+      "pr_auc_ci95": [
+        0.6124033052241387,
+        0.7183985387904388
+      ],
+      "roc_auc": 0.9957044357216973,
+      "brier": 0.0024350238425181314,
+      "at_alert_budget": {
+        "alerts": 299,
+        "precision": 0.6588628762541806,
+        "recall": 0.6746575342465754
+      },
+      "cost": {
+        "threshold": 0.0020317928678926754,
+        "alerts": 3983,
+        "true_positives": 290,
+        "false_positives": 3693,
+        "missed_fraud_amount": 284268.42,
+        "total_cost": 2130768.42,
+        "precision": 0.07280944012051217,
+        "recall": 0.9931506849315068
+      }
+    },
+    "LightGBM (post-hoc, leaky for blocking)": {
+      "pr_auc": 0.8794411687399077,
+      "pr_auc_ci95": [
+        0.8468242024864097,
+        0.9099300257380885
+      ],
+      "roc_auc": 0.9978665718859936,
+      "brier": 0.0014675973454194686,
+      "at_alert_budget": {
+        "alerts": 299,
+        "precision": 0.7792642140468228,
+        "recall": 0.797945205479452
+      },
+      "cost": {
+        "threshold": 0.005355894089877452,
+        "alerts": 1893,
+        "true_positives": 284,
+        "false_positives": 1609,
+        "missed_fraud_amount": 799133.1499999999,
+        "total_cost": 1603633.15,
+        "precision": 0.15002641310089804,
+        "recall": 0.9726027397260274
+      }
+    }
+  },
+  "fp_cost_sensitivity": [
+    {
+      "fp_cost": 50.0,
+      "threshold": 0.0004463753841166195,
+      "alerts": 5561,
+      "true_positives": 292,
+      "false_positives": 5269,
+      "missed_fraud_amount": 0.0,
+      "total_cost": 263450.0,
+      "precision": 0.05250854162920338,
+      "recall": 1.0,
+      "cost_reduction": 0.9988665691890958
+    },
+    {
+      "fp_cost": 500.0,
+      "threshold": 0.005130178775560494,
+      "alerts": 2724,
+      "true_positives": 286,
+      "false_positives": 2438,
+      "missed_fraud_amount": 950479.25,
+      "total_cost": 2169479.25,
+      "precision": 0.10499265785609398,
+      "recall": 0.9794520547945206,
+      "cost_reduction": 0.9906663327934434
+    },
+    {
+      "fp_cost": 5000.0,
+      "threshold": 0.02151800791462209,
+      "alerts": 1317,
+      "true_positives": 274,
+      "false_positives": 1043,
+      "missed_fraud_amount": 1462260.15,
+      "total_cost": 6677260.15,
+      "precision": 0.20804859529233105,
+      "recall": 0.9383561643835616,
+      "cost_reduction": 0.9712726802564707
+    }
+  ],
+  "alert_budget": 0.005,
+  "runtime_seconds": 18.0
+}

@@ -1,0 +1,760 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:survival/flchain"
+      },
+      "analysis": {
+        "n_imputations": 10,
+        "spline_df": 4,
+        "periods_years": [
+          0,
+          2,
+          5,
+          15
+        ],
+        "horizon_days": 3652,
+        "cv_folds": 10,
+        "n_boot": 500
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "association_seconds": 31.47,
+      "cv_seconds": 8.76,
+      "bootstrap_seconds": 107.54,
+      "total_seconds": 254.3
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 7874,
+      "text": "7,874",
+      "note": ""
+    },
+    "deaths": {
+      "value": 2169,
+      "text": "2,169",
+      "note": ""
+    },
+    "creat_missing_pct": {
+      "value": 17.14503429006858,
+      "text": "17.1",
+      "note": ""
+    },
+    "median_fu_years": {
+      "value": 11.7782340862423,
+      "text": "11.8",
+      "note": ""
+    },
+    "n_mgus": {
+      "value": 115,
+      "text": "115",
+      "note": ""
+    },
+    "top_decile_cut": {
+      "value": 4.72,
+      "text": "4.72",
+      "note": ""
+    },
+    "corr_flc_creat": {
+      "value": 0.38215073976461045,
+      "text": "0.38",
+      "note": ""
+    },
+    "hr_top_a": {
+      "value": 2.1251653933863883,
+      "text": "2.13",
+      "note": ""
+    },
+    "hr_top_a_lo": {
+      "value": 1.9097632209168294,
+      "text": "1.91",
+      "note": ""
+    },
+    "hr_top_a_hi": {
+      "value": 2.3648627744956507,
+      "text": "2.36",
+      "note": ""
+    },
+    "hr_top_a_ci": {
+      "value": null,
+      "text": "2.13 (95% CI 1.91 to 2.36)",
+      "note": ""
+    },
+    "hr_top_b": {
+      "value": 1.9490123381257771,
+      "text": "1.95",
+      "note": ""
+    },
+    "hr_top_b_lo": {
+      "value": 1.7408726332663398,
+      "text": "1.74",
+      "note": ""
+    },
+    "hr_top_b_hi": {
+      "value": 2.1820373424098425,
+      "text": "2.18",
+      "note": ""
+    },
+    "hr_top_b_ci": {
+      "value": null,
+      "text": "1.95 (95% CI 1.74 to 2.18)",
+      "note": ""
+    },
+    "hr_top_c": {
+      "value": 1.9479960482637888,
+      "text": "1.95",
+      "note": ""
+    },
+    "hr_top_c_lo": {
+      "value": 1.7399678569356782,
+      "text": "1.74",
+      "note": ""
+    },
+    "hr_top_c_hi": {
+      "value": 2.180895807313535,
+      "text": "2.18",
+      "note": ""
+    },
+    "hr_top_c_ci": {
+      "value": null,
+      "text": "1.95 (95% CI 1.74 to 2.18)",
+      "note": ""
+    },
+    "hr_dbl_a": {
+      "value": 1.8061643252680555,
+      "text": "1.81",
+      "note": ""
+    },
+    "hr_dbl_a_lo": {
+      "value": 1.6817204572931923,
+      "text": "1.68",
+      "note": ""
+    },
+    "hr_dbl_a_hi": {
+      "value": 1.9398167844861214,
+      "text": "1.94",
+      "note": ""
+    },
+    "hr_dbl_a_ci": {
+      "value": null,
+      "text": "1.81 (95% CI 1.68 to 1.94)",
+      "note": ""
+    },
+    "hr_dbl_b": {
+      "value": 1.7259756194368001,
+      "text": "1.73",
+      "note": ""
+    },
+    "hr_dbl_b_lo": {
+      "value": 1.596245134034837,
+      "text": "1.60",
+      "note": ""
+    },
+    "hr_dbl_b_hi": {
+      "value": 1.8662495974914786,
+      "text": "1.87",
+      "note": ""
+    },
+    "hr_dbl_b_ci": {
+      "value": null,
+      "text": "1.73 (95% CI 1.60 to 1.87)",
+      "note": ""
+    },
+    "hr_dbl_c": {
+      "value": 1.7357829067493897,
+      "text": "1.74",
+      "note": ""
+    },
+    "hr_dbl_c_lo": {
+      "value": 1.60448484386924,
+      "text": "1.60",
+      "note": ""
+    },
+    "hr_dbl_c_hi": {
+      "value": 1.87782534118403,
+      "text": "1.88",
+      "note": ""
+    },
+    "hr_dbl_c_ci": {
+      "value": null,
+      "text": "1.74 (95% CI 1.60 to 1.88)",
+      "note": ""
+    },
+    "hr_p90_vs_median": {
+      "value": 1.5398854381082165,
+      "text": "1.54",
+      "note": ""
+    },
+    "hr_p90_vs_median_lo": {
+      "value": 1.4428124519054952,
+      "text": "1.44",
+      "note": ""
+    },
+    "hr_p90_vs_median_hi": {
+      "value": 1.6434895327983012,
+      "text": "1.64",
+      "note": ""
+    },
+    "hr_p90_vs_median_ci": {
+      "value": null,
+      "text": "1.54 (95% CI 1.44 to 1.64)",
+      "note": ""
+    },
+    "hr_p10_vs_median": {
+      "value": 0.7722816200007337,
+      "text": "0.77",
+      "note": ""
+    },
+    "hr_p10_vs_median_lo": {
+      "value": 0.7156538616078744,
+      "text": "0.72",
+      "note": ""
+    },
+    "hr_p10_vs_median_hi": {
+      "value": 0.8333901800668985,
+      "text": "0.83",
+      "note": ""
+    },
+    "hr_p10_vs_median_ci": {
+      "value": null,
+      "text": "0.77 (95% CI 0.72 to 0.83)",
+      "note": ""
+    },
+    "median_flc": {
+      "value": 2.79,
+      "text": "2.79",
+      "note": ""
+    },
+    "nonlin_chi2": {
+      "value": 31.75021026971808,
+      "text": "31.8",
+      "note": ""
+    },
+    "nonlin_df": {
+      "value": 2,
+      "text": "2",
+      "note": ""
+    },
+    "nonlin_p": {
+      "value": 1.2750565315515586e-07,
+      "text": "0.000",
+      "note": ""
+    },
+    "n_complete": {
+      "value": 6524,
+      "text": "6,524",
+      "note": ""
+    },
+    "hr_period_0_2": {
+      "value": 2.6735557865940875,
+      "text": "2.67",
+      "note": ""
+    },
+    "hr_period_0_2_lo": {
+      "value": 2.1337624058833464,
+      "text": "2.13",
+      "note": ""
+    },
+    "hr_period_0_2_hi": {
+      "value": 3.349904621209034,
+      "text": "3.35",
+      "note": ""
+    },
+    "hr_period_0_2_ci": {
+      "value": null,
+      "text": "2.67 (95% CI 2.13 to 3.35)",
+      "note": ""
+    },
+    "hr_period_2_5": {
+      "value": 1.8773575582545785,
+      "text": "1.88",
+      "note": ""
+    },
+    "hr_period_2_5_lo": {
+      "value": 1.4984778568388188,
+      "text": "1.50",
+      "note": ""
+    },
+    "hr_period_2_5_hi": {
+      "value": 2.352034356363997,
+      "text": "2.35",
+      "note": ""
+    },
+    "hr_period_2_5_ci": {
+      "value": null,
+      "text": "1.88 (95% CI 1.50 to 2.35)",
+      "note": ""
+    },
+    "hr_period_5_15": {
+      "value": 1.727661097315942,
+      "text": "1.73",
+      "note": ""
+    },
+    "hr_period_5_15_lo": {
+      "value": 1.464708724740355,
+      "text": "1.46",
+      "note": ""
+    },
+    "hr_period_5_15_hi": {
+      "value": 2.037820091300429,
+      "text": "2.04",
+      "note": ""
+    },
+    "hr_period_5_15_ci": {
+      "value": null,
+      "text": "1.73 (95% CI 1.46 to 2.04)",
+      "note": ""
+    },
+    "hr_cause_circulatory": {
+      "value": 1.8991062429767973,
+      "text": "1.90",
+      "note": ""
+    },
+    "hr_cause_circulatory_lo": {
+      "value": 1.5775256275272178,
+      "text": "1.58",
+      "note": ""
+    },
+    "hr_cause_circulatory_hi": {
+      "value": 2.286241477906653,
+      "text": "2.29",
+      "note": ""
+    },
+    "hr_cause_circulatory_ci": {
+      "value": null,
+      "text": "1.90 (95% CI 1.58 to 2.29)",
+      "note": ""
+    },
+    "hr_cause_neoplasms": {
+      "value": 1.8547930416312621,
+      "text": "1.85",
+      "note": ""
+    },
+    "hr_cause_neoplasms_lo": {
+      "value": 1.4554556025386534,
+      "text": "1.46",
+      "note": ""
+    },
+    "hr_cause_neoplasms_hi": {
+      "value": 2.3636978148169825,
+      "text": "2.36",
+      "note": ""
+    },
+    "hr_cause_neoplasms_ci": {
+      "value": null,
+      "text": "1.85 (95% CI 1.46 to 2.36)",
+      "note": ""
+    },
+    "hr_cause_respiratory": {
+      "value": 1.8892737781793143,
+      "text": "1.89",
+      "note": ""
+    },
+    "hr_cause_respiratory_lo": {
+      "value": 1.337452304822681,
+      "text": "1.34",
+      "note": ""
+    },
+    "hr_cause_respiratory_hi": {
+      "value": 2.668772109513965,
+      "text": "2.67",
+      "note": ""
+    },
+    "hr_cause_respiratory_ci": {
+      "value": null,
+      "text": "1.89 (95% CI 1.34 to 2.67)",
+      "note": ""
+    },
+    "hr_cause_other": {
+      "value": 2.138694428015258,
+      "text": "2.14",
+      "note": ""
+    },
+    "hr_cause_other_lo": {
+      "value": 1.741193614472222,
+      "text": "1.74",
+      "note": ""
+    },
+    "hr_cause_other_hi": {
+      "value": 2.6269415522810498,
+      "text": "2.63",
+      "note": ""
+    },
+    "hr_cause_other_ci": {
+      "value": null,
+      "text": "2.14 (95% CI 1.74 to 2.63)",
+      "note": ""
+    },
+    "hr_top_recruit_adj": {
+      "value": 1.9393408919533006,
+      "text": "1.94",
+      "note": ""
+    },
+    "hr_top_recruit_adj_lo": {
+      "value": 1.7320930937588552,
+      "text": "1.73",
+      "note": ""
+    },
+    "hr_top_recruit_adj_hi": {
+      "value": 2.171386231348742,
+      "text": "2.17",
+      "note": ""
+    },
+    "hr_top_recruit_adj_ci": {
+      "value": null,
+      "text": "1.94 (95% CI 1.73 to 2.17)",
+      "note": ""
+    },
+    "c_base": {
+      "value": 0.7867444175118928,
+      "text": "0.787",
+      "note": ""
+    },
+    "c_base_lo": {
+      "value": 0.7764601120354324,
+      "text": "0.776",
+      "note": ""
+    },
+    "c_base_hi": {
+      "value": 0.7960282216118849,
+      "text": "0.796",
+      "note": ""
+    },
+    "c_base_ci": {
+      "value": null,
+      "text": "0.787 (95% CI 0.776 to 0.796)",
+      "note": ""
+    },
+    "brier_base": {
+      "value": 0.12618231656146858,
+      "text": "0.1262",
+      "note": ""
+    },
+    "brier_base_lo": {
+      "value": 0.12174514989304379,
+      "text": "0.1217",
+      "note": ""
+    },
+    "brier_base_hi": {
+      "value": 0.13127065069367225,
+      "text": "0.1313",
+      "note": ""
+    },
+    "brier_base_ci": {
+      "value": null,
+      "text": "0.1262 (95% CI 0.1217 to 0.1313)",
+      "note": ""
+    },
+    "c_flc": {
+      "value": 0.7980811398008065,
+      "text": "0.798",
+      "note": ""
+    },
+    "c_flc_lo": {
+      "value": 0.7875216123203818,
+      "text": "0.788",
+      "note": ""
+    },
+    "c_flc_hi": {
+      "value": 0.8064188971766073,
+      "text": "0.806",
+      "note": ""
+    },
+    "c_flc_ci": {
+      "value": null,
+      "text": "0.798 (95% CI 0.788 to 0.806)",
+      "note": ""
+    },
+    "brier_flc": {
+      "value": 0.12246933815849767,
+      "text": "0.1225",
+      "note": ""
+    },
+    "brier_flc_lo": {
+      "value": 0.11791317719630884,
+      "text": "0.1179",
+      "note": ""
+    },
+    "brier_flc_hi": {
+      "value": 0.12762115284291464,
+      "text": "0.1276",
+      "note": ""
+    },
+    "brier_flc_ci": {
+      "value": null,
+      "text": "0.1225 (95% CI 0.1179 to 0.1276)",
+      "note": ""
+    },
+    "delta_c": {
+      "value": 0.011336722288913692,
+      "text": "0.0113",
+      "note": ""
+    },
+    "delta_c_lo": {
+      "value": 0.008485963304033178,
+      "text": "0.0085",
+      "note": ""
+    },
+    "delta_c_hi": {
+      "value": 0.014429416992843438,
+      "text": "0.0144",
+      "note": ""
+    },
+    "delta_c_ci": {
+      "value": null,
+      "text": "0.0113 (95% CI 0.0085 to 0.0144)",
+      "note": ""
+    },
+    "delta_brier": {
+      "value": -0.0037129784029709123,
+      "text": "-0.0037",
+      "note": ""
+    },
+    "delta_brier_lo": {
+      "value": -0.005014605745444885,
+      "text": "-0.0050",
+      "note": ""
+    },
+    "delta_brier_hi": {
+      "value": -0.002388222309892606,
+      "text": "-0.0024",
+      "note": ""
+    },
+    "delta_brier_ci": {
+      "value": null,
+      "text": "-0.0037 (95% CI -0.0050 to -0.0024)",
+      "note": ""
+    },
+    "oe_flc": {
+      "value": 1.0175082744591475,
+      "text": "1.018",
+      "note": ""
+    },
+    "oe_base": {
+      "value": 1.018346344129757,
+      "text": "1.018",
+      "note": ""
+    },
+    "obs_10y": {
+      "value": 23.495349014762333,
+      "text": "23.5",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 4.238333333333333,
+      "text": "4.2",
+      "note": ""
+    }
+  },
+  "tables": {
+    "table1": {
+      "caption": "Characteristics by free light chain (FLC) group",
+      "rows": [
+        {
+          "Characteristic": "People",
+          "FLC deciles 1-9": "7,107",
+          "FLC top decile": "767",
+          "All": "7,874"
+        },
+        {
+          "Characteristic": "Age, median (IQR)",
+          "FLC deciles 1-9": "62 (55-70)",
+          "FLC top decile": "73 (64-82)",
+          "All": "63 (55-72)"
+        },
+        {
+          "Characteristic": "Male",
+          "FLC deciles 1-9": "44.2%",
+          "FLC top decile": "49.7%",
+          "All": "44.8%"
+        },
+        {
+          "Characteristic": "FLC kappa+lambda mg/l, median (IQR)",
+          "FLC deciles 1-9": "2.67 (2.15-3.27)",
+          "FLC top decile": "5.81 (5.12-7.23)",
+          "All": "2.79 (2.21-3.56)"
+        },
+        {
+          "Characteristic": "Creatinine mg/dl, median (IQR)",
+          "FLC deciles 1-9": "1.00 (0.90-1.20)",
+          "FLC top decile": "1.25 (1.00-1.60)",
+          "All": "1.00 (0.90-1.20)"
+        },
+        {
+          "Characteristic": "Creatinine missing",
+          "FLC deciles 1-9": "17.8%",
+          "FLC top decile": "11.3%",
+          "All": "17.1%"
+        },
+        {
+          "Characteristic": "MGUS",
+          "FLC deciles 1-9": "1.6%",
+          "FLC top decile": "0.0%",
+          "All": "1.5%"
+        },
+        {
+          "Characteristic": "Deaths",
+          "FLC deciles 1-9": "1,683 (23.7%)",
+          "FLC top decile": "486 (63.4%)",
+          "All": "2,169 (27.5%)"
+        }
+      ]
+    },
+    "association": {
+      "caption": "Hazard ratios for death, pooled over 10 imputations of creatinine",
+      "rows": [
+        {
+          "Exposure": "Top FLC decile vs deciles 1-9",
+          "Adjustment": "Age, sex",
+          "HR": 2.1251653934,
+          "Lower 95%": 1.9097632209,
+          "Upper 95%": 2.3648627745
+        },
+        {
+          "Exposure": "Top FLC decile vs deciles 1-9",
+          "Adjustment": "+ creatinine",
+          "HR": 1.9490123381,
+          "Lower 95%": 1.7408726333,
+          "Upper 95%": 2.1820373424
+        },
+        {
+          "Exposure": "Top FLC decile vs deciles 1-9",
+          "Adjustment": "+ creatinine, MGUS",
+          "HR": 1.9479960483,
+          "Lower 95%": 1.7399678569,
+          "Upper 95%": 2.1808958073
+        },
+        {
+          "Exposure": "Per doubling of FLC",
+          "Adjustment": "Age, sex",
+          "HR": 1.8061643253,
+          "Lower 95%": 1.6817204573,
+          "Upper 95%": 1.9398167845
+        },
+        {
+          "Exposure": "Per doubling of FLC",
+          "Adjustment": "+ creatinine",
+          "HR": 1.7259756194,
+          "Lower 95%": 1.596245134,
+          "Upper 95%": 1.8662495975
+        },
+        {
+          "Exposure": "Per doubling of FLC",
+          "Adjustment": "+ creatinine, MGUS",
+          "HR": 1.7357829067,
+          "Lower 95%": 1.6044848439,
+          "Upper 95%": 1.8778253412
+        }
+      ]
+    },
+    "periods": {
+      "caption": "Hazard ratio for the top FLC decile by period of follow-up (fully adjusted, pooled)",
+      "rows": [
+        {
+          "Period": "Years 0-2",
+          "Deaths": 439,
+          "HR": 2.6735557866,
+          "Lower 95%": 2.1337624059,
+          "Upper 95%": 3.3499046212
+        },
+        {
+          "Period": "Years 2-5",
+          "Deaths": 496,
+          "HR": 1.8773575583,
+          "Lower 95%": 1.4984778568,
+          "Upper 95%": 2.3520343564
+        },
+        {
+          "Period": "Years 5-15",
+          "Deaths": 1234,
+          "HR": 1.7276610973,
+          "Lower 95%": 1.4647087247,
+          "Upper 95%": 2.0378200913
+        }
+      ]
+    },
+    "causes": {
+      "caption": "Cause-specific hazard ratios for the top FLC decile (fully adjusted, pooled)",
+      "rows": [
+        {
+          "Cause of death": "Circulatory",
+          "Deaths": 745,
+          "HR": 1.899106243,
+          "Lower 95%": 1.5775256275,
+          "Upper 95%": 2.2862414779,
+          "p": 0.0,
+          "Holm p": 0.0
+        },
+        {
+          "Cause of death": "Neoplasms",
+          "Deaths": 567,
+          "HR": 1.8547930416,
+          "Lower 95%": 1.4554556025,
+          "Upper 95%": 2.3636978148,
+          "p": 5.912e-07,
+          "Holm p": 1.1823e-06
+        },
+        {
+          "Cause of death": "Respiratory",
+          "Deaths": 245,
+          "HR": 1.8892737782,
+          "Lower 95%": 1.3374523048,
+          "Upper 95%": 2.6687721095,
+          "p": 0.0003063694,
+          "Holm p": 0.0003063694
+        },
+        {
+          "Cause of death": "Other",
+          "Deaths": 612,
+          "HR": 2.138694428,
+          "Lower 95%": 1.7411936145,
+          "Upper 95%": 2.6269415523,
+          "p": 0.0,
+          "Holm p": 0.0
+        }
+      ]
+    },
+    "prediction": {
+      "caption": "Ten-fold cross-validated prediction of 10-year mortality",
+      "rows": [
+        {
+          "Model": "Age, sex, creatinine, MGUS",
+          "Uno C (10 y)": "0.787",
+          "Brier (10 y)": "0.1262",
+          "O/E (10 y)": "1.018"
+        },
+        {
+          "Model": "+ FLC (spline)",
+          "Uno C (10 y)": "0.798",
+          "Brier (10 y)": "0.1225",
+          "O/E (10 y)": "1.018"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "dose_response": "reports/figures/dose_response.pdf",
+    "km": "reports/figures/km.pdf",
+    "forest": "reports/figures/forest.pdf"
+  }
+}

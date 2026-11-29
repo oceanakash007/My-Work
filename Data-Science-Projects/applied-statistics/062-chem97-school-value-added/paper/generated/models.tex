@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering\small
+\caption{School random-intercept models of A-level chemistry score (0-10; 31,022 pupils, 2,410 schools)}\label{tab:models}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Model & School variance & Pupil variance & ICC (\%) & Schools distinguishable from average (\%) \\
+\midrule
+Raw (no adjustment) & 2.88 & 8.52 & 25.3 & 27 \\
+Value-added (prior GCSE) & 1.14 & 4.89 & 18.8 & 19 \\
+Contextual (prior GCSE + school mean GCSE) & 1.13 & 4.89 & 18.7 & 19 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize REML random-intercept models. Distinguishable: posterior school effect more than 1.96 posterior SDs from zero.\end{minipage}
+\end{table}

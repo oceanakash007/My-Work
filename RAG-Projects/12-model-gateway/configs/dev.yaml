@@ -1,0 +1,8 @@
+# Development. Evaluate more often so a canary reaches a verdict while somebody is
+# watching — and note that `max_looks` rises with it, because looking more often
+# without planning for it is the thing the correction exists to prevent.
+decision:
+  evaluate_every: 20
+  max_looks: 40
+observability:
+  log_level: INFO

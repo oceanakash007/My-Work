@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Why crude COVID-19 death rates were higher among the vaccinated: a quantitative anatomy of Simpson's paradox in Delta-variant case data from England}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} In 2021, surveillance reports from England showed a higher crude case fatality among vaccinated than unvaccinated people with the Delta variant, a statistic widely circulated as evidence that vaccines were ineffective or harmful. We quantify how age confounding produces this reversal and what the data can and cannot say about vaccine protection.
+
+\noindent\textbf{Methods.} We analysed \RNCases{} confirmed Delta cases and \RNDeaths{} deaths from Public Health England Technical Briefing 20, classified by vaccination status and age (under 50, 50 and over). We estimated crude and age-specific risk ratios, the Mantel--Haenszel common risk ratio, directly standardised risk ratios under three standard populations, a Kitagawa decomposition of the crude risk difference, and a logistic model with an age--vaccination interaction. A quantitative bias analysis corrected for residual age confounding within the 50-and-over band, and a simulation showed when the paradox appears.
+
+\noindent\textbf{Results.} Crude case fatality was \RRiskVaxCrude\% among vaccinated and \RRiskUnvaxCrude\% among unvaccinated cases (risk ratio \RRrCrudeCi{}). Within both age groups the direction reversed: \RRrYoungCi{} under 50 and \RRrOldCi{} at 50 and over. The Mantel--Haenszel risk ratio was \RRrMhCi{}. Cases aged 50 and over, who accounted for \ROldShareDeaths\% of deaths, made up \RPctOldVax\% of vaccinated but only \RPctOldUnvax\% of unvaccinated cases. Decomposition showed that the crude excess of \RDiffCrude{} percentage points combined a within-age reduction of \RDiffRate{} points with a composition effect of \RDiffComp{} points. Plausible residual age confounding within the older band would make the protective association stronger, not weaker.
+
+\noindent\textbf{Conclusions.} The higher crude death rate among vaccinated cases is fully explained by age, and age-adjusted estimates indicate a roughly two-thirds lower risk of death among vaccinated cases. Because these data condition on infection, they understate the total protection provided by vaccination.
+\end{abstract}
+
+\keywords{Simpson's paradox; confounding; COVID-19; vaccination; case fatality; standardisation; Mantel--Haenszel; quantitative bias analysis}
+
+\section{Introduction}
+
+Simpson's paradox occurs when an association seen in aggregated data reverses within every subgroup \citep{simpson1951interpretation}. It is a direct consequence of confounding: when the grouping variable is related both to the exposure and to the outcome, the crude comparison mixes the effect of interest with differences in composition \citep{hernan2011simpson, pearl2014comment}.
+
+During the Delta wave in 2021, Public Health England published tables of confirmed cases and deaths by vaccination status \citep{phe2021briefing20}. The crude death rate was higher among vaccinated cases, and this statistic was widely shared as evidence against vaccination. Similar reversals were noted elsewhere, for example in hospitalisation data from Israel \citep{morris2021simpsons}. The explanation is well known in principle: vaccination was prioritised by age, so vaccinated cases were much older, and the risk of death from COVID-19 rises steeply with age \citep{levin2020assessing}.
+
+This paper does more than state that explanation. Using the published counts, we (i) quantify the reversal with several adjustment methods, (ii) decompose the crude difference into within-age and compositional parts, (iii) assess whether the coarse age bands could leave enough residual confounding to change the conclusion, and (iv) clarify what case-based data can and cannot say about vaccine effectiveness.
+
+\section{Methods}
+
+\subsection{Data}
+
+The dataset, distributed in the R \texttt{openintro} package, contains one record per confirmed Delta-variant case in England from Technical Briefing 20 \citep{phe2021briefing20} with age group (under 50, 50 and over), vaccination status (vaccinated, including partially vaccinated; or unvaccinated) and outcome (death within 28 days or survival). Cases without recorded age are excluded in the source. There were \RNCases{} cases (\RNVax{} vaccinated and \RNUnvax{} unvaccinated) and \RNDeaths{} deaths.
+
+\subsection{Statistical analysis}
+
+The outcome measure was case fatality, the risk of death among confirmed cases. For each age group and overall, we estimated the risk ratio (vaccinated vs unvaccinated) with Katz log-scale confidence intervals. The Mantel--Haenszel common risk ratio \citep{mantel1959statistical} was estimated with the Greenland--Robins variance \citep{greenland1985estimation}, and homogeneity of age-specific log risk ratios was assessed with Cochran's $Q$. Directly standardised risks \citep{rothman2008modern} were computed using three standard populations (all cases, unvaccinated cases, vaccinated cases), with delta-method confidence intervals. The crude risk difference was decomposed into a rate component (differences in age-specific risks) and a composition component (differences in age distribution) using Kitagawa's method \citep{kitagawa1955components}. A binomial logistic model with an age--vaccination interaction was fitted to the aggregated table.
+
+\subsection{Bias analysis}
+
+The 50-and-over band is wide, and if vaccinated cases within it were older than unvaccinated cases, residual confounding would remain. Following good practice for quantitative bias analysis \citep{lash2014good}, we assumed that log risk of death rises linearly with age with the slope implied by a meta-analysis of infection fatality ratios \citep{levin2020assessing} (0.121 per year; risk doubles every \RDoublingYears{} years). Under this model, a mean age difference of $\delta$ years multiplies the observed risk ratio by $\exp(0.121\,\delta)$, and the corrected ratio is the observed ratio divided by this factor. We also computed E-values \citep{vanderweele2017sensitivity}.
+
+\subsection{Simulation}
+
+To show how readily the paradox arises, we simulated \RSimReps{} populations of the same size with the observed age-specific baseline risks and age composition and a true risk ratio of 0.5 in both age groups, and computed the crude risk ratio in each. Analyses used Python with statsmodels and SciPy (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{The reversal}
+
+Table~\ref{tab:risks} and Figure~\ref{fig:paradox} show the paradox. Crude case fatality was \RRiskVaxCrude\% among vaccinated and \RRiskUnvaxCrude\% among unvaccinated cases, a risk ratio of \RRrCrudeCi{}. In each age group, however, the risk was lower among the vaccinated: \RRrYoungCi{} under 50 and \RRrOldCi{} at 50 and over. The reason is visible in panel B: \RPctOldVax\% of vaccinated cases were aged 50 and over, compared with \RPctOldUnvax\% of unvaccinated cases, and the older group's case fatality was about 70 to 180 times that of the younger group. In the older group, \RPctVaxOld\% of cases were vaccinated, compared with \RPctVaxYoung\% in the younger group.
+
+\input{generated/risks.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{paradox}
+\caption{(A) Case fatality by age group and vaccination status (log scale). Vaccinated cases have lower fatality in both age groups but higher fatality overall. (B) The reason: vaccinated cases were far more often aged 50 and over.}
+\label{fig:paradox}
+\end{figure}
+
+\subsection{Adjusted estimates}
+
+The Mantel--Haenszel risk ratio was \RRrMhCi{}. Age-specific ratios were heterogeneous ($Q=\RQHomog{}$, $p=\RPHomog{}$; interaction $p=\RPInteraction{}$ in the logistic model), with a stronger association in older cases, so a single summary should be read as an average. Standardised risk ratios ranged from \RRrStdVax{} to \RRrStdUnvax{} depending on the standard population (Table~\ref{tab:standardised}), all indicating substantially lower fatality among the vaccinated. The logistic model gave a crude odds ratio of \ROrCrude{} and age-specific odds ratios of \ROrVaxYoung{} and \ROrVaxOld{}.
+
+\input{generated/standardised.tex}
+
+\subsection{Decomposition}
+
+The crude risk difference of \RDiffCrude{} percentage points (vaccinated minus unvaccinated) is the sum of a rate component of \RDiffRate{} points, reflecting lower fatality within age groups, and a composition component of \RDiffComp{} points, reflecting the older age of vaccinated cases. The compositional effect was larger in magnitude than the protective within-age difference, which is why the crude comparison points the wrong way.
+
+\subsection{Residual confounding within the older age band}
+
+Vaccination was rolled out in descending order of age, so within the 50-and-over band, vaccinated cases were probably older than unvaccinated ones. Such residual confounding biases the observed risk ratio upwards (towards harm). Correcting for it strengthens the protective association: if vaccinated cases were on average five years older, the corrected ratio would be \RRrOldShiftFive{} (Table~\ref{tab:bias}, Figure~\ref{fig:bias}). For confounding by age to explain away the association, vaccinated cases aged 50 and over would have had to be on average \RShiftToNullYears{} years \emph{younger} than unvaccinated cases, contrary to the roll-out order. The E-value for the older group was \REvalueOld{} (\REvalueOldCi{} for the confidence limit), so an unmeasured confounder other than age would need risk ratios of this size with both vaccination and death.
+
+\input{generated/bias.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{bias}
+\caption{Risk ratio among cases aged 50 and over after correcting for an assumed mean age difference between vaccinated and unvaccinated cases within the band. The band is the 95\% confidence interval.}
+\label{fig:bias}
+\end{figure}
+
+\subsection{Simulation}
+
+With the observed age composition and a true risk ratio of 0.5 in both age groups, the crude risk ratio exceeded one in \RSimPctParadox\% of the \RSimReps{} simulated populations (median \RSimCrudeMedian{}). With the observed risks, the crude ratio crosses one when more than about \RThresholdPctOld\% of vaccinated cases are aged 50 and over, a threshold exceeded more than fourfold in these data.
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+The higher crude case fatality among vaccinated people with the Delta variant in England is a textbook Simpson's paradox. In both age groups vaccinated cases were less likely to die, and age-adjusted estimates indicate about a two-thirds lower risk of death. The reversal arose because vaccinated cases were ten times as likely to be aged 50 and over, and plausible residual confounding within that band would strengthen, not weaken, the protective association.
+
+\subsection{What these data do not show}
+
+These estimates are not vaccine effectiveness against death. They compare the risk of death among people who were already infected, and vaccination also reduces the risk of infection. Conditioning on being a case therefore selects vaccinated people who became infected despite vaccination, who may differ systematically from unvaccinated cases, and omits the deaths prevented by preventing infection \citep{lewnard2021theoretical}. Effectiveness against death requires population denominators or test-negative designs \citep{lopezbernal2021effectiveness}. In addition, partially vaccinated people are counted as vaccinated, time since vaccination is unknown, and comorbidity, care-home residence and testing behaviour are unmeasured. Case ascertainment may also differ by vaccination status.
+
+\subsection{Strengths and limitations}
+
+Strengths include the use of the officially published counts, several complementary adjustment methods, an explicit decomposition, a quantitative bias analysis with a literature-based age gradient and full reproducibility. Limitations are those of the data: only two age bands, no individual covariates, deaths within 28 days of a positive test regardless of cause, and the conditioning on infection described above. The bias analysis assumes the age gradient among infected people matches that of the infection fatality ratio.
+
+\subsection{Implications for communication}
+
+Crude comparisons of outcomes by vaccination status are routinely misinterpreted. Surveillance reports that present such tables should show age-stratified or standardised rates alongside crude ones, and state that case-based comparisons do not measure effectiveness \citep{hernan2011simpson}.
+
+\section{Conclusions}
+
+Age, not vaccination, explains the higher crude death rate among vaccinated Delta cases in England. Within age groups vaccinated cases had markedly lower fatality, and because the data condition on infection, the full protective effect of vaccination is larger still.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} Public Health England Technical Briefing 20, as distributed in the R \texttt{openintro} package (\texttt{simpsons\_paradox\_covid}) via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of published aggregate surveillance counts. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

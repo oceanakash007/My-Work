@@ -1,0 +1,17 @@
+# Production. `build_settings("prod")` refuses to start if any development
+# default survives into this environment — see Settings.insecure_defaults.
+observability:
+  log_json: true
+  log_level: INFO
+  trace_exporter: otlp
+auth:
+  require_auth: true
+  rate_limit_per_minute: 30
+search:
+  obey_robots: true
+report:
+  require_every_sentence_cited: true
+plan:
+  # A production run is expensive and is read by someone who will act on it.
+  # The plan gets a human signature before the budget is spent.
+  require_approval: true

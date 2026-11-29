@@ -1,0 +1,10 @@
+{
+  "rd:tsibbledata/vic_elec": {
+    "bytes": 3174710,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/tsibbledata/vic_elec.html",
+    "file": "raw/tsibbledata__vic_elec.csv",
+    "retrieved_utc": "2026-11-21T21:32:16Z",
+    "sha256": "21727117d26cf16384cbc9bfd895bb437cc797155646a39d1cc3feeff14da452",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/tsibbledata/vic_elec.csv"
+  }
+}

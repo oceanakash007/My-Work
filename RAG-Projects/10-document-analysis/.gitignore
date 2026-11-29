@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Runtime state: the structured store, the audit log and cached page renders.
+#
+# The audit log especially. It is the record of who looked at which contract and
+# what they decided, and committing it would publish exactly the material this
+# system exists to protect. `docs/OPERATIONS.md` covers shipping it to
+# write-once storage instead.
+var/
+
+# Secrets
+.env
+.env.*
+!.env.example

@@ -1,0 +1,497 @@
+{
+  "trace_id": "c9037cd5aa8a",
+  "question": "Retrieve last quarter's revenue figures and calculate the QoQ growth rate",
+  "steps": [
+    {
+      "index": 0,
+      "state": "plan",
+      "next_state": "retrieve",
+      "note": "retrieval needed; 1 tool(s) queued",
+      "reflections": [
+        {
+          "kind": "isret",
+          "verdict": "needed",
+          "confidence": 0.9,
+          "reason": "internal markers ['quarter']; corpus has a candidate match (0.94)",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [],
+      "query": "",
+      "seconds": 0.00043,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 1,
+      "state": "retrieve",
+      "next_state": "grade",
+      "note": "attempt 1: 6 passage(s), 6 total",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [
+        "report-q2-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Regional performance",
+        "report-q3-fy2025 \u00a7 Revenue",
+        "runbook-oncall \u00a7 Paging thresholds",
+        "report-q3-fy2025 \u00a7 Outlook",
+        "report-q2-fy2025 \u00a7 Costs"
+      ],
+      "query": "Retrieve last quarter's revenue figures and calculate the QoQ growth rate",
+      "seconds": 0.00034,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 2,
+      "state": "grade",
+      "next_state": "tool",
+      "note": "CORRECT: 6 relevant passage(s) kept",
+      "reflections": [
+        {
+          "kind": "isrel",
+          "verdict": "relevant",
+          "confidence": 0.463,
+          "reason": "covers 46% of the query's content terms",
+          "judge": "heuristic",
+          "target": "report-q2-fy2025 \u00a7 Revenue"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "relevant",
+          "confidence": 0.463,
+          "reason": "covers 46% of the query's content terms",
+          "judge": "heuristic",
+          "target": "report-q3-fy2025 \u00a7 Regional performance"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "relevant",
+          "confidence": 0.463,
+          "reason": "covers 46% of the query's content terms",
+          "judge": "heuristic",
+          "target": "report-q3-fy2025 \u00a7 Revenue"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "relevant",
+          "confidence": 0.537,
+          "reason": "covers 54% of the query's content terms",
+          "judge": "heuristic",
+          "target": "runbook-oncall \u00a7 Paging thresholds"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "relevant",
+          "confidence": 0.463,
+          "reason": "covers 46% of the query's content terms",
+          "judge": "heuristic",
+          "target": "report-q3-fy2025 \u00a7 Outlook"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "relevant",
+          "confidence": 0.463,
+          "reason": "covers 46% of the query's content terms",
+          "judge": "heuristic",
+          "target": "report-q2-fy2025 \u00a7 Costs"
+        },
+        {
+          "kind": "crag",
+          "verdict": "correct",
+          "confidence": 1.0,
+          "reason": "6/6 relevant, best 0.54",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [
+        "report-q2-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Regional performance",
+        "report-q3-fy2025 \u00a7 Revenue",
+        "runbook-oncall \u00a7 Paging thresholds",
+        "report-q3-fy2025 \u00a7 Outlook",
+        "report-q2-fy2025 \u00a7 Costs"
+      ],
+      "query": "",
+      "seconds": 0.00038,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 3,
+      "state": "tool",
+      "next_state": "generate",
+      "note": "calculator(expression='(4830000.0 - 4410000.0) / 4410000.0 * 100') -> ok: (4830000.0 - 4410000.0) / 4410000.0 * 100 = 9.523809524",
+      "reflections": [],
+      "tool_calls": [
+        {
+          "tool": "calculator",
+          "arguments": {
+            "expression": "(4830000.0 - 4410000.0) / 4410000.0 * 100"
+          },
+          "ok": true,
+          "result": "(4830000.0 - 4410000.0) / 4410000.0 * 100 = 9.523809524",
+          "error": "",
+          "seconds": 0.0004,
+          "started_at": "2026-09-17T08:24:32.286160Z",
+          "summary": "calculator(expression='(4830000.0 - 4410000.0) / 4410000.0 * 100') -> ok: (4830000.0 - 4410000.0) / 4410000.0 * 100 = 9.523809524"
+        }
+      ],
+      "passages": [],
+      "query": "",
+      "seconds": 0.00064,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 4,
+      "state": "generate",
+      "next_state": "critique",
+      "note": "1 claim(s) from 6 passage(s) and 1 tool result(s)",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [
+        "report-q2-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Regional performance",
+        "report-q3-fy2025 \u00a7 Revenue",
+        "runbook-oncall \u00a7 Paging thresholds",
+        "report-q3-fy2025 \u00a7 Outlook",
+        "report-q2-fy2025 \u00a7 Costs"
+      ],
+      "query": "",
+      "seconds": 0.00037,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 5,
+      "state": "critique",
+      "next_state": "refine",
+      "note": "fully_supported/not_useful; refining",
+      "reflections": [
+        {
+          "kind": "issup",
+          "verdict": "fully_supported",
+          "confidence": 1.0,
+          "reason": "1/1 sentences traceable to a single passage",
+          "judge": "heuristic",
+          "target": ""
+        },
+        {
+          "kind": "isuse",
+          "verdict": "not_useful",
+          "confidence": 0.0,
+          "reason": "covers 0% of the question's content terms",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [],
+      "query": "",
+      "seconds": 0.00038,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 6,
+      "state": "refine",
+      "next_state": "retrieve",
+      "note": "refinement 1: re-retrieving with add_vocabulary",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [],
+      "query": "Retrieve last quarter's revenue figures and calculate the QoQ growth rate paging thresholds regional",
+      "seconds": 0.00023,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 7,
+      "state": "retrieve",
+      "next_state": "grade",
+      "note": "attempt 2: 6 passage(s), 8 total",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [
+        "runbook-oncall \u00a7 Paging thresholds",
+        "report-q3-fy2025 \u00a7 Regional performance",
+        "policy-security \u00a7 Access control",
+        "report-q2-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Revenue",
+        "report-q2-fy2025 \u00a7 Regional performance"
+      ],
+      "query": "Retrieve last quarter's revenue figures and calculate the QoQ growth rate paging thresholds regional",
+      "seconds": 0.00038,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 8,
+      "state": "grade",
+      "next_state": "generate",
+      "note": "CORRECT: 6 relevant passage(s) kept",
+      "reflections": [
+        {
+          "kind": "isrel",
+          "verdict": "relevant",
+          "confidence": 0.537,
+          "reason": "covers 54% of the query's content terms",
+          "judge": "heuristic",
+          "target": "runbook-oncall \u00a7 Paging thresholds"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "irrelevant",
+          "confidence": 0.206,
+          "reason": "covers 21% of the query's content terms",
+          "judge": "heuristic",
+          "target": "policy-security \u00a7 Access control"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "irrelevant",
+          "confidence": 0.206,
+          "reason": "covers 21% of the query's content terms",
+          "judge": "heuristic",
+          "target": "report-q2-fy2025 \u00a7 Regional performance"
+        },
+        {
+          "kind": "crag",
+          "verdict": "correct",
+          "confidence": 0.75,
+          "reason": "6/8 relevant, best 0.54",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [
+        "runbook-oncall \u00a7 Paging thresholds",
+        "report-q2-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Regional performance",
+        "report-q3-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Outlook",
+        "report-q2-fy2025 \u00a7 Costs"
+      ],
+      "query": "",
+      "seconds": 0.00027,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 9,
+      "state": "generate",
+      "next_state": "critique",
+      "note": "1 claim(s) from 6 passage(s) and 1 tool result(s)",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [
+        "runbook-oncall \u00a7 Paging thresholds",
+        "report-q2-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Regional performance",
+        "report-q3-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Outlook",
+        "report-q2-fy2025 \u00a7 Costs"
+      ],
+      "query": "",
+      "seconds": 0.0003,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 10,
+      "state": "critique",
+      "next_state": "refine",
+      "note": "fully_supported/not_useful; refining",
+      "reflections": [
+        {
+          "kind": "issup",
+          "verdict": "fully_supported",
+          "confidence": 1.0,
+          "reason": "1/1 sentences traceable to a single passage",
+          "judge": "heuristic",
+          "target": ""
+        },
+        {
+          "kind": "isuse",
+          "verdict": "not_useful",
+          "confidence": 0.0,
+          "reason": "covers 0% of the question's content terms",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [],
+      "query": "",
+      "seconds": 0.00031,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 11,
+      "state": "refine",
+      "next_state": "retrieve",
+      "note": "refinement 2: re-retrieving with narrow_to_entities",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [],
+      "query": "QoQ retrieve last quarter revenue figures calculate growth",
+      "seconds": 0.00025,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 12,
+      "state": "retrieve",
+      "next_state": "grade",
+      "note": "attempt 3: 6 passage(s), 9 total",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [
+        "report-q2-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Regional performance",
+        "report-q3-fy2025 \u00a7 Outlook",
+        "report-q2-fy2025 \u00a7 Costs",
+        "report-q3-fy2025 \u00a7 Costs"
+      ],
+      "query": "QoQ retrieve last quarter revenue figures calculate growth",
+      "seconds": 0.00027,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 13,
+      "state": "grade",
+      "next_state": "generate",
+      "note": "CORRECT: 7 relevant passage(s) kept",
+      "reflections": [
+        {
+          "kind": "isrel",
+          "verdict": "relevant",
+          "confidence": 0.463,
+          "reason": "covers 46% of the query's content terms",
+          "judge": "heuristic",
+          "target": "report-q3-fy2025 \u00a7 Outlook"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "relevant",
+          "confidence": 0.463,
+          "reason": "covers 46% of the query's content terms",
+          "judge": "heuristic",
+          "target": "report-q3-fy2025 \u00a7 Costs"
+        },
+        {
+          "kind": "crag",
+          "verdict": "correct",
+          "confidence": 0.778,
+          "reason": "7/9 relevant, best 0.54",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [
+        "runbook-oncall \u00a7 Paging thresholds",
+        "report-q2-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Regional performance",
+        "report-q3-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Outlook",
+        "report-q2-fy2025 \u00a7 Costs",
+        "report-q3-fy2025 \u00a7 Costs"
+      ],
+      "query": "",
+      "seconds": 0.00013,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 14,
+      "state": "generate",
+      "next_state": "critique",
+      "note": "1 claim(s) from 7 passage(s) and 1 tool result(s)",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [
+        "runbook-oncall \u00a7 Paging thresholds",
+        "report-q2-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Regional performance",
+        "report-q3-fy2025 \u00a7 Revenue",
+        "report-q3-fy2025 \u00a7 Outlook",
+        "report-q2-fy2025 \u00a7 Costs",
+        "report-q3-fy2025 \u00a7 Costs"
+      ],
+      "query": "",
+      "seconds": 0.00031,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 15,
+      "state": "critique",
+      "next_state": "finish",
+      "note": "fully_supported/not_useful but no refinement budget left; accepting",
+      "reflections": [
+        {
+          "kind": "issup",
+          "verdict": "fully_supported",
+          "confidence": 1.0,
+          "reason": "1/1 sentences traceable to a single passage",
+          "judge": "heuristic",
+          "target": ""
+        },
+        {
+          "kind": "isuse",
+          "verdict": "not_useful",
+          "confidence": 0.0,
+          "reason": "covers 0% of the question's content terms",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [],
+      "query": "",
+      "seconds": 0.00037,
+      "tokens": 0,
+      "cost_usd": 0.0
+    }
+  ],
+  "scratchpad": [],
+  "usage": {
+    "tokens": 913,
+    "cost_usd": 0.0001626,
+    "tool_calls": 1,
+    "retrievals": 3,
+    "steps": 16,
+    "seconds": 0.0058
+  },
+  "stop_reason": "answered",
+  "started_at": "2026-09-17T08:24:32.284276Z",
+  "path": [
+    "plan",
+    "retrieve",
+    "grade",
+    "tool",
+    "generate",
+    "critique",
+    "refine",
+    "retrieve",
+    "grade",
+    "generate",
+    "critique",
+    "refine",
+    "retrieve",
+    "grade",
+    "generate",
+    "critique",
+    "finish"
+  ]
+}

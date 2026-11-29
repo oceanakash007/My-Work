@@ -1,0 +1,395 @@
+# The golden set. Thirty-two hand-labelled cases over the synthetic dataset.
+#
+# Every expected value below was worked out from `scripts/make_dataset.py` and
+# confirmed with a direct pandas filter — `event_time <= as_of AND created_at <=
+# as_of`, sorted, last row — which is an implementation written independently of
+# the one under test. That independence is the whole point. A golden set captured
+# by running the join and recording its answers asserts only that the join has not
+# changed; this one asserts that it is right.
+#
+# Each case carries a `reason`. A case whose purpose is not written down is a case
+# that gets deleted the first time it fails.
+
+# The dataset these expectations were computed against. `run_eval` refuses to
+# score a dataset that does not match, because every expected value below is a
+# number read out of *these* tables: change a coefficient in the generator and all
+# thirty-three cases fail with individually mysterious messages instead of one
+# clear sentence. The hash is over a canonical CSV rendering, not the parquet
+# bytes, so a pyarrow upgrade does not trip it.
+dataset_fingerprint:
+  customer_profile.parquet: dc6801d21c8aee98
+  customer_txn_7d.parquet: "535145e11451979f"
+  merchant_risk.parquet: 4f85709e843b4c03
+  labels.parquet: 1d641f51ad7d9d71
+
+null_spine: labels.parquet
+
+point_in_time:
+  # -- the boundary: does `event_time == as_of` count? ---------------------------- #
+  - id: boundary_inclusive
+    reference: customer_profile:plan
+    key: c001
+    as_of: "2026-03-11T12:00:00Z"
+    expect: enterprise
+    reason: >
+      The profile row's event_time is exactly the as-of instant. Inclusive, because
+      the value was true *at* that instant. The opposite choice is defensible only
+      if it is deliberate, and this case is what makes it deliberate rather than
+      whichever way a comparison operator happened to be typed.
+
+  - id: boundary_one_minute_earlier
+    reference: customer_profile:plan
+    key: c001
+    as_of: "2026-03-11T11:59:00Z"
+    expect: standard
+    reason: >
+      One minute before the change, the previous value. Paired with the case above
+      so that "inclusive" is demonstrated rather than asserted: a join that
+      returned `enterprise` here would be reading the future by a minute, and a
+      single case could not tell the two apart.
+
+  # -- the tie-break: two statements about the same instant ----------------------- #
+  - id: tie_break_later_created_wins
+    reference: customer_profile:plan
+    key: c002
+    as_of: "2026-03-13T12:00:00Z"
+    expect: premium
+    reason: >
+      Two rows share an event_time to the second, with created_at five minutes
+      apart. Both are knowable by now, so the answer is the later statement. Without
+      a deterministic tie-break this case depends on file ordering, which means the
+      same spine produces a different training set on a different day.
+
+  - id: tie_break_before_the_second_arrived
+    reference: customer_profile:plan
+    key: c002
+    as_of: "2026-03-13T09:02:00Z"
+    expect: standard
+    reason: >
+      Three minutes before the second statement arrived, the first one is the only
+      knowable answer. This is the case that distinguishes a tie-break on created_at
+      from a tie-break on row order.
+
+  # -- the unknowable window: a nightly job's two hours -------------------------- #
+  - id: nightly_job_has_not_landed
+    reference: customer_txn_7d:txn_count_7d
+    key: c001
+    as_of: "2026-03-06T01:00:00Z"
+    expect: 4
+    reason: >
+      The aggregate for the 5th has an event_time of 23:59 on the 5th and a
+      created_at of 02:01 on the 6th. At 01:00 on the 6th it does not exist yet, so
+      the answer is the 4th's aggregate. A join filtering on event_time alone
+      returns the 5th's — a row from the future by an hour, on every night of the
+      year.
+
+  - id: nightly_job_has_landed
+    reference: customer_txn_7d:txn_count_7d
+    key: c001
+    as_of: "2026-03-06T03:00:00Z"
+    expect: 2
+    reason: >
+      Two hours later the same value is knowable and the answer changes. Paired
+      with the case above: together they pin the boundary to the arrival time
+      rather than to the event date.
+
+  # -- expiry: a value that is too old is missing, not stale ---------------------- #
+  - id: within_ttl
+    reference: customer_txn_7d:txn_count_7d
+    key: c039
+    as_of: "2026-03-10T12:00:00Z"
+    expect: 7
+    reason: >
+      c039 stopped transacting after the 3rd. Six days later its last aggregate is
+      inside the eight-day TTL and is the honest answer.
+
+  - id: beyond_ttl_is_missing
+    reference: customer_txn_7d:txn_count_7d
+    key: c039
+    as_of: "2026-03-20T12:00:00Z"
+    expect_missing: true
+    reason: >
+      Seventeen days later the same value is *not* a stale seven-day count — it is
+      not a seven-day count at all. Returning it would give a dormant customer a
+      transaction history in perpetuity, and nothing in the row would say so.
+
+  - id: absent_entity
+    reference: customer_profile:plan
+    key: c040
+    as_of: "2026-03-15T12:00:00Z"
+    expect_missing: true
+    reason: >
+      A customer with no rows in any source. The answer is nothing, and the
+      training set's null rate has to account for it — see `nulls_profile_plan`.
+
+  # -- pipeline latency, ordinary and pathological -------------------------------- #
+  - id: three_day_latency_respected
+    reference: merchant_risk:risk_score
+    key: m03
+    as_of: "2026-03-15T12:00:00Z"
+    expect: 0.1057
+    reason: >
+      The score for the 12th arrives at 04:00 on the 15th, so at midday on the 15th
+      it is the newest knowable value. This is the ordinary case for a batch
+      feature, and the value a correct join returns while a naive one returns the
+      15th's own score.
+
+  - id: three_day_latency_earlier_in_the_window
+    reference: merchant_risk:risk_score
+    key: m03
+    as_of: "2026-03-09T12:00:00Z"
+    expect: 0.5328
+    reason: >
+      A second instant for the same merchant, six days earlier, so that the case
+      above cannot pass by coincidence — a join returning a constant would fail
+      here.
+
+  - id: pipeline_forty_days_behind_is_unusable
+    reference: merchant_risk:risk_score
+    key: m02
+    as_of: "2026-04-15T12:00:00Z"
+    expect_missing: true
+    reason: >
+      m02's job is forty days behind and the TTL is ten, so by the time a value
+      arrives it has already expired. The column is permanently unusable for this
+      merchant, and the honest answer is a null at every instant — including well
+      after the rows exist. A store that served them would be serving values it
+      knows are out of date.
+
+  # -- restatement: one event, two answers, depending on when you ask ------------- #
+  - id: restatement_before_the_correction
+    reference: merchant_risk:risk_score
+    key: m01
+    as_of: "2026-03-12T12:00:00Z"
+    expect: 0.0299
+    reason: >
+      A restatement case. m01's pipeline stalled after the 8th, so the 8th's score
+      is the newest row on record; the correction to it has not arrived yet, so the
+      first estimate is the right answer. Reproducing a training set from March
+      requires this to keep being the answer forever.
+
+  - id: restatement_hours_before_it_arrived
+    reference: merchant_risk:risk_score
+    key: m01
+    as_of: "2026-03-17T03:00:00Z"
+    expect: 0.0299
+    reason: >
+      One hour before the correction lands. A restatement case, and the tightest
+      one: a store that keyed on the event date alone would already be returning
+      0.66 here, five days early.
+
+  - id: restatement_after_the_correction
+    reference: merchant_risk:risk_score
+    key: m01
+    as_of: "2026-03-17T12:00:00Z"
+    expect: 0.66
+    reason: >
+      Eight hours later the correction is knowable and the answer changes, for the
+      same event_time. This is the restatement case that separates a bitemporal
+      store from one that merely has two timestamp columns — and the reason the
+      tie-break is (event_time, created_time) rather than event_time alone.
+
+  - id: expired_during_the_stall
+    reference: merchant_risk:risk_score
+    key: m01
+    as_of: "2026-03-18T12:00:00Z"
+    expect_missing: true
+    reason: >
+      Ten days and twelve hours after the 8th, the stalled pipeline's last value
+      finally exceeds the ten-day TTL and the feature goes missing. A store without
+      a TTL would still be serving a fortnight-old risk score as though the
+      merchant had been assessed.
+
+  # -- the other declared types -------------------------------------------------- #
+  - id: float_feature_reads_exactly
+    reference: customer_txn_7d:txn_amount_7d
+    key: c005
+    as_of: "2026-03-20T12:00:00Z"
+    expect: 281.98
+    reason: >
+      A float feature, asserted to the pence. The types are declared per feature
+      and coerced in one place for both paths, so this case is what notices if the
+      offline path ever starts rounding differently from the online one — a
+      difference that would otherwise surface as a skew alert nobody can explain.
+
+  - id: int_feature_from_a_no_ttl_view
+    reference: customer_profile:tenure_days
+    key: c005
+    as_of: "2026-03-20T12:00:00Z"
+    expect: 352
+    reason: >
+      An integer from the view with no TTL. Covers the path where `ttl is None`
+      skips the expiry check entirely: a bug there would either expire everything
+      or nothing, and neither shows up in the views that do have a TTL.
+
+leakage:
+  - id: leakage_over_the_whole_window
+    reference: merchant_risk:risk_score
+    spine: labels.parquet
+    reason: >
+      Every attached value in a full training build, re-checked against the set of
+      values that had *arrived* by that row's as-of instant. Deliberately measured
+      from the output rather than from inside the join, so that turning
+      `offline.refuse_leakage` off makes the gate fail rather than making the
+      warning disappear.
+
+  - id: leakage_on_the_nightly_aggregate
+    reference: customer_txn_7d:txn_count_7d
+    spine: labels.parquet
+    reason: >
+      The same check on the view with the *small* latency. Two hours is the gap
+      that gets waved away as immaterial, and it covers every label timestamped
+      between midnight and 02:00 — which in a real spine is a meaningful slice.
+
+skew:
+  - id: skew_profile
+    view: customer_profile
+    as_of: "2026-03-15T12:00:00Z"
+    reason: >
+      Offline against online for the in-stream view. The easy case, and the one
+      that would catch a type coerced on one path only.
+
+  - id: skew_nightly
+    view: customer_txn_7d
+    as_of: "2026-03-15T12:00:00Z"
+    reason: >
+      The nightly aggregate, where a materialisation that ignored created_at would
+      publish a value the training join would not have used.
+
+  - id: skew_high_latency
+    view: merchant_risk
+    as_of: "2026-03-17T12:00:00Z"
+    reason: >
+      Chosen for the instant *after* m01's restatement lands, so the comparison
+      covers a key whose value has just changed for an unchanged event_time — the
+      case a materialisation is most likely to get wrong.
+
+  - id: skew_before_the_restatement
+    view: merchant_risk
+    as_of: "2026-03-17T03:00:00Z"
+    reason: >
+      The same view nine hours earlier, before the correction arrived. Paired with
+      the case above: a materialisation that published the restatement early would
+      pass the later check and fail this one, and only running both makes the
+      difference visible.
+
+freshness:
+  - id: fresh_within_sla
+    entity: customer
+    reference: customer_txn_7d:txn_count_7d
+    key: c001
+    materialise_at: "2026-03-15T12:00:00Z"
+    as_of: "2026-03-15T12:00:00Z"
+    expect: fresh
+    reason: >
+      The nightly aggregate for the 14th, served at midday on the 15th: about
+      twelve hours old against a thirty-hour SLA. Fresh.
+
+  - id: stale_beyond_sla
+    entity: customer
+    reference: customer_txn_7d:txn_count_7d
+    key: c001
+    materialise_at: "2026-03-15T12:00:00Z"
+    as_of: "2026-03-17T12:00:00Z"
+    expect: stale
+    reason: >
+      The same materialised value, read two days later without a refresh: sixty
+      hours old against a thirty-hour SLA. Stale, and *served* with the flag —
+      because age is measured from the value's event_time, not from when it was
+      written, a pipeline that had stopped would otherwise look healthy.
+
+  - id: high_latency_view_is_still_fresh
+    entity: merchant
+    reference: merchant_risk:risk_score
+    key: m03
+    materialise_at: "2026-03-15T12:00:00Z"
+    as_of: "2026-03-15T12:00:00Z"
+    expect: fresh
+    reason: >
+      Three and a half days old, and fresh — because this view's SLA is four days,
+      which is what its pipeline can actually achieve. The case exists to pin down
+      that freshness is per view: under the global twelve-hour default every
+      correctly-served risk score would be flagged stale, and a flag that is always
+      on is a flag nobody reads.
+
+  - id: high_latency_view_eventually_stale
+    entity: merchant
+    reference: merchant_risk:risk_score
+    key: m03
+    materialise_at: "2026-03-15T12:00:00Z"
+    as_of: "2026-03-18T12:00:00Z"
+    expect: stale
+    reason: >
+      The same value three days later: six and a half days against a four-day SLA.
+      Paired with the case above so that the SLA is demonstrated to bite somewhere
+      — a per-view SLA of infinity would pass the previous case too.
+
+  - id: missing_is_not_stale
+    entity: merchant
+    reference: merchant_risk:risk_score
+    key: m02
+    materialise_at: "2026-03-15T12:00:00Z"
+    as_of: "2026-03-15T12:00:00Z"
+    expect: missing
+    reason: >
+      The merchant whose pipeline is forty days behind has no knowable value at
+      all, and `missing` is not a very stale `stale`. The distinction matters
+      operationally: stale means the pipeline is late, missing means the entity is
+      unknown, and only one of those is worth waking someone for.
+
+  - id: tight_sla_on_an_in_stream_view
+    entity: customer
+    reference: customer_profile:plan
+    key: c001
+    materialise_at: "2026-03-15T12:00:00Z"
+    as_of: "2026-03-15T12:00:00Z"
+    expect: stale
+    reason: >
+      The profile view's SLA is one hour, because it is written in-stream and
+      anything older means the writer has stopped. c001's most recent profile row
+      is from the 11th, so at midday on the 15th it is four days old and stale —
+      which is the honest label. The case is here to prove the tight SLA is
+      actually applied: with the global default this value would read fresh, and a
+      stopped writer would be invisible.
+
+nulls:
+  - id: nulls_txn_count
+    reference: customer_txn_7d:txn_count_7d
+    expect_null_rate: 0.072222
+    expect_expired_rate: 0.013889
+    expect_unknowable_rate: 0.0
+    reason: >
+      26 of 360 label rows have no knowable seven-day aggregate: 5 expired (the
+      dormant customer, whose last aggregate is past the eight-day TTL) and 21
+      absent (label rows on the first day, before any aggregate existed). None are
+      unknowable — this job's two-hour latency never straddles a midday label. The
+      three-way split is the point: absent means a new customer, expired means the
+      cadence has slipped, unknowable means the latency has. A default quietly
+      standing in for any of them shows up here as a drop to zero.
+
+  - id: nulls_risk_score
+    reference: merchant_risk:risk_score
+    expect_null_rate: 0.088889
+    expect_expired_rate: 0.0
+    expect_unknowable_rate: 0.088889
+    reason: >
+      32 of 360 rows have no knowable risk score, and *every one of them* is
+      unknowable rather than expired: 30 for the merchant whose job is forty days
+      behind, 2 for m01 during its stall. The second pair is the interesting one —
+      a row inside the TTL window exists but has not arrived, while the newest
+      arrived row has expired, so both labels are arguably true. The rule
+      (documented in `TrainingSet.unknowable_rate` and in `_pick`) says latency
+      wins, because latency is the cause and the pipeline is the remedy. This case
+      is what pins that rule down; without it the classification would be decided
+      by the order of two `if`s.
+
+  - id: nulls_profile_plan
+    reference: customer_profile:plan
+    expect_null_rate: 0.025
+    expect_expired_rate: 0.0
+    expect_unknowable_rate: 0.0
+    reason: >
+      9 of 360 rows are for the customer with no profile at all — absent, not
+      expired and not unknowable. This view has no TTL and no pipeline latency, so
+      both of those rates must be exactly zero; a non-zero value here would mean
+      one had been introduced by accident.

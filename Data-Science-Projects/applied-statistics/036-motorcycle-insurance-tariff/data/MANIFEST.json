@@ -1,0 +1,10 @@
+{
+  "rd:insuranceData/dataOhlsson": {
+    "bytes": 1998778,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/insuranceData/dataOhlsson.html",
+    "file": "raw/insuranceData__dataOhlsson.csv",
+    "retrieved_utc": "2026-11-21T20:45:51Z",
+    "sha256": "782c34d4cf4ccc72b2b70a48db0faf0cdcf59a4d459099e11399cbff6edc253d",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/insuranceData/dataOhlsson.csv"
+  }
+}

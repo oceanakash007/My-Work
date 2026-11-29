@@ -1,0 +1,39 @@
+# abstain
+
+Failing closed: CRAG grades the retrieval INCORRECT, the web fallback
+returns nothing because no provider is configured, and the agent says
+it does not know instead of answering from parametric memory.
+
+question: What is the capital of Mongolia?
+answer:   I don't know based on the available sources; nothing relevant was retrieved.
+stop:     abstained
+
+------------------------------------------------------------------------------
+trace 687de27a03aa  question: 'What is the capital of Mongolia?'
+
+[00] plan      → retrieve      0.3ms  retrieval needed; 0 tool(s) queued
+       ISRET: needed (0.75) — corpus has a candidate match (0.50)
+[01] retrieve  → grade         0.2ms  attempt 1: 6 passage(s), 6 total
+       query: 'What is the capital of Mongolia?'
+       kept  report-q3-fy2025 § Outlook
+       kept  runbook-oncall § Postmortems
+       kept  policy-security § Access control
+       kept  contract-northwind § 4. Termination
+       kept  policy-security § Incident response
+       kept  policy-expenses § Approval thresholds
+[02] grade     → fallback      0.4ms  INCORRECT: the corpus does not cover this; trying the web
+       ISREL on report-q3-fy2025 § Outlook: irrelevant (0.00) — covers 0% of the query's content terms
+       ISREL on runbook-oncall § Postmortems: irrelevant (0.00) — covers 0% of the query's content terms
+       ISREL on policy-security § Access control: irrelevant (0.00) — covers 0% of the query's content terms
+       ISREL on contract-northwind § 4. Termination: irrelevant (0.00) — covers 0% of the query's content terms
+       ISREL on policy-security § Incident response: irrelevant (0.00) — covers 0% of the query's content terms
+       ISREL on policy-expenses § Approval thresholds: irrelevant (0.00) — covers 0% of the query's content terms
+       CRAG : incorrect (0.00) — only 0/6 relevant and best 0.00 — the corpus looks like it does not cover this
+[03] fallback  → generate      0.3ms  no external results (empty); the answer will say the corpus does not cover this
+       tool  web_search(query='What is the capital of Mongolia?') -> ok: no web search provider is configured; no external results available
+[04] generate  → critique      0.1ms  0 claim(s) from 0 passage(s) and 0 tool result(s)
+[05] critique  → finish        0.1ms  the answer is a refusal; accepted as final
+       ISSUP: not_supported (0.00) — no context to support it
+       ISUSE: not_useful (0.00) — covers 0% of the question's content terms
+
+stop: abstained  steps=6 retrievals=1 tools=1 tokens=27 cost=$0.0000 2ms

@@ -1,0 +1,10 @@
+{
+  "https://raw.githubusercontent.com/owid/covid-19-data/master/public/data/owid-covid-data.csv": {
+    "bytes": 98391483,
+    "documentation": null,
+    "file": "raw/owid-covid-data.csv",
+    "retrieved_utc": "2026-11-21T18:24:49Z",
+    "sha256": "8473d0f0fdf962e1ffbd5b85b18726fc96a49bab109e271186c339725a12b10c",
+    "url": "https://raw.githubusercontent.com/owid/covid-19-data/master/public/data/owid-covid-data.csv"
+  }
+}

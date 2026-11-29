@@ -1,0 +1,441 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:tsibbledata/vic_elec"
+      },
+      "analysis": {
+        "test_start": "2014-01-01",
+        "quantiles": [
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95
+        ],
+        "hot_day_max": 35,
+        "lightgbm": {
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "num_leaves": 31,
+          "min_child_samples": 50,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.9,
+          "n_jobs": 2,
+          "verbose": -1
+        },
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 510.51,
+      "total_seconds": 511.2
+    }
+  },
+  "scalars": {
+    "n_obs": {
+      "value": 52608,
+      "text": "52,608",
+      "note": ""
+    },
+    "first": {
+      "value": "31 December 2011",
+      "text": "31 December 2011",
+      "note": ""
+    },
+    "last": {
+      "value": "31 December 2014",
+      "text": "31 December 2014",
+      "note": ""
+    },
+    "mean_demand": {
+      "value": 4.665432825621312,
+      "text": "4.67",
+      "note": ""
+    },
+    "max_demand": {
+      "value": 9.345004346,
+      "text": "9.35",
+      "note": ""
+    },
+    "n_train": {
+      "value": 34754,
+      "text": "34,754",
+      "note": ""
+    },
+    "n_test": {
+      "value": 17518,
+      "text": "17,518",
+      "note": ""
+    },
+    "train_max_demand": {
+      "value": 8.897406016000001,
+      "text": "8.90",
+      "note": ""
+    },
+    "train_max_temp": {
+      "value": 40.6,
+      "text": "40.6",
+      "note": ""
+    },
+    "test_max_demand": {
+      "value": 9.345004346,
+      "text": "9.35",
+      "note": ""
+    },
+    "n_hot_days": {
+      "value": 10,
+      "text": "10",
+      "note": ""
+    },
+    "qs_snaive": {
+      "value": 0.1393278000063793,
+      "text": "0.1393",
+      "note": ""
+    },
+    "qshot_snaive": {
+      "value": 0.7138802519905099,
+      "text": "0.7139",
+      "note": ""
+    },
+    "mae_snaive": {
+      "value": 0.3432546812776573,
+      "text": "0.343",
+      "note": ""
+    },
+    "cov_snaive": {
+      "value": 90.43840621075465,
+      "text": "90.4",
+      "note": ""
+    },
+    "covhot_snaive": {
+      "value": 32.708333333333336,
+      "text": "32.7",
+      "note": ""
+    },
+    "covfifty_snaive": {
+      "value": 50.7763443315447,
+      "text": "50.8",
+      "note": ""
+    },
+    "qs_qra": {
+      "value": 0.07713344917674628,
+      "text": "0.0771",
+      "note": ""
+    },
+    "qshot_qra": {
+      "value": 0.16080774351571628,
+      "text": "0.1608",
+      "note": ""
+    },
+    "mae_qra": {
+      "value": 0.2075182984268339,
+      "text": "0.208",
+      "note": ""
+    },
+    "cov_qra": {
+      "value": 89.25676447083,
+      "text": "89.3",
+      "note": ""
+    },
+    "covhot_qra": {
+      "value": 69.58333333333333,
+      "text": "69.6",
+      "note": ""
+    },
+    "covfifty_qra": {
+      "value": 48.3959356090878,
+      "text": "48.4",
+      "note": ""
+    },
+    "qs_qrp": {
+      "value": 0.09611407132852798,
+      "text": "0.0961",
+      "note": ""
+    },
+    "qshot_qrp": {
+      "value": 0.41748441914306045,
+      "text": "0.4175",
+      "note": ""
+    },
+    "mae_qrp": {
+      "value": 0.2600558082705995,
+      "text": "0.260",
+      "note": ""
+    },
+    "cov_qrp": {
+      "value": 89.33097385546294,
+      "text": "89.3",
+      "note": ""
+    },
+    "covhot_qrp": {
+      "value": 63.74999999999999,
+      "text": "63.7",
+      "note": ""
+    },
+    "covfifty_qrp": {
+      "value": 48.37881036648019,
+      "text": "48.4",
+      "note": ""
+    },
+    "qs_gbma": {
+      "value": 0.05105200567034417,
+      "text": "0.0511",
+      "note": ""
+    },
+    "qshot_gbma": {
+      "value": 0.16698207294726405,
+      "text": "0.1670",
+      "note": ""
+    },
+    "mae_gbma": {
+      "value": 0.13110112758478337,
+      "text": "0.131",
+      "note": ""
+    },
+    "cov_gbma": {
+      "value": 78.83890855120448,
+      "text": "78.8",
+      "note": ""
+    },
+    "covhot_gbma": {
+      "value": 56.458333333333336,
+      "text": "56.5",
+      "note": ""
+    },
+    "covfifty_gbma": {
+      "value": 39.90181527571641,
+      "text": "39.9",
+      "note": ""
+    },
+    "qs_gbmp": {
+      "value": 0.08185932192561152,
+      "text": "0.0819",
+      "note": ""
+    },
+    "qshot_gbmp": {
+      "value": 0.5249809834274639,
+      "text": "0.5250",
+      "note": ""
+    },
+    "mae_gbmp": {
+      "value": 0.21137053250492735,
+      "text": "0.211",
+      "note": ""
+    },
+    "cov_gbmp": {
+      "value": 75.87053316588651,
+      "text": "75.9",
+      "note": ""
+    },
+    "covhot_gbmp": {
+      "value": 25.624999999999996,
+      "text": "25.6",
+      "note": ""
+    },
+    "covfifty_gbmp": {
+      "value": 37.97237127525973,
+      "text": "38.0",
+      "note": ""
+    },
+    "skill_qra": {
+      "value": 44.63886663450178,
+      "text": "45",
+      "note": ""
+    },
+    "skill_qrp": {
+      "value": 31.01586953635436,
+      "text": "31",
+      "note": ""
+    },
+    "skill_gbma": {
+      "value": 63.35834939760285,
+      "text": "63",
+      "note": ""
+    },
+    "skill_gbmp": {
+      "value": 41.246957231892345,
+      "text": "41",
+      "note": ""
+    },
+    "d_gbma_qra": {
+      "value": -0.026085592937334347,
+      "text": "-0.0261",
+      "note": ""
+    },
+    "d_gbma_qra_lo": {
+      "value": -0.029878540612849506,
+      "text": "-0.0299",
+      "note": ""
+    },
+    "d_gbma_qra_hi": {
+      "value": -0.02239984223258928,
+      "text": "-0.0224",
+      "note": ""
+    },
+    "d_gbma_qra_ci": {
+      "value": null,
+      "text": "-0.0261 (95% CI -0.0299 to -0.0224)",
+      "note": ""
+    },
+    "d_gbmp_qrp": {
+      "value": -0.014257075492759001,
+      "text": "-0.0143",
+      "note": ""
+    },
+    "d_gbmp_qrp_lo": {
+      "value": -0.018951267686729546,
+      "text": "-0.0190",
+      "note": ""
+    },
+    "d_gbmp_qrp_hi": {
+      "value": -0.009261537623318779,
+      "text": "-0.0093",
+      "note": ""
+    },
+    "d_gbmp_qrp_ci": {
+      "value": null,
+      "text": "-0.0143 (95% CI -0.0190 to -0.0093)",
+      "note": ""
+    },
+    "d_gbmp_gbma": {
+      "value": 0.030804293557178532,
+      "text": "+0.0308",
+      "note": ""
+    },
+    "d_gbmp_gbma_lo": {
+      "value": 0.023799620573786213,
+      "text": "+0.0238",
+      "note": ""
+    },
+    "d_gbmp_gbma_hi": {
+      "value": 0.03903854163471587,
+      "text": "+0.0390",
+      "note": ""
+    },
+    "d_gbmp_gbma_ci": {
+      "value": null,
+      "text": "+0.0308 (95% CI +0.0238 to +0.0390)",
+      "note": ""
+    },
+    "pct_weather_cost": {
+      "value": 60.34496754975321,
+      "text": "60",
+      "note": ""
+    },
+    "pct_weather_cost_hot": {
+      "value": 214.393619723036,
+      "text": "214",
+      "note": ""
+    },
+    "peak_day": {
+      "value": "16 January 2014",
+      "text": "16 January 2014",
+      "note": ""
+    },
+    "peak_tmax": {
+      "value": 43.2,
+      "text": "43.2",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 8.52,
+      "text": "8.5",
+      "note": ""
+    }
+  },
+  "tables": {
+    "accuracy": {
+      "caption": "Day-ahead probabilistic forecast accuracy for 2014 (17,518 half-hours; 10 hot days)",
+      "rows": [
+        {
+          "Model": "Seasonal naive + empirical",
+          "Quantile score": 0.1393278,
+          "Quantile score (hot days)": 0.713880252,
+          "MAE of median": 0.3432546813,
+          "Coverage 50% (%)": 50.7763443315,
+          "Coverage 90% (%)": 90.4384062108,
+          "Coverage 90% hot (%)": 32.7083333333,
+          "Width 90% (GW)": 1.5933066995
+        },
+        {
+          "Model": "Quantile regression (actual temp.)",
+          "Quantile score": 0.0771334492,
+          "Quantile score (hot days)": 0.1608077435,
+          "MAE of median": 0.2075182984,
+          "Coverage 50% (%)": 48.3959356091,
+          "Coverage 90% (%)": 89.2567644708,
+          "Coverage 90% hot (%)": 69.5833333333,
+          "Width 90% (GW)": 0.8289347385
+        },
+        {
+          "Model": "LightGBM quantile (actual temp.)",
+          "Quantile score": 0.0510520057,
+          "Quantile score (hot days)": 0.1669820729,
+          "MAE of median": 0.1311011276,
+          "Coverage 50% (%)": 39.9018152757,
+          "Coverage 90% (%)": 78.8389085512,
+          "Coverage 90% hot (%)": 56.4583333333,
+          "Width 90% (GW)": 0.4699580903
+        },
+        {
+          "Model": "Quantile regression (persistence temp.)",
+          "Quantile score": 0.0961140713,
+          "Quantile score (hot days)": 0.4174844191,
+          "MAE of median": 0.2600558083,
+          "Coverage 50% (%)": 48.3788103665,
+          "Coverage 90% (%)": 89.3309738555,
+          "Coverage 90% hot (%)": 63.75,
+          "Width 90% (GW)": 1.0238049218
+        },
+        {
+          "Model": "LightGBM quantile (persistence temp.)",
+          "Quantile score": 0.0818593219,
+          "Quantile score (hot days)": 0.5249809834,
+          "MAE of median": 0.2113705325,
+          "Coverage 50% (%)": 37.9723712753,
+          "Coverage 90% (%)": 75.8705331659,
+          "Coverage 90% hot (%)": 25.625,
+          "Width 90% (GW)": 0.5888727608
+        }
+      ]
+    }
+  },
+  "figures": {
+    "calibration_heatwave": "reports/figures/calibration_heatwave.pdf"
+  }
+}

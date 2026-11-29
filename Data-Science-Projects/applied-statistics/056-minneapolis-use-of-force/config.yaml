@@ -1,0 +1,8 @@
+seed: 2026
+data:
+  source: rd:openintro/mn_police_use_of_force
+analysis:
+  break_month: "2020-06-01"   # first full month after the killing of George Floyd (25 May 2020)
+  second_break: "2020-09-01"  # abrupt step in recorded incidents
+  exclude_months: ["2020-05-01"]
+  n_boot: 1000

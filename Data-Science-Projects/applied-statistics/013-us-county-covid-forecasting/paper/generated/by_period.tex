@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{MAE (log scale) and LightGBM interval coverage by pandemic period}\label{tab:by_period}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Period & Forecasts & Naive (last week) & Four-week mean & State-growth trend & LightGBM (global) & 80\% coverage \\
+\midrule
+Autumn-winter 2020/21 & 83,697 & 0.573 & 0.677 & 0.572 & 0.574 & 72\% \\
+Spring 2021 (vaccine roll-out) & 41,873 & 0.706 & 0.768 & 0.710 & 0.632 & 78\% \\
+Delta (Jul-Nov 2021) & 70,862 & 0.594 & 0.733 & 0.557 & 0.585 & 72\% \\
+Omicron (Dec 2021-May 2022) & 61,199 & 0.911 & 1.230 & 0.802 & 0.833 & 55\% \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

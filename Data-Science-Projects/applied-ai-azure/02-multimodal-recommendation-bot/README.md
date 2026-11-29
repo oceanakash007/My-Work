@@ -21,4 +21,4 @@ Your own food images and voice input.
 
 ## How to run
 
-Set `AZURE_OPENAI_KEY`, `AZURE_VISION_KEY` and `AZURE_SPEECH_KEY` as environment variables. Replace the `<YOUR_…_ENDPOINT>` placeholders and the speech region with your own resources.
+Copy the repo-root `.env.example` to `.env` and fill in the Azure OpenAI, Vision and Speech keys, endpoints and region. Load it (for example `%load_ext dotenv` / `%dotenv`) before running the cells.

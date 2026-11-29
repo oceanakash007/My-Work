@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Prediction of the average daily rate for arrivals from 2017-05-01 (4,380 bookings), models trained on earlier arrivals}\label{tab:accuracy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & MAE (EUR) & Lower 95\% & Upper 95\% & RMSE (EUR) & MAPE (\%) \\
+\midrule
+Last year's rate for the date (rescaled) & 39.09 & 36.63 & 41.25 & 52.50 & 27.7 \\
+Ridge (log rate; one-hot + seasonal splines) & 21.25 & 19.73 & 22.90 & 28.18 & 15.1 \\
+LightGBM (booking-time features) & 18.58 & 16.98 & 20.11 & 25.38 & 13.1 \\
+LightGBM + post-booking fields (leaky) & 18.35 & 16.79 & 19.79 & 25.06 & 12.9 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Intervals: bootstrap over arrival dates. Post-booking fields: assigned room type and number of booking changes, unknown when a quote is made.\end{minipage}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering\small
+\caption{90\% prediction intervals for price on the test set (13,242 diamonds)}\label{tab:intervals}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Method & Coverage & Median width (\$) & Median relative width & Worst carat-band coverage \\
+\midrule
+Hedonic OLS, normal theory & 90.0\% & 1,086 & 55\% & 83.4\% \\
+Hedonic OLS, split conformal & 89.9\% & 1,085 & 55\% & 83.4\% \\
+LightGBM, split conformal & 89.8\% & 659 & 31\% & 76.2\% \\
+LightGBM, normalised conformal & 89.7\% & 664 & 29\% & 79.4\% \\
+LightGBM quantiles (uncalibrated) & 80.6\% & 549 & 26\% & 68.4\% \\
+LightGBM quantiles + CQR & 89.5\% & 680 & 32\% & 82.1\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Intervals constructed for log price and exponentiated. Calibration set used only for conformal methods. Carat bands: <0.5, 0.5-1, 1-1.5, 1.5-2, 2+.\end{minipage}
+\end{table}

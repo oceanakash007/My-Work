@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Accuracy of state totals obtained by summing county forecasts (bottom-up)}\label{tab:state_level}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Model & State-level MAE (log scale) & State-level WAPE \\
+\midrule
+Naive (last week) & 0.504 & 49.8\% \\
+Four-week mean & 0.725 & 70.8\% \\
+State-growth trend & 0.460 & 49.1\% \\
+LightGBM (global) & 0.475 & 45.6\% \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

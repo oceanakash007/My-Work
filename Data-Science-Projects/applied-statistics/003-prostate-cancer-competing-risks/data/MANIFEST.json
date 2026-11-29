@@ -1,0 +1,10 @@
+{
+  "rd:asaur/prostateSurvival": {
+    "bytes": 345538,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/asaur/prostateSurvival.html",
+    "file": "raw/asaur__prostateSurvival.csv",
+    "retrieved_utc": "2026-11-21T17:31:00Z",
+    "sha256": "a992eb03dc5642145e76cb632dde0578c523b535d27b941722739fd89449d470",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/asaur/prostateSurvival.csv"
+  }
+}

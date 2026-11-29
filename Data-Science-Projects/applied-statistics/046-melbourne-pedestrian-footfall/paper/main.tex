@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Forecasting hourly pedestrian footfall in central Melbourne: seasonal baselines, a global gradient-boosting model and the value of holiday information}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} City managers, retailers and transport operators use pedestrian counts to plan staffing, cleaning and crowd control. Footfall has strong daily and weekly cycles, but public holidays and events break the patterns that simple forecasts rely on.
+
+\noindent\textbf{Methods.} Hourly counts from \RNSensors{} automated sensors in central Melbourne (2015--2016) were forecast one week ahead from \num{26} weekly origins between July and December 2016. We compared the same hour last week, the mean of the last four weeks, and a global LightGBM model trained across sensors with and without holiday features. Accuracy was measured by mean absolute scaled error (MASE), separately for ordinary days and holiday-affected days.
+
+\noindent\textbf{Results.} The global model with holidays was most accurate overall (MASE \RMaseGbm{} vs \RMaseMean{} for the four-week mean and \RMaseSn{} for last week). On ordinary days, the four-week mean (\RMaseordMean) was as good as the model (\RMaseordGbm). Gains were concentrated on holiday-affected days, where errors of the baselines tripled (MASE \RMaseholSn{} and \RMaseholMean) and the model with holiday features reached \RMaseholGbm, improving on the model without them by \RDGbmGbmnhHolCi. Benefits varied by sensor: largest at the commuter hub Southern Cross Station (\RSensGbmSouthern{} vs \RSensMeanSouthern) and absent at the retail Bourke Street Mall.
+
+\noindent\textbf{Conclusions.} A four-week average is a strong baseline for routine days. Machine-learning models pay off mainly through calendar knowledge on the few days when routines break, so holiday calendars should be part of any footfall forecasting system.
+\end{abstract}
+
+\keywords{pedestrian counts; footfall; global forecasting models; gradient boosting; public holidays; smart city; MASE}
+
+\section{Introduction}
+
+Automated pedestrian counting systems record footfall continuously in many cities, and forecasts support event management, retail staffing, public-transport planning and street maintenance. Like other high-frequency human-activity series such as call arrivals \citep{taylor2008comparison}, footfall has strong daily and weekly seasonality, which makes seasonal baselines hard to beat on ordinary days. The difficulty lies in irregular days: public holidays, festivals and sporting events.
+
+Global models that pool data across related series \citep{montero2021principles} and gradient-boosted trees, prominent in recent forecasting competitions \citep{makridakis2022m5}, can incorporate calendar information directly. We ask how much a global LightGBM model improves on seasonal baselines for Melbourne's pedestrian sensors, whether the improvement comes from routine days or from holidays, and how it varies across locations.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data are hourly pedestrian counts from \RNSensors{} sensors of the City of Melbourne pedestrian counting system for 2015--2016 \citep{wang2019tsibble}: Birrarung Marr (a riverside park near sports venues), Bourke Street Mall (the main retail street), Queen Victoria Market--Elizabeth Street and Southern Cross Station (a major rail terminus). There were \RNObs{} recorded hours; after placing them on a complete hourly grid, \RPctMissing\% of sensor-hours were missing, mostly at Birrarung Marr (\RMissingBirrarung\%) and Bourke Street Mall (\RMissingBourke\%). Times are local; the duplicated hour at the end of daylight saving was removed.
+
+\subsection{Forecast design}
+
+Forecasts were made at midnight on each Monday from 4 July 2016 for the following 168 hours, giving \num{26} weekly origins. All features were known at the origin: hour, day of week, day of year, the count at the same hour one and two weeks earlier, the mean of the same hour in the previous four weeks, a Victorian public-holiday indicator (from the \texttt{holidays} Python package), an indicator for 24 December to 2 January, and an indicator that the same day one week earlier was a public holiday.
+
+\subsection{Methods}
+
+The baselines were the count at the same hour one week earlier and the mean of the same hour over the previous four weeks. The global model was LightGBM \citep{ke2017lightgbm} with a Poisson objective, fitted to all sensors jointly with sensor as a categorical feature and refitted at every origin on all earlier data (400 trees, learning rate 0.05, 63 leaves, fixed in advance). An ablation dropped the three holiday features.
+
+\subsection{Evaluation}
+
+Accuracy was assessed on the \RNTest{} sensor-hours with observed counts and available baselines. Absolute errors were scaled by each sensor's mean absolute week-on-week change in 2015 to give MASE \citep{hyndman2006another}. Holiday-affected days (\RNSpecialDays{} in the test period) were public holidays, days exactly one week after a public holiday (when the weekly lag is contaminated) and 24 December to 2 January. Paired differences in daily MASE were given 95\% bootstrap intervals over days. Analyses used Python with LightGBM (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+Table~\ref{tab:accuracy} summarises accuracy. The global model with holiday features had the lowest MASE (\RMaseGbm; MAE \RMaeGbm{} pedestrians per hour), improving on the four-week mean by \RDGbmMeanCi{} and on the model without holiday features by \RDGbmGbmnhCi. The four-week mean improved on last week's count by \RDMeanSnCi.
+
+\input{generated/accuracy.tex}
+
+The improvement was concentrated on holiday-affected days. On ordinary days, the four-week mean (\RMaseordMean) was slightly better than either model (\RMaseordGbm{} with and \RMaseordGbmnh{} without holiday features). On holiday-affected days the baselines' errors more than tripled (\RMaseholSn{} for last week and \RMaseholMean{} for the four-week mean), whereas the model reached \RMaseholGbm{} with holiday features and \RMaseholGbmnh{} without them (difference \RDGbmGbmnhHolCi).
+
+Table~\ref{tab:by_sensor} and Figure~\ref{fig:sens} show differences between sites. The model's gain was largest at Southern Cross Station (MASE \RSensGbmSouthern{} vs \RSensMeanSouthern{} for the four-week mean), whose commuter traffic collapses on holidays, and smallest at Bourke Street Mall, where the four-week mean was best (\RSensMeanBourke{} vs \RSensGbmBourke). Bourke Street Mall was also the hardest site to forecast, with the highest volumes (mean \RCountBourke{} per hour) and the largest event-driven peaks. On Melbourne Cup Day 2016 (Figure~\ref{fig:sens}, right), last week's count substantially overpredicted the afternoon peak, whereas both LightGBM forecasts were close to the observed level.
+
+\input{generated/by_sensor.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{sensors_cup}
+\caption{Left: MASE by sensor and method. Right: observed and forecast hourly counts at Bourke Street Mall around Melbourne Cup Day (1 November 2016), a public holiday.}
+\label{fig:sens}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Seasonal averaging captured routine footfall well, and a global machine-learning model added little on ordinary days. Its value lay in the few days when routines break, provided it was given holiday information; without that information it still improved on the baselines on holidays, through its other calendar features, but much less.
+
+\subsection{Interpretation}
+
+Holidays affect footfall in opposite ways at different sites: they empty commuter hubs and can fill leisure and retail areas, which is why the gains were largest at Southern Cross Station. A week-ahead forecast based on lags is also contaminated for a week after each holiday, a problem that explicit indicators fix. Event calendars (sporting fixtures, festivals, protests) are the obvious next source of information, especially for Bourke Street Mall and Birrarung Marr, where unscheduled peaks dominated the remaining errors.
+
+\subsection{Strengths and limitations}
+
+Strengths: a realistic week-ahead design with weekly refitting, scale-free evaluation, an ablation that isolates holiday information, and site-level results. Limitations: four sensors and six months of testing, with only \RNSpecialDays{} holiday-affected days; no event or weather data; missing data at two sensors; and untuned hyperparameters.
+
+\section{Conclusions}
+
+For hourly footfall, a four-week average is a strong baseline for routine days, and global models earn their keep through calendar knowledge on irregular days. Practical systems should include holiday and event calendars and report accuracy separately for ordinary and special days.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{pedestrian} from the R \texttt{tsibble} package (City of Melbourne open data), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public aggregate counts; no individuals are identifiable.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

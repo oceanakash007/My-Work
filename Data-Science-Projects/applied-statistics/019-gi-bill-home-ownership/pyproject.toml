@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p019"
+version = "1.0.0"
+description = "Mortgage subsidies and home ownership: fuzzy RD at the Korean War eligibility cutoff"
+requires-python = ">=3.10"
+dependencies = ["dsr", "pandas>=2.1", "numpy>=1.26", "pyyaml>=6", "statsmodels>=0.14", "scipy>=1.11"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

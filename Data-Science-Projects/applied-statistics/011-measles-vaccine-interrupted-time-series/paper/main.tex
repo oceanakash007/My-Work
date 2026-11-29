@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{The 1963 measles vaccine as an interrupted time series across US states, with positive and negative control diseases}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Interrupted time-series analysis is widely used to estimate the effects of population-level interventions, but its counterfactual projections rest on assumptions about the underlying trend that are rarely tested. Historical vaccine introductions provide settings in which the method can be checked against controls.
+
+\noindent\textbf{Methods.} Using state-level annual case reports from Project Tycho, we estimated the change in reported measles incidence after vaccine licensure in 1963 with negative binomial segmented regression, state fixed effects and state-clustered standard errors. The same model was applied to polio around its 1955 vaccine (positive control) and to pertussis around 1963 (negative control, as its vaccine was introduced in the 1940s). Four trend specifications were compared, and the primary specification was the one that passed the negative control.
+
+\noindent\textbf{Results.} Only the specification with a linear trend within \RWindowYears{} years of the intervention passed the negative control at five years (pertussis rate ratio \RNegWlCi{}); with the full pre-period the pertussis ``effect'' was \RNegFlCi{}. Under the primary specification, reported measles incidence was \RRrMeaslesTwoCi{} times its projected value two years after licensure and \RRrMeaslesFiveCi{} times at five years; polio, as expected, fell sharply (\RRrPolioFiveCi{} at five years). An estimated \RAvertedMillionsCi{} million reported measles cases were averted in \RAvertedFrom{}--\RAvertedTo{}. At ten years, the negative control failed again (pertussis \RRrPertussisOneZeroCi{}).
+
+\noindent\textbf{Conclusions.} Measles vaccination produced a large, rapid fall in reported incidence that is robust to specification over a five-year horizon. The negative control showed that long-horizon projections, and full-period linear trends, can manufacture effects. Negative controls should accompany interrupted time-series analyses.
+\end{abstract}
+
+\keywords{interrupted time series; measles; vaccination; negative control; positive control; Project Tycho; segmented regression}
+
+\section{Introduction}
+
+Before vaccination, measles infected nearly every child in the United States, with large epidemics every two to three years \citep{grenfell2001travelling, hinman2004evolution}. The first measles vaccines were licensed in 1963. The subsequent fall in reported cases is one of the clearest public health successes of the twentieth century, and digitised historical surveillance data from Project Tycho \citep{vanpanhuis2013contagious} make it possible to quantify that fall state by state.
+
+Interrupted time-series (ITS) analysis is the standard quasi-experimental approach for such questions \citep{wagner2002segmented, bernal2017interrupted}. It estimates what would have happened without the intervention by extrapolating the pre-intervention trend. The extrapolation is the method's main weakness: if the underlying trend is not what the model assumes, the estimated ``effect'' absorbs the error. Negative controls \citep{lipsitch2010negative} offer a check: applying the same analysis to an outcome that the intervention cannot have affected should return no effect.
+
+We estimate the effect of measles vaccine licensure using a positive control (polio around its own 1955 vaccine, where a large effect is expected) and a negative control (pertussis around 1963, when nothing comparable happened to pertussis), and we let the negative control select among model specifications.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data are annual counts of reported cases by US state for seven diseases, with the number of weeks for which reports were made and interpolated state populations, from Project Tycho \citep{vanpanhuis2013contagious}, as distributed in the R \texttt{dslabs} package. State-years with fewer than ten reporting weeks were excluded. Exposure was population multiplied by the fraction of the year reported. Measles was analysed for 1928--1980 (\RNMeasles{} state-years in \RStatesMeasles{} jurisdictions), polio for 1928--1968 and pertussis for 1938--1980.
+
+\subsection{Model}
+
+For each disease and intervention year $T_0$, counts were modelled by negative binomial regression,
+\[
+\log E(y_{st}) = \alpha_s + \beta_1 (t-T_0) + \beta_2\, \text{post}_t + \beta_3 (t-T_0)\,\text{post}_t + \log(\text{exposure}_{st}),
+\]
+with state fixed effects $\alpha_s$, time in decades and $\text{post}_t=1$ from two years after $T_0$. The two transition years, during which vaccine uptake was building, were excluded from fitting. The rate ratio comparing observed with projected incidence $k$ years after $T_0$ is $\exp(\beta_2+\beta_3 k/10)$. Standard errors were clustered by state \citep{cameron2015practitioner}. Negative binomial dispersion absorbs the year-to-year epidemic variability that is especially large for measles.
+
+\subsection{Specifications and controls}
+
+Four specifications were fitted: linear or quadratic underlying trend, using either the full period or only the \RWindowYears{} years before and after the intervention. Each was applied to measles (1963), polio (1955, positive control) and pertussis (1963, negative control). A specification passed the negative control if the 95\% interval for the pertussis rate ratio at five years included one. The primary specification was the simplest passing specification.
+
+\subsection{Cases averted}
+
+Cases averted were the projected minus observed reported cases summed over states in the first five years after the transition (\RAvertedFrom{}--\RAvertedTo{}), with a 95\% interval from \RNBoot{} bootstrap resamples of states. The horizon was limited to five years because the negative control indicated that longer projections are unreliable. Analyses used Python with statsmodels; the pipeline produces every number reported (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Descriptive patterns}
+
+Figure~\ref{fig:heat} shows reported measles incidence by state and year. Before 1963, incidence fluctuated around a mean of about \RPreRateMean{} reported cases per 100,000 per year in 1950--1962, with epidemic years visible as darker cells. After 1963, incidence fell in every state, to \RLateRateMean{} per 100,000 in 1975--1980.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{heatmap}
+\caption{Reported measles incidence per 100,000 by state and year (log colour scale). The vertical line marks vaccine licensure in 1963. White cells: no report or fewer than ten reporting weeks.}
+\label{fig:heat}
+\end{figure}
+
+\subsection{Specification search}
+
+Table~\ref{tab:specifications} shows the five-year rate ratios under each specification. With the full period, the negative control failed under both linear (\RNegFlCi{}) and quadratic trends (\RNegFqCi{}): pertussis was declining throughout the period because of its own vaccine, and the models attributed part of that decline to 1963. The windowed quadratic specification was numerically unstable (\RNegWqCi{}). Only the windowed linear specification passed (\RNegWlCi{}), and it was taken as primary. Across the three numerically stable specifications, the measles rate ratio at five years ranged from 0.17 to 0.22.
+
+\input{generated/specifications.tex}
+
+\subsection{Effects}
+
+Under the primary specification (Table~\ref{tab:effects}, Figure~\ref{fig:controls}), reported measles incidence two years after licensure was \RRrMeaslesTwoCi{} times its projected value, at five years \RRrMeaslesFiveCi{}, and at ten years \RRrMeaslesOneZeroCi{}. The positive control behaved as expected: polio incidence at five years after 1955 was \RRrPolioFiveCi{} times its projection. The negative control showed no clear effect at two years (\RRrPertussisTwoCi{}) or five years (\RRrPertussisFiveCi{}), but a spurious reduction at ten years (\RRrPertussisOneZeroCi{}).
+
+\input{generated/effects.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{controls}
+\caption{Rate ratios five years after the intervention year for measles, the positive control (polio) and the negative control (pertussis), primary specification.}
+\label{fig:controls}
+\end{figure}
+
+\subsection{Cases averted}
+
+In \RAvertedFrom{}--\RAvertedTo{}, \RObservedPostThousands{} thousand measles cases were reported, against \RCfPostMillions{} million projected without vaccination: an estimated \RAvertedMillionsCi{} million reported cases averted (Figure~\ref{fig:nat}). Because measles was heavily under-reported, the number of infections averted was larger.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{national}
+\caption{National reported measles incidence and the incidence projected without vaccination under the primary specification (log scale).}
+\label{fig:nat}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Reported measles incidence fell to about a third of its projected level within two years of vaccine licensure and to about a fifth within five years, a result that held across the numerically stable specifications. A positive control confirmed that the method detects a known effect, and a negative control showed that the most common ITS specification, a linear trend over a long pre-period, can attribute a pre-existing decline to an unrelated date.
+
+\subsection{Methodological implications}
+
+The negative control proved essential. Without it, a full-period analysis would have returned an apparently precise estimate for a disease that did not experience any intervention in 1963. Even the passing specification failed at a ten-year horizon, showing that counterfactual extrapolation degrades with distance from the interruption. We therefore restricted cases averted to five years. These observations support routine use of negative controls \citep{lipsitch2010negative} and caution about long-horizon ITS projections \citep{bernal2017interrupted}.
+
+\subsection{Strengths and limitations}
+
+Strengths include state-level data spanning five decades, a model that accommodates epidemic overdispersion and state differences, positive and negative controls, transparent reporting of every specification, and full reproducibility. Limitations: the data are reported cases, subject to substantial and possibly time-varying under-reporting; reporting practices changed over the period; the annual resolution blurs the timing of vaccine uptake, which was gradual after 1963; the specification was chosen using the negative control, so the confidence intervals do not reflect this selection; and the windowed specification uses fewer years, which reduces precision.
+
+\section{Conclusions}
+
+Measles vaccination brought a rapid and large reduction in reported incidence across US states. Interrupted time-series analyses should include negative controls, which here revealed that common specifications can generate spurious effects and that projections should not be extended far beyond the interruption.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} Project Tycho data as distributed in the R \texttt{dslabs} package (\texttt{us\_contagious\_diseases}), available through the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of publicly available aggregate surveillance data. [Confirm with your institution.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

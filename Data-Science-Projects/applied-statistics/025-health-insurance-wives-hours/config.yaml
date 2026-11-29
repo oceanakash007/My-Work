@@ -1,0 +1,5 @@
+seed: 2026
+data:
+  source: rd:Ecdat/HI
+analysis:
+  n_boot: 200

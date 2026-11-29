@@ -1,0 +1,10 @@
+seed: 2026
+data:
+  source: rd:dslabs/us_contagious_diseases
+analysis:
+  min_weeks_reporting: 10       # state-years reporting fewer weeks are excluded
+  measles: {start: 1928, end: 1980, intervention: 1963, phase_in_years: 2}
+  polio: {start: 1928, end: 1968, intervention: 1955, phase_in_years: 2}       # positive control
+  pertussis: {start: 1938, end: 1980, intervention: 1963, phase_in_years: 2}   # negative control (vaccine from the 1940s)
+  n_boot: 200                   # bootstrap resamples of states for cases averted
+  window_years: 12             # symmetric window around the intervention for the windowed specifications

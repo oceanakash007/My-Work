@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:Ecdat/Tuna
+analysis:
+  alternatives: [skw, cosw, pw, sko, coso]
+  nests: {water: [skw, cosw, pw], oil: [sko, coso]}

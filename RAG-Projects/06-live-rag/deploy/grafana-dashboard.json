@@ -1,0 +1,57 @@
+{
+  "title": "liverag",
+  "uid": "liverag",
+  "refresh": "10s",
+  "__comment": "The same four panels as GET /dashboard, for deployments that already run Grafana. Import and point at your Prometheus datasource.",
+  "panels": [
+    {
+      "title": "Ingestion lag p95 (source event to queryable)",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "histogram_quantile(0.95, sum by (le) (rate(liverag_ingest_lag_seconds_bucket[5m])))", "legendFormat": "p95"},
+        {"expr": "histogram_quantile(0.50, sum by (le) (rate(liverag_ingest_lag_seconds_bucket[5m])))", "legendFormat": "p50"}
+      ]
+    },
+    {
+      "title": "Queries per second, and cache hit rate",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "sum(rate(liverag_queries_total[5m]))", "legendFormat": "qps"},
+        {"expr": "sum(rate(liverag_cache_events_total{outcome=\"hit\"}[5m])) / clamp_min(sum(rate(liverag_cache_events_total[5m])), 0.001)", "legendFormat": "hit rate"},
+        {"expr": "sum(rate(liverag_cache_events_total{outcome=\"invalidated\"}[5m]))", "legendFormat": "invalidations/s"}
+      ]
+    },
+    {
+      "title": "Freshness of retrieved chunks",
+      "type": "timeseries",
+      "__comment": "The panel that catches the failure nothing else does: everything green, every answer six hours old.",
+      "targets": [
+        {"expr": "sum(rate(liverag_retrieved_age_seconds_bucket{le=\"300\"}[15m])) / clamp_min(sum(rate(liverag_retrieved_age_seconds_count[15m])), 0.001)", "legendFormat": "< 5 min"},
+        {"expr": "sum(rate(liverag_retrieved_age_seconds_bucket{le=\"7200\"}[15m])) / clamp_min(sum(rate(liverag_retrieved_age_seconds_count[15m])), 0.001)", "legendFormat": "< 2 h"},
+        {"expr": "sum(rate(liverag_retrieved_age_seconds_bucket{le=\"86400\"}[15m])) / clamp_min(sum(rate(liverag_retrieved_age_seconds_count[15m])), 0.001)", "legendFormat": "< 24 h"}
+      ]
+    },
+    {
+      "title": "Queue and dead letters",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "sum(liverag_queue_depth)", "legendFormat": "depth"},
+        {"expr": "sum(liverag_consumer_lag)", "legendFormat": "unacknowledged"},
+        {"expr": "sum(increase(liverag_dead_lettered_total[1h]))", "legendFormat": "dead-lettered (1h)"}
+      ]
+    },
+    {
+      "title": "Source health",
+      "type": "timeseries",
+      "targets": [{"expr": "liverag_source_health", "legendFormat": "{{source}}"}]
+    },
+    {
+      "title": "Answers flagged stale, and contradictions surfaced",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "sum(rate(liverag_stale_answers_total[15m]))", "legendFormat": "stale-flagged/s"},
+        {"expr": "sum(rate(liverag_contradictions_total[15m]))", "legendFormat": "contradictions/s"}
+      ]
+    }
+  ]
+}

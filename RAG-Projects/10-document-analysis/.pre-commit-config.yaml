@@ -1,0 +1,57 @@
+# pre-commit install
+#
+# Fast on purpose. The quality gate, the packaging test and the full corpus parse
+# are CI's job; a hook that takes a minute is a hook developers bypass with
+# --no-verify, and a bypassed hook protects nothing.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.11.2
+    hooks:
+      - id: mypy
+        args: [--strict]
+        additional_dependencies:
+          - pydantic>=2.7
+          - pydantic-settings>=2.2
+          - types-PyYAML
+          - fastapi>=0.111
+          - structlog>=24.1
+          - httpx>=0.27
+          - pyjwt>=2.8
+        exclude: ^(tests|scripts)/
+
+  - repo: local
+    hooks:
+      - id: fast-unit-tests
+        name: unit tests (not the slow ones)
+        entry: pytest tests/unit -q -m "not slow"
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      # A repository for legal and financial work must never accumulate real
+      # documents. This refuses any PDF outside data/corpus/, which is generated
+      # and watermarked.
+      - id: no-real-documents
+        name: no PDFs outside the synthetic corpus
+        entry: scripts/check_no_real_pdfs.sh
+        language: system
+        files: \.pdf$

@@ -1,0 +1,37 @@
+parsing:
+  corpus_dir: data/corpus
+  paragraph_gap: 0.55
+  extract_tables: true
+  render_dpi: 150
+
+extraction:
+  provider: rules
+  extractor_version: rules-1
+
+review:
+  confidence_threshold: 0.80
+  review_on_validation_error: true
+  collect_corrections: true
+
+store:
+  sqlite_path: var/docint.sqlite
+  audit_path: var/audit.jsonl
+  hash_chain: true
+
+redaction:
+  redact_exports: true
+  redact_answers: false
+
+retrieval:
+  top_k: 5
+  chunk_strategy: clause
+
+auth:
+  require_auth: true
+  rate_limit_per_minute: 60
+  log_access: true
+
+observability:
+  log_level: INFO
+  log_json: true
+  trace_exporter: none

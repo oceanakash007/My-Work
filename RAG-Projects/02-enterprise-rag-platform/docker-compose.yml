@@ -1,0 +1,87 @@
+# `docker compose up` brings up a working two-tenant platform with NO API keys.
+#
+# The `bootstrap` service onboards both tenants and ingests their corpora with
+# per-document ACLs, then exits. `api` waits for it, so the first request after
+# startup never hits an empty index.
+
+services:
+  bootstrap:
+    build: .
+    image: rag-platform:local
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        ragctl tenant create acme   --name "Acme Robotics"     || true
+        ragctl tenant create globex --name "Globex Industrial"  || true
+        ragctl ingest data/acme/hr-handbook.md      --tenant acme   --acl reader
+        ragctl ingest data/acme/security-standard.md --tenant acme  --acl reader
+        ragctl ingest data/acme/compensation.md     --tenant acme   --acl hr    --classification restricted
+        ragctl ingest data/acme/vendor-msa.md       --tenant acme   --acl legal --classification confidential
+        ragctl ingest data/globex/hr-handbook.md    --tenant globex --acl reader
+        ragctl ingest data/globex/compensation.md   --tenant globex --acl hr    --classification restricted
+        ragctl stats
+    environment:
+      RAG_ENV: ${RAG_ENV:-dev}
+    volumes:
+      - rag-data:/var/lib/rag
+
+  api:
+    build: .
+    image: rag-platform:local
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    ports:
+      - "8000:8000"
+    environment:
+      RAG_ENV: ${RAG_ENV:-dev}
+      RAG_OBSERVABILITY__LOG_JSON: "true"
+      # Turn auth on and set a real signing key for anything but a local demo:
+      # RAG_AUTH__REQUIRE_AUTH: "true"
+      # RAG_JWT_SECRET: ${JWT_SECRET}
+      # RAG_PII_MASTER_KEY: ${PII_MASTER_KEY}
+    volumes:
+      - rag-data:/var/lib/rag
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health', timeout=4).status==200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  rag-data:
+
+# ---------------------------------------------------------------------------
+# Milvus profile. `docker compose --profile milvus up` also starts Milvus and
+# its dependencies; set RAG_STORE__BACKEND=milvus to use it.
+# ---------------------------------------------------------------------------
+  etcd:
+    profiles: ["milvus"]
+    image: quay.io/coreos/etcd:v3.5.14
+    environment:
+      ETCD_AUTO_COMPACTION_MODE: revision
+      ETCD_AUTO_COMPACTION_RETENTION: "1000"
+      ETCD_QUOTA_BACKEND_BYTES: "4294967296"
+    command: etcd -advertise-client-urls=http://127.0.0.1:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+
+  minio:
+    profiles: ["milvus"]
+    image: minio/minio:RELEASE.2024-05-28T17-19-04Z
+    environment:
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+    command: minio server /minio_data
+
+  milvus:
+    profiles: ["milvus"]
+    image: milvusdb/milvus:v2.4.6
+    command: ["milvus", "run", "standalone"]
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+    ports:
+      - "19530:19530"
+    depends_on: [etcd, minio]

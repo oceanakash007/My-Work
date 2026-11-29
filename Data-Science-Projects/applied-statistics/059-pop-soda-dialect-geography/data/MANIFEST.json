@@ -1,0 +1,10 @@
+{
+  "rd:bayesrules/pop_vs_soda": {
+    "bytes": 12626031,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/bayesrules/pop_vs_soda.html",
+    "file": "raw/bayesrules__pop_vs_soda.csv",
+    "retrieved_utc": "2026-11-22T01:07:54Z",
+    "sha256": "501b79b0e22c79582f91cf766ac338314043840b59003ec4a26b55184a94bc65",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/bayesrules/pop_vs_soda.csv"
+  }
+}

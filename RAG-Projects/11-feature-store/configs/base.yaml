@@ -1,0 +1,66 @@
+# Base configuration. Every environment inherits this; `FS_*` environment
+# variables override it (see `.env.example`).
+#
+# The defaults here are the strict ones. Every setting that could be relaxed to
+# make a pipeline run is a setting that quietly removes the property this store
+# exists to provide, so the relaxation is a decision an environment file has to
+# state out loud.
+
+offline:
+  data_root: data
+  # Refuse a source with no created_at column rather than assume zero pipeline
+  # latency. This is the setting that prevents the failure the whole repository
+  # is about.
+  strict_bitemporal: true
+  # Audit every join's output against the three point-in-time conditions.
+  refuse_leakage: true
+  max_spine_rows: 2000000
+  default_ttl_days: null
+
+online:
+  sqlite_path: var/online.sqlite
+  # 26 hours, not 24: a nightly 02:00 job has not failed at 02:00 the next day.
+  stale_after: PT26H
+  serve_stale: true
+  refresh_seconds: 900
+  breaker_failures: 5
+  breaker_reset_seconds: 20.0
+  retry_attempts: 3
+  retry_base_seconds: 0.02
+
+serving:
+  offline_fallback: true
+  max_entities_per_request: 500
+
+auth:
+  require_auth: true
+  jwt_secret: dev-only-not-a-secret-000000000000
+  jwt_algorithm: HS256
+  jwt_audience: fstore
+  jwt_issuer: fstore-dev
+  rate_limit_per_minute: 600
+
+redaction:
+  redact_pii_features: true
+  pii_scope: features:pii
+
+eval:
+  golden_path: eval/golden/golden_set.yaml
+  baseline_path: eval_baseline.json
+  regression_tolerance: 0.0
+  # Point-in-time correctness and leakage are gated with no tolerance. They are
+  # not quality metrics that can be traded against each other -- they are the
+  # claim. A store that is 99% point-in-time correct produces a training set
+  # nobody can defend.
+  min_point_in_time_correctness: 1.0
+  max_leakage_rate: 0.0
+  max_skew_rate: 0.0
+  min_freshness_accuracy: 1.0
+  min_null_accounting: 1.0
+
+observability:
+  log_level: INFO
+  log_json: false
+  tracing: none
+  otlp_endpoint: ""
+  service_name: fstore

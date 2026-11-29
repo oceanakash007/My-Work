@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Association rules that vanish: an audit of demand patterns and market baskets in a synthetic pizza-sales dataset}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Small transaction datasets are widely used to teach demand forecasting and market-basket analysis. Many are synthetic, and the patterns analysts report may reflect the generator, or analysis artefacts, rather than customer behaviour. We audit one such dataset.
+
+\noindent\textbf{Methods.} The \texttt{pizzaplace} data from the R \texttt{gt} package, documented as synthetic, record \RNLines{} pizzas in \RNOrders{} orders over \RNOpenDays{} days of 2015. Daily demand was modelled with Poisson regression and forecast one day ahead for the last 56 days against seasonal baselines. For all \RNPairs{} pizza pairs we computed support, lift and one-sided Fisher exact tests, and compared them with a permutation null that shuffles pizzas across order lines while preserving order sizes and pizza totals, with Benjamini--Hochberg control of the false discovery rate.
+
+\noindent\textbf{Results.} Demand had clear weekday structure (Friday \RFriVsMon\% versus Monday) and month effects (likelihood-ratio $\chi^2$ \RLrMonth), and the Poisson regression gave the best forecasts (MAE \RMaeGlm{} pizzas per day vs \RMaeMeanfour{} for the four-week weekday mean; difference \RDGlmMeanfourCi). For baskets, \RNPNominal{} pairs had Fisher $p < 0.05$ (about \RExpectedNominal{} expected by chance) and \RNRulesLift{} frequent pairs had lift above 1.1, but no pair was significant under the permutation null after FDR control. The mean lift under the null was \RNullLiftMean, matching the observed \RObsLiftMean, and the highest observed lift (\RMaxLift) was unremarkable relative to the null maximum ($p = \RMaxLiftNullP$).
+
+\noindent\textbf{Conclusions.} The apparent associations are explained by variation in order size, not by pizza preferences: in this synthetic dataset pizzas appear to be assigned to orders independently. Standard lift thresholds and independence-based tests overstate associations when basket sizes vary; size-preserving permutation tests should be routine.
+\end{abstract}
+
+\keywords{market basket analysis; association rules; lift; permutation test; false discovery rate; synthetic data; demand forecasting}
+
+\section{Introduction}
+
+Market-basket analysis finds products bought together using measures such as support, confidence and lift \citep{agrawal1994fast, brin1997dynamic}. Without statistical safeguards it produces many spurious rules \citep{webb2007discovering}, and lift is sensitive to how baskets are generated \citep{hahsler2007new}. Randomisation tests that preserve marginal structure provide a principled reference \citep{gionis2007assessing}.
+
+Teaching and portfolio projects frequently use the \texttt{pizzaplace} data distributed with the R \texttt{gt} package \citep{gt2024}, which its documentation describes as synthetic. We treat it as a test case: do its demand patterns and item associations survive proper statistical scrutiny, and what does that reveal about common practice?
+
+\section{Methods}
+
+\subsection{Data}
+
+The data contain one row per pizza sold, with order identifier, date, time, pizza name (\RNPizzas{} varieties), size, category and price, for \RNOpenDays{} days in 2015 (\RNLines{} pizzas, \RNOrders{} orders, revenue \$\RRevenue{} thousand). Orders contained \RMeanOrderSize{} pizzas on average and \RPctSingle\% contained a single pizza.
+
+\subsection{Demand}
+
+Daily pizza counts were modelled by Poisson regression with day-of-week effects, a US federal holiday indicator and a linear trend, and a likelihood-ratio test assessed additional month effects. One-day-ahead forecasts for the last 56 trading days were made by the same weekday one week earlier, the mean of the last four same weekdays, the mean of the last 28 days and the Poisson regression refitted on all earlier days. Accuracy was measured by mean absolute error (MAE), RMSE, MAPE and MASE scaled by the in-sample mean absolute week-on-week change \citep{hyndman2006another, hyndman2021forecasting}. To give a reference for irreducible error, we simulated the MAE that a forecaster knowing the regression mean exactly would achieve if counts were Poisson.
+
+\subsection{Baskets}
+
+Orders were represented by a binary order-by-pizza incidence matrix. For each of the \RNPairs{} pairs we computed support (share of orders with both), lift (observed co-occurrence divided by the product of marginal frequencies) and a one-sided Fisher exact test of positive association, which assumes that orders are exchangeable. For the permutation null, pizza names were randomly permuted across the \RNLines{} order lines \num{1000} times; this preserves every order's size and every pizza's total sales but breaks any preference linking pizzas. Two-sided permutation $p$-values and Fisher $p$-values were each adjusted by the Benjamini--Hochberg procedure at a false discovery rate of 5\% \citep{benjamini1995controlling}. We also compared the observed maximum lift with its permutation distribution. Analyses used Python with statsmodels and SciPy.
+
+\section{Results}
+
+\subsection{Demand}
+
+Sales peaked at lunch and early evening (Figure~\ref{fig:fig}, left). Daily demand averaged \RMeanDaily{} pizzas, was \RFriVsMon\% higher on Fridays and \RSunVsMon\% on Sundays relative to Mondays, varied by month (likelihood-ratio $\chi^2 = \RLrMonth$, $p < 0.001$) and was overdispersed relative to a Poisson model (dispersion \RDispDaily). Table~\ref{tab:demand} shows that the Poisson regression forecast best (MAE \RMaeGlm, MAPE \RMapeGlm\%), ahead of the weekday and monthly means. A forecaster knowing the true mean of a Poisson process would still incur an MAE of about \RMaePoissonFloor, so roughly half of the remaining error is irreducible noise.
+
+\input{generated/demand.tex}
+
+\subsection{Baskets}
+
+Taken at face value, the data contain many associations: \RNPNominal{} of \RNPairs{} pairs had Fisher $p < 0.05$, against about \RExpectedNominal{} expected under independence, the distribution of Fisher $p$-values departed from uniformity (Figure~\ref{fig:fig}, right; Kolmogorov--Smirnov $p < 0.01$), and \RNRulesLift{} of the \RNRulesSupport{} pairs with support of at least 1\% had lift above 1.1. After FDR control, \RNRejFisher{} pair remained significant by Fisher's test.
+
+The permutation null explains these patterns. Shuffling pizzas across order lines, which removes all preferences while keeping order sizes, produced a mean lift of \RNullLiftMean, essentially the observed mean (\RObsLiftMean), and a spread of lifts (standard deviation \RLiftSdNull) matching the observed spread (\RLiftSdObs). No pair was significant by the permutation test after FDR control, and the largest observed lift (\RMaxLift) was exceeded by the maximum lift in a proportion \RMaxLiftNullP{} of permutations. The top pairs by lift (Table~\ref{tab:pairs}) are therefore what chance produces among \RNPairs{} comparisons.
+
+\input{generated/pairs.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{hours_qq}
+\caption{Left: mean pizzas sold per day by hour. Right: quantile--quantile plot of one-sided Fisher exact $p$-values for all pizza pairs against the uniform distribution; the shaded band is the 95\% range for independent uniform $p$-values. The departure reflects variation in order size, not pizza preferences (see text).}
+\label{fig:fig}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+The dataset's temporal demand pattern is structured and forecastable, but its baskets show no evidence of preferences between pizzas once order size is accounted for. Classical lift thresholds and Fisher tests suggested dozens of associations that disappeared under an appropriate null.
+
+\subsection{Interpretation}
+
+Lift and Fisher's test compare co-occurrence with what would be expected if each order were equally likely to contain each pizza. When order sizes vary, large orders contain many pizzas, so every pair co-occurs more often than this expectation; lift is inflated for all pairs on average (here by about \RNullLiftMean{} times) and independence tests are anticonservative. A size-preserving permutation, a simple form of swap randomisation \citep{gionis2007assessing}, gives the correct reference. The complete absence of preference structure, together with the documentation, suggests that the generator assigns pizzas to orders independently; findings such as ``customers who buy the Italian vegetarian also buy pepperoni-mushroom-pepper'' in analyses of this dataset are artefacts.
+
+\subsection{Strengths and limitations}
+
+Strengths include exact and permutation tests, multiplicity control and transparent reporting of null results. Limitations: only pairs were tested (higher-order itemsets might differ but are subject to the same confounding); the permutation shuffled pizzas across the whole year, so it did not preserve the time-of-day or seasonal composition of orders; and, because the data are synthetic, demand findings illustrate methods rather than real customer behaviour.
+
+\section{Conclusions}
+
+Before interpreting association rules, analysts should test them against a null that preserves basket sizes and item popularity and should control the false discovery rate. Applied to a widely used synthetic dataset, this removes every apparent association, which is the correct answer for data generated without preferences.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{pizzaplace} from the R \texttt{gt} package (documented as synthetic), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Synthetic data; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

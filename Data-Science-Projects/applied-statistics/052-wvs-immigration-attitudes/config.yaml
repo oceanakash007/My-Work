@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:stevedata/wvs_immig
+analysis:
+  n_boot: 1000
+  min_waves_for_trend: 2

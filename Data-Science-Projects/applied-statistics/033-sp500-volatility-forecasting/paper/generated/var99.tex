@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Backtest of one-day 99\% VaR, 1990-2018 (7,292 days; expected violation rate 1\%)}\label{tab:var99}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Violations 99\% (\%) & Kupiec p 99\% & Christoffersen p 99\% & Tick loss 99\% (x1000) & QLIKE \\
+\midrule
+Historical simulation (500 days) & 1.55 & 0.000 & 0.000 & 41.32 & 1.042 \\
+EWMA (RiskMetrics, normal) & 2.08 & 0.000 & 0.002 & 35.70 & 0.812 \\
+GARCH(1,1), Student t & 1.54 & 0.000 & 0.131 & 34.20 & 0.789 \\
+GJR-GARCH(1,1), Student t & 1.36 & 0.004 & 0.211 & 33.28 & 0.763 \\
+HAR on range, filtered HS & 1.22 & 0.067 & 0.125 & 33.34 & 0.975 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Kupiec: unconditional coverage; Christoffersen: independence of violations. Tick loss: quantile score (lower is better). QLIKE: variance forecast loss against squared returns.\end{minipage}
+\end{table}

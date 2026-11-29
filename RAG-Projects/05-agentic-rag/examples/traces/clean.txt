@@ -1,0 +1,38 @@
+# clean
+
+The single-pass path: ISRET says retrieve, CRAG says CORRECT, one
+generation, ISSUP and ISUSE both accept. Five steps, no correction.
+
+question: How long are security logs retained?
+answer:   Security logs are retained for one year. [policy-security § Retention]
+stop:     answered
+
+------------------------------------------------------------------------------
+trace 242a9be079a3  question: 'How long are security logs retained?'
+
+[00] plan      → retrieve      1.3ms  retrieval needed; 0 tool(s) queued
+       ISRET: needed (0.75) — corpus has a candidate match (1.00)
+[01] retrieve  → grade         0.3ms  attempt 1: 6 passage(s), 6 total
+       query: 'How long are security logs retained?'
+       kept  policy-security § Retention
+       kept  policy-security § Incident response
+       kept  policy-security § Access control
+       kept  report-q3-fy2025 § Costs
+       kept  policy-security § Data classification
+       kept  runbook-oncall § Escalation
+[02] grade     → generate      0.4ms  CORRECT: 1 relevant passage(s) kept
+       ISREL on policy-security § Retention: relevant (1.00) — covers 100% of the query's content terms
+       ISREL on policy-security § Incident response: irrelevant (0.23) — covers 23% of the query's content terms
+       ISREL on policy-security § Access control: irrelevant (0.23) — covers 23% of the query's content terms
+       ISREL on report-q3-fy2025 § Costs: irrelevant (0.00) — covers 0% of the query's content terms
+       ISREL on policy-security § Data classification: irrelevant (0.23) — covers 23% of the query's content terms
+       ISREL on runbook-oncall § Escalation: irrelevant (0.00) — covers 0% of the query's content terms
+       CRAG : correct (1.00) — 1/6 relevant, best 1.00
+       kept  policy-security § Retention
+[03] generate  → critique      0.3ms  1 claim(s) from 1 passage(s) and 0 tool result(s)
+       kept  policy-security § Retention
+[04] critique  → finish        0.2ms  supported and useful; finishing
+       ISSUP: fully_supported (1.00) — 1/1 sentences traceable to a single passage
+       ISUSE: useful (0.75) — covers 75% of the question's content terms
+
+stop: answered  steps=5 retrievals=1 tools=0 tokens=49 cost=$0.0000 3ms

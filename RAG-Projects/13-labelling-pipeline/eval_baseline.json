@@ -1,0 +1,23 @@
+{
+  "cases": 47,
+  "failures": [],
+  "gate": "PASSED",
+  "metrics": {
+    "circularity_detection": 1.0,
+    "coefficient_accuracy": 1.0,
+    "false_suspension_rate": 0.0,
+    "redaction": 1.0,
+    "spam_detection": 1.0,
+    "verdict_accuracy": 1.0
+  },
+  "passed": 47,
+  "regressions": [],
+  "thresholds": {
+    "circularity_detection": 1.0,
+    "coefficient_accuracy": 1.0,
+    "false_suspension_rate": 0.05,
+    "redaction": 1.0,
+    "spam_detection": 1.0,
+    "verdict_accuracy": 1.0
+  }
+}

@@ -1,0 +1,172 @@
+# Contributing
+
+## Setup
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pre-commit install
+```
+
+Everything runs offline against a committed, regenerable corpus. No API keys, no network, no spend
+anywhere in the test suite or the gate.
+
+## The loop
+
+```bash
+ruff check . && ruff format --check .
+mypy                        # --strict, on src, tests and scripts
+pytest -q                   # 118 tests
+lq eval --env test          # the gate: 47 golden cases, six metrics
+scripts/demo.sh             # the argument, executed
+```
+
+`pytest -m "not slow"` skips the subprocess, wheel-build and many-population tests while you
+iterate. CI runs all of them.
+
+`ruff` and `mypy` are pinned to exact versions in `pyproject.toml`, and `.pre-commit-config.yaml`
+pins the same ones. A formatter release nobody chose can otherwise turn an untouched branch red, and
+a hook that disagrees with CI is worse than no hook.
+
+## What this repository is arguing, and how not to weaken it
+
+The claim is narrow and measurable: **an agreement number that is not corrected for chance measures
+the class imbalance, and an annotator score computed against gold the annotator helped make measures
+their willingness to vote.** Everything here exists to keep those two claims testable.
+
+**Do not lower a floor to make a batch pass.** `min_alpha`, `require_interval`,
+`min_majority_support`, `min_annotations_per_item` are the claim. If a number is genuinely wrong,
+change it in `configs/` with a comment saying what it costs, and expect the golden set to disagree
+with you — that is the golden set working. `docs/OPERATIONS.md` §2 has what each one costs in items.
+
+**Do not let the gate measure a reimplementation.** Every entry point constructs `LabelService` and
+nothing else. A harness that assembles its own aggregation can report a green gate while the served
+path is broken, and the failure is invisible because both halves were written by the same person on
+the same afternoon. Two concrete rules that follow:
+
+* the redaction pass checks the honeypot answers through `service.next_items`, not by asserting that
+  `hide_honeypot_answers is True`. The second passes while the endpoint returns the answer anyway;
+* the circularity pass computes the *circular* score in the harness (`_circular_kappa`) and nowhere
+  in the library, because a library function that produced a circular score would eventually be
+  called by something that wanted "the simple version".
+
+## Adding a golden case
+
+The golden set is `src/labelq/eval/golden/golden_set.yaml`, grouped by the pass that scores it.
+
+**The expected answer must follow from the case's construction, not from a recorded run.** "I ran it
+and it printed 0.83" is a snapshot, and a snapshot passes forever including after the rule breaks.
+Where a closed form exists, write it into `reason`:
+
+```yaml
+- id: two_annotators_ninety_percent_balanced
+  accuracy: 0.9
+  items: 1500
+  expect_alpha: 0.64
+  tolerance: 0.05
+  reason: "Po = 0.9^2 + 0.1^2 = 0.82, Pe = 0.5, alpha = (0.82 - 0.5) / 0.5 = 0.64."
+```
+
+Things learned the hard way:
+
+* **Average several replicates.** `replicates` defaults to 5. One 400-item sample sits a few
+  hundredths from the population value — far enough that a case pinned to a derived number fails one
+  run in twenty, gets called flaky, and has its tolerance widened until it cannot fail.
+* **Say so when the construction admits two answers.** `expect: hold|ship` is allowed, and
+  `a_tiny_batch_is_never_rejected` explains why its regime is inherently knife-edge: the interval's
+  half-width and the point estimate's sampling spread are the same quantity. The exact boundary
+  behaviour is pinned by a deterministic unit test instead.
+* **Assert the reason, not only the verdict.** A gate that accepts any reason will pass a pipeline
+  that fails batches for the wrong cause.
+* **Assert both directions of a filter.** The redaction cases carry `must_not_contain` *and*
+  `must_contain`: a redactor tuned only against leak tests converges on deleting every digit, and
+  "invoice [n] was charged [n] times" is a paid annotation that produces noise.
+* **Make the construction say what it means.** `fay` and `gus` declare
+  `honeypot_accuracy: 0.0` rather than inheriting whatever their item-independent label scores on
+  the seeded items — once that was 8 of 12 by luck, enough to look like a passing record and send the
+  case down a different branch.
+* **Rate metrics aggregate by worst case**, not by mean: one archetype at 25% behind three at 0%
+  averages to 6% and passes.
+* **A metric with no cases behind it fails the gate.** Deleting the last case that exercises a
+  threshold otherwise reads as a passing metric.
+
+After a change: `lq eval --env test --write-baseline`, and commit `eval_baseline.json` in the same
+commit. A pre-commit hook checks the case count matches.
+
+## Changing the corpus
+
+`data/` is generated by `scripts/make_corpus.py` and verified byte for byte by `--check` in CI and a
+hook. Generated *and* committed is the only arrangement that works: the tests assert numbers read out
+of it, so a hand-edited row makes them quietly wrong, and a corpus generated at test time could not
+be asserted against at all.
+
+So: change the generator, run `python scripts/make_corpus.py`, commit both. Two constraints on the
+generator itself:
+
+* **nothing from the wall clock.** Timestamps come from a fixed epoch, because a fixture that differs
+  on every run makes `--check` fail for no reason, and a check that cries wolf gets deleted;
+* **every annotator's behaviour is declared.** `_vote` handles ambiguous items explicitly rather than
+  letting a confusion matrix produce them by accident, so the share of the corpus that is honestly
+  unresolved is a property of the construction.
+
+**Tests must never write to `data/`.** Use the `service` fixture in
+`tests/integration/test_service_and_api.py`, which copies the annotation log into `tmp_path` first.
+One submit test wrote a row into the committed log, and the symptom was three unrelated tests failing
+with 409 an hour later.
+
+## Adding a task or a label schema
+
+A schema declares its labels and whether they are **ordered**. Ordered-ness is a fact about the task
+and the order comes from `labels`: nominal agreement charges `none vs severe` and `mild vs severe`
+identically, and inferring the order alphabetically would score `mild < none < severe` and look like
+it worked.
+
+Guidelines are keyed by `(task, version)`. Two tasks both calling their first guideline `v1` is
+normal; keying by version alone silently kept whichever loaded last and dropped a guideline row from
+the committed corpus.
+
+## Writing tests that find things
+
+`tests/unit/test_ablations.py` is the pattern worth copying: break exactly one property, assert the
+gate fails **and names the right metric**.
+
+```python
+monkeypatch.setattr(agreement_module, "krippendorff_alpha", uncorrected)
+result = run_eval(service)
+assert not result.passed
+assert "coefficient_accuracy" in off_threshold(result)
+assert "independent_coding_imbalanced_ninetyfive" in failures  # the right case, too
+```
+
+A gate that fails for the wrong reason is a gate that will pass for the wrong reason later. Most of
+the defects in `CHANGELOG.md` were found by writing one of these, not by reading the code — including
+two where the *test* was wrong and the code was right, which is also worth knowing.
+
+Numbers with statistical claims are validated against the thing they claim to control: the alpha
+implementation is checked against a hand-computed coincidence matrix, not against a figure quoted
+from a paper, because quoting tests transcription.
+
+## Style
+
+* Full type hints; `mypy --strict` covers `src`, `tests` and `scripts`.
+* Comments explain **why**, especially where the obvious implementation is wrong. A comment
+  restating the code is noise; a comment saying "the 1/(m_u - 1) weight cancels in the marginals, and
+  applying it twice gave 0.695 where the hand computation gives 0.675" is the only record of a
+  defect that cost an afternoon.
+* No `# type: ignore` without the specific error code and a reason.
+* Prefer a named constant where the number is a *policy* (`LOWEST_USEFUL_ALPHA`, `HIGH_BIAS_INDEX`)
+  and a literal where it is a definition (`len(unit) >= 2`), with the explanation on the constant.
+* **Logs go to stderr.** `--json` output on stdout has to stay parseable; a log line in front of the
+  payload makes it invalid JSON, and that was a real defect here.
+
+## Pull requests
+
+* One argument per pull request.
+* The gate green, and `eval_baseline.json` updated if the scores moved, with a sentence saying why.
+* If you changed a number in `configs/`, say what it costs. `docs/OPERATIONS.md` §2 has the tables.
+* `CHANGELOG.md` updated under *Unreleased*.
+
+Commit messages: imperative mood, and the body says what was wrong rather than what was typed. "Fix
+annotator scoring" is unhelpful; "score annotators against gold computed from everybody else — a
+colluding pair scored 1.000 against gold that was their own vote" is the sentence somebody will want
+in two years.

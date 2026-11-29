@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{A multiplicative tariff for Swedish motorcycle insurance: generalised linear models, sparse rating cells and credibility}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Non-life tariffs are built from multiplicative relativities estimated by generalised linear models (GLMs). With few claims, many rating cells contain no claims, and estimates for rare factor levels or interactions are unstable. Credibility theory offers a principled way to shrink such estimates.
+
+\noindent\textbf{Methods.} We analysed partial casco motorcycle insurance from the Swedish insurer Wasa, 1994--1998: \RN{} records, \RDuration{} policy-years and \RClaims{} claims, aggregated into \RNCells{} rating cells defined by owner age, sex, geographic zone, vehicle power class, vehicle age and bonus class. Claim frequency was modelled with a Poisson GLM and severity with a gamma GLM, giving pure-premium relativities. Using five-fold cross-validation, we tested whether adding zone-by-class interaction corrections improved frequency predictions, with and without Bühlmann--Straub credibility weighting.
+
+\noindent\textbf{Results.} Claim frequency was \RFreqPm{} per 1,000 policy-years and mean severity SEK \RSev. Relativities varied widely: pure premiums were \RZoneOnePp{} times the reference in the most urban zone, \RVehZeroOneF{} times in frequency for vehicles aged 0--1 years, and frequency was \RAgeOneEightTwoFourF{} times the reference for owners aged 18--24. \RPctCellsNoclaim\% of cells had no claims, and some severity relativities rested on single claims (largest log-scale SE \RSevSeMax{}). Adding raw zone-by-class corrections worsened out-of-sample deviance by \RCvRawDiff{}, whereas credibility-weighted corrections changed it by only \RCvCredDiff{}, because the estimated between-cell variance was small and credibility factors were near zero (median \RZMedian{}).
+
+\noindent\textbf{Conclusions.} A main-effects tariff captures the predictable variation in motorcycle claim frequency. Unweighted interaction corrections overfit sparse cells, while credibility weighting protects against this automatically. Sparse levels in severity should be merged or smoothed before tariffs are implemented.
+\end{abstract}
+
+\keywords{insurance pricing; tariff; generalised linear model; credibility; Bühlmann--Straub; sparse data; motorcycle insurance}
+
+\section{Introduction}
+
+Multiplicative tariffs estimated by GLMs are the standard method of non-life pricing \citep{nelder1972generalized, brockman1992statistical, ohlsson2010non}. Each rating factor contributes a relativity, and the premium is the product of a base premium and the relativities. When claims are rare, as in motorcycle insurance, most rating cells have no claims, and relativities for small levels and any interactions are poorly estimated. Credibility theory, which weights a group's own experience against the collective according to its volume and the heterogeneity between groups \citep{buhlmann1970experience, buhlmann2005course}, can be combined with GLMs to stabilise such estimates \citep{ohlsson2008combining}.
+
+The motorcycle case study of \citet{ohlsson2010non} provides a public, realistically sparse portfolio. We build a main-effects tariff for frequency and severity and test, by cross-validation, whether interaction corrections between zone and vehicle class improve predictions, with and without credibility weighting.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data, from the R \texttt{insuranceData} package, cover all partial casco motorcycle policies of the former Swedish insurer Wasa from 1994 to 1998, with policy duration, number of claims, claim cost, owner age and sex, geographic zone (seven classes, from central parts of the largest cities in zone 1 to more rural and northern areas and the island of Gotland in the highest zones, in the insurer's standard classification), vehicle class by power-to-weight ratio (1--7), vehicle age and bonus class \citep{ohlsson2010non}. Owner age was grouped into seven bands, vehicle age into five and bonus class into three. \RPctZeroDur\% of records had zero duration.
+
+\subsection{Tariff}
+
+Records were aggregated into \RNCells{} rating cells. Frequency was modelled by a Poisson GLM with log duration as offset, and severity (average claim cost) by a gamma GLM with log link weighted by the number of claims. Pure-premium relativities are the products of frequency and severity relativities. Reference levels were chosen as large classes.
+
+\subsection{Interaction corrections and credibility}
+
+For the 49 zone-by-class combinations, the ratio of observed to expected claims under the main-effects model measures any interaction. We compared three adjustments on held-out data: none; multiplying expected claims by the raw training-data ratio; and multiplying by a Bühlmann--Straub credibility estimate $Z_jR_j + (1-Z_j)\bar R$, with $Z_j = E_j/(E_j + \sigma^2/a)$, where $E_j$ is expected claims in cell $j$, $\sigma^2$ the Poisson within-cell variance and $a$ the estimated between-cell variance of true ratios \citep{buhlmann2005course, ohlsson2008combining}. Records were split randomly into five folds; models were fitted on four and Poisson deviance computed on the fifth. Analyses used Python with statsmodels (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Portfolio}
+
+There were \RDuration{} policy-years and \RClaims{} claims (\RFreqPm{} per 1,000 policy-years), with a mean claim cost of SEK \RSev. Of the \RNCells{} rating cells, \RPctCellsNoclaim\% had no claims.
+
+\subsection{Relativities}
+
+Table~\ref{tab:tariff} and Figure~\ref{fig:rel} give the tariff. Frequency was highest for young owners (\RAgeOneEightTwoFourF{} times the reference for ages 18--24) and lowest for those aged 65 and over (\RAgeSixFiveF{}), and \RFemaleF{} for women. Zone had the strongest effect on pure premiums, from \RZoneOnePp{} in zone 1 to \RZoneSevenPp{} in zone 7. Newer vehicles had higher frequency (\RVehZeroOneF{} for 0--1 years vs \RVehOneFiveF{} for 15 years and older) and much higher severity. More powerful classes had higher pure premiums (\RClassSixPp{} for class 6 and \RClassSevenPp{} for class 7, which had few policies). Bonus class had little effect (\RBonusOneTwoF{} for classes 1--2). \RFreqNSig{} of \RNPar{} frequency and \RSevNSig{} severity coefficients were statistically significant. Some severity relativities were based on very few claims; zone 7, with a single claim, had a relativity of 0.02 with a log-scale standard error of \RSevSeMax{}.
+
+\input{generated/tariff.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{relativities}
+\caption{Pure-premium relativities by rating factor (log scale; grey bars are reference levels).}
+\label{fig:rel}
+\end{figure}
+
+\subsection{Interactions and credibility}
+
+Adding raw zone-by-class corrections increased out-of-sample deviance by \RCvRawDiff{} relative to the main-effects model, whereas credibility-weighted corrections changed it by \RCvCredDiff{} (Table~\ref{tab:cv}). The estimated between-cell variance was small relative to Poisson noise, so credibility factors were close to zero for most cells (median \RZMedian{}, maximum \RZMax{}). The main-effects model improved deviance by \RCvNullDiff{} relative to a model with only the overall frequency (sign reversed in the table).
+
+\input{generated/cv.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+A main-effects multiplicative tariff captured most of the predictable variation in motorcycle claim frequency, with large effects of zone, owner age, vehicle age and power class. Zone-by-class interactions, estimated from raw cell experience, overfitted and worsened predictions; credibility weighting recognised that cell experience was mostly noise and left the main-effects tariff essentially unchanged.
+
+\subsection{Interpretation}
+
+The results illustrate the central practical message of credibility theory: a group's own experience should be trusted in proportion to its volume and to the true heterogeneity between groups \citep{buhlmann2005course}. With fewer than 700 claims spread over thousands of cells, interaction effects cannot be estimated reliably, and credibility weighting provides an automatic safeguard. The same reasoning applies to severity relativities for sparse levels, which should be merged with neighbouring levels or credibility-weighted before being used in a tariff \citep{ohlsson2010non, ohlsson2008combining}.
+
+\subsection{Strengths and limitations}
+
+Strengths include a complete portfolio, a standard frequency--severity GLM, explicit treatment of sparse cells, and cross-validated comparison. Limitations: the data are from the 1990s; claim costs are not inflation-adjusted across years and large claims were not capped; groupings of continuous variables were chosen a priori; credibility was applied only to frequency and one interaction; and policy years are aggregated, so repeated policies of the same owner cannot be identified.
+
+\section{Conclusions}
+
+For sparse motorcycle insurance data, a main-effects GLM tariff with merged or credibility-weighted sparse levels is preferable to adding interaction terms. Credibility weighting is a simple, robust way to decide how much to trust small cells.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{dataOhlsson} from the R \texttt{insuranceData} package \citep{ohlsson2010non}, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of public, de-identified aggregated policy data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

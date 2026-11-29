@@ -1,0 +1,10 @@
+{
+  "rd:causaldata/close_elections_lmb": {
+    "bytes": 1030684,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/causaldata/close_elections_lmb.html",
+    "file": "raw/causaldata__close_elections_lmb.csv",
+    "retrieved_utc": "2026-11-21T19:50:34Z",
+    "sha256": "58cf9d8ef80b2871a96c00844fae975051a5aac443dff3d317fe92ffd6a516b7",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/causaldata/close_elections_lmb.csv"
+  }
+}

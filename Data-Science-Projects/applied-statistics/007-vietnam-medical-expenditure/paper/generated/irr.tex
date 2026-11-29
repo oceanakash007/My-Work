@@ -1,0 +1,23 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Incidence rate ratios (95\% CI) for pharmacy visits under five models}\label{tab:irr}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Covariate & Poisson, naive SE & Poisson, cluster SE & Negative binomial & Commune fixed effects & Random intercept (point) \\
+\midrule
+Health insurance & 0.78 (0.74-0.82) & 0.78 (0.69-0.87) & 0.80 (0.71-0.91) & 0.85 (0.77-0.93) & 0.84 \\
+Illnesses in past year (per 1) & 1.75 (1.73-1.77) & 1.75 (1.66-1.85) & 2.75 (2.53-2.99) & 1.78 (1.71-1.86) & 1.78 \\
+Injured & 1.18 (1.02-1.37) & 1.18 (0.77-1.82) & 1.57 (1.01-2.44) & 1.15 (0.75-1.78) & 1.16 \\
+Illness days (per 10) & 1.52 (1.49-1.56) & 1.52 (1.42-1.64) & 1.78 (1.63-1.94) & 1.58 (1.48-1.68) & 1.58 \\
+Limited-activity days (per 10) & 1.09 (0.99-1.21) & 1.09 (0.75-1.59) & 1.20 (0.84-1.70) & 1.21 (0.83-1.77) & 1.20 \\
+Log household expenditure & 1.08 (1.05-1.11) & 1.08 (0.99-1.18) & 1.09 (0.99-1.20) & 0.89 (0.83-0.97) & 0.90 \\
+Age (per 10 years from 40) & 1.02 (1.01-1.03) & 1.02 (1.00-1.05) & 1.04 (1.02-1.06) & 1.01 (0.99-1.03) & 1.01 \\
+Age squared & 1.00 (0.99-1.00) & 1.00 (0.99-1.01) & 1.00 (0.99-1.01) & 1.00 (0.99-1.01) & 1.00 \\
+Female & 0.92 (0.89-0.96) & 0.92 (0.87-0.98) & 0.90 (0.84-0.95) & 0.91 (0.86-0.97) & 0.91 \\
+Married & 1.10 (1.05-1.15) & 1.10 (0.99-1.22) & 1.13 (1.03-1.23) & 1.14 (1.04-1.24) & 1.14 \\
+Education level (per 1) & 0.95 (0.94-0.96) & 0.95 (0.92-0.98) & 0.96 (0.94-0.99) & 0.97 (0.95-1.00) & 0.97 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Cluster-robust intervals are clustered by commune. Random-intercept estimates are shown as point estimates; their purpose here is the commune variance.\end{minipage}
+\end{table}

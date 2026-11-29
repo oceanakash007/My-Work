@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{External validation on GBSG: overall accuracy and calibration (95\% bootstrap intervals)}\label{tab:calibration_table}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Model & Brier (5 y) & IBS (1-5 y) & O/E (5 y) & Calibration slope \\
+\midrule
+Nodes only (Cox) & 0.131 (0.120-0.142) & 0.151 (0.142-0.161) & 0.928 (0.850-1.011) & 1.022 (0.814-1.253) \\
+Cox (full) & 0.131 (0.119-0.142) & 0.144 (0.134-0.156) & 1.045 (0.955-1.136) & 1.106 (0.916-1.321) \\
+Ridge Cox & 0.130 (0.118-0.140) & 0.145 (0.135-0.156) & 1.026 (0.938-1.116) & 1.272 (1.061-1.517) \\
+Random survival forest & 0.128 (0.117-0.140) & 0.143 (0.133-0.153) & 0.999 (0.915-1.085) & 1.201 (0.979-1.465) \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize O/E: Kaplan-Meier observed 5-year risk divided by mean predicted risk (ideal 1). Calibration slope: Cox regression of the outcome on the model's linear predictor (ideal 1). IBS: integrated Brier score.\end{minipage}
+\end{table}

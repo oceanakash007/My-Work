@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Airbags and death in towed-vehicle crashes: how confounding, positivity and collider bias shaped the ``Who wants airbags?'' debate}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} An analysis of US crash data from the National Automotive Sampling System suggested that airbags might not reduce, and could increase, the risk of death, provoking a published debate about confounding. The same public extract allows the role of each analytic choice to be examined transparently.
+
+\noindent\textbf{Methods.} We analysed \RN{} front-seat occupants of towed vehicles in crashes from 1997 to 2002 (\RNDeaths{} deaths). Survey-weighted logistic regressions, with standard errors clustered by primary sampling unit, were adjusted progressively for seat-belt use, impact speed, crash direction, occupant characteristics and vehicle model year. We examined effect modification by crash direction, demonstrated the consequences of conditioning on airbag deployment, assessed propensity-score overlap, and estimated doubly robust risk ratios in all vehicles and in model years where vehicles with and without airbags were both common.
+
+\noindent\textbf{Results.} The crude odds ratio for death with an airbag was \ROrWCrudeCi{}. Adjustment for impact speed moved it to \ROrWSpeedCi{}, close to the null, whereas further adjustment for vehicle model year gave \ROrWFullCi{}. Vehicle model year almost determined airbag availability: \RPsClippedPct{}\% of propensity scores lay outside $[0.01, 0.99]$, and the doubly robust estimate in all vehicles was unstable (risk ratio \RDrRrCi{}). In model years \ROverlapFirst{}--\ROverlapLast{}, where both groups were common, regression and doubly robust estimates agreed (odds ratio \ROrOverlapCi{}; risk ratio \RDrRrOverlapCi{}). Conditioning on deployment produced a spuriously strong protective association (\ROrGivenDeployCi{}).
+
+\noindent\textbf{Conclusions.} The direction of the airbag association in these data depends on whether vehicle age is controlled. Because vehicle age and airbag availability barely overlap, the data support only an imprecise, probably protective estimate. The case illustrates confounding, positivity violation and collider bias in one widely available dataset.
+\end{abstract}
+
+\keywords{airbags; motor vehicle crashes; confounding; positivity; collider bias; survey weights; doubly robust estimation; E-value}
+
+\section{Introduction}
+
+Frontal airbags became standard in US passenger vehicles during the 1990s. Their effectiveness has been studied mainly with designs that compare occupants within the same crash or vehicle using the Fatality Analysis Reporting System \citep{olson2006association, braver2010how}, which records every fatal crash. Using a public extract of the National Automotive Sampling System Crashworthiness Data System (NASS CDS), a probability sample of towed-vehicle crashes, \citet{meyer2005who} reported results that seemed to question whether airbags reduce deaths. \citet{farmer2006another} argued that the analysis did not adequately account for vehicle and crash characteristics, and \citet{cummings2010accounting} discussed more generally how such characteristics should be handled in crash studies.
+
+The debate is instructive because it turns on analytic choices that arise in many observational studies: which confounders to adjust for, whether survey weights matter, what happens when exposure is nearly determined by a covariate, and the danger of adjusting for a variable affected by the exposure. We revisit the publicly distributed extract to show, transparently and reproducibly, how each choice changes the estimate.
+
+\section{Methods}
+
+\subsection{Data}
+
+The extract contains \RNRaw{} front-seat occupants of passenger vehicles towed from police-reported crashes in 1997--2002, with vital status, airbag availability and deployment, seat-belt use, estimated impact speed (five bands), crash direction (frontal or not), occupant age, sex and seating position, crash year, vehicle model year, and a sampling weight (the NASS national inflation factor). Occupants with zero weight or missing model year were excluded, leaving \RN{}. The case identifier encodes the primary sampling unit (PSU); there were \RNPsu{} PSUs. The data were obtained from the R \texttt{DAAG} package via Rdatasets and are identified by SHA-256 checksum in the accompanying repository. The documentation notes that the weights are of uncertain accuracy and that the extract is restricted to towed vehicles.
+
+\subsection{Estimation}
+
+The primary analysis was logistic regression of death on airbag availability, weighted by the survey weights, with standard errors clustered by PSU \citep{lumley2004analysis, cameron2015practitioner}. Adjustment proceeded in six steps: crude; seat-belt use; impact speed; frontal impact; occupant age (quadratic), sex and role; and vehicle model year (quadratic). Every model was also fitted without weights. Unequal weighting was summarised by Kish's design effect. As sensitivity analyses, weights were capped at their 99th percentile, and the fully adjusted model was fitted separately for frontal and non-frontal crashes.
+
+\subsection{Collider bias}
+
+Airbag deployment occurs only when an airbag is present and the crash is severe enough to trigger it. Deployment is therefore affected by both the exposure and crash severity, which also affects death. Adjusting for deployment conditions on a collider \citep{cole2010illustrating}. To demonstrate the consequence, the fully adjusted model was refitted with deployment added.
+
+\subsection{Positivity and doubly robust estimation}
+
+A propensity score for airbag availability was estimated by survey-weighted logistic regression on all adjustment variables. Overlap was assessed by the proportion of scores outside $[0.01, 0.99]$ \citep{petersen2012diagnosing}. Survey-weighted augmented inverse-probability-weighted (doubly robust) estimates of the risk difference and risk ratio were computed \citep{bang2005doubly, austin2015moving}, with intervals from \RNBoot{} bootstrap resamples of PSUs. Because overlap was poor, the analysis was repeated in the subset of model years (\ROverlapFirst{}--\ROverlapLast{}) in which the weighted share of occupants with an airbag lay between 5\% and 95\% and at least 100 occupants were observed. The E-value \citep{vanderweele2017sensitivity} was computed for the overlap estimate.
+
+Analyses used Python with statsmodels; the pipeline produces every number reported (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Descriptive comparison}
+
+Occupants with an airbag were more often belted, less often in high-speed crashes and in much newer vehicles (Table~\ref{tab:table1}). Weighted death rates were \RWrateAirbag{}\% with and \RWrateNone{}\% without an airbag; unweighted rates were an order of magnitude higher (\RUrateAirbag{}\% and \RUrateNone{}\%) because severe crashes are oversampled. The design effect from unequal weighting was \RDeff{}.
+
+\input{generated/table1.tex}
+
+\subsection{Progressive adjustment}
+
+Table~\ref{tab:adjustment} and Figure~\ref{fig:adj} show the odds ratio at each step. The crude survey-weighted estimate (\ROrWCrudeCi{}) moved towards the null with adjustment for seat-belt use (\ROrWBeltCi{}) and to \ROrWSpeedCi{} after adjustment for impact speed. Adding crash direction and occupant characteristics changed it little (\ROrWOccCi{}). Adjustment for vehicle model year then moved it back to \ROrWFullCi{}. Unweighted estimates followed the same pattern (fully adjusted \ROrUFullCi{}), and capping extreme weights gave \ROrTrimCi{}. Estimates were similar in frontal (\ROrFrontalCi{}) and non-frontal crashes (\ROrNonfrontalCi{}).
+
+\input{generated/adjustment.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{adjustment}
+\caption{Odds ratio for death with an airbag under progressive adjustment, survey-weighted and unweighted, with 95\% confidence intervals clustered by primary sampling unit.}
+\label{fig:adj}
+\end{figure}
+
+\subsection{Conditioning on deployment}
+
+Adding deployment to the fully adjusted model produced an odds ratio for airbag availability of \ROrGivenDeployCi{}, with deployment itself associated with an odds ratio of \ROrDeployItselfCi{}. Neither number has a causal interpretation: deployment marks severe crashes, so conditioning on it compares occupants of severe crashes with airbags that deployed with occupants of similarly severe crashes without airbags, and the airbag coefficient absorbs the selection.
+
+\subsection{Positivity and robust estimators}
+
+Airbag availability rose steeply with model year (Figure~\ref{fig:year}), so that \RPsClippedPct{}\% of occupants had propensity scores outside $[0.01, 0.99]$. In all vehicles, the doubly robust estimates were unstable and inconsistent with the regression estimate (risk ratio \RDrRrCi{}; risk difference \RDrRdCi{} deaths per 1,000). Restricted to model years \ROverlapFirst{}--\ROverlapLast{} (\RNOverlap{} occupants, \RDeathsOverlap{} deaths), no propensity score was extreme, and the two approaches agreed: the fully adjusted odds ratio was \ROrOverlapCi{} and the doubly robust risk ratio \RDrRrOverlapCi{} (risk difference \RDrRdOverlapCi{} per 1,000) (Table~\ref{tab:estimators}). The E-value for the overlap point estimate was \REValueOverlap{}.
+
+\input{generated/estimators.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.75\linewidth]{airbag_by_year}
+\caption{Weighted share of front-seat occupants with an airbag by vehicle model year (years with at least 50 occupants).}
+\label{fig:year}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+In the public NASS extract, the estimated association between airbags and death changes direction depending on whether vehicle model year is adjusted for. Without it, adjustment for crash severity yields an estimate near the null; with it, the estimate is protective but imprecise. Because model year nearly determines airbag availability, the fully adjusted regression extrapolates across years in which one group barely exists, and a doubly robust estimator applied to all vehicles is unstable. Within the years where both groups coexist, regression and doubly robust estimates agree on a protective direction with confidence intervals that include no effect.
+
+\subsection{Interpretation}
+
+Vehicle age confounds the comparison in two opposite ways: newer cars have airbags and are also safer in other respects, but crash data also record newer cars in different kinds of crashes. Which of these dominates cannot be determined from the data alone, and it explains why reasonable analysts reached different conclusions \citep{meyer2005who, farmer2006another}. The positivity problem means that adjusting for model year forces reliance on modelling assumptions; restricting to the overlap population is more honest, at the cost of precision and of generalisation to the model years studied. The deployment analysis is a reminder that adjusting for a post-exposure variable can manufacture an apparently strong effect \citep{cole2010illustrating}. Matched designs within vehicles or crashes using complete fatality data \citep{olson2006association, braver2010how} avoid many of these problems and remain the better source for effect estimates.
+
+\subsection{Strengths and limitations}
+
+Strengths are a transparent sequence of analyses on a public dataset, consistent use of survey weights and design-based clustering, explicit diagnosis of positivity, agreement checks between regression and doubly robust estimators, and quantification of collider bias. Limitations: only \RNPsu{} sampling units were available for clustering, so variance estimates are themselves uncertain; strata were not available; the weights are of uncertain accuracy; the extract includes only towed vehicles, which may induce selection; impact speed is an estimate and itself measured with error; and the E-value of \REValueOverlap{} indicates that moderate unmeasured confounding could explain the overlap estimate.
+
+\section{Conclusions}
+
+The airbag--death association in NASS data is sensitive to adjustment for vehicle age, and the data contain too little overlap between airbag and non-airbag vehicles to settle the question precisely. Within the overlap, estimates favour a protective effect, consistent with matched studies. The dataset is a compact teaching case for confounding, positivity and collider bias.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} The extract is publicly available in the R \texttt{DAAG} package (\texttt{nassCDS}) and through the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of publicly available, de-identified data. [Confirm with your institution whether ethical review is required.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

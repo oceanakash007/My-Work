@@ -1,0 +1,353 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:insuranceData/dataCar"
+      },
+      "analysis": {
+        "test_fraction": 0.25,
+        "n_folds": 5,
+        "lightgbm": {
+          "n_estimators": 400,
+          "learning_rate": 0.02,
+          "num_leaves": 15,
+          "min_child_samples": 200,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "n_jobs": 2
+        },
+        "tweedie_power": 1.6,
+        "n_boot": 300
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "gbm_seconds": 172.56,
+      "total_seconds": 177.7
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 67856,
+      "text": "67,856",
+      "note": ""
+    },
+    "exposure": {
+      "value": 31800.818617197903,
+      "text": "31,801",
+      "note": ""
+    },
+    "n_claims": {
+      "value": 4937,
+      "text": "4,937",
+      "note": ""
+    },
+    "freq": {
+      "value": 0.15524757583850585,
+      "text": "0.155",
+      "note": ""
+    },
+    "mean_sev": {
+      "value": 1886.6932231371482,
+      "text": "1,887",
+      "note": ""
+    },
+    "loss_cost": {
+      "value": 292.90454924297944,
+      "text": "293",
+      "note": ""
+    },
+    "pct_claim": {
+      "value": 6.814430558830464,
+      "text": "6.8",
+      "note": ""
+    },
+    "sev_p99": {
+      "value": 17937.12745102988,
+      "text": "17,937",
+      "note": ""
+    },
+    "sev_max": {
+      "value": 55922.129883,
+      "text": "55,922",
+      "note": ""
+    },
+    "n_train": {
+      "value": 50699,
+      "text": "50,699",
+      "note": ""
+    },
+    "n_test": {
+      "value": 17157,
+      "text": "17,157",
+      "note": ""
+    },
+    "gini_glmfs": {
+      "value": 0.08169865144266508,
+      "text": "0.082",
+      "note": ""
+    },
+    "gini_glmfs_lo": {
+      "value": 0.019578899182561765,
+      "text": "0.020",
+      "note": ""
+    },
+    "gini_glmfs_hi": {
+      "value": 0.1449306639104686,
+      "text": "0.145",
+      "note": ""
+    },
+    "gini_glmfs_ci": {
+      "value": null,
+      "text": "0.082 (95% CI 0.020 to 0.145)",
+      "note": ""
+    },
+    "ae_glmfs": {
+      "value": 1.0205433396919275,
+      "text": "1.02",
+      "note": ""
+    },
+    "gini_tweglm": {
+      "value": 0.08134491331524685,
+      "text": "0.081",
+      "note": ""
+    },
+    "gini_tweglm_lo": {
+      "value": 0.02211974633581507,
+      "text": "0.022",
+      "note": ""
+    },
+    "gini_tweglm_hi": {
+      "value": 0.14137674116020377,
+      "text": "0.141",
+      "note": ""
+    },
+    "gini_tweglm_ci": {
+      "value": null,
+      "text": "0.081 (95% CI 0.022 to 0.141)",
+      "note": ""
+    },
+    "ae_tweglm": {
+      "value": 1.0201055921598636,
+      "text": "1.02",
+      "note": ""
+    },
+    "gini_gbm": {
+      "value": 0.07020039656662158,
+      "text": "0.070",
+      "note": ""
+    },
+    "gini_gbm_lo": {
+      "value": 0.009080000561582448,
+      "text": "0.009",
+      "note": ""
+    },
+    "gini_gbm_hi": {
+      "value": 0.12919422540620779,
+      "text": "0.129",
+      "note": ""
+    },
+    "gini_gbm_ci": {
+      "value": null,
+      "text": "0.070 (95% CI 0.009 to 0.129)",
+      "note": ""
+    },
+    "ae_gbm": {
+      "value": 0.8867842816226508,
+      "text": "0.89",
+      "note": ""
+    },
+    "gini_gbmfs": {
+      "value": 0.06704202303238838,
+      "text": "0.067",
+      "note": ""
+    },
+    "gini_gbmfs_lo": {
+      "value": 0.003202697805343097,
+      "text": "0.003",
+      "note": ""
+    },
+    "gini_gbmfs_hi": {
+      "value": 0.12222420794540621,
+      "text": "0.122",
+      "note": ""
+    },
+    "gini_gbmfs_ci": {
+      "value": null,
+      "text": "0.067 (95% CI 0.003 to 0.122)",
+      "note": ""
+    },
+    "ae_gbmfs": {
+      "value": 1.0194561706248977,
+      "text": "1.02",
+      "note": ""
+    },
+    "gini_diff": {
+      "value": -0.011498254876043501,
+      "text": "-0.011",
+      "note": ""
+    },
+    "gini_diff_lo": {
+      "value": -0.085148610994682,
+      "text": "-0.085",
+      "note": ""
+    },
+    "gini_diff_hi": {
+      "value": 0.061560386328116154,
+      "text": "+0.062",
+      "note": ""
+    },
+    "gini_diff_ci": {
+      "value": null,
+      "text": "-0.011 (95% CI -0.085 to +0.062)",
+      "note": ""
+    },
+    "dev_glm": {
+      "value": 0.3651702398837149,
+      "text": "0.3652",
+      "note": ""
+    },
+    "dev_gbm": {
+      "value": 0.36477896944770904,
+      "text": "0.3648",
+      "note": ""
+    },
+    "dev_null": {
+      "value": 0.36597477348908747,
+      "text": "0.3660",
+      "note": ""
+    },
+    "rel_age1": {
+      "value": 1.2812670994481883,
+      "text": "1.28",
+      "note": ""
+    },
+    "rel_age6": {
+      "value": 0.7920694372119108,
+      "text": "0.79",
+      "note": ""
+    },
+    "n_sig_rel": {
+      "value": 7,
+      "text": "7",
+      "note": ""
+    },
+    "sev_n_sig": {
+      "value": 4,
+      "text": "4",
+      "note": ""
+    },
+    "sev_n_par": {
+      "value": 29,
+      "text": "29",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 2.9616666666666664,
+      "text": "3.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "ranking": {
+      "caption": "Out-of-sample risk ranking of pure-premium models (test set: 17,157 policies)",
+      "rows": [
+        {
+          "Model": "GLM frequency x GLM severity",
+          "Gini": 0.0816986514,
+          "Lower 95%": 0.0195788992,
+          "Upper 95%": 0.1449306639,
+          "Predicted / observed losses": 1.0205433397,
+          "Top / bottom decile observed loss cost": 2.0701362125
+        },
+        {
+          "Model": "Tweedie GLM",
+          "Gini": 0.0813449133,
+          "Lower 95%": 0.0221197463,
+          "Upper 95%": 0.1413767412,
+          "Predicted / observed losses": 1.0201055922,
+          "Top / bottom decile observed loss cost": 2.2218889714
+        },
+        {
+          "Model": "LightGBM Tweedie",
+          "Gini": 0.0702003966,
+          "Lower 95%": 0.0090800006,
+          "Upper 95%": 0.1291942254,
+          "Predicted / observed losses": 0.8867842816,
+          "Top / bottom decile observed loss cost": 1.1389152791
+        },
+        {
+          "Model": "LightGBM frequency x GLM severity",
+          "Gini": 0.067042023,
+          "Lower 95%": 0.0032026978,
+          "Upper 95%": 0.1222242079,
+          "Predicted / observed losses": 1.0194561706,
+          "Top / bottom decile observed loss cost": 1.4433826517
+        }
+      ]
+    },
+    "relativities": {
+      "caption": "Statistically significant frequency relativities from the Poisson GLM (training data)",
+      "rows": [
+        {
+          "Factor level (vs reference)": "veh_value_band=2.5-3.5",
+          "Frequency relativity": 1.1513472268,
+          "95% CI": "1.00 to 1.32"
+        },
+        {
+          "Factor level (vs reference)": "veh_value_band=<1",
+          "Frequency relativity": 0.8604370757,
+          "95% CI": "0.77 to 0.96"
+        },
+        {
+          "Factor level (vs reference)": "veh_body_g=COUPE",
+          "Frequency relativity": 1.4213990423,
+          "95% CI": "1.08 to 1.87"
+        },
+        {
+          "Factor level (vs reference)": "veh_body_g=UTE",
+          "Frequency relativity": 0.7488347842,
+          "95% CI": "0.64 to 0.88"
+        },
+        {
+          "Factor level (vs reference)": "agecat=1",
+          "Frequency relativity": 1.2812670994,
+          "95% CI": "1.14 to 1.44"
+        },
+        {
+          "Factor level (vs reference)": "agecat=5",
+          "Frequency relativity": 0.7552160415,
+          "95% CI": "0.68 to 0.84"
+        },
+        {
+          "Factor level (vs reference)": "agecat=6",
+          "Frequency relativity": 0.7920694372,
+          "95% CI": "0.69 to 0.90"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "lift": "reports/figures/lift.pdf"
+  }
+}

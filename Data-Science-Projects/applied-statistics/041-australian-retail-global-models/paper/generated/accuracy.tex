@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Accuracy of 12-month-ahead retail turnover forecasts (148 series, 3 origins)}\label{tab:accuracy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Mean MASE & Lower 95\% & Upper 95\% & Median MASE & Share of series-origins best \\
+\midrule
+Seasonal naive & 0.672 & 0.638 & 0.706 & 0.578 &  \\
+Damped ETS (local) & 0.554 & 0.523 & 0.586 & 0.459 & 36\% \\
+Airline SARIMA (local) & 0.545 & 0.518 & 0.573 & 0.476 & 31\% \\
+LightGBM (global) & 0.635 & 0.610 & 0.663 & 0.556 & 18\% \\
+Mean of ETS and LightGBM & 0.548 & 0.521 & 0.577 & 0.478 & 15\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize MASE on log turnover scaled by in-sample seasonal naive error.\end{minipage}
+\end{table}

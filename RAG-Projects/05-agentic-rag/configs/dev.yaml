@@ -1,0 +1,3 @@
+observability:
+  log_level: INFO
+  log_json: false

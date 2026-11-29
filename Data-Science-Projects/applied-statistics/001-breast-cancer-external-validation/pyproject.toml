@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p001"
+version = "1.0.0"
+description = "Development and external validation of a breast cancer recurrence model (Rotterdam to GBSG)"
+requires-python = ">=3.10"
+dependencies = ["dsr", "lifelines>=0.27", "scikit-survival>=0.22", "pandas>=2.1", "numpy>=1.26", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,78 @@
+# Defaults shared by every environment. Anything here can be overridden by a
+# per-environment file below it, and by an RA_ environment variable above both.
+embedding_provider: hashing
+embedding_dim: 256
+
+plan:
+  min_sub_questions: 3
+  max_sub_questions: 6
+  default_min_sources: 3
+  default_mix:
+    academic: 1
+    web: 1
+  require_approval: false
+
+search:
+  web_provider: library
+  academic_provider: library
+  results_per_query: 6
+  library_dir: data/library
+  per_host_delay_seconds: 1.0
+  obey_robots: true
+
+fetch:
+  max_bytes: 4000000
+  max_chars: 60000
+  min_chars: 400
+  max_pdf_pages: 40
+  allow_pdf: true
+  max_consecutive_failures: 5
+
+claims:
+  provider: heuristic
+  max_claims_per_document: 8
+  min_claim_chars: 40
+  max_claim_chars: 400
+  min_relevance: 0.12
+
+consensus:
+  same_topic_overlap: 0.34
+  numeric_tolerance: 0.10
+  min_sources_for_consensus: 2
+
+critic:
+  provider: heuristic
+  min_sources: 3
+  min_claims: 4
+  min_multi_source_groups: 1
+  require_source_mix: true
+  escalate_unresolved_conflicts: true
+
+budget:
+  max_iterations_per_sub_question: 3
+  max_sources_per_sub_question: 8
+  max_total_sources: 40
+  max_fetches: 60
+  max_seconds: 300
+  max_tokens: 250000
+  max_cost_usd: 2.50
+
+report:
+  max_summary_points: 6
+  max_groups_per_finding: 8
+  include_quotes: true
+  require_every_sentence_cited: true
+
+llm:
+  provider: extractive
+
+auth:
+  require_auth: false
+  rate_limit_per_minute: 30
+
+observability:
+  log_level: INFO
+  log_json: true
+  trace_exporter: none
+  service_name: researchagent
+  persist_runs: true

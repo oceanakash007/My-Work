@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Backtest of one-day 95\% VaR (expected violation rate 5\%)}\label{tab:var95}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Model & Violations 95\% (\%) & Kupiec p 95\% & Christoffersen p 95\% & Tick loss 95\% (x1000) \\
+\midrule
+Historical simulation (500 days) & 5.55 & 0.033 & 0.000 & 128.53 \\
+EWMA (RiskMetrics, normal) & 5.40 & 0.119 & 0.400 & 115.01 \\
+GARCH(1,1), Student t & 6.16 & 0.000 & 0.285 & 115.10 \\
+GJR-GARCH(1,1), Student t & 6.10 & 0.000 & 0.974 & 113.35 \\
+HAR on range, filtered HS & 5.32 & 0.213 & 0.746 & 112.75 \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

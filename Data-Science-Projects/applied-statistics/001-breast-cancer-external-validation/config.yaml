@@ -1,0 +1,15 @@
+seed: 2026
+data:
+  development: rd:survival/rotterdam
+  validation: rd:survival/gbsg
+  admin_censor_days: 2557      # 7 years: the longest follow-up common to both cohorts
+analysis:
+  horizon_days: 1826           # 5-year risk is the clinical target
+  ibs_grid_years: [1, 2, 3, 4, 5]
+  penalizers: [0.0, 0.01, 0.05, 0.1, 0.5]
+  cv_folds: 5
+  n_boot_validation: 500       # resamples of validation patients for 95% CIs
+  n_boot_optimism: 200         # Harrell bootstrap for internal validation
+  rsf: {n_estimators: 500, min_samples_leaf: 15, max_features: sqrt}
+  risk_groups: 5
+  dca_thresholds: [0.05, 0.60, 0.01]

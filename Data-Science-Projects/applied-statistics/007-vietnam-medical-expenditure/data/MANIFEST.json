@@ -1,0 +1,10 @@
+{
+  "rd:Ecdat/VietNamI": {
+    "bytes": 1353680,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/VietNamI.html",
+    "file": "raw/Ecdat__VietNamI.csv",
+    "retrieved_utc": "2026-11-21T17:55:00Z",
+    "sha256": "0abd606b9a5bec631a91f2cc764acbedfb1d2d52f52f09368439f2225129276f",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/Ecdat/VietNamI.csv"
+  }
+}

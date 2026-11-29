@@ -1,0 +1,10 @@
+{
+  "https://raw.githubusercontent.com/nytimes/covid-19-data/master/us-counties.csv": {
+    "bytes": 104795654,
+    "documentation": null,
+    "file": "raw/us-counties.csv",
+    "retrieved_utc": "2026-11-21T18:29:36Z",
+    "sha256": "dcb2715a71aaa2c9635f5b44594731bbba708c22fb202247790672e492a07ac0",
+    "url": "https://raw.githubusercontent.com/nytimes/covid-19-data/master/us-counties.csv"
+  }
+}

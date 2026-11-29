@@ -1,0 +1,18 @@
+# Categories for GitHub's "Generate release notes" button (Releases → Draft a new release).
+changelog:
+  exclude:
+    labels: [ignore-for-release]
+    authors: [dependabot]
+  categories:
+    - title: 🆕 New projects
+      labels: [new-project]
+    - title: ✨ Improvements
+      labels: [enhancement]
+    - title: 🐛 Fixes
+      labels: [bug]
+    - title: 📝 Documentation
+      labels: [documentation]
+    - title: 🔧 Tooling & CI
+      labels: [ci, dependencies]
+    - title: Other changes
+      labels: ["*"]

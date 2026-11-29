@@ -1,0 +1,52 @@
+name: 🐛 Bug report
+description: A notebook or script fails, gives a wrong result, or a link is broken.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please **don't paste API keys, emails or personal file paths**. Replace them with `<redacted>`.
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      options:
+        - AI-ML-Projects
+        - Data-Science-Projects
+        - Robotics-Projects
+        - README / docs
+        - Tooling (Docker, Codespaces, CI)
+    validations:
+      required: true
+  - type: input
+    id: project
+    attributes:
+      label: Project folder
+      placeholder: Data-Science-Projects/machine-learning/04-phishing-url-detection
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the cell/line and the full error message.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: dropdown
+    id: env
+    attributes:
+      label: Environment
+      options:
+        - Local Python (pip)
+        - Docker Compose
+        - GitHub Codespaces
+        - R / RStudio
+        - MATLAB
+  - type: input
+    id: versions
+    attributes:
+      label: Python / package versions (if relevant)
+      placeholder: Python 3.11, scikit-learn 1.5.2

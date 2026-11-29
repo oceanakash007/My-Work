@@ -1,0 +1,10 @@
+{
+  "rd:tsibbledata/PBS": {
+    "bytes": 7288605,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/tsibbledata/PBS.html",
+    "file": "raw/tsibbledata__PBS.csv",
+    "retrieved_utc": "2026-11-21T21:07:00Z",
+    "sha256": "dc328fae2819fbc6c9706e78e854361dfa5af6b37ff060f42a0b168cb405ad7a",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/tsibbledata/PBS.csv"
+  }
+}

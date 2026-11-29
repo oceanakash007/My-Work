@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Global versus local models for Australian retail turnover: when does one model trained across \RNSeries{} series lose to per-series methods?}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Global forecasting models, trained on many related series at once, won recent forecasting competitions and are increasingly used in retail. Their advantage over traditional per-series models is, however, context dependent.
+
+\noindent\textbf{Methods.} We forecast \RNSeries{} monthly Australian retail turnover series (state by industry, \RFirst{} to \RLast) 12 months ahead from three origins with seasonal naive, per-series damped exponential smoothing (ETS) and airline seasonal ARIMA, a global LightGBM model trained directly on normalised lag windows from all series, and an ETS--LightGBM average. Accuracy was measured by the mean absolute scaled error (MASE), overall and by series size and volatility.
+
+\noindent\textbf{Results.} Local models were most accurate (MASE \RMaseSarima{} for SARIMA and \RMaseEts{} for ETS); the global LightGBM model (\RMaseGbm) was worse than ETS by \RDiffGbmEtsCi{} and only modestly better than seasonal naive (\RMaseSnaive). Averaging ETS with LightGBM gave \RMaseComb{} (difference from ETS \RDiffCombEtsCi). The global model beat ETS for \RGbmWinSmall\% of the smallest series but only \RGbmWinLarge\% of the largest.
+
+\noindent\textbf{Conclusions.} For long, smooth, strongly seasonal aggregate retail series, local statistical models remain hard to beat, and a simple global model adds little. Global models are more promising for short, noisy or small series where pooling information helps.
+\end{abstract}
+
+\keywords{global forecasting models; local models; LightGBM; exponential smoothing; ARIMA; retail turnover; MASE}
+
+\section{Introduction}
+
+Forecasting practice has shifted towards global models that learn a single function across many time series \citep{januschowski2020criteria, montero2021principles}. Gradient-boosted trees trained across thousands of product series dominated the M5 competition \citep{makridakis2022m5}. Theory and simulation suggest that global models can match local ones in complexity and gain from pooling, but that they need sufficient flexibility and benefit most when series are short or noisy \citep{montero2021principles, hewamalage2022global}.
+
+Australian retail turnover by state and industry is a standard benchmark collection \citep{hyndman2021forecasting} of relatively long, smooth series. We compare a straightforward global LightGBM model with classical local methods and ask when, if ever, the global model wins.
+
+\section{Methods}
+
+\subsection{Data}
+
+Monthly retail turnover for Australian states and territories by industry, distributed in the R \texttt{tsibbledata} package, was used from \RFirst{} to \RLast{}, keeping the \RNSeries{} series with complete positive data. Forecasts were made on the log scale.
+
+\subsection{Models}
+
+Local models were seasonal naive; additive damped-trend ETS with additive seasonality; and the airline SARIMA$(0,1,1)(0,1,1)_{12}$ model. The global model was LightGBM \citep{ke2017lightgbm} trained with the direct multi-horizon strategy \citep{taieb2012review}: for every series and anchor month, the features were the previous 24 log values minus the series' mean log level over the last 12 months, the calendar month of the target and the horizon, and the target was the log value $h$ months ahead minus the same level. One model was trained across all series and horizons up to each origin (500 trees, learning rate 0.03, 31 leaves, fixed in advance). An equal-weight average of ETS and LightGBM was also evaluated.
+
+\subsection{Evaluation}
+
+Origins were December 2015, December 2016 and September 2017, each with a 12-month horizon. MASE scaled absolute errors by the in-sample seasonal naive error \citep{hyndman2006another}; intervals came from a bootstrap over series--origins. We also compared models within terciles of series size (recent turnover) and month-to-month volatility. Analyses used Python with statsmodels and LightGBM (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+Table~\ref{tab:accuracy} and Figure~\ref{fig:hz} summarise accuracy. SARIMA (\RMaseSarima) and ETS (\RMaseEts) were the most accurate methods, and they were the best for 31\% and 36\% of series--origins respectively. The global LightGBM model had a mean MASE of \RMaseGbm{}, worse than ETS by \RDiffGbmEtsCi{} and than SARIMA by \RDiffGbmSarimaCi{}, though better than seasonal naive (\RMaseSnaive). The ETS--LightGBM average was indistinguishable from ETS (\RDiffCombEtsCi).
+
+\input{generated/accuracy.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{horizon}
+\caption{Mean MASE by forecast horizon for local and global models.}
+\label{fig:hz}
+\end{figure}
+
+The relative performance of the global model depended on the series (Table~\ref{tab:by_group}). It beat ETS for \RGbmWinSmall\% of series--origins in the smallest size tercile but only \RGbmWinLarge\% in the largest, and \RGbmWinSmooth\% of smooth versus \RGbmWinNoisy\% of the noisiest series.
+
+\input{generated/by_group.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+For Australian retail turnover, per-series exponential smoothing and seasonal ARIMA forecast more accurately than a single global gradient-boosting model, which offered little beyond seasonal naive forecasts. The global model was relatively most competitive for small series.
+
+\subsection{Interpretation}
+
+These series are long (more than 200 months), aggregated and dominated by stable trend and seasonality, so each series contains ample information for a local model and little that a global model can add by pooling. Tree models also extrapolate trends poorly, which matters for 12-month horizons on trending series. Small series, which are noisier, benefit more from the shrinkage implicit in pooling. These results are consistent with the view that global models need appropriate design (for example deseasonalising inputs, richer features, ensembling or deep architectures) to beat local models on such data \citep{montero2021principles, bandara2020forecasting, hewamalage2022global}.
+
+\subsection{Strengths and limitations}
+
+Strengths include a well-known benchmark, rolling origins, scale-free evaluation with uncertainty intervals, and analysis of when global models help. Limitations: one global model specification without tuning; no external features such as prices or holidays; three origins; log-scale normalisation by the recent level only; and series are hierarchically related, so the bootstrap overstates independence.
+
+\section{Conclusions}
+
+Global models are not automatically superior. For long, smooth retail series, local statistical models remain the benchmark to beat; global models should be reserved for, or tailored to, collections where pooling information across series is valuable.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{aus\_retail} from the R \texttt{tsibbledata} package (Australian Bureau of Statistics data), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public aggregate statistics; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

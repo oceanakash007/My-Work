@@ -1,0 +1,26 @@
+{
+  "rd:survival/nafld1": {
+    "bytes": 856361,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/survival/nafld1.html",
+    "file": "raw/survival__nafld1.csv",
+    "retrieved_utc": "2026-11-21T17:11:22Z",
+    "sha256": "5b59129b36f6c600d065a042e1f93fefa0940685e5e149a3ef92f731b0572444",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/survival/nafld1.csv"
+  },
+  "rd:survival/nafld2": {
+    "bytes": 10034551,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/survival/nafld2.html",
+    "file": "raw/survival__nafld2.csv",
+    "retrieved_utc": "2026-11-21T17:11:23Z",
+    "sha256": "455adafefe44b7c9e10e993755418ebb56dd8609a593fdcdd763a540f4ae12cb",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/survival/nafld2.csv"
+  },
+  "rd:survival/nafld3": {
+    "bytes": 844405,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/survival/nafld3.html",
+    "file": "raw/survival__nafld3.csv",
+    "retrieved_utc": "2026-11-21T17:11:23Z",
+    "sha256": "82e3512fe5f46e216c560604c227efe5f367a24b9eccde2674c08609c930b581",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/survival/nafld3.csv"
+  }
+}

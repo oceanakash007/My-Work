@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:mlmRev/Chem97"
+      },
+      "analysis": {
+        "top_share": 0.1
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 7.8
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 31022,
+      "text": "31,022",
+      "note": ""
+    },
+    "n_schools": {
+      "value": 2410,
+      "text": "2,410",
+      "note": ""
+    },
+    "n_lea": {
+      "value": 131,
+      "text": "131",
+      "note": ""
+    },
+    "median_size": {
+      "value": 8.0,
+      "text": "8",
+      "note": ""
+    },
+    "pct_small": {
+      "value": 54.73029045643154,
+      "text": "55",
+      "note": ""
+    },
+    "mean_score": {
+      "value": 5.812584617368319,
+      "text": "5.81",
+      "note": ""
+    },
+    "corr_gcse": {
+      "value": 0.6622476394301264,
+      "text": "0.66",
+      "note": ""
+    },
+    "icc_raw": {
+      "value": 25.29505195611194,
+      "text": "25.3",
+      "note": ""
+    },
+    "sig_raw": {
+      "value": 26.846473029045644,
+      "text": "27",
+      "note": ""
+    },
+    "icc_va": {
+      "value": 18.841359851738126,
+      "text": "18.8",
+      "note": ""
+    },
+    "sig_va": {
+      "value": 19.170124481327804,
+      "text": "19",
+      "note": ""
+    },
+    "icc_ctx": {
+      "value": 18.704798630746993,
+      "text": "18.7",
+      "note": ""
+    },
+    "sig_ctx": {
+      "value": 19.12863070539419,
+      "text": "19",
+      "note": ""
+    },
+    "rho_raw_va": {
+      "value": 0.7406042930417531,
+      "text": "0.74",
+      "note": ""
+    },
+    "rho_va_ctx": {
+      "value": 0.9959790833166433,
+      "text": "1.00",
+      "note": ""
+    },
+    "pct_top_overlap": {
+      "value": 30.70539419087137,
+      "text": "31",
+      "note": ""
+    },
+    "n_big": {
+      "value": 500,
+      "text": "500",
+      "note": ""
+    },
+    "median_rank_width_pct": {
+      "value": 46.9025,
+      "text": "47",
+      "note": ""
+    },
+    "pct_big_sig": {
+      "value": 42.6,
+      "text": "43",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.13,
+      "text": "0.1",
+      "note": ""
+    }
+  },
+  "tables": {
+    "models": {
+      "caption": "School random-intercept models of A-level chemistry score (0-10; 31,022 pupils, 2,410 schools)",
+      "rows": [
+        {
+          "Model": "Raw (no adjustment)",
+          "School variance": 2.8837737468,
+          "Pupil variance": 8.5167711179,
+          "ICC (%)": 25.2950519561,
+          "Schools distinguishable from average (%)": 26.846473029
+        },
+        {
+          "Model": "Value-added (prior GCSE)",
+          "School variance": 1.1361447876,
+          "Pupil variance": 4.8939124725,
+          "ICC (%)": 18.8413598517,
+          "Schools distinguishable from average (%)": 19.1701244813
+        },
+        {
+          "Model": "Contextual (prior GCSE + school mean GCSE)",
+          "School variance": 1.1258270448,
+          "Pupil variance": 4.8930939125,
+          "ICC (%)": 18.7047986307,
+          "Schools distinguishable from average (%)": 19.1286307054
+        }
+      ]
+    }
+  },
+  "figures": {
+    "va": "reports/figures/va.pdf"
+  }
+}

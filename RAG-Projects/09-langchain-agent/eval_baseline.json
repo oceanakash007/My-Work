@@ -1,0 +1,40 @@
+{
+  "examples": 37,
+  "failures": [],
+  "gate": "PASSED",
+  "known_gaps": [
+    {
+      "gap": "Retrieval ranks the INGEST runbook above the QUERY runbook, because that document has a section literally headed \"First checks\" and the question says \"check first\". Every fix tried made something else worse: dropping the heading weight cost four of the F-series their top hit, and IDF weighting did not separate them because \"query\" is common across the corpus. The specific phrasing in R07 is retrieved correctly, so this is a ranking weakness on vague phrasing rather than a missing document.\n",
+      "id": "G01"
+    },
+    {
+      "gap": "A pure paraphrase: the question shares no stem with \"retention pricing\", so neither the hashing embedder (character n-grams, not meaning) nor the lexical rewrite loop can bridge it, and the graph ends up searching the web. The behaviour under the limitation is correct -- it corrects rather than inventing -- but the answer is not found. The fix is a real embedding model (LCA_EMBEDDINGS__PROVIDER=openai), not another heuristic; two were tried, a synonym table and query expansion from the corpus vocabulary, and both helped this question while hurting the F-series by dragging pricing chunks into unrelated queries.\n",
+      "id": "G02"
+    }
+  ],
+  "metrics": {
+    "answer_accuracy": 1.0,
+    "answer_relevance": 1.0,
+    "citation_discipline": 1.0,
+    "context_precision": 0.7152,
+    "context_recall": 1.0,
+    "correction_rate": 1.0,
+    "faithfulness": 1.0,
+    "mean_seconds": 0.0243,
+    "routing_accuracy": 1.0
+  },
+  "passed": 35,
+  "regressions": [],
+  "scored": 35,
+  "seconds": 0.852,
+  "thresholds": {
+    "answer_accuracy": 0.85,
+    "answer_relevance": 0.85,
+    "citation_discipline": 1.0,
+    "context_precision": 0.6,
+    "context_recall": 0.85,
+    "correction_rate": 0.9,
+    "faithfulness": 0.9,
+    "routing_accuracy": 1.0
+  }
+}

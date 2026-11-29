@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Does the choice of count model matter? Six models for physician visits in the RAND Health Insurance Experiment, compared by out-of-sample log score and by the policy answer}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Health-care use is usually measured as a count with many zeros and a long right tail. Poisson, negative binomial, zero-inflated, hurdle and latent-class models are all used, and the choice is often justified by in-sample criteria. Whether the choice changes policy-relevant conclusions is less often examined.
+
+\noindent\textbf{Methods.} We fitted six count models to annual physician visits in \RN{} person-years from the RAND Health Insurance Experiment, with persons reconstructed from the panel structure (\RNPersons{} persons). Models were compared by AIC, BIC, Vuong tests, observed-versus-expected frequencies and a five-fold cross-validated log score with folds grouped by person, with cluster-bootstrap intervals. For each model we predicted mean annual visits under free care and under 95\% coinsurance.
+
+\noindent\textbf{Results.} Visits were strongly overdispersed (mean \RMeanY{}, variance \RVarY{}; \RPctZero{}\% zeros). The Poisson model predicted \RPoisZero{} zeros against \RObsZero{} observed. The two-class latent-class negative binomial model was best by BIC and by cross-validated log score, ahead of the hurdle negative binomial (log-score advantage over the negative binomial \RCvdiffLcnbCi{} and \RCvdiffHnbCi{} nats per observation). Yet all six models gave similar answers to the policy question: moving from free care to 95\% coinsurance changed predicted visits by between \RPolicyMax{}\% and \RPolicyMin{}\%, with overlapping confidence intervals.
+
+\noindent\textbf{Conclusions.} Distributional fit differs substantially between count models and should guide the choice when probabilities of specific counts matter. For average policy effects on use, conclusions were robust to the choice. Model comparison should use out-of-sample proper scores with resampling at the level of the independent unit.
+\end{abstract}
+
+\keywords{count data; negative binomial; hurdle model; zero-inflated model; finite mixture; cross-validation; proper scoring rules; health insurance}
+
+\section{Introduction}
+
+Counts of physician visits, hospital days or prescriptions are central outcomes in health economics. They typically show more zeros and more large values than a Poisson distribution allows. A rich set of models exists to accommodate this: the negative binomial adds overdispersion; zero-inflated models add a separate source of zeros \citep{lambert1992zero}; hurdle models separate the decision to use care from the amount of use \citep{mullahy1986specification}; and finite mixture (latent class) models allow the population to consist of groups with different usage patterns \citep{deb1997demand, deb2002structure}. \citet{deb2002structure} argued, using data from the RAND Health Insurance Experiment \citep{manning1987health}, that latent-class models describe the structure of demand better than two-part (hurdle) models.
+
+Model choice is usually based on in-sample information criteria or Vuong tests \citep{vuong1989likelihood}, whose use for zero-inflation has been criticised \citep{wilson2015misuse}. Out-of-sample comparisons with proper scoring rules \citep{gneiting2007strictly} are rarer. Moreover, the question that matters for policy, here the effect of cost sharing on average use, may be insensitive to distributional details that the criteria reward. We compare six models on the RAND physician-visit data in both respects.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data are \RN{} person-years from the RAND Health Insurance Experiment, distributed in the R \texttt{Ecdat} package via Rdatasets. The outcome is the annual number of outpatient visits to a physician. Covariates are log coinsurance rate, individual-deductible plan, log participation incentive, log maximum deductible expenditure, physical limitation, number of chronic diseases, self-rated health, log family income, log family size, education of the household head, age, sex, child status and its interaction with sex, and race of the household head.
+
+The distributed file has no person identifier. Because participants were observed for three or five years, we reconstructed persons as runs of consecutive rows with identical time-invariant fields and age increasing by one year. This produced \RNPersons{} persons; \RPctSizeThreeFive{}\% had three or five records, matching the design, and the remainder probably reflect split or truncated records. The reconstruction is used only to group observations for cross-validation and resampling.
+
+\subsection{Models}
+
+Six models with the same covariates were fitted by maximum likelihood: Poisson; negative binomial (NB2); zero-inflated Poisson and zero-inflated NB2, with the inflation probability depending on all covariates; a hurdle model combining a binary model for any visit with a zero-truncated NB2 for the number of visits among users; and a two-class finite mixture of NB2 regressions \citep{deb2002structure}, fitted by direct maximisation of the mixture likelihood from two starting values.
+
+\subsection{Comparison}
+
+Models were compared by AIC and BIC; by Vuong statistics with Schwarz correction for selected non-nested pairs; by observed and expected frequencies of each count \citep{kleiber2016visualizing}; and by the mean log predictive probability of the observed count (the logarithmic score, a strictly proper scoring rule \citep{gneiting2007strictly}) in five-fold cross-validation with folds grouped by person. Differences in log score relative to the NB2 model were given 95\% intervals from 300 bootstrap resamples of persons.
+
+\subsection{Policy question}
+
+For each model, mean annual visits were predicted for every person-year with the coinsurance variable set to free care and to 95\% coinsurance, and averaged. Intervals for the relative change were obtained from \RNBootPolicy{} cluster-bootstrap refits for three models (Poisson, NB2, hurdle NB2); the remaining models were too slow to refit repeatedly. Analyses used Python with statsmodels and SciPy; all numbers are generated by the code (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Distribution of visits}
+
+The mean number of visits was \RMeanY{} with variance \RVarY{} and a maximum of \RMaxY{}; \RPctZero{}\% of person-years had no visit. Table~\ref{tab:frequencies} and Figure~\ref{fig:freq} compare observed and expected frequencies. The Poisson model badly underpredicted zeros and large counts; the zero-inflated Poisson fixed zeros but not the shape for one to five visits. The NB2, hurdle NB2 and latent-class models all reproduced the distribution closely, with the latent-class model best in the extreme tail.
+
+\input{generated/frequencies.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.9\linewidth]{frequencies}
+\caption{Observed (bars) and expected (lines) frequencies of annual physician visits on the square-root scale for four models.}
+\label{fig:freq}
+\end{figure}
+
+\subsection{Model comparison}
+
+Table~\ref{tab:model_fit} summarises fit. BIC favoured the \RBestBic{} model, and so did the cross-validated log score. Relative to NB2, the cross-validated log score per observation improved by \RCvdiffLcnbCi{} for the latent-class model, \RCvdiffHnbCi{} for the hurdle NB2 and \RCvdiffZinbCi{} for the zero-inflated NB2, and fell by \RCvdiffPoisCi{} for Poisson. The latent-class model identified a low-use class comprising \RLcPiLow{}\% of the population (mean predicted visits \RLcMeanLow{}) and a high-use class (\RLcMeanHigh{}). The Vuong statistic favoured the hurdle over the zero-inflated NB2 (\RVuongHnbZinb{}); the latent-class model's advantage over the hurdle model was not significant by the Vuong criterion (\RVuongLcHnb{}), although it was consistent in cross-validation.
+
+\input{generated/model_fit.tex}
+
+\subsection{Policy answer}
+
+Table~\ref{tab:policy} shows predicted visits under free care and 95\% coinsurance. The relative change ranged from \RPolicyMax{}\% to \RPolicyMin{}\% across models: \RPolicyPoisCi{}\% for Poisson, \RPolicyNbCi{}\% for NB2 and \RPolicyHnbCi{}\% for the hurdle NB2. The intervals overlap almost entirely; model choice moved the point estimate by much less than its sampling uncertainty.
+
+\input{generated/policy.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Count models for physician visits differed greatly in how well they described the distribution, from the Poisson, which fails badly, to the latent-class negative binomial, which fitted best both in sample and out of sample. These differences did not translate into different answers to the main policy question: every model estimated that high cost sharing reduces mean visits by roughly a fifth.
+
+\subsection{Interpretation}
+
+Under correct specification of the mean, the Poisson quasi-likelihood estimator is consistent for the conditional mean even when the distribution is wrong \citep{cameron2013regression}, so average effects are expected to be robust. The models differ in how they apportion that effect between the probability of any use and the amount of use, and in predicted probabilities of specific counts. For questions about who uses no care, or about the probability of heavy use, the choice matters a great deal. Our results support the latent-class structure proposed by \citet{deb2002structure}, using an out-of-sample proper score rather than in-sample criteria alone.
+
+\subsection{Strengths and limitations}
+
+Strengths are the comparison of six models on identical covariates, a person-grouped cross-validated proper score with cluster-bootstrap intervals, and the explicit assessment of whether model choice changes the policy answer. Limitations: the person identifier was reconstructed and may split or merge some individuals; the latent-class model was not bootstrapped for the policy question; only two latent classes were considered; and the coinsurance contrast is evaluated at the covariate distribution of this sample, which predates current health systems by decades.
+
+\section{Conclusions}
+
+When the target is an average effect of insurance on use, conclusions from the RAND data are robust to the choice among standard count models. When distributional predictions matter, the choice should be made with out-of-sample proper scores resampled at the level of the person, which here favoured a two-class negative binomial mixture.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} The data are publicly available in the R \texttt{Ecdat} package (\texttt{DoctorContacts}) and through the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of publicly available, de-identified data. [Confirm with your institution whether ethical review is required.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,413 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:Ecdat/BudgetFood"
+      },
+      "analysis": {
+        "n_boot": 200,
+        "lowess_frac": 0.15,
+        "ref_size": 2
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "robinson_seconds": 9.05,
+      "total_seconds": 13.1
+    }
+  },
+  "scalars": {
+    "n_raw": {
+      "value": 23972,
+      "text": "23,972",
+      "note": ""
+    },
+    "n": {
+      "value": 23911,
+      "text": "23,911",
+      "note": ""
+    },
+    "mean_share": {
+      "value": 37.926942104412795,
+      "text": "37.9",
+      "note": ""
+    },
+    "share_p10": {
+      "value": 53.296391474108354,
+      "text": "53",
+      "note": ""
+    },
+    "share_p90": {
+      "value": 21.632296005550646,
+      "text": "22",
+      "note": ""
+    },
+    "median_size": {
+      "value": 4.0,
+      "text": "4",
+      "note": ""
+    },
+    "r2_wl": {
+      "value": 0.4161739972488856,
+      "text": "0.416",
+      "note": ""
+    },
+    "r2_q": {
+      "value": 0.42288458979121024,
+      "text": "0.423",
+      "note": ""
+    },
+    "b_lnx": {
+      "value": -15.399313012550945,
+      "text": "-15.40",
+      "note": ""
+    },
+    "b_lnx_lo": {
+      "value": -15.733823797151263,
+      "text": "-15.73",
+      "note": ""
+    },
+    "b_lnx_hi": {
+      "value": -15.064802227950624,
+      "text": "-15.06",
+      "note": ""
+    },
+    "b_lnx_ci": {
+      "value": null,
+      "text": "-15.40 (95% CI -15.73 to -15.06)",
+      "note": ""
+    },
+    "b_size": {
+      "value": 10.803403215454322,
+      "text": "10.80",
+      "note": ""
+    },
+    "b_size_lo": {
+      "value": 10.368227636810213,
+      "text": "10.37",
+      "note": ""
+    },
+    "b_size_hi": {
+      "value": 11.238578794098434,
+      "text": "11.24",
+      "note": ""
+    },
+    "b_size_ci": {
+      "value": null,
+      "text": "10.80 (95% CI 10.37 to 11.24)",
+      "note": ""
+    },
+    "b_lnx2": {
+      "value": -1.7308756034368735,
+      "text": "-1.73",
+      "note": ""
+    },
+    "b_lnx2_lo": {
+      "value": -2.0310569800641582,
+      "text": "-2.03",
+      "note": ""
+    },
+    "b_lnx2_hi": {
+      "value": -1.4306942268095888,
+      "text": "-1.43",
+      "note": ""
+    },
+    "b_lnx2_ci": {
+      "value": null,
+      "text": "-1.73 (95% CI -2.03 to -1.43)",
+      "note": ""
+    },
+    "b_age": {
+      "value": 1.5843667758790414,
+      "text": "1.58",
+      "note": ""
+    },
+    "b_age_lo": {
+      "value": 1.4615044127043268,
+      "text": "1.46",
+      "note": ""
+    },
+    "b_age_hi": {
+      "value": 1.707229139053756,
+      "text": "1.71",
+      "note": ""
+    },
+    "b_age_ci": {
+      "value": null,
+      "text": "1.58 (95% CI 1.46 to 1.71)",
+      "note": ""
+    },
+    "b_woman": {
+      "value": -1.075149171763728,
+      "text": "-1.08",
+      "note": ""
+    },
+    "b_woman_lo": {
+      "value": -1.6581628266944974,
+      "text": "-1.66",
+      "note": ""
+    },
+    "b_woman_hi": {
+      "value": -0.49213551683295903,
+      "text": "-0.49",
+      "note": ""
+    },
+    "b_woman_ci": {
+      "value": null,
+      "text": "-1.08 (95% CI -1.66 to -0.49)",
+      "note": ""
+    },
+    "p_quad": {
+      "value": 1.2922082494654163e-29,
+      "text": "1.3e-29",
+      "note": ""
+    },
+    "el_p10": {
+      "value": 0.768094034158094,
+      "text": "0.77",
+      "note": ""
+    },
+    "el_p50": {
+      "value": 0.5881180632310198,
+      "text": "0.59",
+      "note": ""
+    },
+    "el_p90": {
+      "value": 0.25894495097712367,
+      "text": "0.26",
+      "note": ""
+    },
+    "el_wl": {
+      "value": 0.5939743053854258,
+      "text": "0.59",
+      "note": ""
+    },
+    "el_wl_lo": {
+      "value": 0.5843806860492927,
+      "text": "0.58",
+      "note": ""
+    },
+    "el_wl_hi": {
+      "value": 0.6034023024077191,
+      "text": "0.60",
+      "note": ""
+    },
+    "el_wl_ci": {
+      "value": null,
+      "text": "0.59 (95% CI 0.58 to 0.60)",
+      "note": ""
+    },
+    "rob_size": {
+      "value": 10.75119834125728,
+      "text": "10.75",
+      "note": ""
+    },
+    "rob_size_lo": {
+      "value": 10.318308200822822,
+      "text": "10.32",
+      "note": ""
+    },
+    "rob_size_hi": {
+      "value": 11.184088481691738,
+      "text": "11.18",
+      "note": ""
+    },
+    "rob_size_ci": {
+      "value": null,
+      "text": "10.75 (95% CI 10.32 to 11.18)",
+      "note": ""
+    },
+    "np_dev_lin": {
+      "value": 2.751116538632803,
+      "text": "2.8",
+      "note": ""
+    },
+    "np_dev_quad": {
+      "value": 1.0758527911163385,
+      "text": "1.1",
+      "note": ""
+    },
+    "scale_four": {
+      "value": 1.6262521735987017,
+      "text": "1.63",
+      "note": ""
+    },
+    "scale_one": {
+      "value": 0.6149107845846069,
+      "text": "0.61",
+      "note": ""
+    },
+    "scale_elast": {
+      "value": 0.7015509852062358,
+      "text": "0.70",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.21833333333333332,
+      "text": "0.2",
+      "note": ""
+    }
+  },
+  "tables": {
+    "coefficients": {
+      "caption": "Food budget share regressions (share as a proportion)",
+      "rows": [
+        {
+          "Model": "Working-Leser (linear in ln x)",
+          "Term": "ln total expenditure",
+          "Coefficient": -0.1539931301,
+          "Lower 95%": -0.157338238,
+          "Upper 95%": -0.1506480223
+        },
+        {
+          "Model": "Working-Leser (linear in ln x)",
+          "Term": "ln household size",
+          "Coefficient": 0.1080340322,
+          "Lower 95%": 0.1036822764,
+          "Upper 95%": 0.1123857879
+        },
+        {
+          "Model": "Working-Leser (linear in ln x)",
+          "Term": "Age of head (per 10 years)",
+          "Coefficient": 0.0158436678,
+          "Lower 95%": 0.0146150441,
+          "Upper 95%": 0.0170722914
+        },
+        {
+          "Model": "Working-Leser (linear in ln x)",
+          "Term": "Female head",
+          "Coefficient": -0.0107514917,
+          "Lower 95%": -0.0165816283,
+          "Upper 95%": -0.0049213552
+        },
+        {
+          "Model": "Quadratic in ln x",
+          "Term": "ln total expenditure",
+          "Coefficient": -0.1597906307,
+          "Lower 95%": -0.1627273113,
+          "Upper 95%": -0.15685395
+        },
+        {
+          "Model": "Quadratic in ln x",
+          "Term": "(ln total expenditure)^2",
+          "Coefficient": -0.017308756,
+          "Lower 95%": -0.0203105698,
+          "Upper 95%": -0.0143069423
+        },
+        {
+          "Model": "Quadratic in ln x",
+          "Term": "ln household size",
+          "Coefficient": 0.1058697001,
+          "Lower 95%": 0.1014973875,
+          "Upper 95%": 0.1102420127
+        },
+        {
+          "Model": "Quadratic in ln x",
+          "Term": "Age of head (per 10 years)",
+          "Coefficient": 0.0171711079,
+          "Lower 95%": 0.0159181967,
+          "Upper 95%": 0.0184240192
+        },
+        {
+          "Model": "Quadratic in ln x",
+          "Term": "Female head",
+          "Coefficient": -0.0067193008,
+          "Lower 95%": -0.0125226409,
+          "Upper 95%": -0.0009159607
+        }
+      ]
+    },
+    "elasticities": {
+      "caption": "Food share and expenditure elasticity along the expenditure distribution (quadratic model; household of four, age 50, male head, town size 4)",
+      "rows": [
+        {
+          "Expenditure percentile": 10,
+          "Predicted food share (%)": 53.467593463,
+          "Expenditure elasticity of food": 0.7680940342
+        },
+        {
+          "Expenditure percentile": 25,
+          "Predicted food share (%)": 46.136860013,
+          "Expenditure elasticity of food": 0.6900444051
+        },
+        {
+          "Expenditure percentile": 50,
+          "Predicted food share (%)": 38.7952508699,
+          "Expenditure elasticity of food": 0.5881180632
+        },
+        {
+          "Expenditure percentile": 75,
+          "Predicted food share (%)": 31.7897254521,
+          "Expenditure elasticity of food": 0.451684078
+        },
+        {
+          "Expenditure percentile": 90,
+          "Predicted food share (%)": 25.2207149638,
+          "Expenditure elasticity of food": 0.258944951
+        }
+      ]
+    },
+    "scales": {
+      "caption": "Engel equivalence scales implied by the Working-Leser model, compared with per-capita and OECD-modified scales",
+      "rows": [
+        {
+          "Household size": 1,
+          "Engel scale (relative to 2 persons)": 0.6149107846,
+          "Per-capita scale": 0.5,
+          "OECD-modified (all adults)": 0.6666666667
+        },
+        {
+          "Household size": 2,
+          "Engel scale (relative to 2 persons)": 1.0,
+          "Per-capita scale": 1.0,
+          "OECD-modified (all adults)": 1.0
+        },
+        {
+          "Household size": 3,
+          "Engel scale (relative to 2 persons)": 1.3290367691,
+          "Per-capita scale": 1.5,
+          "OECD-modified (all adults)": 1.3333333333
+        },
+        {
+          "Household size": 4,
+          "Engel scale (relative to 2 persons)": 1.6262521736,
+          "Per-capita scale": 2.0,
+          "OECD-modified (all adults)": 1.6666666667
+        },
+        {
+          "Household size": 5,
+          "Engel scale (relative to 2 persons)": 1.9018453766,
+          "Per-capita scale": 2.5,
+          "OECD-modified (all adults)": 2.0
+        },
+        {
+          "Household size": 6,
+          "Engel scale (relative to 2 persons)": 2.1613489345,
+          "Per-capita scale": 3.0,
+          "OECD-modified (all adults)": 2.3333333333
+        }
+      ]
+    }
+  },
+  "figures": {
+    "engel": "reports/figures/engel.pdf"
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:carData/GSSvocab"
+      },
+      "analysis": {
+        "cohort_width": 5
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 1.6
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 27408,
+      "text": "27,408",
+      "note": ""
+    },
+    "n_years": {
+      "value": 20,
+      "text": "20",
+      "note": ""
+    },
+    "cohort_min": {
+      "value": 1889,
+      "text": "1889",
+      "note": ""
+    },
+    "cohort_max": {
+      "value": 1998,
+      "text": "1998",
+      "note": ""
+    },
+    "dep_check": {
+      "value": 6.821210263296962e-12,
+      "text": "6.8e-12",
+      "note": ""
+    },
+    "mean_vocab": {
+      "value": 5.999562171628722,
+      "text": "6.00",
+      "note": ""
+    },
+    "sd_vocab": {
+      "value": 2.1045916919632344,
+      "text": "2.10",
+      "note": ""
+    },
+    "educ_first": {
+      "value": 12.4576,
+      "text": "12.5",
+      "note": ""
+    },
+    "educ_last": {
+      "value": 13.666612589227775,
+      "text": "13.7",
+      "note": ""
+    },
+    "vocab_first": {
+      "value": 5.862892307692308,
+      "text": "5.86",
+      "note": ""
+    },
+    "vocab_last": {
+      "value": 5.9972420506164825,
+      "text": "6.00",
+      "note": ""
+    },
+    "trend_raw": {
+      "value": 0.04035791917640669,
+      "text": "+0.040",
+      "note": ""
+    },
+    "trendci_raw": {
+      "value": "+0.019 to +0.062",
+      "text": "+0.019 to +0.062",
+      "note": ""
+    },
+    "trend_demo": {
+      "value": 0.04901246110091417,
+      "text": "+0.049",
+      "note": ""
+    },
+    "trendci_demo": {
+      "value": "+0.027 to +0.071",
+      "text": "+0.027 to +0.071",
+      "note": ""
+    },
+    "trend_educ": {
+      "value": -0.11758674413483786,
+      "text": "-0.118",
+      "note": ""
+    },
+    "trendci_educ": {
+      "value": "-0.137 to -0.098",
+      "text": "-0.137 to -0.098",
+      "note": ""
+    },
+    "rtwo_educ": {
+      "value": 0.2709971641417941,
+      "text": "0.271",
+      "note": ""
+    },
+    "best_two": {
+      "value": "Age + cohort (no period)",
+      "text": "Age + cohort (no period)",
+      "note": ""
+    },
+    "daic_ap_ac": {
+      "value": 10.117976359513705,
+      "text": "+10",
+      "note": ""
+    },
+    "daic_pc_ac": {
+      "value": 57.215163938948535,
+      "text": "+57",
+      "note": ""
+    },
+    "cohort_adj_first": {
+      "value": 6.711192524443387,
+      "text": "6.71",
+      "note": ""
+    },
+    "cohort_adj_last": {
+      "value": 5.484351717778868,
+      "text": "5.48",
+      "note": ""
+    },
+    "cohort_first": {
+      "value": 1925,
+      "text": "1925",
+      "note": ""
+    },
+    "cohort_last": {
+      "value": 1985,
+      "text": "1985",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.02666666666666667,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "periods": {
+      "caption": "Vocabulary score, education and age by survey period",
+      "rows": [
+        {
+          "Period": "1978-89",
+          "Respondents": 8125,
+          "Mean vocabulary (0-10)": 5.8628923077,
+          "Mean years of education": 12.4576,
+          "16+ years of education (%)": 17.8584615385,
+          "Mean age": 43.7955692308
+        },
+        {
+          "Period": "1990-99",
+          "Respondents": 7841,
+          "Mean vocabulary (0-10)": 6.0867236322,
+          "Mean years of education": 13.2601708966,
+          "16+ years of education (%)": 25.6982527739,
+          "Mean age": 45.1260043362
+        },
+        {
+          "Period": "2000-09",
+          "Respondents": 5278,
+          "Mean vocabulary (0-10)": 6.0831754452,
+          "Mean years of education": 13.4863584691,
+          "16+ years of education (%)": 28.9314134142,
+          "Mean age": 46.5225464191
+        },
+        {
+          "Period": "2010-16",
+          "Respondents": 6164,
+          "Mean vocabulary (0-10)": 5.9972420506,
+          "Mean years of education": 13.6666125892,
+          "16+ years of education (%)": 31.0350421804,
+          "Mean age": 48.4211550941
+        }
+      ]
+    },
+    "models": {
+      "caption": "Period trends and two-factor age-period-cohort models (all two-factor models adjust for sex, nativity and education)",
+      "rows": [
+        {
+          "Model": "Raw",
+          "Period trend per decade": 0.0403579192,
+          "95% CI": "+0.019 to +0.062",
+          "R2": 0.0004781601,
+          "AIC": null
+        },
+        {
+          "Model": "+ age, sex, nativity",
+          "Period trend per decade": 0.0490124611,
+          "95% CI": "+0.027 to +0.071",
+          "R2": 0.0350456363,
+          "AIC": null
+        },
+        {
+          "Model": "+ education",
+          "Period trend per decade": -0.1175867441,
+          "95% CI": "-0.137 to -0.098",
+          "R2": 0.2709971641,
+          "AIC": null
+        },
+        {
+          "Model": "Age + period (no cohort)",
+          "Period trend per decade": null,
+          "95% CI": "",
+          "R2": 0.2729934429,
+          "AIC": 109927.0849541894
+        },
+        {
+          "Model": "Age + cohort (no period)",
+          "Period trend per decade": null,
+          "95% CI": "",
+          "R2": 0.2725720447,
+          "AIC": 109916.9669778299
+        },
+        {
+          "Model": "Period + cohort (no age)",
+          "Period trend per decade": null,
+          "95% CI": "",
+          "R2": 0.2717431,
+          "AIC": 109974.1821417688
+        }
+      ]
+    }
+  },
+  "figures": {
+    "period_cohort": "reports/figures/period_cohort.pdf"
+  }
+}

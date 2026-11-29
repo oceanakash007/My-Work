@@ -1,0 +1,88 @@
+# Base configuration. Every environment file layers on top of this one.
+# Secrets are never here: they come from the environment (RAG_JWT_SECRET,
+# RAG_OPENAI_API_KEY, RAG_QDRANT_API_KEY ...) -- see .env.example.
+
+corpus_dir: data/corpus
+manifest_path: var/manifest.json
+
+embedding_provider: hashing
+embedding_dim: 256
+
+chunk:
+  parent_target_tokens: 1500
+  parent_max_tokens: 2200
+  child_target_tokens: 200
+  child_overlap_tokens: 30
+  child_min_tokens: 40
+
+dedup:
+  enabled: true
+  num_perm: 128
+  shingle_size: 5
+  threshold: 0.80        # see ARCHITECTURE.md for the measured sweep
+  min_tokens_to_consider: 40
+
+store:
+  backend: local         # local | server
+  url: http://localhost:6333
+  path: var/qdrant
+  collection_alias: docrag
+  upload_batch: 512
+  hnsw_m: 16
+  hnsw_ef_construct: 100
+  search_ef: 128
+  max_inflight_searches: 32
+
+retrieval:
+  candidates: 60
+  top_k: 8
+  max_per_document: 3
+  rerank: true
+  rerank_candidates: 30
+  collapse_duplicates: true
+  parent_context_max_tokens: 6000
+
+decomposition:
+  enabled: true
+  max_sub_questions: 12
+  min_documents_for_per_document: 2
+  use_llm: true          # only matters when llm.provider is a model
+
+llm:
+  provider: extractive   # extractive | openai | anthropic
+  model: gpt-4o-mini
+  temperature: 0.0
+  max_output_tokens: 1200
+  timeout_seconds: 45
+
+rerank:
+  provider: lexical      # lexical | cross-encoder
+  model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  timeout_seconds: 10
+
+ingest:
+  workers: 4
+  embed_batch: 256
+
+auth:
+  require_auth: false
+  jwt_algorithms: [HS256]
+  jwt_audience: docrag
+  rate_limit_per_minute: 120
+
+eval:
+  golden_path: src/docrag/eval/golden/golden_set.yaml
+  baseline_path: eval_baseline.json
+  min_faithfulness: 0.85
+  min_context_recall: 0.80
+  min_answer_relevancy: 0.50
+  min_citation_coverage: 0.90
+  min_citation_precision: 0.90
+  min_cross_document_rate: 0.90
+  regression_tolerance: 0.02
+
+observability:
+  log_level: INFO
+  log_json: true
+  trace_exporter: none
+  service_name: docrag

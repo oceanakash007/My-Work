@@ -1,0 +1,599 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:AER/Fertility"
+      },
+      "analysis": {
+        "ar_grid": [
+          -12,
+          4,
+          801
+        ],
+        "n_boot": 300
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 20.4
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 254654,
+      "text": "254,654",
+      "note": ""
+    },
+    "pct_more": {
+      "value": 38.05634311654244,
+      "text": "38.1",
+      "note": ""
+    },
+    "mean_weeks": {
+      "value": 19.018334681567932,
+      "text": "19.0",
+      "note": ""
+    },
+    "pct_worked": {
+      "value": 52.82186810338734,
+      "text": "52.8",
+      "note": ""
+    },
+    "pct_samesex": {
+      "value": 50.556833978653394,
+      "text": "50.6",
+      "note": ""
+    },
+    "n_eth_conflict": {
+      "value": 7780,
+      "text": "7,780",
+      "note": ""
+    },
+    "weeks_more": {
+      "value": 15.681432639920752,
+      "text": "15.7",
+      "note": ""
+    },
+    "weeks_two": {
+      "value": 21.068428192871906,
+      "text": "21.1",
+      "note": ""
+    },
+    "bal_min_p": {
+      "value": 6.198824305038832e-36,
+      "text": "0.00",
+      "note": ""
+    },
+    "fs_samesex": {
+      "value": 6.827401314163915,
+      "text": "6.8",
+      "note": ""
+    },
+    "fs_f": {
+      "value": 1290.1027815299424,
+      "text": "1,290",
+      "note": ""
+    },
+    "fs_boys": {
+      "value": 5.858654470057755,
+      "text": "5.9",
+      "note": ""
+    },
+    "fs_girls": {
+      "value": 7.852377201691523,
+      "text": "7.9",
+      "note": ""
+    },
+    "p_more_same": {
+      "value": 41.39500563128665,
+      "text": "41.4",
+      "note": ""
+    },
+    "p_more_mixed": {
+      "value": 34.64247988626706,
+      "text": "34.6",
+      "note": ""
+    },
+    "ols_w": {
+      "value": -6.230599388827978,
+      "text": "-6.23",
+      "note": ""
+    },
+    "ols_w_lo": {
+      "value": -6.399633059446176,
+      "text": "-6.40",
+      "note": ""
+    },
+    "ols_w_hi": {
+      "value": -6.0615657182097795,
+      "text": "-6.06",
+      "note": ""
+    },
+    "ols_w_ci": {
+      "value": null,
+      "text": "-6.23 (95% CI -6.40 to -6.06)",
+      "note": ""
+    },
+    "iv_w": {
+      "value": -5.815660484835462,
+      "text": "-5.82",
+      "note": ""
+    },
+    "iv_w_lo": {
+      "value": -8.249778700861716,
+      "text": "-8.25",
+      "note": ""
+    },
+    "iv_w_hi": {
+      "value": -3.381542268809207,
+      "text": "-3.38",
+      "note": ""
+    },
+    "iv_w_ci": {
+      "value": null,
+      "text": "-5.82 (95% CI -8.25 to -3.38)",
+      "note": ""
+    },
+    "ivtwo_w": {
+      "value": -5.46346171085861,
+      "text": "-5.46",
+      "note": ""
+    },
+    "ivtwo_w_lo": {
+      "value": -7.87249235228463,
+      "text": "-7.87",
+      "note": ""
+    },
+    "ivtwo_w_hi": {
+      "value": -3.0544310694325896,
+      "text": "-3.05",
+      "note": ""
+    },
+    "ivtwo_w_ci": {
+      "value": null,
+      "text": "-5.46 (95% CI -7.87 to -3.05)",
+      "note": ""
+    },
+    "overid_stat_w": {
+      "value": 3.8556691644973533,
+      "text": "3.86",
+      "note": ""
+    },
+    "overid_p_w": {
+      "value": 0.04957814634553959,
+      "text": "0.05",
+      "note": ""
+    },
+    "wald_w": {
+      "value": -6.313685200868214,
+      "text": "-6.31",
+      "note": ""
+    },
+    "ratio_w": {
+      "value": 1.0713485433124035,
+      "text": "1.1",
+      "note": ""
+    },
+    "hausman_p_w": {
+      "value": 0.7376323003785891,
+      "text": "0.738",
+      "note": ""
+    },
+    "ols_lfp": {
+      "value": -12.851390932358067,
+      "text": "-12.9",
+      "note": ""
+    },
+    "ols_lfp_lo": {
+      "value": -13.248067221167945,
+      "text": "-13.2",
+      "note": ""
+    },
+    "ols_lfp_hi": {
+      "value": -12.45471464354819,
+      "text": "-12.5",
+      "note": ""
+    },
+    "ols_lfp_ci": {
+      "value": null,
+      "text": "-12.9 (95% CI -13.2 to -12.5)",
+      "note": ""
+    },
+    "iv_lfp": {
+      "value": -12.981059522752503,
+      "text": "-13.0",
+      "note": ""
+    },
+    "iv_lfp_lo": {
+      "value": -18.582092525633275,
+      "text": "-18.6",
+      "note": ""
+    },
+    "iv_lfp_hi": {
+      "value": -7.38002651987173,
+      "text": "-7.4",
+      "note": ""
+    },
+    "iv_lfp_ci": {
+      "value": null,
+      "text": "-13.0 (95% CI -18.6 to -7.4)",
+      "note": ""
+    },
+    "ivtwo_lfp": {
+      "value": -11.89678332439712,
+      "text": "-11.9",
+      "note": ""
+    },
+    "ivtwo_lfp_lo": {
+      "value": -17.43987007010342,
+      "text": "-17.4",
+      "note": ""
+    },
+    "ivtwo_lfp_hi": {
+      "value": -6.353696578690821,
+      "text": "-6.4",
+      "note": ""
+    },
+    "ivtwo_lfp_ci": {
+      "value": null,
+      "text": "-11.9 (95% CI -17.4 to -6.4)",
+      "note": ""
+    },
+    "overid_stat_lfp": {
+      "value": 6.902761763613823,
+      "text": "6.90",
+      "note": ""
+    },
+    "overid_p_lfp": {
+      "value": 0.008606270024273822,
+      "text": "0.01",
+      "note": ""
+    },
+    "wald_lfp": {
+      "value": -13.761386774896177,
+      "text": "-13.8",
+      "note": ""
+    },
+    "ratio_lfp": {
+      "value": 0.9900109393869461,
+      "text": "1.0",
+      "note": ""
+    },
+    "hausman_p_lfp": {
+      "value": 0.96371773131561,
+      "text": "0.964",
+      "note": ""
+    },
+    "iv_boys": {
+      "value": -8.607820179524424,
+      "text": "-8.61",
+      "note": ""
+    },
+    "iv_boys_lo": {
+      "value": -12.567980965260908,
+      "text": "-12.57",
+      "note": ""
+    },
+    "iv_boys_hi": {
+      "value": -4.64765939378794,
+      "text": "-4.65",
+      "note": ""
+    },
+    "iv_boys_ci": {
+      "value": null,
+      "text": "-8.61 (95% CI -12.57 to -4.65)",
+      "note": ""
+    },
+    "iv_girls": {
+      "value": -3.6115069875995687,
+      "text": "-3.61",
+      "note": ""
+    },
+    "iv_girls_lo": {
+      "value": -6.653368848729159,
+      "text": "-6.65",
+      "note": ""
+    },
+    "iv_girls_hi": {
+      "value": -0.569645126469978,
+      "text": "-0.57",
+      "note": ""
+    },
+    "iv_girls_ci": {
+      "value": null,
+      "text": "-3.61 (95% CI -6.65 to -0.57)",
+      "note": ""
+    },
+    "ar_lo": {
+      "value": -8.24,
+      "text": "-8.24",
+      "note": ""
+    },
+    "ar_hi": {
+      "value": -3.379999999999999,
+      "text": "-3.38",
+      "note": ""
+    },
+    "ar_bounded": {
+      "value": "bounded",
+      "text": "bounded",
+      "note": ""
+    },
+    "complier_share": {
+      "value": 6.752525745019589,
+      "text": "6.8",
+      "note": ""
+    },
+    "complier_age": {
+      "value": 30.725129154546792,
+      "text": "30.7",
+      "note": ""
+    },
+    "treated_age": {
+      "value": 30.82487204886908,
+      "text": "30.8",
+      "note": ""
+    },
+    "all_age": {
+      "value": 30.39326694259662,
+      "text": "30.4",
+      "note": ""
+    },
+    "complier_afam": {
+      "value": 3.046527528109037,
+      "text": "3.0",
+      "note": ""
+    },
+    "treated_afam": {
+      "value": 6.21698035331022,
+      "text": "6.2",
+      "note": ""
+    },
+    "het_young": {
+      "value": -4.398956634622664,
+      "text": "-4.40",
+      "note": ""
+    },
+    "het_old": {
+      "value": -6.4780720039025255,
+      "text": "-6.48",
+      "note": ""
+    },
+    "het_afam": {
+      "value": -1.585375123665914,
+      "text": "-1.59",
+      "note": ""
+    },
+    "het_afam_f": {
+      "value": 35.164101330102326,
+      "text": "35",
+      "note": ""
+    },
+    "het_afam_lo": {
+      "value": -16.243689966057193,
+      "text": "-16.24",
+      "note": ""
+    },
+    "het_afam_hi": {
+      "value": 13.072939718725365,
+      "text": "13.07",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.33999999999999997,
+      "text": "0.3",
+      "note": ""
+    }
+  },
+  "tables": {
+    "balance": {
+      "caption": "Mother characteristics by sex composition of the first two children",
+      "rows": [
+        {
+          "Characteristic": "Age (years)",
+          "Same sex": 30.3827643792,
+          "Mixed sex": 30.4040060679,
+          "Difference": -0.0212416887,
+          "p-value": 0.1134883164
+        },
+        {
+          "Characteristic": "African American",
+          "Same sex": 0.0510544099,
+          "Mixed sex": 0.0522837923,
+          "Difference": -0.0012293824,
+          "p-value": 0.1611711121
+        },
+        {
+          "Characteristic": "Hispanic",
+          "Same sex": 0.0741543361,
+          "Mixed sex": 0.0742599814,
+          "Difference": -0.0001056453,
+          "p-value": 0.9190013896
+        },
+        {
+          "Characteristic": "Other ethnicity",
+          "Same sex": 0.0560487786,
+          "Mixed sex": 0.0566440842,
+          "Difference": -0.0005953056,
+          "p-value": 0.5148292565
+        },
+        {
+          "Characteristic": "First child a boy",
+          "Same sex": 0.5266146258,
+          "Mixed sex": 0.5018306872,
+          "Difference": 0.0247839386,
+          "p-value": 6.198824305e-36
+        }
+      ]
+    },
+    "first_stage": {
+      "caption": "First stage: effect of sibling-sex composition on having a third child",
+      "rows": [
+        {
+          "Instrument set": "Same sex",
+          "Instrument": "Same sex",
+          "Effect on P(third child)": 0.0682740131,
+          "SE": 0.00190083,
+          "Robust F": 1290.1027815299
+        },
+        {
+          "Instrument set": "Two boys, two girls",
+          "Instrument": "Two boys",
+          "Effect on P(third child)": 0.0585865447,
+          "SE": 0.0026442699,
+          "Robust F": 657.8905442828
+        },
+        {
+          "Instrument set": "Two boys, two girls",
+          "Instrument": "Two girls",
+          "Effect on P(third child)": 0.078523772,
+          "SE": 0.0027341674,
+          "Robust F": 657.8905442828
+        }
+      ]
+    },
+    "estimates": {
+      "caption": "Effect of having a third child on mothers' labour supply",
+      "rows": [
+        {
+          "Outcome": "Weeks worked in 1979",
+          "Estimator": "OLS",
+          "Estimate": -6.2305993888,
+          "Lower 95%": -6.3996361655,
+          "Upper 95%": -6.0615626121
+        },
+        {
+          "Outcome": "Weeks worked in 1979",
+          "Estimator": "2SLS: same sex",
+          "Estimate": -5.8156604848,
+          "Lower 95%": -8.2498234292,
+          "Upper 95%": -3.3814975405
+        },
+        {
+          "Outcome": "Weeks worked in 1979",
+          "Estimator": "2SLS: two boys, two girls",
+          "Estimate": -5.4634617109,
+          "Lower 95%": -7.8725366196,
+          "Upper 95%": -3.0543868021
+        },
+        {
+          "Outcome": "Worked at all in 1979",
+          "Estimator": "OLS",
+          "Estimate": -12.8513909324,
+          "Lower 95%": -13.2480745103,
+          "Upper 95%": -12.4547073544
+        },
+        {
+          "Outcome": "Worked at all in 1979",
+          "Estimator": "2SLS: same sex",
+          "Estimate": -12.9810595228,
+          "Lower 95%": -18.5821954478,
+          "Upper 95%": -7.3799235977
+        },
+        {
+          "Outcome": "Worked at all in 1979",
+          "Estimator": "2SLS: two boys, two girls",
+          "Estimate": -11.8967833244,
+          "Lower 95%": -17.4399719275,
+          "Upper 95%": -6.3535947213
+        }
+      ]
+    },
+    "compliers": {
+      "caption": "Characteristics of compliers (mothers induced to have a third child by a same-sex pair)",
+      "rows": [
+        {
+          "Characteristic": "Age (years)",
+          "All mothers": 30.3932669426,
+          "Compliers": 30.7251291545,
+          "Mothers with a third child": 30.8248720489
+        },
+        {
+          "Characteristic": "African American",
+          "All mothers": 0.0516622555,
+          "Compliers": 0.0304652753,
+          "Mothers with a third child": 0.0621698035
+        },
+        {
+          "Characteristic": "Hispanic",
+          "All mothers": 0.0742065705,
+          "Compliers": 0.0633815972,
+          "Mothers with a third child": 0.1001836718
+        },
+        {
+          "Characteristic": "First child a boy",
+          "All mothers": 0.5143606619,
+          "Compliers": 0.5787226279,
+          "Mothers with a third child": 0.5085644709
+        }
+      ]
+    },
+    "heterogeneity": {
+      "caption": "2SLS effect of a third child on weeks worked by subgroup (same-sex instrument)",
+      "rows": [
+        {
+          "Subgroup": "Age 21-29",
+          "n": 91849,
+          "First-stage F": 390.9927087137,
+          "2SLS weeks": -4.3989566346,
+          "Lower 95%": -8.7451593379,
+          "Upper 95%": -0.0527539314
+        },
+        {
+          "Subgroup": "Age 30-35",
+          "n": 162805,
+          "First-stage F": 898.3111192011,
+          "2SLS weeks": -6.4780720039,
+          "Lower 95%": -9.4228567861,
+          "Upper 95%": -3.5332872217
+        },
+        {
+          "Subgroup": "Non-Hispanic, not African American",
+          "n": 222797,
+          "First-stage F": 1205.9370374526,
+          "2SLS weeks": -5.7567820465,
+          "Lower 95%": -8.2838112314,
+          "Upper 95%": -3.2297528617
+        },
+        {
+          "Subgroup": "African American",
+          "n": 13156,
+          "First-stage F": 35.1641013301,
+          "2SLS weeks": -1.5853751237,
+          "Lower 95%": -16.2436899661,
+          "Upper 95%": 13.0729397187
+        },
+        {
+          "Subgroup": "Hispanic",
+          "n": 18897,
+          "First-stage F": 64.3889163801,
+          "2SLS weeks": -8.3092419375,
+          "Lower 95%": -18.8667801122,
+          "Upper 95%": 2.2482962371
+        }
+      ]
+    }
+  },
+  "figures": {
+    "estimates": "reports/figures/estimates.pdf",
+    "heterogeneity": "reports/figures/heterogeneity.pdf"
+  }
+}

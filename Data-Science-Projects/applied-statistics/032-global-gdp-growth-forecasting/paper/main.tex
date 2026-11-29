@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Forecasting next year's GDP growth in \RNFcCountries{} economies: do pooled and machine-learning models beat country-by-country benchmarks?}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Annual GDP growth is notoriously hard to forecast, and simple benchmarks are often competitive. Pooling information across countries may help, because growth dynamics share common features and global shocks.
+
+\noindent\textbf{Methods.} Using World Bank data for \RNCountries{} economies (aggregates removed), we produced one-year-ahead forecasts of real GDP growth for \RFirstTarget--\RLastTarget{} with expanding windows (\RNForecasts{} forecasts for \RNFcCountries{} countries). We compared a random walk, the country's historical mean, country-specific AR(1) models, a pooled panel autoregression with lagged world growth, a pooled LightGBM model with lagged growth, trade, inflation, income and population, and an equal-weight combination. Accuracy was measured by mean absolute error (MAE) with bootstrap intervals over years and Diebold--Mariano tests.
+
+\noindent\textbf{Results.} The historical mean had an MAE of \RMaeMeanCi{} percentage points and the random walk \RMaeRwCi{}. Country AR(1) (\RMaeArCi{}) and pooled panel AR (\RMaePooledCi{}) models improved modestly, and pooled LightGBM was most accurate (\RMaeGbmCi{}; \RDiffGbmCi{} points relative to the mean, Diebold--Mariano \RDmGbm{}). The combination performed similarly (\RMaeCombCi{}). Gains were consistent across countries with low and high past volatility. Errors peaked in 2009, when forecasts overestimated growth by \RBiasTwoZeroZeroNine{} points on average.
+
+\noindent\textbf{Conclusions.} Pooling across countries and using nonlinear models reduce one-year-ahead growth forecast errors by about 15\% relative to simple benchmarks, but typical errors remain near three percentage points, and global turning points are missed.
+\end{abstract}
+
+\keywords{GDP growth; forecasting; panel data; global models; gradient boosting; forecast combination; Diebold--Mariano}
+
+\section{Introduction}
+
+Forecasts of GDP growth inform fiscal planning, monetary policy and investment, yet annual growth is hard to predict: professional forecasts miss most recessions \citep{loungani2001how, an2018predicting}, and growth rates are only weakly persistent across periods \citep{easterly1993good, pritchett2014asiaphoria}. Simple benchmarks such as the historical mean or last year's growth are therefore demanding comparisons.
+
+Forecasting many related series jointly with a single \emph{global} model can outperform series-by-series models \citep{montero2021principles}, and combinations of forecasts are frequently hard to beat \citep{timmermann2006forecast, genre2013combining}. We ask whether these ideas help for annual GDP growth across the world's economies, using only publicly available annual indicators.
+
+\section{Methods}
+
+\subsection{Data}
+
+The World Bank global economy data distributed in the R \texttt{tsibbledata} package contain annual GDP, real GDP growth, consumer prices, imports, exports and population for \RNEntities{} entities from 1960 to 2017 \citep{hyndman2021forecasting}. We removed \RNAggregates{} regional and income-group aggregates, leaving \RNCountries{} economies. Extreme growth rates were winsorised to $[-15, 20]$ percent for model fitting (\RPctWinsor\% of observations), but forecasts were evaluated against actual growth.
+
+\subsection{Forecasting design}
+
+For each origin year from 1990 to 2016, models were fitted to all data up to the origin and forecast growth in the next year for countries with at least 15 years of history. The models were: (1) the random walk (last year's growth); (2) the country's expanding historical mean; (3) a country-specific AR(1); (4) a pooled panel regression on two lags of growth, the previous year's median world growth and the country's historical mean; (5) a pooled LightGBM model \citep{ke2017lightgbm} with three lags of growth, lagged trade openness, inflation, log population, log GDP per capita and two lags of world growth; and (6) the equal-weight average of models 3--5.
+
+\subsection{Evaluation}
+
+The primary measure was MAE in percentage points \citep{hyndman2006another}, with 95\% intervals from a bootstrap that resamples target years (all countries in a year together). Models were compared with the historical mean by paired differences in absolute error and by Diebold--Mariano tests on yearly MAE \citep{diebold1995comparing}. Accuracy was also examined by tercile of pre-1990 growth volatility and in 2009. Analyses used Python with LightGBM (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+Table~\ref{tab:accuracy} summarises accuracy. The two naive benchmarks performed similarly: MAE \RMaeMeanCi{} for the historical mean and \RMaeRwCi{} for the random walk (difference \RDiffRwCi{}). Country AR(1) and pooled panel AR models reduced MAE by about 0.3 points (\RDiffArCi{} and \RDiffPooledCi{}). Pooled LightGBM was the most accurate model (\RMaeGbmCi{}), \RDiffGbmCi{} points better than the historical mean (Diebold--Mariano \RDmGbm{}, $p=\RDmPGbm{}$), and the combination was close (\RMaeCombCi{}). Median absolute errors were around 1.7--2.1 points, while root mean squared errors near 5 points reflected occasional large misses.
+
+\input{generated/accuracy.tex}
+
+The ranking was the same across volatility terciles (Table~\ref{tab:by_volatility}): for the combination, MAE was \RVolLowComb{} for low-volatility and \RVolHighComb{} for high-volatility countries. Errors varied over time (Figure~\ref{fig:yearly}) and were largest in 2009, when the combination's MAE was \RMaeTwoZeroZeroNineComb{} points and forecasts were on average \RBiasTwoZeroZeroNine{} points too high.
+
+\input{generated/by_volatility.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{yearly}
+\caption{Mean absolute error of one-year-ahead growth forecasts by target year for two benchmarks and the forecast combination.}
+\label{fig:yearly}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Pooled and nonlinear models improved one-year-ahead GDP growth forecasts across \RNFcCountries{} economies by about 15\% relative to historical means and random walks, consistently across more and less volatile economies. The absolute accuracy remained limited: a typical error of nearly three percentage points is large relative to typical growth rates, and the 2009 global recession was missed almost entirely.
+
+\subsection{Interpretation}
+
+Growth is mean-reverting but weakly persistent, so models that partially weight recent growth (AR models) beat both extremes \citep{easterly1993good}. Pooling helps because individual country histories are short and noisy, and the gradient-boosting model can exploit shared nonlinear relationships, consistent with the advantages of global models \citep{montero2021principles}. Because all predictors are lagged annual indicators, global shocks such as the 2008--2009 financial crisis cannot be anticipated, which explains the error spike; timely high-frequency indicators would be needed to improve on this.
+
+\subsection{Strengths and limitations}
+
+Strengths include a large panel, a strict expanding-window design, several benchmark and pooled models, and inference that respects cross-country correlation within years. Limitations: we used revised data, not the vintages available in real time; predictors are few and annual; hyperparameters were fixed, not tuned; winsorisation affects the fitted models; and small economies with volatile growth are weighted equally with large ones.
+
+\section{Conclusions}
+
+Global pooled models modestly but reliably improve annual growth forecasts across countries. Simple benchmarks remain informative reference points, and forecast uncertainty should be communicated as large.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{global\_economy} from the R \texttt{tsibbledata} package (World Bank data), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public aggregate data; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

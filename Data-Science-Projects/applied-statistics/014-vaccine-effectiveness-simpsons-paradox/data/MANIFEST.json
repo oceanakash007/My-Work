@@ -1,0 +1,10 @@
+{
+  "rd:openintro/simpsons_paradox_covid": {
+    "bytes": 9719827,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/openintro/simpsons_paradox_covid.html",
+    "file": "raw/openintro__simpsons_paradox_covid.csv",
+    "retrieved_utc": "2026-11-21T18:33:36Z",
+    "sha256": "bf3d9f482f7e607fc162037acf22f56adc007caaac9fc6503b7ec21bf65d5496",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/openintro/simpsons_paradox_covid.csv"
+  }
+}

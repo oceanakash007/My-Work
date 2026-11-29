@@ -1,0 +1,9 @@
+# Development overlay: human-readable logs, no auth, generous rate limit.
+observability:
+  log_level: DEBUG
+  log_json: false
+  otel_exporter: none
+
+security:
+  require_auth: false
+  rate_limit_per_minute: 600

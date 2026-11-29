@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Discrimination for 10-year mortality on the held-out test set (95\% intervals)}\label{tab:discrimination}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Model & Harrell C & Uno C (10 y) & AUC (10 y) \\
+\midrule
+M0: age, sex & 0.847 (0.824-0.867) & 0.847 (0.824-0.870) & 0.873 (0.846-0.900) \\
+M1: + BMI, HDL, comorbidities & 0.863 (0.844-0.882) & 0.862 (0.839-0.885) & 0.888 (0.862-0.913) \\
+M2: + NAFLD & 0.867 (0.848-0.886) & 0.863 (0.842-0.887) & 0.888 (0.862-0.914) \\
+Random survival forest (M2 inputs) & 0.848 (0.824-0.868) & 0.847 (0.821-0.869) & 0.874 (0.848-0.898) \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Test set of 5,252 people (464 deaths), disjoint matched sets from training. Intervals from 300 cluster-bootstrap resamples of matched sets.\end{minipage}
+\end{table}

@@ -1,0 +1,101 @@
+# Base configuration, shared by every environment.
+# Layering: base.yaml < {env}.yaml < RAG_* environment variables.
+#
+# NOTE: secrets are never read from YAML. Set RAG_OPENAI_API_KEY /
+# RAG_ANTHROPIC_API_KEY / RAG_SECURITY__API_KEY in the environment.
+
+version: "1.0.0"
+data_dir: "data"
+
+chunking:
+  # recursive is the default because the demo corpus is markdown with real
+  # heading structure, and structure-aware splitting keeps sections intact.
+  # Switch to `semantic` for prose without headings, `fixed` for transcripts.
+  strategy: recursive
+  chunk_size: 800
+  chunk_overlap: 120
+  semantic_window: 3
+  semantic_percentile: 90.0
+  semantic_min_chars: 200
+  semantic_max_chars: 2000
+
+embedding:
+  # `hashing` is the zero-dependency offline default so the quickstart works
+  # with no API key. For real semantic recall use:
+  #   provider: openai                 model: text-embedding-3-large   dimensions: 1024
+  #   provider: sentence_transformers  model: sentence-transformers/all-MiniLM-L6-v2
+  provider: hashing
+  model: local-hashing-v1
+  dimensions: 512
+  batch_size: 128
+
+index:
+  dir: "var/index"
+  hnsw_m: 32
+  hnsw_ef_construction: 200
+  hnsw_ef_search: 128
+  # Below this many vectors an exact flat index is both faster and lossless.
+  hnsw_min_vectors: 2000
+
+bm25:
+  k1: 1.5
+  b: 0.75
+  min_token_len: 2
+  use_stopwords: true
+
+retrieval:
+  mode: hybrid
+  candidates_per_retriever: 40
+  rrf_k: 60
+  mmr_enabled: true
+  mmr_lambda: 0.5
+  mmr_pool: 20
+  rerank_enabled: true
+  # `lexical` is the offline, dependency-free reranker. Set this to
+  # `cross-encoder/ms-marco-MiniLM-L-6-v2` after `pip install '.[local]'`.
+  rerank_model: lexical
+  rerank_pool: 20
+  top_k: 5
+  low_confidence_threshold: 0.15
+
+llm:
+  # `extractive` is the deterministic offline provider. Switch to
+  # openai / anthropic / ollama for real generation.
+  provider: extractive
+  model: extractive-v1
+  temperature: 0.0
+  max_tokens: 800
+  timeout_s: 60.0
+  max_context_tokens: 6000
+
+resilience:
+  max_attempts: 4
+  base_delay_s: 0.25
+  max_delay_s: 8.0
+  jitter: 0.3
+  breaker_fail_threshold: 5
+  breaker_reset_s: 30.0
+
+security:
+  require_auth: false
+  rate_limit_per_minute: 60
+  max_query_chars: 4000
+  redact_pii_in_output: true
+  block_on_injection: true
+
+eval:
+  golden_path: "src/ragscratch/eval/golden/golden_set.yaml"
+  faithfulness_threshold: 0.80
+  context_precision_threshold: 0.60
+  context_recall_threshold: 0.60
+  answer_relevancy_threshold: 0.60
+  judge: builtin
+  report_path: "var/eval/report.json"
+
+observability:
+  log_level: INFO
+  log_json: true
+  otel_enabled: true
+  otel_exporter: none
+  otel_endpoint: "http://localhost:4318/v1/traces"
+  service_name: rag-from-scratch

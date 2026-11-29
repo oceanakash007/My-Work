@@ -1,0 +1,10 @@
+{
+  "rd:dslabs/us_contagious_diseases": {
+    "bytes": 683172,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/dslabs/us_contagious_diseases.html",
+    "file": "raw/dslabs__us_contagious_diseases.csv",
+    "retrieved_utc": "2026-11-21T18:18:11Z",
+    "sha256": "9addabb338c31e1ea3dd9c1a33569ff3fdc4036382f1b71fb8ccad9e3b5e8fe3",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/dslabs/us_contagious_diseases.csv"
+  }
+}

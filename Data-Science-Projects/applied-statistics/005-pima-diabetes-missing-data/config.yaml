@@ -1,0 +1,10 @@
+seed: 2026
+data:
+  source: https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv
+analysis:
+  n_imputations: 20          # multiple imputation for coefficient estimation
+  n_imputations_pred: 5      # inside cross-validation folds
+  cv_folds: 5
+  cv_repeats: 10
+  sim_reps: 200              # simulation study replications
+  sim_imputations: 5

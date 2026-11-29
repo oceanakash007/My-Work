@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Fit of six count models: in-sample information criteria and person-grouped cross-validated log score}\label{tab:model_fit}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Parameters & Log-likelihood & AIC & BIC & CV log score per obs & CV score vs NB2 \\
+\midrule
+Poisson & 18 & -59,970 & 119,977 & 120,119 & -2.9824 & -0.8621 (-0.9501 to -0.7856) \\
+Negative binomial (NB2) & 19 & -42,756 & 85,549 & 85,700 & -2.1203 & +0.0000 (+0.0000 to +0.0000) \\
+Zero-inflated Poisson & 36 & -53,548 & 107,167 & 107,452 & -2.6657 & -0.5454 (-0.6194 to -0.4786) \\
+Zero-inflated NB2 & 37 & -42,459 & 84,991 & 85,284 & -2.1076 & +0.0127 (+0.0098 to +0.0160) \\
+Hurdle NB2 & 37 & -42,260 & 84,593 & 84,886 & -2.0973 & +0.0230 (+0.0194 to +0.0270) \\
+Latent class NB2 (2 classes) & 39 & -42,213 & 84,503 & 84,812 & -2.0954 & +0.0249 (+0.0205 to +0.0293) \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize 5-fold cross-validation grouped by reconstructed person; interval from 300 cluster-bootstrap resamples of persons. Higher log score is better.\end{minipage}
+\end{table}

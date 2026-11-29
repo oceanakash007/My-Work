@@ -1,0 +1,184 @@
+{
+  "trace_id": "242a9be079a3",
+  "question": "How long are security logs retained?",
+  "steps": [
+    {
+      "index": 0,
+      "state": "plan",
+      "next_state": "retrieve",
+      "note": "retrieval needed; 0 tool(s) queued",
+      "reflections": [
+        {
+          "kind": "isret",
+          "verdict": "needed",
+          "confidence": 0.75,
+          "reason": "corpus has a candidate match (1.00)",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [],
+      "query": "",
+      "seconds": 0.00131,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 1,
+      "state": "retrieve",
+      "next_state": "grade",
+      "note": "attempt 1: 6 passage(s), 6 total",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [
+        "policy-security \u00a7 Retention",
+        "policy-security \u00a7 Incident response",
+        "policy-security \u00a7 Access control",
+        "report-q3-fy2025 \u00a7 Costs",
+        "policy-security \u00a7 Data classification",
+        "runbook-oncall \u00a7 Escalation"
+      ],
+      "query": "How long are security logs retained?",
+      "seconds": 0.00031,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 2,
+      "state": "grade",
+      "next_state": "generate",
+      "note": "CORRECT: 1 relevant passage(s) kept",
+      "reflections": [
+        {
+          "kind": "isrel",
+          "verdict": "relevant",
+          "confidence": 1.0,
+          "reason": "covers 100% of the query's content terms",
+          "judge": "heuristic",
+          "target": "policy-security \u00a7 Retention"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "irrelevant",
+          "confidence": 0.234,
+          "reason": "covers 23% of the query's content terms",
+          "judge": "heuristic",
+          "target": "policy-security \u00a7 Incident response"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "irrelevant",
+          "confidence": 0.234,
+          "reason": "covers 23% of the query's content terms",
+          "judge": "heuristic",
+          "target": "policy-security \u00a7 Access control"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "irrelevant",
+          "confidence": 0.0,
+          "reason": "covers 0% of the query's content terms",
+          "judge": "heuristic",
+          "target": "report-q3-fy2025 \u00a7 Costs"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "irrelevant",
+          "confidence": 0.234,
+          "reason": "covers 23% of the query's content terms",
+          "judge": "heuristic",
+          "target": "policy-security \u00a7 Data classification"
+        },
+        {
+          "kind": "isrel",
+          "verdict": "irrelevant",
+          "confidence": 0.0,
+          "reason": "covers 0% of the query's content terms",
+          "judge": "heuristic",
+          "target": "runbook-oncall \u00a7 Escalation"
+        },
+        {
+          "kind": "crag",
+          "verdict": "correct",
+          "confidence": 1.0,
+          "reason": "1/6 relevant, best 1.00",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [
+        "policy-security \u00a7 Retention"
+      ],
+      "query": "",
+      "seconds": 0.00039,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 3,
+      "state": "generate",
+      "next_state": "critique",
+      "note": "1 claim(s) from 1 passage(s) and 0 tool result(s)",
+      "reflections": [],
+      "tool_calls": [],
+      "passages": [
+        "policy-security \u00a7 Retention"
+      ],
+      "query": "",
+      "seconds": 0.00034,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "index": 4,
+      "state": "critique",
+      "next_state": "finish",
+      "note": "supported and useful; finishing",
+      "reflections": [
+        {
+          "kind": "issup",
+          "verdict": "fully_supported",
+          "confidence": 1.0,
+          "reason": "1/1 sentences traceable to a single passage",
+          "judge": "heuristic",
+          "target": ""
+        },
+        {
+          "kind": "isuse",
+          "verdict": "useful",
+          "confidence": 0.75,
+          "reason": "covers 75% of the question's content terms",
+          "judge": "heuristic",
+          "target": ""
+        }
+      ],
+      "tool_calls": [],
+      "passages": [],
+      "query": "",
+      "seconds": 0.0002,
+      "tokens": 0,
+      "cost_usd": 0.0
+    }
+  ],
+  "scratchpad": [],
+  "usage": {
+    "tokens": 49,
+    "cost_usd": 1.5e-05,
+    "tool_calls": 0,
+    "retrievals": 1,
+    "steps": 5,
+    "seconds": 0.0029
+  },
+  "stop_reason": "answered",
+  "started_at": "2026-09-17T08:24:32.276250Z",
+  "path": [
+    "plan",
+    "retrieve",
+    "grade",
+    "generate",
+    "critique",
+    "finish"
+  ]
+}

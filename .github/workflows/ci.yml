@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  privacy-guard:
+    name: Privacy & secret guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Scan for secrets, emails, personal paths and denylisted terms
+        env:
+          # Optional repo secret: comma-separated personal terms that must never appear.
+          PRIVACY_DENYLIST: ${{ secrets.PRIVACY_DENYLIST }}
+        run: python scripts/privacy_guard.py
+
+  lint:
+    name: Ruff (Python + notebooks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/ruff-action@v3
+        with:
+          # Root rules only (real bugs). Sub-projects keep their own stricter configs for local use.
+          args: check --config pyproject.toml .
+
+  notebooks:
+    name: Validate notebooks & repo hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install nbformat
+      - name: Every notebook is valid nbformat
+        run: |
+          python - <<'EOF'
+          import pathlib, sys, nbformat
+          bad = []
+          for p in pathlib.Path('.').rglob('*.ipynb'):
+              try:
+                  nbformat.validate(nbformat.read(p, as_version=4))
+              except Exception as e:  # noqa: BLE001
+                  bad.append(f"{p}: {e}")
+          print("\n".join(bad) or "all notebooks valid")
+          sys.exit(1 if bad else 0)
+          EOF
+      - name: Every project folder has a README
+        run: |
+          missing=0
+          for d in AI-ML-Projects/*/ Robotics-Projects/*/ FDE-Projects/*/ RAG-Projects/*/ Hackathon-Projects/*/ Data-Science-Projects/*/*/; do
+            case "$d" in */applied-statistics/core/) continue;; esac
+            [ -f "$d/README.md" ] || { echo "missing README: $d"; missing=1; }
+          done
+          exit $missing
+      - name: No datasets or large binaries committed
+        run: |
+          bad=$(git ls-files | grep -Ei '\.(csv|npy|h5|keras|pkl|joblib|mat|zip)$' || true)
+          big=$(git ls-files -z | xargs -0 du -k | awk '$1 > 20000 {print $2}')
+          [ -z "$bad$big" ] || { echo "Remove these files:"; echo "$bad"; echo "$big"; exit 1; }

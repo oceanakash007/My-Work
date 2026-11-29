@@ -1,0 +1,10 @@
+{
+  "rd:geepack/muscatine": {
+    "bytes": 343642,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/geepack/muscatine.html",
+    "file": "raw/geepack__muscatine.csv",
+    "retrieved_utc": "2026-11-21T17:49:33Z",
+    "sha256": "9e2e6cc35b0b0f40d31297a090ede39b26499034d6afcf457023ae720be5a43c",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/geepack/muscatine.csv"
+  }
+}

@@ -1,0 +1,10 @@
+# Test. Small samples so the suite is fast, and the sample sizes are still *derived*
+# rather than hardcoded: a test environment that skips the sample-size requirement
+# would let every test pass a rule that has no notion of evidence.
+decision:
+  min_sample: 60
+  guardrail_min_sample: 10
+  evaluate_every: 20
+  max_looks: 20
+observability:
+  log_level: WARNING

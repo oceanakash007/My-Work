@@ -1,0 +1,424 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:causaldata/close_elections_lmb"
+      },
+      "analysis": {
+        "bandwidth": 0.1,
+        "bandwidths": [
+          0.02,
+          0.03,
+          0.05,
+          0.075,
+          0.1,
+          0.15,
+          0.2,
+          0.3,
+          0.5
+        ],
+        "n_boot": 300,
+        "density_bin": 0.005
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "boot_seconds": 1.75,
+      "total_seconds": 4.4
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 13566,
+      "text": "13,566",
+      "note": ""
+    },
+    "n_districts": {
+      "value": 505,
+      "text": "505",
+      "note": ""
+    },
+    "year_min": {
+      "value": 1948,
+      "text": "1948",
+      "note": ""
+    },
+    "year_max": {
+      "value": 1990,
+      "text": "1990",
+      "note": ""
+    },
+    "n_close": {
+      "value": 4628,
+      "text": "4,628",
+      "note": ""
+    },
+    "pct_dem": {
+      "value": 59.67123691581896,
+      "text": "60",
+      "note": ""
+    },
+    "gamma": {
+      "value": 46.63959473067716,
+      "text": "46.6",
+      "note": ""
+    },
+    "gamma_lo": {
+      "value": 42.436507956358575,
+      "text": "42.4",
+      "note": ""
+    },
+    "gamma_hi": {
+      "value": 50.289649110421486,
+      "text": "50.3",
+      "note": ""
+    },
+    "gamma_ci": {
+      "value": null,
+      "text": "46.6 (95% CI 42.4 to 50.3)",
+      "note": ""
+    },
+    "pi": {
+      "value": 42.41587719215495,
+      "text": "42.4",
+      "note": ""
+    },
+    "pi_lo": {
+      "value": 36.19473968907609,
+      "text": "36.2",
+      "note": ""
+    },
+    "pi_hi": {
+      "value": 49.10135942983487,
+      "text": "49.1",
+      "note": ""
+    },
+    "pi_ci": {
+      "value": null,
+      "text": "42.4 (95% CI 36.2 to 49.1)",
+      "note": ""
+    },
+    "total": {
+      "value": 18.274885244478316,
+      "text": "18.3",
+      "note": ""
+    },
+    "total_lo": {
+      "value": 13.022983675256196,
+      "text": "13.0",
+      "note": ""
+    },
+    "total_hi": {
+      "value": 22.876112953483776,
+      "text": "22.9",
+      "note": ""
+    },
+    "total_ci": {
+      "value": null,
+      "text": "18.3 (95% CI 13.0 to 22.9)",
+      "note": ""
+    },
+    "elect": {
+      "value": 19.7825932238828,
+      "text": "19.8",
+      "note": ""
+    },
+    "elect_lo": {
+      "value": 16.261045344916997,
+      "text": "16.3",
+      "note": ""
+    },
+    "elect_hi": {
+      "value": 23.365935139478168,
+      "text": "23.4",
+      "note": ""
+    },
+    "elect_ci": {
+      "value": null,
+      "text": "19.8 (95% CI 16.3 to 23.4)",
+      "note": ""
+    },
+    "affect": {
+      "value": -1.5077079794044828,
+      "text": "-1.5",
+      "note": ""
+    },
+    "affect_lo": {
+      "value": -4.485718588351507,
+      "text": "-4.5",
+      "note": ""
+    },
+    "affect_hi": {
+      "value": 1.0748678540086825,
+      "text": "1.1",
+      "note": ""
+    },
+    "affect_ci": {
+      "value": null,
+      "text": "-1.5 (95% CI -4.5 to 1.1)",
+      "note": ""
+    },
+    "elect_share": {
+      "value": 108.2501638682521,
+      "text": "108",
+      "note": ""
+    },
+    "inc_vs": {
+      "value": 9.492974974832503,
+      "text": "9.5",
+      "note": ""
+    },
+    "inc_vs_lo": {
+      "value": 7.803173846098985,
+      "text": "7.8",
+      "note": ""
+    },
+    "inc_vs_hi": {
+      "value": 11.18277610356602,
+      "text": "11.2",
+      "note": ""
+    },
+    "inc_vs_ci": {
+      "value": null,
+      "text": "9.5 (95% CI 7.8 to 11.2)",
+      "note": ""
+    },
+    "dens": {
+      "value": -0.08316772328815239,
+      "text": "-0.08",
+      "note": ""
+    },
+    "dens_lo": {
+      "value": -0.19483027512707152,
+      "text": "-0.19",
+      "note": ""
+    },
+    "dens_hi": {
+      "value": 0.02849482855076675,
+      "text": "0.03",
+      "note": ""
+    },
+    "dens_ci": {
+      "value": null,
+      "text": "-0.08 (95% CI -0.19 to 0.03)",
+      "note": ""
+    },
+    "placebo_lagvs": {
+      "value": 2.9703967999307586,
+      "text": "3.0",
+      "note": ""
+    },
+    "placebo_lagvs_lo": {
+      "value": 0.8593003558720665,
+      "text": "0.9",
+      "note": ""
+    },
+    "placebo_lagvs_hi": {
+      "value": 5.08149324398945,
+      "text": "5.1",
+      "note": ""
+    },
+    "placebo_lagvs_ci": {
+      "value": null,
+      "text": "3.0 (95% CI 0.9 to 5.1)",
+      "note": ""
+    },
+    "placebo_lagwin": {
+      "value": 9.264356215108771,
+      "text": "9.3",
+      "note": ""
+    },
+    "placebo_lagwin_lo": {
+      "value": 1.1565308714706597,
+      "text": "1.2",
+      "note": ""
+    },
+    "placebo_lagwin_hi": {
+      "value": 17.37218155874688,
+      "text": "17.4",
+      "note": ""
+    },
+    "placebo_lagwin_ci": {
+      "value": null,
+      "text": "9.3 (95% CI 1.2 to 17.4)",
+      "note": ""
+    },
+    "affect_min": {
+      "value": -2.529969128378589,
+      "text": "-2.5",
+      "note": ""
+    },
+    "affect_max": {
+      "value": 3.0694646294106214,
+      "text": "3.1",
+      "note": ""
+    },
+    "gamma_min": {
+      "value": 44.231156402716785,
+      "text": "44.2",
+      "note": ""
+    },
+    "gamma_max": {
+      "value": 48.07608373351672,
+      "text": "48.1",
+      "note": ""
+    },
+    "gamma_early": {
+      "value": 46.29920252322062,
+      "text": "46.3",
+      "note": ""
+    },
+    "gamma_late": {
+      "value": 47.63807575622352,
+      "text": "47.6",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.07333333333333333,
+      "text": "0.1",
+      "note": ""
+    }
+  },
+  "tables": {
+    "sensitivity": {
+      "caption": "Local linear estimates by bandwidth (vote-share margin)",
+      "rows": [
+        {
+          "Bandwidth": 0.02,
+          "Elections in window": 943,
+          "gamma (ADA points)": 44.2311564027,
+          "pi1 (pp)": 60.5252948851,
+          "Total": 29.8405024732,
+          "Elect": 26.7710378438,
+          "Affect": 3.0694646294
+        },
+        {
+          "Bandwidth": 0.03,
+          "Elections in window": 1441,
+          "gamma (ADA points)": 44.5895428389,
+          "pi1 (pp)": 53.7803995454,
+          "Total": 25.04737179,
+          "Elect": 23.9804342943,
+          "Affect": 1.0669374958
+        },
+        {
+          "Bandwidth": 0.05,
+          "Elections in window": 2385,
+          "gamma (ADA points)": 46.0821263849,
+          "pi1 (pp)": 47.6111913919,
+          "Total": 22.1524249143,
+          "Elect": 21.9402493906,
+          "Affect": 0.2121755237
+        },
+        {
+          "Bandwidth": 0.075,
+          "Elections in window": 3533,
+          "gamma (ADA points)": 46.3438878183,
+          "pi1 (pp)": 42.886541807,
+          "Total": 19.3548759875,
+          "Elect": 19.8752908242,
+          "Affect": -0.5204148366
+        },
+        {
+          "Bandwidth": 0.1,
+          "Elections in window": 4628,
+          "gamma (ADA points)": 46.6395947307,
+          "pi1 (pp)": 42.4158771922,
+          "Total": 18.2748852445,
+          "Elect": 19.7825932239,
+          "Affect": -1.5077079794
+        },
+        {
+          "Bandwidth": 0.15,
+          "Elections in window": 6783,
+          "gamma (ADA points)": 47.1307264745,
+          "pi1 (pp)": 44.3778740417,
+          "Total": 19.5331116808,
+          "Elect": 20.9156144298,
+          "Affect": -1.382502749
+        },
+        {
+          "Bandwidth": 0.2,
+          "Elections in window": 8692,
+          "gamma (ADA points)": 47.4825487756,
+          "pi1 (pp)": 47.6594542949,
+          "Total": 21.1140309171,
+          "Elect": 22.6299236318,
+          "Affect": -1.5158927146
+        },
+        {
+          "Bandwidth": 0.3,
+          "Elections in window": 10942,
+          "gamma (ADA points)": 47.7843219145,
+          "pi1 (pp)": 52.7764910771,
+          "Total": 23.252156373,
+          "Elect": 25.2188883915,
+          "Affect": -1.9667320184
+        },
+        {
+          "Bandwidth": 0.5,
+          "Elections in window": 11651,
+          "gamma (ADA points)": 48.0760837335,
+          "pi1 (pp)": 56.9550236735,
+          "Total": 24.8517757433,
+          "Elect": 27.3817448717,
+          "Affect": -2.5299691284
+        },
+        {
+          "Bandwidth": "0.25, quadratic",
+          "Elections in window": 10163,
+          "gamma (ADA points)": 46.9234498317,
+          "pi1 (pp)": 41.2791064814,
+          "Total": 18.2403134747,
+          "Elect": 19.3695808208,
+          "Affect": -1.1292673461
+        }
+      ]
+    },
+    "eras": {
+      "caption": "Estimates by era (bandwidth 0.10)",
+      "rows": [
+        {
+          "Era": "1948-1968",
+          "n": 6689,
+          "gamma": 46.2992025232,
+          "gamma CI": "41.8 to 51.0",
+          "pi1 (pp)": 35.883871285,
+          "Affect": -3.3364354453,
+          "Affect CI": "-7.7 to 0.8"
+        },
+        {
+          "Era": "1970-1990",
+          "n": 6877,
+          "gamma": 47.6380757562,
+          "gamma CI": "41.6 to 54.2",
+          "pi1 (pp)": 52.7430492264,
+          "Affect": 1.1574342616,
+          "Affect CI": "-3.8 to 6.2"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "rd": "reports/figures/rd.pdf",
+    "bandwidth": "reports/figures/bandwidth.pdf"
+  }
+}

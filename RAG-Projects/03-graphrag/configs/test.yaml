@@ -1,0 +1,19 @@
+# The test environment must be fully deterministic and fully offline: the
+# suite asserts exact graph structure, so any source of variation -- a model
+# call, a network embedding, a random seed -- would make it flaky.
+observability:
+  log_level: WARNING
+  log_json: false
+  trace_exporter: none
+
+extraction:
+  extractor: pattern
+
+llm:
+  provider: extractive
+
+auth:
+  require_auth: false
+
+resolution:
+  use_llm_judge: false

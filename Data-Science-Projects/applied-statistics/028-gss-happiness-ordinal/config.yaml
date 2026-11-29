@@ -1,0 +1,5 @@
+seed: 2026
+data:
+  source: rd:wooldridge/happiness
+analysis:
+  n_boot: 200

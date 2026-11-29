@@ -1,0 +1,11 @@
+seed: 2026
+data:
+  source: rd:fpp3/bank_calls
+analysis:
+  test_days: 40          # last 40 business days forecast one day ahead
+  window_weeks: 8        # training window for GLM and profiles
+  aht_seconds: 240       # assumed average handling time (not in the data)
+  answer_seconds: 20     # service-level target: answered within 20 s
+  target_sl: 0.80
+  quantiles: [0.5, 0.75, 0.9]
+  n_boot: 1000

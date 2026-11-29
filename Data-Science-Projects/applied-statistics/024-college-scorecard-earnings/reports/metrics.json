@@ -1,0 +1,334 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:causaldata/scorecard"
+      },
+      "analysis": {
+        "train_years": [
+          2007,
+          2009,
+          2011,
+          2012,
+          2013
+        ],
+        "test_year": 2014,
+        "min_cohort": 1
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 0.7
+    }
+  },
+  "scalars": {
+    "n_raw": {
+      "value": 48445,
+      "text": "48,445",
+      "note": ""
+    },
+    "n": {
+      "value": 31190,
+      "text": "31,190",
+      "note": ""
+    },
+    "n_inst": {
+      "value": 6249,
+      "text": "6,249",
+      "note": ""
+    },
+    "years": {
+      "value": "2007, 2009, 2011, 2012, 2013, 2014",
+      "text": "2007, 2009, 2011, 2012, 2013, 2014",
+      "note": ""
+    },
+    "median_n": {
+      "value": 805.0,
+      "text": "805",
+      "note": ""
+    },
+    "n_level_changed": {
+      "value": 26,
+      "text": "26",
+      "note": ""
+    },
+    "pct_small": {
+      "value": 3.998076306508496,
+      "text": "4",
+      "note": ""
+    },
+    "min_n": {
+      "value": 53.0,
+      "text": "53",
+      "note": ""
+    },
+    "icc_lt": {
+      "value": 0.9149714357268154,
+      "text": "0.91",
+      "note": ""
+    },
+    "med_lt": {
+      "value": 24200.0,
+      "text": "24,200",
+      "note": ""
+    },
+    "bsd_lt": {
+      "value": 28.02186748895928,
+      "text": "28",
+      "note": ""
+    },
+    "icc_two": {
+      "value": 0.9182104804380083,
+      "text": "0.92",
+      "note": ""
+    },
+    "med_two": {
+      "value": 30900.0,
+      "text": "30,900",
+      "note": ""
+    },
+    "bsd_two": {
+      "value": 20.530698087342795,
+      "text": "21",
+      "note": ""
+    },
+    "icc_four": {
+      "value": 0.9579953676940016,
+      "text": "0.96",
+      "note": ""
+    },
+    "med_four": {
+      "value": 41800.0,
+      "text": "41,800",
+      "note": ""
+    },
+    "bsd_four": {
+      "value": 25.481115825925233,
+      "text": "25",
+      "note": ""
+    },
+    "icc_all": {
+      "value": 0.9611644504014206,
+      "text": "0.96",
+      "note": ""
+    },
+    "noise_a": {
+      "value": 0.001447248712538374,
+      "text": "0.0014",
+      "note": ""
+    },
+    "noise_b": {
+      "value": 1.4631480072368364,
+      "text": "1.46",
+      "note": ""
+    },
+    "sd_small": {
+      "value": 17.524328477084396,
+      "text": "18",
+      "note": ""
+    },
+    "sd_large": {
+      "value": 4.667786109235076,
+      "text": "5",
+      "note": ""
+    },
+    "rank_corr_min": {
+      "value": 0.9694070182204055,
+      "text": "0.97",
+      "note": ""
+    },
+    "rank_corr_max": {
+      "value": 0.9893623954537407,
+      "text": "0.99",
+      "note": ""
+    },
+    "top_decile_stay": {
+      "value": 92.61363636363636,
+      "text": "93",
+      "note": ""
+    },
+    "pct_small_extreme": {
+      "value": 3.125,
+      "text": "3",
+      "note": ""
+    },
+    "pct_small_all": {
+      "value": 1.0577864838393731,
+      "text": "1",
+      "note": ""
+    },
+    "mae_last": {
+      "value": 0.03582451019190965,
+      "text": "0.036",
+      "note": ""
+    },
+    "mae_mean": {
+      "value": 0.056709819719095285,
+      "text": "0.057",
+      "note": ""
+    },
+    "mae_eb": {
+      "value": 0.053475663127200077,
+      "text": "0.053",
+      "note": ""
+    },
+    "mae_shrunk": {
+      "value": 0.04305199868538528,
+      "text": "0.043",
+      "note": ""
+    },
+    "mae_type": {
+      "value": 0.18705364351240095,
+      "text": "0.187",
+      "note": ""
+    },
+    "mae_last_small": {
+      "value": 0.11333603705897984,
+      "text": "0.113",
+      "note": ""
+    },
+    "mae_shrunk_small": {
+      "value": 0.12133421572009433,
+      "text": "0.121",
+      "note": ""
+    },
+    "mae_mean_small": {
+      "value": 0.12366045437228428,
+      "text": "0.124",
+      "note": ""
+    },
+    "n_small_pred": {
+      "value": 19,
+      "text": "19",
+      "note": ""
+    },
+    "n_pred": {
+      "value": 4908,
+      "text": "4,908",
+      "note": ""
+    },
+    "shrink_median": {
+      "value": 0.98761629843593,
+      "text": "0.99",
+      "note": ""
+    },
+    "icc_emp": {
+      "value": 0.9060289423216022,
+      "text": "0.91",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.011666666666666665,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "components": {
+      "caption": "Earnings ten years after entry: between- and within-institution variation by institution type",
+      "rows": [
+        {
+          "Institution type": "Less than two-year",
+          "Institutions": 2582,
+          "Median earnings ($)": 24200.0,
+          "Median cohort size": 405.0,
+          "Between SD (log)": 0.2802186749,
+          "Within SD (log)": 0.0854231791,
+          "Single-year reliability": 0.9149714357,
+          "Noise share of within variance": 0.6147067255
+        },
+        {
+          "Institution type": "Two-year",
+          "Institutions": 1579,
+          "Median earnings ($)": 30900.0,
+          "Median cohort size": 1216.0,
+          "Between SD (log)": 0.2053069809,
+          "Within SD (log)": 0.0612747323,
+          "Single-year reliability": 0.9182104804,
+          "Noise share of within variance": 0.4623906878
+        },
+        {
+          "Institution type": "Four-year",
+          "Institutions": 2088,
+          "Median earnings ($)": 41800.0,
+          "Median cohort size": 1007.0,
+          "Between SD (log)": 0.2548111583,
+          "Within SD (log)": 0.053356254,
+          "Single-year reliability": 0.9579953677,
+          "Noise share of within variance": 0.7766931965
+        }
+      ]
+    },
+    "prediction": {
+      "caption": "Predicting 2014 institution earnings (relative to the year mean) from earlier years (4,908 institutions)",
+      "rows": [
+        {
+          "Predictor": "Last year only",
+          "MAE (log)": 0.0358245102,
+          "Lower 95%": 0.0347225297,
+          "Upper 95%": 0.0371613344,
+          "MAE, cohorts < 100": 0.1133360371,
+          "MAE, cohorts >= 100": 0.0355232791,
+          "Correlation": 0.987570157
+        },
+        {
+          "Predictor": "Mean of all training years",
+          "MAE (log)": 0.0567098197,
+          "Lower 95%": 0.0551737911,
+          "Upper 95%": 0.0582069462,
+          "MAE, cohorts < 100": 0.1236604544,
+          "MAE, cohorts >= 100": 0.0564496311,
+          "Correlation": 0.9730862254
+        },
+        {
+          "Predictor": "Empirical Bayes (noise-weighted, shrunk)",
+          "MAE (log)": 0.0534756631,
+          "Lower 95%": 0.0520619037,
+          "Upper 95%": 0.0549230347,
+          "MAE, cohorts < 100": 0.1177036122,
+          "MAE, cohorts >= 100": 0.0532260556,
+          "Correlation": 0.9759709153
+        },
+        {
+          "Predictor": "Last year shrunk towards own mean",
+          "MAE (log)": 0.0430519987,
+          "Lower 95%": 0.0417677369,
+          "Upper 95%": 0.0444250121,
+          "MAE, cohorts < 100": 0.1213342157,
+          "MAE, cohorts >= 100": 0.0427477724,
+          "Correlation": 0.9822726635
+        },
+        {
+          "Predictor": "Institution-type mean",
+          "MAE (log)": 0.1870536435,
+          "Lower 95%": 0.1825777567,
+          "Upper 95%": 0.1910577011,
+          "MAE, cohorts < 100": 0.3565479997,
+          "MAE, cohorts >= 100": 0.1863949418,
+          "Correlation": 0.6946169601
+        }
+      ]
+    }
+  },
+  "figures": {
+    "noise": "reports/figures/noise.pdf"
+  }
+}

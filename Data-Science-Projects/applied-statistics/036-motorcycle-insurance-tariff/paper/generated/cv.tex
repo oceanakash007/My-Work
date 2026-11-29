@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Cross-validated frequency deviance: does a zone x class interaction help, and does credibility weighting matter?}\label{tab:cv}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Model & Out-of-sample Poisson deviance (5 folds) & Difference vs main effects \\
+\midrule
+Main effects & 3,470.8 & +0.0 \\
+Main effects + raw zone x class ratios & 3,836.4 & +365.6 \\
+Main effects + credibility zone x class & 3,472.2 & +1.5 \\
+Null (overall frequency) & 4,306.5 & +835.8 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Raw ratios: observed/expected claims per zone x class cell in training data. Credibility: Buhlmann-Straub weights shrink the ratios towards the overall ratio.\end{minipage}
+\end{table}

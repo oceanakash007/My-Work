@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Overall accuracy and calibration for 10-year mortality on the held-out test set (95\% intervals)}\label{tab:calibration_table}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Model & Brier (10 y) & O/E (10 y) & Calibration slope \\
+\midrule
+M0: age, sex & 0.080 (0.069-0.091) & 1.233 (1.103-1.374) & 1.034 (0.977-1.100) \\
+M1: + BMI, HDL, comorbidities & 0.075 (0.064-0.086) & 1.248 (1.115-1.386) & 1.012 (0.962-1.076) \\
+M2: + NAFLD & 0.075 (0.064-0.086) & 1.249 (1.117-1.385) & 1.012 (0.959-1.077) \\
+Random survival forest (M2 inputs) & 0.077 (0.066-0.089) & 1.243 (1.109-1.383) & 1.099 (1.027-1.180) \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Test set of 5,252 people (464 deaths), disjoint matched sets from training. Intervals from 300 cluster-bootstrap resamples of matched sets.\end{minipage}
+\end{table}

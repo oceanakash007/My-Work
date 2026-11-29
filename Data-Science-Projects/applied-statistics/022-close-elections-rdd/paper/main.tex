@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Do voters affect or elect policies? A reanalysis of close US House elections, 1948--1990, with bandwidth sensitivity and validity checks}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} If electoral competition forces candidates to converge on the median voter, a party's narrow victory should change little about how a district is represented. Lee, Moretti and Butler used close House elections to test this and concluded that voters ``elect'' rather than ``affect'' policies. We reanalyse their data with modern regression discontinuity practice.
+
+\noindent\textbf{Methods.} The data cover \RN{} representative--term observations in \RNDistricts{} districts, \RYearMin--\RYearMax. Using local linear regression at the 50\% Democratic vote share (bandwidth 0.10, standard errors clustered by district), we estimated the effect of a Democratic win on the representative's ADA liberalism score ($\gamma$), the incumbency effect on winning the next election ($\pi_1$), and the total effect on the next term's score; the total was split into an elect part ($\gamma\pi_1$) and an affect part. We examined nine bandwidths, a quadratic fit, two eras, a density test and placebo outcomes.
+
+\noindent\textbf{Results.} A narrow Democratic win raised the representative's ADA score by \RGammaCi{} points. It raised the probability of a Democratic win at the next election by \RPiCi{} percentage points and the next Democratic vote share by \RIncVsCi{} points. The total effect on the next term's score was \RTotalCi{}, fully accounted for by the elect component (\RElectCi{}), with an affect component of \RAffectCi{}. Results were stable across bandwidths (affect \RAffectMin{} to \RAffectMax{}). The density test found no discontinuity, but the previous election's Democratic vote share (\RPlaceboLagvsCi{} points) and win (\RPlaceboLagwinCi{} points) jumped at the threshold.
+
+\noindent\textbf{Conclusions.} The original conclusion that voters elect rather than affect policies is reproduced and robust to specification. The imbalance in lagged outcomes at the threshold, however, indicates that close races were not as good as random, consistent with later critiques, so the estimates should be interpreted with caution.
+\end{abstract}
+
+\keywords{regression discontinuity; close elections; policy convergence; incumbency advantage; roll-call voting; US House of Representatives}
+
+\section{Introduction}
+
+Spatial models of electoral competition predict that candidates converge on the preferences of the median voter \citep{downs1957economic}; if candidates cannot credibly commit to moderate positions, they instead implement their own preferred policies once elected \citep{alesina1988credibility}. These views have different implications for representation: under convergence, voters ``affect'' policy by shifting the positions of both parties; under divergence, they can only ``elect'' between fixed positions.
+
+\citet{lee2004voters} tested these predictions with a regression discontinuity (RD) design: comparing districts where Democrats barely won or lost a House election gives as-good-as-random variation in party control \citep{lee2008randomized}. They found that party control strongly affects roll-call voting and that the subsequent increase in electoral strength does not moderate behaviour, supporting the elect view. The design became a canonical teaching example \citep{cunningham2021causal}. Subsequent work, however, showed that close House races may not be as good as random: incumbents and better-resourced candidates may win disproportionately often \citep{caughey2011elections}, though later evidence across many electoral settings was more reassuring \citep{eggers2015validity}.
+
+We reanalyse the original data to (i) reproduce the elect--affect decomposition with local linear RD, (ii) assess sensitivity to bandwidth, polynomial order and era, and (iii) apply standard validity checks.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data, distributed in the R \texttt{causaldata} package, cover US House elections from \RYearMin{} to \RYearMax{}: for each representative and term, the Americans for Democratic Action (ADA) score (0--100, higher is more liberal), the Democratic vote share and victory in the election that produced the representative, and the Democratic vote share and victory in the previous election. After excluding \num{22} observations with missing vote shares, there were \RN{} observations in \RNDistricts{} districts. Most district--years appear twice, one row for each year of the two-year Congress, so standard errors were clustered by district.
+
+\subsection{Estimands}
+
+Let $x_t$ be the Democratic margin (vote share minus 0.5) in election $t$, $D_t$ an indicator of Democratic victory, and $S$ the ADA score. Following \citet{lee2004voters}: $\gamma$ is the discontinuity in $S_t$ at $x_t=0$ (the effect of party on behaviour); $\pi_1$ is the discontinuity in $D_{t+1}$ at $x_t=0$ (the incumbency effect on winning); and the total effect is the discontinuity in $S_{t+1}$ at $x_t=0$. The total effect decomposes into an elect component $\gamma\pi_1$, due to the change in which party holds the seat, and an affect component, the remainder, due to any change in behaviour within party induced by the stronger Democratic position. Under convergence, the affect component would be large; under pure divergence it would be zero.
+
+\subsection{Estimation and checks}
+
+Each discontinuity was estimated by local linear regression with a triangular kernel and separate slopes on each side \citep{imbens2008regression}, bandwidth 0.10 in the main analysis, with standard errors clustered by district. Confidence intervals for the products and differences used a district cluster bootstrap (300 resamples). Sensitivity analyses used bandwidths from 0.02 to 0.50, a local quadratic with bandwidth 0.25, and separate estimates for 1948--1968 and 1970--1990. Validity was checked by a density test on the histogram of the margin \citep{mccrary2008manipulation} and by testing for discontinuities in predetermined variables: the Democratic vote share and victory in the previous election. Analyses used Python with statsmodels (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Main estimates}
+
+Figure~\ref{fig:rd} shows the three discontinuities. A narrow Democratic win raised the representative's ADA score by \RGammaCi{} points, a very large effect on a 100-point scale. It also raised the probability that a Democrat won the next election by \RPiCi{} percentage points and the next Democratic vote share by \RIncVsCi{} points, a substantial incumbency advantage \citep{gelman1990estimating}. The total effect on the next term's ADA score was \RTotalCi{} points. The elect component was \RElectCi{} and the affect component \RAffectCi{}: party turnover accounted for all of the total effect (\RElectShare\%).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{rd}
+\caption{Binned means (width 0.02) and local linear fits (bandwidth 0.10) at the 50\% Democratic vote share: ADA score in the current term, Democratic win at the next election, and ADA score in the next term.}
+\label{fig:rd}
+\end{figure}
+
+\subsection{Sensitivity}
+
+Estimates were stable (Table~\ref{tab:sensitivity}, Figure~\ref{fig:bw}). Across bandwidths, $\gamma$ ranged from \RGammaMin{} to \RGammaMax{} points and the affect component from \RAffectMin{} to \RAffectMax{}. The incumbency effect $\pi_1$ was more sensitive, being larger at both the narrowest and widest bandwidths. The local quadratic gave nearly identical results. The party effect on voting was similar in 1948--1968 (\RGammaEarly{}) and 1970--1990 (\RGammaLate{}), and the affect component was small in both eras (Table~\ref{tab:eras}).
+
+\input{generated/sensitivity.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{bandwidth}
+\caption{Total, elect and affect components of the effect of a Democratic win on the next term's ADA score by bandwidth.}
+\label{fig:bw}
+\end{figure}
+
+\input{generated/eras.tex}
+
+\subsection{Validity checks}
+
+The density of the vote margin showed no discontinuity at zero (log-density jump \RDensCi{}). However, predetermined outcomes were imbalanced: districts where Democrats barely won had a \RPlaceboLagvsCi{} percentage-point higher Democratic vote share in the previous election, and a \RPlaceboLagwinCi{} percentage-point higher probability that a Democrat had won it.
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+The reanalysis reproduces the central finding of \citet{lee2004voters}. Party control produces a very large difference in roll-call voting, and the greater electoral security that a Democratic win brings does not moderate the behaviour of either party's representatives: the entire effect on future voting runs through which party holds the seat. These results are robust to bandwidth, polynomial order and era.
+
+\subsection{Interpretation and validity}
+
+The evidence favours models in which representatives vote according to their party's positions rather than converging to their district's median voter. The validity checks qualify this conclusion. A jump in lagged Democratic strength at the threshold means that districts where Democrats narrowly won differed in their political history from those where they narrowly lost, as \citet{caughey2011elections} documented for incumbents in close House races. Such sorting would bias estimates if it were related to future roll-call behaviour. Because the party effect $\gamma$ is very large relative to the imbalance, and because the decomposition is stable, the qualitative conclusion is unlikely to be overturned, but the precise magnitudes should be treated with caution. Evidence from other electoral settings suggests that such imbalance is not general \citep{eggers2015validity}.
+
+\subsection{Strengths and limitations}
+
+Strengths include a well-known design, local linear estimation with clustered inference and a cluster bootstrap for derived quantities, extensive sensitivity analyses and explicit validity checks. Limitations: the data end in 1990; the ADA score is a single summary of roll-call voting; most district--years appear twice; we did not use bias-corrected robust intervals \citep{calonico2014robust} or data-driven bandwidths; and the affect component is identified only under the assumptions of the decomposition.
+
+\section{Conclusions}
+
+Close US House elections show that voters elect rather than affect policies: party control changes representatives' voting sharply, and electoral strength does not moderate it. Imbalance in lagged outcomes at the threshold is a reminder that RD designs based on close elections should always report validity checks.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} Data from \citet{lee2004voters} as distributed in the R \texttt{causaldata} package (\texttt{close\_elections\_lmb}), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public electoral and roll-call data; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

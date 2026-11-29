@@ -1,0 +1,170 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly. Two reasons specific to this stack: a dependency advisory
+    # published after the last commit, and the fact that these packages release
+    # often enough that "does the current pin still install" is a real question.
+    - cron: "23 6 * * 1"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LCA_ENV: test
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: the installed versions match the pins
+        # Cheap, and it fails fast with a readable message. Without it a
+        # resolver surprise shows up as a mysterious behavioural test failure
+        # much later in the run.
+        run: lca versions
+
+      - name: lint
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: types
+        run: mypy
+
+      - name: tests
+        run: pytest -q --cov=lcagent --cov-report=term-missing --cov-report=xml
+
+      - name: upload coverage
+        if: matrix.python-version == '3.11'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.xml
+
+  gate:
+    # Its own job so its failure reads as "answer quality regressed", not "a
+    # test broke". Different pages, different people.
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: evaluate and gate
+        # No key, no network, no spend: the deterministic model and the hashing
+        # embedder make this reproducible, which is the only reason a quality
+        # gate can block a pull request at all. `lca eval` exits non-zero when a
+        # threshold is missed or a metric regressed past the tolerance against
+        # eval_baseline.json, so this step IS the gate.
+        #
+        # `set -o pipefail` is not optional: GitHub runs `run:` under `bash -e`
+        # without it, so the exit status of `lca eval | tee` would be tee's --
+        # always zero -- and the gate would report green for every regression it
+        # exists to catch.
+        shell: bash
+        run: |
+          set -eo pipefail
+          lca eval --env test --json | tee eval_result.json
+
+      - name: upload eval result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-result
+          path: eval_result.json
+
+  langsmith:
+    # Only when a key is configured, and never blocking. The offline gate above
+    # is the one that must always run; this pushes the same golden set to
+    # LangSmith so hosted evaluation and CI measure one definition of correct.
+    runs-on: ubuntu-latest
+    needs: gate
+    if: github.ref == 'refs/heads/main'
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,langsmith]"
+      - name: push the dataset
+        env:
+          LCA_LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+          LCA_TRACING__BACKEND: langsmith
+        run: lca eval --env test --push-dataset
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: dependency audit
+        run: pip-audit --strict
+
+      - name: the prod guard actually guards
+        # An assertion, not a smoke test: a build where prod would start with
+        # the development signing secret must not reach a registry.
+        run: |
+          if lca status --env prod; then
+            echo "prod accepted development settings"; exit 1
+          fi
+          echo "prod refused development settings, as it should"
+
+  image:
+    runs-on: ubuntu-latest
+    needs: [quality, gate]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: build
+        run: docker build -t lcagent:ci .
+
+      - name: the image answers a question
+        # Building is not running. This asks the container a real question and
+        # checks the answer and its citation -- a wheel that shipped without the
+        # golden set or the corpus fails right here.
+        run: |
+          docker run --rm -e LCA_ENV=test lcagent:ci \
+            lca ask "What is the Standard tier ingest rate per GB?" --env test | tee out.txt
+          grep -q '0.18' out.txt
+          grep -q 'pricing' out.txt

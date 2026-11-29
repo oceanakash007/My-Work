@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{How stable are college earnings outcomes? Variance components, sampling noise and out-of-sample prediction in the College Scorecard}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} The US College Scorecard publishes the median earnings of former students for each institution, and these figures are widely used to compare colleges. Institution-level statistics can be noisy, especially for small cohorts, which may distort rankings.
+
+\noindent\textbf{Methods.} We analysed \RN{} institution--year observations for \RNInst{} institutions (\RYears), measuring median earnings ten years after entry among federally aided students. We decomposed variation in log earnings into persistent between-institution differences and year-to-year variation, modelled the year-to-year variation as genuine change plus sampling noise inversely proportional to cohort size, examined rank stability, and compared five predictors of each institution's 2014 earnings from earlier years.
+
+\noindent\textbf{Results.} Persistent differences dominated: a single year's earnings had a reliability of \RIccAll{} overall (\RIccLt{} for less-than-two-year, \RIccTwo{} for two-year and \RIccFour{} for four-year institutions). The between-institution standard deviation was about \RBsdFour\% for four-year institutions. Year-to-year standard deviation fell from about \RSdSmall\% for cohorts of 50 to \RSdLarge\% for cohorts of \num{2000}. Spearman correlations between consecutive years were \RRankCorrMin{} to \RRankCorrMax{}, and \RTopDecileStay\% of four-year colleges in the top earnings decile in 2013 remained there in 2014. The most recent year predicted 2014 best (mean absolute error \RMaeLast{} log points), better than the multi-year mean (\RMaeMean{}) or empirical-Bayes estimates (\RMaeEb{}).
+
+\noindent\textbf{Conclusions.} Institution-level earnings in the Scorecard are highly reliable and rankings are stable, with noise mattering mainly for the small cohorts that the Scorecard largely suppresses. Because adjacent years may share students and outcomes drift, the latest figure is the best guide to the next one. These descriptive outcomes, however, mix institutional effects with the composition of entering students.
+\end{abstract}
+
+\keywords{College Scorecard; higher education; earnings; reliability; variance components; empirical Bayes; institutional rankings}
+
+\section{Introduction}
+
+The College Scorecard, launched in 2015, reports outcomes such as earnings and employment for students who received federal financial aid at almost every US postsecondary institution \citep{doe2015scorecard}. Prospective students, journalists and policymakers use these figures to compare institutions. Comparisons of institutional performance are, however, vulnerable to noise: small institutions produce extreme values by chance, so league tables can mislead \citep{goldstein1996league, wainer2007most, spiegelhalter2005funnel}, as found for school accountability measures \citep{kane2002promise}.
+
+Earnings differences across colleges also reflect who enrols as much as what colleges do \citep{dale2002estimating, chetty2020income, hoxby2019productivity}. This paper asks a prior question: how much of the reported variation is persistent, how much is year-to-year noise, and how best to predict an institution's next figure. The catalogue question that motivated it, how much variation is institutional versus intake, cannot be answered with these data, which contain no measures of student intake; we return to it in the Discussion.
+
+\section{Methods}
+
+\subsection{Data}
+
+The extract, distributed in the R \texttt{causaldata} package \citep{huntington2021effect}, contains \RNRaw{} institution--year records with the median earnings of federally aided students who entered ten years earlier and had positive earnings, the numbers of such students working and not working, and the institution's predominant degree. We kept records with earnings and cohort counts (\RN{} observations from \RNInst{} institutions); cohort sizes ranged from \RMinN{} (smaller cohorts are suppressed) with a median of \RMedianN{}. Institutions were classified by their most recent predominant degree (\RNLevelChanged{} changed classification).
+
+\subsection{Variance components and noise}
+
+After subtracting year means, log median earnings were decomposed into between-institution and within-institution (year-to-year) variance by one-way random-effects analysis of variance for unbalanced data \citep{searle1992variance}. Single-year reliability is the between-institution share. Within-institution squared deviations (corrected for degrees of freedom) were regressed on the reciprocal of cohort size, separating a constant component of genuine year-to-year change ($a$) from sampling noise ($b/n$).
+
+\subsection{Stability and prediction}
+
+Rank stability was measured by Spearman correlations between consecutive years and by persistence in the top decile. Each institution's 2014 earnings (relative to the 2014 mean) were predicted from 2007--2013 by: the 2013 value; the mean of all earlier years; an empirical-Bayes estimate combining earlier years with precision weights $1/(a+b/n)$ and shrinking towards the institution-type mean \citep{morris1983parametric}; the 2013 value shrunk towards the institution's own mean according to its noise; and the institution-type mean. Accuracy was measured by mean absolute error with bootstrap intervals. Analyses used Python with NumPy, pandas and SciPy (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Variance components}
+
+Persistent differences between institutions dominated (Table~\ref{tab:components}). Median earnings were \$\RMedLt{} at less-than-two-year, \$\RMedTwo{} at two-year and \$\RMedFour{} at four-year institutions, with between-institution standard deviations of about \RBsdLt\%, \RBsdTwo\% and \RBsdFour\% respectively. Year-to-year variation was much smaller, so a single year's figure had a reliability of \RIccLt{} to \RIccFour{}. The employment rate was similarly reliable (\RIccEmp{}).
+
+\input{generated/components.tex}
+
+Year-to-year variation fell with cohort size as expected from sampling noise (Figure~\ref{fig:noise}): the estimated standard deviation was about \RSdSmall\% for cohorts of 50 and \RSdLarge\% for cohorts of \num{2000} or more, where it approached the floor of genuine change.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{noise}
+\caption{Within-institution standard deviation of log earnings by cohort size (binned) and the fitted model of genuine year-to-year change plus sampling noise.}
+\label{fig:noise}
+\end{figure}
+
+\subsection{Rank stability}
+
+Rankings were very stable: Spearman correlations between consecutive years ranged from \RRankCorrMin{} to \RRankCorrMax{}, and \RTopDecileStay\% of four-year institutions in the top decile in 2013 remained there in 2014. Small cohorts (fewer than 100 students) made up \RPctSmallAll\% of institutions in 2014 and \RPctSmallExtreme\% of those with the most extreme earnings, so the suppression rule largely prevents noise-driven extremes.
+
+\subsection{Prediction}
+
+The 2013 value predicted 2014 earnings most accurately (Table~\ref{tab:prediction}): mean absolute error \RMaeLast{} log points, compared with \RMaeShrunk{} when shrunk towards the institution's mean, \RMaeEb{} for the empirical-Bayes estimate, \RMaeMean{} for the multi-year mean and \RMaeType{} for the type mean. Only \RNSmallPred{} institutions had cohorts below 100, so predictions for small institutions were too few to assess.
+
+\input{generated/prediction.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+The earnings figures in the College Scorecard are dominated by persistent differences between institutions, and rankings change little from year to year. Sampling noise is real for small cohorts, but the Scorecard's suppression of small cohorts means it rarely affects published comparisons. Averaging over years or shrinking towards a group mean does not improve prediction of the next figure; the most recent figure is best.
+
+\subsection{Interpretation}
+
+The superiority of the most recent figure suggests that institutional earnings drift over time, with genuine change accumulating across years, and possibly that figures for adjacent years are based on overlapping groups of students. Averaging over earlier years therefore adds out-of-date information. In settings with smaller groups, such as schools or hospitals, shrinkage typically helps \citep{kane2002promise, spiegelhalter2005funnel}; here, cohorts are large enough that noise is a minor component.
+
+High reliability does not imply validity as a measure of institutional quality. Differences in earnings largely reflect the composition of entering students, field of study and local labour markets \citep{dale2002estimating, chetty2020income}. The intended question for this project, separating institutional from intake effects, requires student-level characteristics (such as admission test scores or family income) that are not in this extract.
+
+\subsection{Strengths and limitations}
+
+Strengths include the full set of institutions over six years, a transparent decomposition of variance, an explicit noise model and out-of-sample prediction. Limitations: the outcome covers only federally aided students with positive earnings; cohort sizes include students not working, which only approximate the number contributing to the median; the noise model assumes noise proportional to $1/n$; the prediction exercise uses one test year; and the data contain no information on student intake.
+
+\section{Conclusions}
+
+College Scorecard earnings are reliable and stable at the institution level, and the latest figure is the best predictor of the next. Users should nonetheless interpret differences as descriptive, not as measures of the value institutions add.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} College Scorecard extract (\texttt{scorecard}) from the R \texttt{causaldata} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public institution-level data; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Development and external validation of a recurrence-free survival model for node-positive breast cancer: Cox regression versus random survival forests}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Prognostic models for breast cancer are often developed in one population and applied in another, yet external validation that separates discrimination from calibration remains uncommon, and claims that machine-learning methods outperform regression are frequently made without it.
+
+\noindent\textbf{Methods.} We developed models for 5-year recurrence-free survival (RFS) in \RNDev{} node-positive patients from the Rotterdam tumour bank (\REventsDev{} events) and validated them in \RNVal{} patients from the German Breast Cancer Study Group (GBSG) trial (\REventsVal{} events). Candidate models were a nodes-only Cox model, a full Cox model with nine clinicopathological predictors, a ridge-penalised Cox model, and a random survival forest. Performance in GBSG was summarised by Harrell's and Uno's concordance, time-dependent area under the curve (AUC), Brier score, observed-to-expected (O/E) ratio, calibration slope and net benefit, with 95\% intervals from \RNBootValid{} bootstrap resamples.
+
+\noindent\textbf{Results.} The full Cox model had Uno's C of \RValCoxFullUnoCCi{} and 5-year AUC of \RValCoxFullAucTCi{} in GBSG, with an O/E ratio of \RValCoxFullOeRatioCi{} and calibration slope of \RValCoxFullCalSlopeCi{}. The random survival forest did not discriminate better (difference in Uno's C \RDiffRandomUnoCCi{}). Ridge penalisation chosen by cross-validated concordance left discrimination unchanged but produced a calibration slope of \RValRidgeCoxCalSlopeCi{}, indicating predictions that were too conservative. All models offered net benefit over treating everyone only at threshold risks above about 30\%.
+
+\noindent\textbf{Conclusions.} A conventional Cox model transported well to an external trial population despite a markedly different case mix, and a random survival forest offered no measurable advantage. Penalisation tuned for discrimination can degrade calibration and should be tuned and checked with calibration in view.
+\end{abstract}
+
+\keywords{breast cancer; prognostic model; external validation; calibration; Cox regression; random survival forest; TRIPOD}
+
+\section{Introduction}
+
+Decisions about adjuvant therapy in early breast cancer rest on estimates of the risk of recurrence. Many prognostic models have been proposed for this purpose, but a model that performs well in the data used to build it may perform poorly elsewhere, because of overfitting, differences in case mix, or differences in how predictors and outcomes are measured \citep{steyerberg2019clinical}. External validation, the assessment of a fixed model in data that played no part in its development, is the only direct evidence of transportability \citep{royston2013external}.
+
+Two aspects of performance need to be distinguished. Discrimination, usually measured by a concordance statistic, describes whether patients who experience the event earlier are assigned higher risk. Calibration describes whether predicted risks agree with observed risks in absolute terms. A model can discriminate well and still be badly calibrated, and miscalibration can lead to harmful decisions even when ranking is good \citep{vancalster2019calibration}.
+
+At the same time, flexible machine-learning methods such as random survival forests \citep{ishwaran2008random} are increasingly applied to prognostic problems, often with claims of improved accuracy. Such comparisons are informative only when made on external data, with uncertainty quantified and with calibration reported alongside discrimination.
+
+The Rotterdam tumour bank \citep{foekens2000urokinase} and the German Breast Cancer Study Group (GBSG) trial \citep{schumacher1994gbsg} provide a well-known setting for this question: both record standard clinicopathological predictors and recurrence-free survival, but they differ in era, selection and case mix. \citet{royston2013external} used these cohorts to illustrate principles of external validation for Cox models. Here we extend that setting in three directions: we compare a regression model with a random survival forest under identical development and validation conditions, we examine the effect of penalisation on transported calibration, and we assess clinical utility with decision curves. The study is reported following the TRIPOD statement \citep{collins2015tripod}.
+
+\section{Methods}
+
+\subsection{Data sources and participants}
+
+The development cohort comprised patients from the Rotterdam tumour bank, which includes 2,982 primary breast cancer patients treated between 1978 and 1993 \citep{foekens2000urokinase}. The validation cohort comprised 686 patients with complete data from the GBSG 2 trial, a randomised $2\times2$ trial of hormonal treatment and chemotherapy duration in node-positive disease \citep{schumacher1994gbsg}. Because GBSG enrolled only node-positive patients, the development cohort was restricted to Rotterdam patients with at least one positive lymph node, leaving \RNDev{} patients. Both datasets were obtained from the public distribution of the R \texttt{survival} package via the Rdatasets mirror; exact files are identified by their SHA-256 checksums in the accompanying repository.
+
+\subsection{Outcome}
+
+The outcome was recurrence-free survival: time from surgery to recurrence or death from any cause, whichever occurred first. In Rotterdam, patients with a recurrence were assigned their recurrence time; patients without recurrence who died were assigned an event at the time of death; other patients were censored at last follow-up. GBSG provides RFS directly. To align follow-up, both cohorts were administratively censored at 7 years, the longest follow-up common to both. The prediction horizon was 5 years.
+
+\subsection{Predictors}
+
+Nine predictors available in both cohorts were used: age, menopausal status, tumour size, histological grade, number of positive lymph nodes, progesterone receptor (PgR) and oestrogen receptor (ER) concentrations, and hormonal therapy. Tumour size is recorded in three bands in Rotterdam and in millimetres in GBSG; GBSG sizes were mapped to the same bands ($\leq$20, 20--50, $>$50 mm). Rotterdam records no grade 1 tumours, so grade was coded as grade 3 versus grade 1--2. Positive nodes entered as $\log(\text{nodes})$, receptor concentrations as $\log(1+\text{fmol/l})$, and age as a centred quadratic. These transformations were fixed before any model was fitted and follow established practice for these predictors \citep{sauerbrei1999building}. There were no missing values in either cohort after harmonisation.
+
+\subsection{Sample size}
+
+The development cohort contained \REventsDev{} events for ten model parameters, about \REpp{} events per parameter, well above the levels at which overfitting of a Cox model of this size is a material concern \citep{riley2019minimum}. The validation cohort contained \REventsVal{} events, above the commonly recommended minimum of 100 events for external validation.
+
+\subsection{Models}
+
+Four models were developed on the Rotterdam cohort. (i) A \emph{nodes-only Cox model} served as a simple clinical reference. (ii) A \emph{full Cox proportional hazards model} \citep{cox1972regression} included all nine predictors. (iii) A \emph{ridge-penalised Cox model} used the same predictors with an $\ell_2$ penalty selected from $\{0, 0.01, 0.05, 0.1, 0.5\}$ by five-fold cross-validated concordance on the development cohort (Table~\ref{tab:penalty_cv}); the selected penalty was \RRidgePenalty{}. (iv) A \emph{random survival forest} \citep{ishwaran2008random} with 500 trees, a minimum of 15 patients per terminal node, and $\sqrt{p}$ candidate predictors per split, using the same transformed predictors. Forest settings were fixed in advance and not tuned on validation data.
+
+Predicted 5-year risk was $1-\hat S(5\,\text{years}\mid x)$, using the Breslow baseline survival for Cox models and the ensemble survival function for the forest.
+
+\subsection{Internal validation}
+
+For the full Cox model, optimism in the concordance index was estimated with Harrell's bootstrap procedure \citep{harrell1996multivariable} using \num{200} resamples: the model was refitted in each resample, and the average drop in concordance from the resample to the original data was subtracted from the apparent concordance.
+
+\subsection{External validation measures}
+
+Each fitted model was applied unchanged to GBSG. Discrimination was summarised by Harrell's C, Uno's C truncated at 5 years \citep{uno2011cstatistics}, and the cumulative/dynamic time-dependent AUC at 5 years. Overall accuracy was summarised by the inverse-probability-of-censoring weighted Brier score at 5 years and the integrated Brier score (IBS) over years 1--5 \citep{graf1999assessment}. Calibration-in-the-large was assessed with the O/E ratio, the Kaplan--Meier estimate of 5-year risk divided by the mean predicted risk. The calibration slope was estimated by Cox regression of the validation outcome on the model's linear predictor (for the forest, $\log\{-\log \hat S(5\,\text{years}\mid x)\}$); a slope below 1 indicates predictions that are too extreme and a slope above 1 predictions that are too moderate \citep{royston2013external}. Calibration was also displayed as mean predicted against Kaplan--Meier observed risk within quintiles of predicted risk. Clinical utility was assessed with decision curve analysis \citep{vickers2006decision}, computing net benefit at the 5-year horizon with Kaplan--Meier estimates of risk among patients above each threshold.
+
+\subsection{Statistical analysis}
+
+Uncertainty for every validation measure was quantified with 95\% percentile intervals from \RNBootValid{} bootstrap resamples of GBSG patients. Differences between models were estimated on the same resamples (paired bootstrap). Analyses used Python with lifelines \citep{davidsonpilon2019lifelines} and scikit-survival \citep{polsterl2020scikit}. The complete pipeline, from data download to this manuscript's tables and figures, runs with a single command; all numbers in the text are generated by the code (total run time \RRuntimeMin{} minutes on two CPU cores).
+
+\section{Results}
+
+\subsection{Participants}
+
+Table~\ref{tab:table1} compares the cohorts. The development cohort had a higher event rate within 7 years and a strikingly higher proportion of grade 3 tumours, reflecting differences in grading practice as well as case mix; it also had more large tumours and fewer patients on hormonal therapy. The Kaplan--Meier observed 5-year RFS risk was \RDevObservedRisk{} in Rotterdam and \RValObservedRiskCi{} in GBSG (Figure~\ref{fig:km}).
+
+\input{generated/table1.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{km_cohorts}
+\caption{Kaplan--Meier estimates of recurrence-free survival in the development (Rotterdam, node-positive) and validation (GBSG) cohorts, with 95\% pointwise confidence bands.}
+\label{fig:km}
+\end{figure}
+
+\subsection{Model development}
+
+Table~\ref{tab:hazard_ratios} and Figure~\ref{fig:hr} show the full Cox model. Number of positive nodes was the strongest predictor, followed by tumour size, postmenopausal status and grade; hormonal therapy was associated with lower hazard, and ER concentration with modestly lower hazard. The apparent concordance in the development cohort was \RInternalCApparent{}; the bootstrap optimism was \RInternalCOptimism{}, giving an optimism-corrected concordance of \RInternalCCorrected{}. Ridge penalties changed cross-validated concordance only in the fourth decimal place (Table~\ref{tab:penalty_cv}).
+
+\input{generated/hazard_ratios.tex}
+\input{generated/penalty_cv.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\linewidth]{hazard_ratios}
+\caption{Hazard ratios with 95\% confidence intervals from the full Cox model fitted to the Rotterdam node-positive cohort.}
+\label{fig:hr}
+\end{figure}
+
+\subsection{External validation}
+
+Tables~\ref{tab:performance} and~\ref{tab:calibration_table} report performance in GBSG. The full Cox model achieved Uno's C of \RValCoxFullUnoCCi{} and 5-year AUC of \RValCoxFullAucTCi{}, close to its optimism-corrected internal concordance, indicating little loss of discrimination on transport. The nodes-only model discriminated clearly worse: its Uno's C differed from that of the full model by \RDiffNodesUnoCCi{} (Table~\ref{tab:paired}).
+
+\input{generated/performance.tex}
+\input{generated/calibration_table.tex}
+\input{generated/paired.tex}
+
+The random survival forest had Uno's C of \RValRandomSurvivalForestUnoCCi{}; the paired difference from the full Cox model was \RDiffRandomUnoCCi{}, and the difference in integrated Brier score was \RDiffRandomIbsCi{}. Neither interval excludes zero, so there was no evidence that the forest discriminated or predicted more accurately.
+
+Calibration-in-the-large was good for all multivariable models: the O/E ratio was \RValCoxFullOeRatioCi{} for the full Cox model and \RValRandomSurvivalForestOeRatioCi{} for the forest, despite the lower event rate in GBSG. The calibration slope of the full Cox model was \RValCoxFullCalSlopeCi{}, consistent with no overfitting. The ridge model, in contrast, had a slope of \RValRidgeCoxCalSlopeCi{}: shrinking coefficients towards zero made predictions too moderate in the external data. Figure~\ref{fig:cal} shows calibration by risk quintile for the full Cox model and the forest.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{calibration}
+\caption{Calibration in the GBSG validation cohort: mean predicted 5-year risk against Kaplan--Meier observed risk (95\% CI) within quintiles of predicted risk. The dotted line is perfect calibration.}
+\label{fig:cal}
+\end{figure}
+
+\subsection{Clinical utility}
+
+Figure~\ref{fig:dca} shows decision curves. Because the 5-year risk in GBSG was about one half, treating all patients is a strong default at low thresholds: at a threshold of 20\% the net benefit of the full Cox model (\RNbCoxTwoZero{}) equalled that of treating all (\RNbAllTwoZero{}). At higher thresholds the models added benefit; at 40\% net benefit was \RNbCoxFourZero{} for the Cox model and \RNbRsfFourZero{} for the forest, against \RNbAllFourZero{} for treating all.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{decision_curve}
+\caption{Decision curves for 5-year recurrence-free survival in GBSG. Net benefit is computed with Kaplan--Meier estimates of risk among patients above each threshold.}
+\label{fig:dca}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+A Cox model with standard clinicopathological predictors, developed in the Rotterdam tumour bank, transported to the GBSG trial population with discrimination close to its internally validated value and with good calibration, although the two cohorts differ markedly in event rate and in the recorded distribution of grade. A random survival forest developed under identical conditions did not discriminate or predict more accurately. Ridge penalisation selected for cross-validated concordance did not improve discrimination and made external predictions too moderate.
+
+\subsection{Interpretation}
+
+The near-equality of the regression model and the forest is plausible for this problem. With nine predictors, most of them binary or ordinal, and a well-specified transformation of the continuous ones, there is limited non-linear or interaction structure for a forest to exploit, and a forest pays for its flexibility in variance. Comparisons that report the opposite are often based on internal validation or on a single split, where flexible models benefit more from optimistic evaluation.
+
+The penalisation result illustrates a general point. Concordance is insensitive to monotone transformations of the risk score, so a penalty chosen to maximise concordance is nearly unconstrained with respect to calibration; here it was chosen at a value that shrank coefficients enough to depress the calibration slope. With almost one hundred events per parameter, penalisation was unnecessary, and choosing it by a calibration-aware criterion such as the partial likelihood would have been preferable.
+
+Good calibration-in-the-large despite different event rates indicates that most of the difference in observed risk between cohorts is explained by the predictors. The difference in grade distribution is, however, too large to reflect case mix alone and probably reflects grading practice; a model relying more heavily on grade would likely have transported less well.
+
+\subsection{Strengths and limitations}
+
+Strengths include a genuinely external validation cohort from a different country, era and study design; pre-specified predictors and transformations; uncertainty on every measure with paired comparisons between models; and a fully reproducible pipeline in which all reported numbers are generated by code. Limitations are as follows. Both cohorts were treated decades ago, and current adjuvant therapy, including targeted therapy for HER2-positive disease, differs substantially; the absolute risks reported here should not be used clinically. Important modern predictors, including HER2 status, Ki-67 and genomic signatures, were not available. GBSG is a trial population and may be healthier than routine practice. Hormonal therapy was randomised in GBSG but not in Rotterdam, so its coefficient should not be interpreted causally. Finally, competing risks were not separated, because RFS combines recurrence and death.
+
+\subsection{Implications}
+
+For prognostic modelling with a modest number of well-understood predictors, a carefully specified Cox model remains a strong default, and claims of superiority for machine-learning alternatives should be supported by external validation with calibration and paired uncertainty. When penalisation is used, the tuning criterion should reflect calibration as well as discrimination.
+
+\section{Conclusions}
+
+A clinicopathological Cox model for recurrence-free survival in node-positive breast cancer transported well from the Rotterdam cohort to the GBSG trial. A random survival forest offered no measurable advantage, and penalisation tuned for concordance harmed calibration. External validation reporting both discrimination and calibration, with paired uncertainty, should be the standard for comparing such methods.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} Both datasets are publicly available from the R \texttt{survival} package, distributed through the Rdatasets repository (\url{https://vincentarelbundock.github.io/Rdatasets/}). The analysis code records the download URL and SHA-256 checksum of each file.
+
+\noindent\textbf{Code availability.} All code, tests and the scripts that generate this manuscript's tables and figures are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of publicly available, de-identified data. [Confirm with your institution whether ethical review is required.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

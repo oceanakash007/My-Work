@@ -1,0 +1,22 @@
+# A minimal collector: accept OTLP over HTTP, log the spans. Enough to confirm
+# tracing is wired up before pointing it at a real backend.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+    timeout: 5s
+
+exporters:
+  debug:
+    verbosity: normal
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [debug]

@@ -1,0 +1,10 @@
+{
+  "rd:tsibble/tourism": {
+    "bytes": 1429787,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/tsibble/tourism.html",
+    "file": "raw/tsibble__tourism.csv",
+    "retrieved_utc": "2026-11-21T21:01:44Z",
+    "sha256": "80fea92d524abad94e0957a9c79de72ee9f265f02732bb5f696ff0d1093f10e3",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/tsibble/tourism.csv"
+  }
+}

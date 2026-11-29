@@ -1,0 +1,9 @@
+seed: 2026
+data:
+  experiment: rd:causaldata/nsw_mixtape
+  observational: rd:causaldata/cps_mixtape
+analysis:
+  n_boot: 200
+  ps_clip: 0.001
+  trim: [0.1, 0.9]
+  caliper_sd: 0.2

@@ -1,0 +1,589 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:geepack/muscatine"
+      },
+      "analysis": {
+        "quadrature_nodes": 30,
+        "n_boot": 200
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "gee_seconds": 4.6,
+      "glmm_seconds": 6.36,
+      "total_seconds": 13.1
+    }
+  },
+  "scalars": {
+    "n_children": {
+      "value": 4856,
+      "text": "4,856",
+      "note": ""
+    },
+    "n_obs": {
+      "value": 9856,
+      "text": "9,856",
+      "note": ""
+    },
+    "pct_missing": {
+      "value": 32.34486545853926,
+      "text": "32.3",
+      "note": ""
+    },
+    "prev_obs": {
+      "value": 21.428571428571427,
+      "text": "21.4",
+      "note": ""
+    },
+    "pct_complete": {
+      "value": 36.4497528830313,
+      "text": "36.4",
+      "note": ""
+    },
+    "miss_or_t2": {
+      "value": 1.085828096884518,
+      "text": "1.09",
+      "note": ""
+    },
+    "miss_or_t2_lo": {
+      "value": 0.901859149262286,
+      "text": "0.90",
+      "note": ""
+    },
+    "miss_or_t2_hi": {
+      "value": 1.3073246048989864,
+      "text": "1.31",
+      "note": ""
+    },
+    "miss_or_t2_ci": {
+      "value": null,
+      "text": "1.09 (95% CI 0.90 to 1.31)",
+      "note": ""
+    },
+    "miss_or_t3": {
+      "value": 1.2369119837824547,
+      "text": "1.24",
+      "note": ""
+    },
+    "miss_or_t3_lo": {
+      "value": 1.033832659730068,
+      "text": "1.03",
+      "note": ""
+    },
+    "miss_or_t3_hi": {
+      "value": 1.4798828816494491,
+      "text": "1.48",
+      "note": ""
+    },
+    "miss_or_t3_ci": {
+      "value": null,
+      "text": "1.24 (95% CI 1.03 to 1.48)",
+      "note": ""
+    },
+    "gee_exch_corr": {
+      "value": 0.5435596197599014,
+      "text": "0.54",
+      "note": ""
+    },
+    "ar1_corr": {
+      "value": 0.5798585357970267,
+      "text": "0.58",
+      "note": ""
+    },
+    "sigma": {
+      "value": 3.6187246955513745,
+      "text": "3.62",
+      "note": ""
+    },
+    "sigma_lo": {
+      "value": 3.3075956531899644,
+      "text": "3.31",
+      "note": ""
+    },
+    "sigma_hi": {
+      "value": 3.9298537379127847,
+      "text": "3.93",
+      "note": ""
+    },
+    "sigma_ci": {
+      "value": null,
+      "text": "3.62 (95% CI 3.31 to 3.93)",
+      "note": ""
+    },
+    "icc_latent": {
+      "value": 0.79921508734664,
+      "text": "0.80",
+      "note": ""
+    },
+    "attenuation_theory": {
+      "value": 0.425286632950522,
+      "text": "0.43",
+      "note": ""
+    },
+    "ratio_female": {
+      "value": 0.43315050226845825,
+      "text": "0.43",
+      "note": ""
+    },
+    "ratio_age": {
+      "value": 0.4284253602224122,
+      "text": "0.43",
+      "note": ""
+    },
+    "or_female_gee": {
+      "value": 1.1243089570984885,
+      "text": "1.12",
+      "note": ""
+    },
+    "or_female_gee_lo": {
+      "value": 0.9780524848303481,
+      "text": "0.98",
+      "note": ""
+    },
+    "or_female_gee_hi": {
+      "value": 1.2924363984731913,
+      "text": "1.29",
+      "note": ""
+    },
+    "or_female_gee_ci": {
+      "value": null,
+      "text": "1.12 (95% CI 0.98 to 1.29)",
+      "note": ""
+    },
+    "or_female_glmm": {
+      "value": 1.3106237593103502,
+      "text": "1.31",
+      "note": ""
+    },
+    "or_female_glmm_lo": {
+      "value": 0.9486204769634581,
+      "text": "0.95",
+      "note": ""
+    },
+    "or_female_glmm_hi": {
+      "value": 1.8107711990018152,
+      "text": "1.81",
+      "note": ""
+    },
+    "or_female_glmm_ci": {
+      "value": null,
+      "text": "1.31 (95% CI 0.95 to 1.81)",
+      "note": ""
+    },
+    "wald_sex_age_chi2": {
+      "value": 0.9605557800645843,
+      "text": "1.0",
+      "note": ""
+    },
+    "wald_sex_age_p": {
+      "value": 0.6186114619593115,
+      "text": "0.619",
+      "note": ""
+    },
+    "n_cc_children": {
+      "value": 1770,
+      "text": "1,770",
+      "note": ""
+    },
+    "prev_M_6": {
+      "value": 11.083800056383115,
+      "text": "11.1",
+      "note": ""
+    },
+    "cond_M_6": {
+      "value": 0.6823745964249406,
+      "text": "0.7",
+      "note": ""
+    },
+    "prevcc_M_6": {
+      "value": 12.207331333645435,
+      "text": "12.2",
+      "note": ""
+    },
+    "prev_M_12": {
+      "value": 22.93953852337082,
+      "text": "22.9",
+      "note": ""
+    },
+    "cond_M_12": {
+      "value": 4.807971797841925,
+      "text": "4.8",
+      "note": ""
+    },
+    "prevcc_M_12": {
+      "value": 22.553737985775456,
+      "text": "22.6",
+      "note": ""
+    },
+    "prev_M_18": {
+      "value": 16.450817360389138,
+      "text": "16.5",
+      "note": ""
+    },
+    "cond_M_18": {
+      "value": 1.9580356930812743,
+      "text": "2.0",
+      "note": ""
+    },
+    "prevcc_M_18": {
+      "value": 15.563189105839795,
+      "text": "15.6",
+      "note": ""
+    },
+    "prev_F_6": {
+      "value": 13.499157230869221,
+      "text": "13.5",
+      "note": ""
+    },
+    "cond_F_6": {
+      "value": 1.086760507698521,
+      "text": "1.1",
+      "note": ""
+    },
+    "prevcc_F_6": {
+      "value": 11.664700021629685,
+      "text": "11.7",
+      "note": ""
+    },
+    "prev_F_12": {
+      "value": 25.07606212593082,
+      "text": "25.1",
+      "note": ""
+    },
+    "cond_F_12": {
+      "value": 6.208716733502719,
+      "text": "6.2",
+      "note": ""
+    },
+    "prevcc_F_12": {
+      "value": 22.06051454421727,
+      "text": "22.1",
+      "note": ""
+    },
+    "prev_F_18": {
+      "value": 21.135067244684016,
+      "text": "21.1",
+      "note": ""
+    },
+    "cond_F_18": {
+      "value": 3.924092882776662,
+      "text": "3.9",
+      "note": ""
+    },
+    "prevcc_F_18": {
+      "value": 18.057406696498877,
+      "text": "18.1",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.21833333333333332,
+      "text": "0.2",
+      "note": ""
+    },
+    "glmm_loglik": {
+      "value": -4342.315652482366,
+      "text": "-4342.3",
+      "note": ""
+    }
+  },
+  "tables": {
+    "patterns": {
+      "caption": "Missing-data patterns across the three surveys (O observed, - missing)",
+      "rows": [
+        {
+          "Pattern": "O O O",
+          "Children": 1770,
+          "Share": 0.3644975288
+        },
+        {
+          "Pattern": "O - -",
+          "Children": 756,
+          "Share": 0.1556836903
+        },
+        {
+          "Pattern": "- O O",
+          "Children": 645,
+          "Share": 0.1328253707
+        },
+        {
+          "Pattern": "O O -",
+          "Children": 631,
+          "Share": 0.1299423394
+        },
+        {
+          "Pattern": "- - O",
+          "Children": 500,
+          "Share": 0.1029654036
+        },
+        {
+          "Pattern": "- O -",
+          "Children": 370,
+          "Share": 0.0761943987
+        },
+        {
+          "Pattern": "O - O",
+          "Children": 184,
+          "Share": 0.0378912685
+        }
+      ]
+    },
+    "mechanism": {
+      "caption": "Does earlier obesity predict missing the next survey? Logistic regression adjusted for sex and age",
+      "rows": [
+        {
+          "Survey": 2,
+          "Children observed at previous survey": 3341,
+          "Missing at this survey": "28.1%",
+          "OR for missing if obese before": 1.0858280969,
+          "Lower 95%": 0.9018591493,
+          "Upper 95%": 1.3073246049,
+          "p": 0.3846464233
+        },
+        {
+          "Survey": 3,
+          "Children observed at previous survey": 3416,
+          "Missing at this survey": "29.3%",
+          "OR for missing if obese before": 1.2369119838,
+          "Lower 95%": 1.0338326597,
+          "Upper 95%": 1.4798828816,
+          "p": 0.0201477114
+        }
+      ]
+    },
+    "coefficients": {
+      "caption": "Log-odds coefficients (robust or model-based SE): marginal GEE models and the random-intercept logistic model",
+      "rows": [
+        {
+          "Term": "Intercept (boys, age 12)",
+          "GEE independence": "-1.213 (0.055)",
+          "GEE exchangeable": "-1.212 (0.051)",
+          "GEE AR(1)": "-1.206 (0.051)",
+          "GLMM (subject-specific)": "-2.986 (0.154)",
+          "Ratio GEE/GLMM": 0.4058547237
+        },
+        {
+          "Term": "Female",
+          "GEE independence": "0.096 (0.077)",
+          "GEE exchangeable": "0.117 (0.071)",
+          "GEE AR(1)": "0.105 (0.071)",
+          "GLMM (subject-specific)": "0.271 (0.165)",
+          "Ratio GEE/GLMM": 0.4331505023
+        },
+        {
+          "Term": "Age (per 2 years from 12)",
+          "GEE independence": "0.065 (0.031)",
+          "GEE exchangeable": "0.076 (0.027)",
+          "GEE AR(1)": "0.083 (0.027)",
+          "GLMM (subject-specific)": "0.178 (0.058)",
+          "Ratio GEE/GLMM": 0.4284253602
+        },
+        {
+          "Term": "Age squared",
+          "GEE independence": "-0.073 (0.016)",
+          "GEE exchangeable": "-0.071 (0.014)",
+          "GEE AR(1)": "-0.072 (0.014)",
+          "GLMM (subject-specific)": "-0.162 (0.029)",
+          "Ratio GEE/GLMM": 0.4392542145
+        },
+        {
+          "Term": "Female x age",
+          "GEE independence": "-0.009 (0.043)",
+          "GEE exchangeable": "0.014 (0.037)",
+          "GEE AR(1)": "0.005 (0.037)",
+          "GLMM (subject-specific)": "0.041 (0.081)",
+          "Ratio GEE/GLMM": 0.3397433052
+        },
+        {
+          "Term": "Female x age squared",
+          "GEE independence": "0.015 (0.023)",
+          "GEE exchangeable": "0.017 (0.019)",
+          "GEE AR(1)": "0.014 (0.019)",
+          "GLMM (subject-specific)": "0.036 (0.041)",
+          "Ratio GEE/GLMM": 0.4637398514
+        }
+      ]
+    },
+    "prevalence": {
+      "caption": "Prevalence of obesity by age and sex: observed and model-based",
+      "rows": [
+        {
+          "Sex": "Boys",
+          "Age": 6,
+          "Observed": 0.0793650794,
+          "GEE (available data)": 0.1108380006,
+          "Lower 95%": 0.0875649161,
+          "Upper 95%": 0.1393519381,
+          "GEE (complete cases)": 0.1220733133,
+          "GLMM population-averaged": 0.108680804,
+          "GLMM typical child (b = 0)": 0.006823746
+        },
+        {
+          "Sex": "Boys",
+          "Age": 8,
+          "Observed": 0.171388102,
+          "GEE (available data)": 0.1611896044,
+          "Lower 95%": 0.1420072275,
+          "Upper 95%": 0.1824122524,
+          "GEE (complete cases)": 0.1688837922,
+          "GLMM population-averaged": 0.1611162335,
+          "GLMM typical child (b = 0)": 0.0181495318
+        },
+        {
+          "Sex": "Boys",
+          "Age": 10,
+          "Observed": 0.2099827883,
+          "GEE (available data)": 0.2043633823,
+          "Lower 95%": 0.187773703,
+          "Upper 95%": 0.2220181102,
+          "GEE (complete cases)": 0.2063384224,
+          "GLMM population-averaged": 0.2046670586,
+          "GLMM typical child (b = 0)": 0.0346954633
+        },
+        {
+          "Sex": "Boys",
+          "Age": 12,
+          "Observed": 0.2355008787,
+          "GEE (available data)": 0.2293953852,
+          "Lower 95%": 0.2123509776,
+          "Upper 95%": 0.2473781936,
+          "GEE (complete cases)": 0.2255373799,
+          "GLMM population-averaged": 0.2294804905,
+          "GLMM typical child (b = 0)": 0.048079718
+        },
+        {
+          "Sex": "Boys",
+          "Age": 14,
+          "Observed": 0.2107317073,
+          "GEE (available data)": 0.2302571582,
+          "Lower 95%": 0.2126044591,
+          "Upper 95%": 0.2489122298,
+          "GEE (complete cases)": 0.2221482965,
+          "GLMM population-averaged": 0.2306463837,
+          "GLMM typical child (b = 0)": 0.0487926316
+        },
+        {
+          "Sex": "Boys",
+          "Age": 16,
+          "Observed": 0.2030201342,
+          "GEE (available data)": 0.2067485317,
+          "Lower 95%": 0.1834315316,
+          "Upper 95%": 0.2321867015,
+          "GEE (complete cases)": 0.1969192951,
+          "GLMM population-averaged": 0.2079553856,
+          "GLMM typical child (b = 0)": 0.0362836273
+        },
+        {
+          "Sex": "Boys",
+          "Age": 18,
+          "Observed": 0.1818181818,
+          "GEE (available data)": 0.1645081736,
+          "Lower 95%": 0.1311667027,
+          "Upper 95%": 0.2043315926,
+          "GEE (complete cases)": 0.1556318911,
+          "GLMM population-averaged": 0.1658307937,
+          "GLMM typical child (b = 0)": 0.0195803569
+        },
+        {
+          "Sex": "Girls",
+          "Age": 6,
+          "Observed": 0.1402439024,
+          "GEE (available data)": 0.1349915723,
+          "Lower 95%": 0.107787723,
+          "Upper 95%": 0.1677701909,
+          "GEE (complete cases)": 0.1166470002,
+          "GLMM population-averaged": 0.1317758397,
+          "GLMM typical child (b = 0)": 0.0108676051
+        },
+        {
+          "Sex": "Girls",
+          "Age": 8,
+          "Observed": 0.1681547619,
+          "GEE (available data)": 0.1833615336,
+          "Lower 95%": 0.1623436457,
+          "Upper 95%": 0.2064299326,
+          "GEE (complete cases)": 0.1600438463,
+          "GLMM population-averaged": 0.1819849924,
+          "GLMM typical child (b = 0)": 0.0251065512
+        },
+        {
+          "Sex": "Girls",
+          "Age": 10,
+          "Observed": 0.2483841182,
+          "GEE (available data)": 0.2245379515,
+          "Lower 95%": 0.2070414439,
+          "Upper 95%": 0.2430598223,
+          "GEE (complete cases)": 0.1972203254,
+          "GLMM population-averaged": 0.2238774994,
+          "GLMM typical child (b = 0)": 0.0447638376
+        },
+        {
+          "Sex": "Girls",
+          "Age": 12,
+          "Observed": 0.2495575221,
+          "GEE (available data)": 0.2507606213,
+          "Lower 95%": 0.232801659,
+          "Upper 95%": 0.269618112,
+          "GEE (complete cases)": 0.2206051454,
+          "GLMM population-averaged": 0.250317008,
+          "GLMM typical child (b = 0)": 0.0620871673
+        },
+        {
+          "Sex": "Girls",
+          "Age": 14,
+          "Observed": 0.2242063492,
+          "GEE (available data)": 0.2574675231,
+          "Lower 95%": 0.2388546375,
+          "Upper 95%": 0.2770029785,
+          "GEE (complete cases)": 0.2256470753,
+          "GLMM population-averaged": 0.2576331188,
+          "GLMM typical child (b = 0)": 0.067680435
+        },
+        {
+          "Sex": "Girls",
+          "Age": 16,
+          "Observed": 0.2310177706,
+          "GEE (available data)": 0.2435610635,
+          "Lower 95%": 0.219686188,
+          "Upper 95%": 0.2691356787,
+          "GEE (complete cases)": 0.2114019498,
+          "GLMM population-averaged": 0.2449348354,
+          "GLMM typical child (b = 0)": 0.0582036834
+        },
+        {
+          "Sex": "Girls",
+          "Age": 18,
+          "Observed": 0.209039548,
+          "GEE (available data)": 0.2113506724,
+          "Lower 95%": 0.1749853081,
+          "Upper 95%": 0.2529562986,
+          "GEE (complete cases)": 0.180574067,
+          "GLMM population-averaged": 0.2138003116,
+          "GLMM typical child (b = 0)": 0.0392409288
+        }
+      ]
+    }
+  },
+  "figures": {
+    "prevalence": "reports/figures/prevalence.pdf"
+  }
+}

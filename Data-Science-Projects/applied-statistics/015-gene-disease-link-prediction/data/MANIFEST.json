@@ -1,0 +1,10 @@
+{
+  "rd:MedDataSets/edgar_df": {
+    "bytes": 41606972,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/MedDataSets/edgar_df.html",
+    "file": "raw/MedDataSets__edgar_df.csv",
+    "retrieved_utc": "2026-11-21T18:41:07Z",
+    "sha256": "1833d6eb94fe725edeff31fc7be778a720f9a6211a5db1c81066be142e8673c7",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/MedDataSets/edgar_df.csv"
+  }
+}

@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Estimates in all vehicles and in the overlap population of model years where both groups are common}\label{tab:estimators}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Population & Estimator & Estimate & Lower 95\% & Upper 95\% \\
+\midrule
+All vehicles & Logistic regression, full adjustment (OR) & 0.72 & 0.50 & 1.04 \\
+All vehicles & Doubly robust (risk ratio) & 1.83 & 0.56 & 3.88 \\
+Model years 1990-1994 & Logistic regression, full adjustment (OR) & 0.69 & 0.43 & 1.09 \\
+Model years 1990-1994 & Doubly robust (risk ratio) & 0.75 & 0.50 & 1.13 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Propensity scores outside [0.01, 0.99]: 30.8\% of occupants overall, 0.0\% in the overlap population. Doubly robust intervals from PSU-cluster bootstrap (300 and 300 resamples).\end{minipage}
+\end{table}

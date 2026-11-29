@@ -1,0 +1,49 @@
+# A local stack: the annotation API, plus the two things you need in order to believe its telemetry.
+
+services:
+  labelq:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      # `staging` rather than `prod` so the image can start without a real signing key -- and
+      # `staging` inherits production's guard, so a misconfiguration is still caught here.
+      LQ_ENV: staging
+      LQ_AUTH__JWT_SECRET: ${LQ_JWT_SECRET:?set LQ_JWT_SECRET, even locally — the prod guard refuses the default}
+      LQ_STORE__GOLD_PATH: /var/lib/labelq/gold.jsonl
+      LQ_OBSERVABILITY__TRACING: otlp
+      LQ_OBSERVABILITY__OTLP_ENDPOINT: http://otel-collector:4318/v1/traces
+    volumes:
+      - gold:/var/lib/labelq
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # The quality gate, in the image that ships, as a one-shot service:
+  #   docker compose run --rm gate
+  # Deliberately not something the serving container does on a timer: the gate simulates dozens of
+  # annotator populations, and a serving process whose p99 depends on a cron schedule is a serving
+  # process nobody can reason about.
+  gate:
+    build: .
+    command: ["eval", "--env", "test"]
+    environment:
+      LQ_ENV: test
+    profiles: ["tools"]
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    ports: ["9090:9090"]
+    volumes:
+      - ./docs/examples/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.104.0
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes:
+      - ./docs/examples/otel-collector.yaml:/etc/otel/config.yaml:ro
+    ports: ["4318:4318"]
+
+volumes:
+  gold:

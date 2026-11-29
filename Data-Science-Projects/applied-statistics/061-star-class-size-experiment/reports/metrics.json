@@ -1,0 +1,617 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:mlmRev/star"
+      },
+      "analysis": {
+        "grades": [
+          "K",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 2.9
+    }
+  },
+  "scalars": {
+    "n_obs": {
+      "value": 26796,
+      "text": "26,796",
+      "note": ""
+    },
+    "n_students": {
+      "value": 11598,
+      "text": "11,598",
+      "note": ""
+    },
+    "n_schools": {
+      "value": 80,
+      "text": "80",
+      "note": ""
+    },
+    "n_teachers": {
+      "value": 1387,
+      "text": "1,387",
+      "note": ""
+    },
+    "eff_read_gk": {
+      "value": 0.21237684534657322,
+      "text": "+0.21",
+      "note": ""
+    },
+    "eff_read_gk_lo": {
+      "value": 0.11713803628575227,
+      "text": "+0.12",
+      "note": ""
+    },
+    "eff_read_gk_hi": {
+      "value": 0.3076156544073942,
+      "text": "+0.31",
+      "note": ""
+    },
+    "eff_read_gk_ci": {
+      "value": null,
+      "text": "+0.21 (95% CI +0.12 to +0.31)",
+      "note": ""
+    },
+    "eff_math_gk": {
+      "value": 0.1875080770028343,
+      "text": "+0.19",
+      "note": ""
+    },
+    "eff_math_gk_lo": {
+      "value": 0.08891000711940474,
+      "text": "+0.09",
+      "note": ""
+    },
+    "eff_math_gk_hi": {
+      "value": 0.2861061468862639,
+      "text": "+0.29",
+      "note": ""
+    },
+    "eff_math_gk_ci": {
+      "value": null,
+      "text": "+0.19 (95% CI +0.09 to +0.29)",
+      "note": ""
+    },
+    "eff_aver_gk": {
+      "value": 0.19359192060460628,
+      "text": "+0.19",
+      "note": ""
+    },
+    "eff_aver_gk_lo": {
+      "value": 0.10309551546957219,
+      "text": "+0.10",
+      "note": ""
+    },
+    "eff_aver_gk_hi": {
+      "value": 0.2840883257396404,
+      "text": "+0.28",
+      "note": ""
+    },
+    "eff_aver_gk_ci": {
+      "value": null,
+      "text": "+0.19 (95% CI +0.10 to +0.28)",
+      "note": ""
+    },
+    "effadj_gk": {
+      "value": 0.1922775153048718,
+      "text": "+0.19",
+      "note": ""
+    },
+    "effadj_gk_lo": {
+      "value": 0.10443175777823076,
+      "text": "+0.10",
+      "note": ""
+    },
+    "effadj_gk_hi": {
+      "value": 0.28012327283151284,
+      "text": "+0.28",
+      "note": ""
+    },
+    "effadj_gk_ci": {
+      "value": null,
+      "text": "+0.19 (95% CI +0.10 to +0.28)",
+      "note": ""
+    },
+    "het_black": {
+      "value": 0.2544251422255131,
+      "text": "+0.25",
+      "note": ""
+    },
+    "het_white": {
+      "value": 0.16052495710445255,
+      "text": "+0.16",
+      "note": ""
+    },
+    "het_free": {
+      "value": 0.2308133615952871,
+      "text": "+0.23",
+      "note": ""
+    },
+    "het_no": {
+      "value": 0.15950258322048003,
+      "text": "+0.16",
+      "note": ""
+    },
+    "het_girls": {
+      "value": 0.12426072689658507,
+      "text": "+0.12",
+      "note": ""
+    },
+    "het_boys": {
+      "value": 0.2534212598440541,
+      "text": "+0.25",
+      "note": ""
+    },
+    "p_int_black": {
+      "value": 0.3666181786447069,
+      "text": "0.37",
+      "note": ""
+    },
+    "p_int_lunch": {
+      "value": 0.560637370811335,
+      "text": "0.56",
+      "note": ""
+    },
+    "eff_read_g1": {
+      "value": 0.2938755883378544,
+      "text": "+0.29",
+      "note": ""
+    },
+    "eff_read_g1_lo": {
+      "value": 0.20909450148071712,
+      "text": "+0.21",
+      "note": ""
+    },
+    "eff_read_g1_hi": {
+      "value": 0.37865667519499163,
+      "text": "+0.38",
+      "note": ""
+    },
+    "eff_read_g1_ci": {
+      "value": null,
+      "text": "+0.29 (95% CI +0.21 to +0.38)",
+      "note": ""
+    },
+    "eff_math_g1": {
+      "value": 0.3198912024538507,
+      "text": "+0.32",
+      "note": ""
+    },
+    "eff_math_g1_lo": {
+      "value": 0.22143277177678364,
+      "text": "+0.22",
+      "note": ""
+    },
+    "eff_math_g1_hi": {
+      "value": 0.4183496331309178,
+      "text": "+0.42",
+      "note": ""
+    },
+    "eff_math_g1_ci": {
+      "value": null,
+      "text": "+0.32 (95% CI +0.22 to +0.42)",
+      "note": ""
+    },
+    "eff_aver_g1": {
+      "value": 0.30744616546229164,
+      "text": "+0.31",
+      "note": ""
+    },
+    "eff_aver_g1_lo": {
+      "value": 0.22331435523525858,
+      "text": "+0.22",
+      "note": ""
+    },
+    "eff_aver_g1_hi": {
+      "value": 0.39157797568932473,
+      "text": "+0.39",
+      "note": ""
+    },
+    "eff_aver_g1_ci": {
+      "value": null,
+      "text": "+0.31 (95% CI +0.22 to +0.39)",
+      "note": ""
+    },
+    "effadj_g1": {
+      "value": 0.2915463652868696,
+      "text": "+0.29",
+      "note": ""
+    },
+    "effadj_g1_lo": {
+      "value": 0.20914759569589528,
+      "text": "+0.21",
+      "note": ""
+    },
+    "effadj_g1_hi": {
+      "value": 0.373945134877844,
+      "text": "+0.37",
+      "note": ""
+    },
+    "effadj_g1_ci": {
+      "value": null,
+      "text": "+0.29 (95% CI +0.21 to +0.37)",
+      "note": ""
+    },
+    "eff_read_g2": {
+      "value": 0.24061063300146304,
+      "text": "+0.24",
+      "note": ""
+    },
+    "eff_read_g2_lo": {
+      "value": 0.14693182039031932,
+      "text": "+0.15",
+      "note": ""
+    },
+    "eff_read_g2_hi": {
+      "value": 0.33428944561260676,
+      "text": "+0.33",
+      "note": ""
+    },
+    "eff_read_g2_ci": {
+      "value": null,
+      "text": "+0.24 (95% CI +0.15 to +0.33)",
+      "note": ""
+    },
+    "eff_math_g2": {
+      "value": 0.23750003965064323,
+      "text": "+0.24",
+      "note": ""
+    },
+    "eff_math_g2_lo": {
+      "value": 0.13444359136338674,
+      "text": "+0.13",
+      "note": ""
+    },
+    "eff_math_g2_hi": {
+      "value": 0.3405564879378997,
+      "text": "+0.34",
+      "note": ""
+    },
+    "eff_math_g2_ci": {
+      "value": null,
+      "text": "+0.24 (95% CI +0.13 to +0.34)",
+      "note": ""
+    },
+    "eff_aver_g2": {
+      "value": 0.2385508014160903,
+      "text": "+0.24",
+      "note": ""
+    },
+    "eff_aver_g2_lo": {
+      "value": 0.14676096159106672,
+      "text": "+0.15",
+      "note": ""
+    },
+    "eff_aver_g2_hi": {
+      "value": 0.3303406412411139,
+      "text": "+0.33",
+      "note": ""
+    },
+    "eff_aver_g2_ci": {
+      "value": null,
+      "text": "+0.24 (95% CI +0.15 to +0.33)",
+      "note": ""
+    },
+    "effadj_g2": {
+      "value": 0.22010902360666523,
+      "text": "+0.22",
+      "note": ""
+    },
+    "effadj_g2_lo": {
+      "value": 0.13172791044845614,
+      "text": "+0.13",
+      "note": ""
+    },
+    "effadj_g2_hi": {
+      "value": 0.30849013676487436,
+      "text": "+0.31",
+      "note": ""
+    },
+    "effadj_g2_ci": {
+      "value": null,
+      "text": "+0.22 (95% CI +0.13 to +0.31)",
+      "note": ""
+    },
+    "eff_read_g3": {
+      "value": 0.2192224853300243,
+      "text": "+0.22",
+      "note": ""
+    },
+    "eff_read_g3_lo": {
+      "value": 0.1294764444019448,
+      "text": "+0.13",
+      "note": ""
+    },
+    "eff_read_g3_hi": {
+      "value": 0.3089685262581038,
+      "text": "+0.31",
+      "note": ""
+    },
+    "eff_read_g3_ci": {
+      "value": null,
+      "text": "+0.22 (95% CI +0.13 to +0.31)",
+      "note": ""
+    },
+    "eff_math_g3": {
+      "value": 0.18061859238054068,
+      "text": "+0.18",
+      "note": ""
+    },
+    "eff_math_g3_lo": {
+      "value": 0.08783396820012981,
+      "text": "+0.09",
+      "note": ""
+    },
+    "eff_math_g3_hi": {
+      "value": 0.27340321656095157,
+      "text": "+0.27",
+      "note": ""
+    },
+    "eff_math_g3_ci": {
+      "value": null,
+      "text": "+0.18 (95% CI +0.09 to +0.27)",
+      "note": ""
+    },
+    "eff_aver_g3": {
+      "value": 0.1980433112936416,
+      "text": "+0.20",
+      "note": ""
+    },
+    "eff_aver_g3_lo": {
+      "value": 0.11292163795559343,
+      "text": "+0.11",
+      "note": ""
+    },
+    "eff_aver_g3_hi": {
+      "value": 0.2831649846316898,
+      "text": "+0.28",
+      "note": ""
+    },
+    "eff_aver_g3_ci": {
+      "value": null,
+      "text": "+0.20 (95% CI +0.11 to +0.28)",
+      "note": ""
+    },
+    "effadj_g3": {
+      "value": 0.17950537293762775,
+      "text": "+0.18",
+      "note": ""
+    },
+    "effadj_g3_lo": {
+      "value": 0.09542816600672367,
+      "text": "+0.10",
+      "note": ""
+    },
+    "effadj_g3_hi": {
+      "value": 0.26358257986853184,
+      "text": "+0.26",
+      "note": ""
+    },
+    "effadj_g3_ci": {
+      "value": null,
+      "text": "+0.18 (95% CI +0.10 to +0.26)",
+      "note": ""
+    },
+    "bal_max_p_k": {
+      "value": 0.5174751313801904,
+      "text": "0.52",
+      "note": ""
+    },
+    "bal_min_p_all": {
+      "value": 0.0071615854752322,
+      "text": "0.007",
+      "note": ""
+    },
+    "pct_g3_from_k": {
+      "value": 47.54483975301382,
+      "text": "48",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.04833333333333333,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "effects": {
+      "caption": "Effect of small classes on achievement by grade (standard deviations of regular-class scores)",
+      "rows": [
+        {
+          "Grade": "K",
+          "Students": 5874,
+          "Classes": 337,
+          "Reading effect (SD)": 0.2123768453,
+          "Reading 95% CI": "+0.12 to +0.31",
+          "Mathematics effect (SD)": 0.187508077,
+          "Mathematics 95% CI": "+0.09 to +0.29",
+          "Average effect (SD)": 0.1935919206,
+          "Average 95% CI": "+0.10 to +0.28",
+          "Average, adjusted (SD)": 0.1922775153
+        },
+        {
+          "Grade": "1",
+          "Students": 6617,
+          "Classes": 370,
+          "Reading effect (SD)": 0.2938755883,
+          "Reading 95% CI": "+0.21 to +0.38",
+          "Mathematics effect (SD)": 0.3198912025,
+          "Mathematics 95% CI": "+0.22 to +0.42",
+          "Average effect (SD)": 0.3074461655,
+          "Average 95% CI": "+0.22 to +0.39",
+          "Average, adjusted (SD)": 0.2915463653
+        },
+        {
+          "Grade": "2",
+          "Students": 6093,
+          "Classes": 335,
+          "Reading effect (SD)": 0.240610633,
+          "Reading 95% CI": "+0.15 to +0.33",
+          "Mathematics effect (SD)": 0.2375000397,
+          "Mathematics 95% CI": "+0.13 to +0.34",
+          "Average effect (SD)": 0.2385508014,
+          "Average 95% CI": "+0.15 to +0.33",
+          "Average, adjusted (SD)": 0.2201090236
+        },
+        {
+          "Grade": "3",
+          "Students": 6110,
+          "Classes": 334,
+          "Reading effect (SD)": 0.2192224853,
+          "Reading 95% CI": "+0.13 to +0.31",
+          "Mathematics effect (SD)": 0.1806185924,
+          "Mathematics 95% CI": "+0.09 to +0.27",
+          "Average effect (SD)": 0.1980433113,
+          "Average 95% CI": "+0.11 to +0.28",
+          "Average, adjusted (SD)": 0.1795053729
+        }
+      ]
+    },
+    "balance": {
+      "caption": "Balance of pre-determined characteristics between small and regular classes",
+      "rows": [
+        {
+          "Grade": "K",
+          "Characteristic": "Free lunch",
+          "Small minus regular (pp)": -0.0482684332,
+          "p-value": 0.9717153448
+        },
+        {
+          "Grade": "K",
+          "Characteristic": "Black",
+          "Small minus regular (pp)": -0.4123167236,
+          "p-value": 0.5174751314
+        },
+        {
+          "Grade": "K",
+          "Characteristic": "Girl",
+          "Small minus regular (pp)": -0.111625273,
+          "p-value": 0.9373620164
+        },
+        {
+          "Grade": "1",
+          "Characteristic": "Free lunch",
+          "Small minus regular (pp)": -2.8893521988,
+          "p-value": 0.0398871555
+        },
+        {
+          "Grade": "1",
+          "Characteristic": "Black",
+          "Small minus regular (pp)": -0.8816812721,
+          "p-value": 0.1965093868
+        },
+        {
+          "Grade": "1",
+          "Characteristic": "Girl",
+          "Small minus regular (pp)": -0.0216066215,
+          "p-value": 0.982171074
+        },
+        {
+          "Grade": "2",
+          "Characteristic": "Free lunch",
+          "Small minus regular (pp)": -3.5522608134,
+          "p-value": 0.0128413081
+        },
+        {
+          "Grade": "2",
+          "Characteristic": "Black",
+          "Small minus regular (pp)": -0.4979983928,
+          "p-value": 0.4618953659
+        },
+        {
+          "Grade": "2",
+          "Characteristic": "Girl",
+          "Small minus regular (pp)": 0.2374193102,
+          "p-value": 0.8323177568
+        },
+        {
+          "Grade": "3",
+          "Characteristic": "Free lunch",
+          "Small minus regular (pp)": -3.8761272664,
+          "p-value": 0.0071615855
+        },
+        {
+          "Grade": "3",
+          "Characteristic": "Black",
+          "Small minus regular (pp)": -0.6006592317,
+          "p-value": 0.3903116818
+        },
+        {
+          "Grade": "3",
+          "Characteristic": "Girl",
+          "Small minus regular (pp)": 0.346802124,
+          "p-value": 0.7758886079
+        }
+      ]
+    },
+    "het": {
+      "caption": "Kindergarten small-class effect on average score by subgroup",
+      "rows": [
+        {
+          "Subgroup": "Black",
+          "Students": 1896,
+          "Effect (SD)": 0.2544251422,
+          "95% CI": "+0.07 to +0.43"
+        },
+        {
+          "Subgroup": "White/other",
+          "Students": 3978,
+          "Effect (SD)": 0.1605249571,
+          "95% CI": "+0.06 to +0.26"
+        },
+        {
+          "Subgroup": "Free lunch",
+          "Students": 2825,
+          "Effect (SD)": 0.2308133616,
+          "95% CI": "+0.11 to +0.35"
+        },
+        {
+          "Subgroup": "No free lunch",
+          "Students": 3049,
+          "Effect (SD)": 0.1595025832,
+          "95% CI": "+0.06 to +0.26"
+        },
+        {
+          "Subgroup": "Girls",
+          "Students": 2860,
+          "Effect (SD)": 0.1242607269,
+          "95% CI": "+0.01 to +0.24"
+        },
+        {
+          "Subgroup": "Boys",
+          "Students": 3014,
+          "Effect (SD)": 0.2534212598,
+          "95% CI": "+0.16 to +0.34"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "effects": "reports/figures/effects.pdf"
+  }
+}

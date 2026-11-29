@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Day-ahead forecast accuracy and staffing outcomes (40 test days, mean-based staffing)}\label{tab:accuracy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & RMSE (5-min) & MAPE half-hour (\%) & Bias half-hour (\%) & Mean service level (\%) & Half-hours meeting target (\%) & Agent-hours vs required (\%) \\
+\midrule
+Same weekday last week & 30.1 & 10.2 & +1.4 & 61.0 & 52 & +0.2 \\
+Mean of last 4 same weekdays & 23.4 & 8.0 & +1.6 & 68.6 & 62 & +0.6 \\
+Daily total x profile & 23.0 & 8.2 & +0.9 & 59.7 & 49 & +0.1 \\
+Poisson GLM & 21.8 & 7.2 & +0.3 & 64.7 & 54 & -0.5 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Staffing by Erlang C for an assumed 240-second handling time and a target of 80\% of calls answered within 20 seconds. Required agent-hours are those an oracle knowing actual volumes would schedule.\end{minipage}
+\end{table}

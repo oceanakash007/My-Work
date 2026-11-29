@@ -1,0 +1,22 @@
+# Production. `Settings._guard_prod` refuses to start if the quality bar has been configured
+# into meaninglessness, so this file states what must be true rather than a set of hopes.
+quality:
+  # 0.8 is the bar for conclusions, and a shipped dataset is a conclusion.
+  min_alpha: 0.8
+  require_interval: true
+  bootstrap_resamples: 2000
+  min_annotations_per_item: 3
+  min_coverage: 0.98
+  min_majority_support: 0.67
+  max_unresolved_share: 0.1
+  allow_single_annotation_gold: false
+spam:
+  min_items_to_judge: 40
+  min_honeypots_to_judge: 8
+auth:
+  require_auth: true
+  rate_limit_per_minute: 6000
+observability:
+  log_level: INFO
+  log_json: true
+  tracing: otlp

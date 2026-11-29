@@ -1,0 +1,629 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:stevedata/gss_wages"
+      },
+      "analysis": {
+        "age_range": [
+          25,
+          64
+        ],
+        "periods": {
+          "1974-1979": [
+            1974,
+            1979
+          ],
+          "1980-1989": [
+            1980,
+            1989
+          ],
+          "1990-1999": [
+            1990,
+            1999
+          ],
+          "2000-2009": [
+            2000,
+            2009
+          ],
+          "2010-2018": [
+            2010,
+            2018
+          ]
+        },
+        "n_boot": 200
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "boot_seconds": 39.17,
+      "total_seconds": 41.2
+    }
+  },
+  "scalars": {
+    "n_raw": {
+      "value": 61697,
+      "text": "61,697",
+      "note": ""
+    },
+    "n": {
+      "value": 23908,
+      "text": "23,908",
+      "note": ""
+    },
+    "pct_female": {
+      "value": 44.846913167140706,
+      "text": "44.8",
+      "note": ""
+    },
+    "n_years": {
+      "value": 30,
+      "text": "30",
+      "note": ""
+    },
+    "n_income_values": {
+      "value": 602,
+      "text": "602",
+      "note": ""
+    },
+    "pct_top_value": {
+      "value": 4.02375773799565,
+      "text": "4.0",
+      "note": ""
+    },
+    "gap_first": {
+      "value": 70.42024020452561,
+      "text": "70.4",
+      "note": ""
+    },
+    "gap_first_lo": {
+      "value": 64.98524868551638,
+      "text": "65.0",
+      "note": ""
+    },
+    "gap_first_hi": {
+      "value": 75.85523172353486,
+      "text": "75.9",
+      "note": ""
+    },
+    "gap_first_ci": {
+      "value": null,
+      "text": "70.4 (95% CI 65.0 to 75.9)",
+      "note": ""
+    },
+    "unexp_first_noocc": {
+      "value": 68.20349861944509,
+      "text": "68.2",
+      "note": ""
+    },
+    "unexp_first_noocc_lo": {
+      "value": 62.55659886777107,
+      "text": "62.6",
+      "note": ""
+    },
+    "unexp_first_noocc_hi": {
+      "value": 73.85039837111908,
+      "text": "73.9",
+      "note": ""
+    },
+    "unexp_first_noocc_ci": {
+      "value": null,
+      "text": "68.2 (95% CI 62.6 to 73.9)",
+      "note": ""
+    },
+    "share_first_noocc": {
+      "value": 3.1478756372348724,
+      "text": "3",
+      "note": ""
+    },
+    "unexp_first_occ": {
+      "value": 62.96490914594658,
+      "text": "63.0",
+      "note": ""
+    },
+    "unexp_first_occ_lo": {
+      "value": 56.979767452149765,
+      "text": "57.0",
+      "note": ""
+    },
+    "unexp_first_occ_hi": {
+      "value": 68.9500508397434,
+      "text": "69.0",
+      "note": ""
+    },
+    "unexp_first_occ_ci": {
+      "value": null,
+      "text": "63.0 (95% CI 57.0 to 69.0)",
+      "note": ""
+    },
+    "share_first_occ": {
+      "value": 10.586915121172673,
+      "text": "11",
+      "note": ""
+    },
+    "pctgap_first": {
+      "value": 50.54971685471443,
+      "text": "51",
+      "note": ""
+    },
+    "gap_last": {
+      "value": 33.848887081615864,
+      "text": "33.8",
+      "note": ""
+    },
+    "gap_last_lo": {
+      "value": 28.47624474928204,
+      "text": "28.5",
+      "note": ""
+    },
+    "gap_last_hi": {
+      "value": 39.22152941394969,
+      "text": "39.2",
+      "note": ""
+    },
+    "gap_last_ci": {
+      "value": null,
+      "text": "33.8 (95% CI 28.5 to 39.2)",
+      "note": ""
+    },
+    "unexp_last_noocc": {
+      "value": 37.921351190136235,
+      "text": "37.9",
+      "note": ""
+    },
+    "unexp_last_noocc_lo": {
+      "value": 32.85244094303873,
+      "text": "32.9",
+      "note": ""
+    },
+    "unexp_last_noocc_hi": {
+      "value": 42.990261437233734,
+      "text": "43.0",
+      "note": ""
+    },
+    "unexp_last_noocc_ci": {
+      "value": null,
+      "text": "37.9 (95% CI 32.9 to 43.0)",
+      "note": ""
+    },
+    "share_last_noocc": {
+      "value": -12.031308736092003,
+      "text": "-12",
+      "note": ""
+    },
+    "unexp_last_occ": {
+      "value": 35.517329315854724,
+      "text": "35.5",
+      "note": ""
+    },
+    "unexp_last_occ_lo": {
+      "value": 30.635113051610098,
+      "text": "30.6",
+      "note": ""
+    },
+    "unexp_last_occ_hi": {
+      "value": 40.39954558009935,
+      "text": "40.4",
+      "note": ""
+    },
+    "unexp_last_occ_ci": {
+      "value": null,
+      "text": "35.5 (95% CI 30.6 to 40.4)",
+      "note": ""
+    },
+    "share_last_occ": {
+      "value": -4.929090372206148,
+      "text": "-5",
+      "note": ""
+    },
+    "pctgap_last": {
+      "value": 28.715328725314137,
+      "text": "29",
+      "note": ""
+    },
+    "chg_gap_noocc": {
+      "value": -36.571353122909755,
+      "text": "-36.6",
+      "note": ""
+    },
+    "chg_gap_noocc_lo": {
+      "value": -44.21363147709758,
+      "text": "-44.2",
+      "note": ""
+    },
+    "chg_gap_noocc_hi": {
+      "value": -28.92907476872193,
+      "text": "-28.9",
+      "note": ""
+    },
+    "chg_gap_noocc_ci": {
+      "value": null,
+      "text": "-36.6 (95% CI -44.2 to -28.9)",
+      "note": ""
+    },
+    "chg_explained_noocc": {
+      "value": -6.289205693600905,
+      "text": "-6.3",
+      "note": ""
+    },
+    "chg_explained_noocc_lo": {
+      "value": -9.973612689842989,
+      "text": "-10.0",
+      "note": ""
+    },
+    "chg_explained_noocc_hi": {
+      "value": -2.6047986973588197,
+      "text": "-2.6",
+      "note": ""
+    },
+    "chg_explained_noocc_ci": {
+      "value": null,
+      "text": "-6.3 (95% CI -10.0 to -2.6)",
+      "note": ""
+    },
+    "chg_unexplained_noocc": {
+      "value": -30.282147429308846,
+      "text": "-30.3",
+      "note": ""
+    },
+    "chg_unexplained_noocc_lo": {
+      "value": -37.87038358131321,
+      "text": "-37.9",
+      "note": ""
+    },
+    "chg_unexplained_noocc_hi": {
+      "value": -22.693911277304483,
+      "text": "-22.7",
+      "note": ""
+    },
+    "chg_unexplained_noocc_ci": {
+      "value": null,
+      "text": "-30.3 (95% CI -37.9 to -22.7)",
+      "note": ""
+    },
+    "chg_gap_occ": {
+      "value": -36.571353122909755,
+      "text": "-36.6",
+      "note": ""
+    },
+    "chg_gap_occ_lo": {
+      "value": -44.21363147709758,
+      "text": "-44.2",
+      "note": ""
+    },
+    "chg_gap_occ_hi": {
+      "value": -28.92907476872193,
+      "text": "-28.9",
+      "note": ""
+    },
+    "chg_gap_occ_ci": {
+      "value": null,
+      "text": "-36.6 (95% CI -44.2 to -28.9)",
+      "note": ""
+    },
+    "chg_explained_occ": {
+      "value": -9.1237732928179,
+      "text": "-9.1",
+      "note": ""
+    },
+    "chg_explained_occ_lo": {
+      "value": -13.943557183167313,
+      "text": "-13.9",
+      "note": ""
+    },
+    "chg_explained_occ_hi": {
+      "value": -4.303989402468487,
+      "text": "-4.3",
+      "note": ""
+    },
+    "chg_explained_occ_ci": {
+      "value": null,
+      "text": "-9.1 (95% CI -13.9 to -4.3)",
+      "note": ""
+    },
+    "chg_unexplained_occ": {
+      "value": -27.447579830091858,
+      "text": "-27.4",
+      "note": ""
+    },
+    "chg_unexplained_occ_lo": {
+      "value": -35.17143616910281,
+      "text": "-35.2",
+      "note": ""
+    },
+    "chg_unexplained_occ_hi": {
+      "value": -19.723723491080904,
+      "text": "-19.7",
+      "note": ""
+    },
+    "chg_unexplained_occ_ci": {
+      "value": null,
+      "text": "-27.4 (95% CI -35.2 to -19.7)",
+      "note": ""
+    },
+    "det_education_first": {
+      "value": 0.007903029280929924,
+      "text": "0.008",
+      "note": ""
+    },
+    "det_education_last": {
+      "value": -0.031801226071874106,
+      "text": "-0.032",
+      "note": ""
+    },
+    "det_occupation_first": {
+      "value": 0.06478263815884464,
+      "text": "0.065",
+      "note": ""
+    },
+    "det_occupation_last": {
+      "value": 0.010842432913720996,
+      "text": "0.011",
+      "note": ""
+    },
+    "det_age_first": {
+      "value": 0.009543556526742478,
+      "text": "0.010",
+      "note": ""
+    },
+    "det_age_last": {
+      "value": -0.0015395190185561996,
+      "text": "-0.002",
+      "note": ""
+    },
+    "det_family_first": {
+      "value": -0.008162123142128268,
+      "text": "-0.008",
+      "note": ""
+    },
+    "det_family_last": {
+      "value": 0.005866049060482816,
+      "text": "0.006",
+      "note": ""
+    },
+    "trend_raw": {
+      "value": -8.753886208899914,
+      "text": "-8.8",
+      "note": ""
+    },
+    "trend_adj": {
+      "value": -5.440953430414808,
+      "text": "-5.4",
+      "note": ""
+    },
+    "raw_first_year": {
+      "value": 72.25765116667517,
+      "text": "72",
+      "note": ""
+    },
+    "raw_last_year": {
+      "value": 38.104907311729086,
+      "text": "38",
+      "note": ""
+    },
+    "ba_men_first": {
+      "value": 24.05144694533762,
+      "text": "24",
+      "note": ""
+    },
+    "ba_women_first": {
+      "value": 19.11764705882353,
+      "text": "19",
+      "note": ""
+    },
+    "pct_female_first": {
+      "value": 36.24436244362443,
+      "text": "36",
+      "note": ""
+    },
+    "ba_men_last": {
+      "value": 36.46799116997793,
+      "text": "36",
+      "note": ""
+    },
+    "ba_women_last": {
+      "value": 40.688651794374394,
+      "text": "41",
+      "note": ""
+    },
+    "pct_female_last": {
+      "value": 47.654263924196904,
+      "text": "48",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.6866666666666668,
+      "text": "0.7",
+      "note": ""
+    }
+  },
+  "tables": {
+    "decomposition": {
+      "caption": "Oaxaca-Blinder decomposition of the male minus female gap in log annual income, full-time workers aged 25-64",
+      "rows": [
+        {
+          "Period": "1974-1979",
+          "Occupation controls": "no",
+          "n": 2439,
+          "Gap": 0.704202402,
+          "Gap SE": 0.0277295486,
+          "Explained": 0.0221674159,
+          "Unexplained": 0.6820349862,
+          "Unexplained SE": 0.028810713,
+          "Explained share": 0.0314787564
+        },
+        {
+          "Period": "1974-1979",
+          "Occupation controls": "yes",
+          "n": 2439,
+          "Gap": 0.704202402,
+          "Gap SE": 0.0277295486,
+          "Explained": 0.0745533106,
+          "Unexplained": 0.6296490915,
+          "Unexplained SE": 0.0305364372,
+          "Explained share": 0.1058691512
+        },
+        {
+          "Period": "1980-1989",
+          "Occupation controls": "no",
+          "n": 5427,
+          "Gap": 0.5382606737,
+          "Gap SE": 0.0213766056,
+          "Explained": 0.0310800268,
+          "Unexplained": 0.5071806469,
+          "Unexplained SE": 0.0212396961,
+          "Explained share": 0.0577415894
+        },
+        {
+          "Period": "1980-1989",
+          "Occupation controls": "yes",
+          "n": 5427,
+          "Gap": 0.5382606737,
+          "Gap SE": 0.0213766056,
+          "Explained": 0.0471864123,
+          "Unexplained": 0.4910742615,
+          "Unexplained SE": 0.0211457235,
+          "Explained share": 0.0876646104
+        },
+        {
+          "Period": "1990-1999",
+          "Occupation controls": "no",
+          "n": 5759,
+          "Gap": 0.4293262907,
+          "Gap SE": 0.0206997596,
+          "Explained": 0.0020552886,
+          "Unexplained": 0.427271002,
+          "Unexplained SE": 0.0183345944,
+          "Explained share": 0.0047872415
+        },
+        {
+          "Period": "1990-1999",
+          "Occupation controls": "yes",
+          "n": 5759,
+          "Gap": 0.4293262907,
+          "Gap SE": 0.0206997596,
+          "Explained": 0.0261898198,
+          "Unexplained": 0.4031364708,
+          "Unexplained SE": 0.0189291405,
+          "Explained share": 0.0610021338
+        },
+        {
+          "Period": "2000-2009",
+          "Occupation controls": "no",
+          "n": 5956,
+          "Gap": 0.3713391005,
+          "Gap SE": 0.0210895658,
+          "Explained": -0.0124947479,
+          "Unexplained": 0.3838338484,
+          "Unexplained SE": 0.0185472206,
+          "Explained share": -0.0336478112
+        },
+        {
+          "Period": "2000-2009",
+          "Occupation controls": "yes",
+          "n": 5956,
+          "Gap": 0.3713391005,
+          "Gap SE": 0.0210895658,
+          "Explained": -0.0022206443,
+          "Unexplained": 0.3735597447,
+          "Unexplained SE": 0.0192379997,
+          "Explained share": -0.0059800982
+        },
+        {
+          "Period": "2010-2018",
+          "Occupation controls": "no",
+          "n": 4327,
+          "Gap": 0.3384888708,
+          "Gap SE": 0.0274114405,
+          "Explained": -0.0407246411,
+          "Unexplained": 0.3792135119,
+          "Unexplained SE": 0.025861787,
+          "Explained share": -0.1203130874
+        },
+        {
+          "Period": "2010-2018",
+          "Occupation controls": "yes",
+          "n": 4327,
+          "Gap": 0.3384888708,
+          "Gap SE": 0.0274114405,
+          "Explained": -0.0166844223,
+          "Unexplained": 0.3551732932,
+          "Unexplained SE": 0.0249092667,
+          "Explained share": -0.0492909037
+        }
+      ]
+    },
+    "detail": {
+      "caption": "Detailed explained contributions to the gap (log points), with occupation controls",
+      "rows": [
+        {
+          "Period": "1974-1979",
+          "Age": 0.0095435565,
+          "Education": 0.0079030293,
+          "Family": -0.0081621231,
+          "Occupation": 0.0647826382,
+          "Survey year": 0.0004862098,
+          "Unexplained": 0.6296490915
+        },
+        {
+          "Period": "1980-1989",
+          "Age": 0.0073964469,
+          "Education": 0.0061050488,
+          "Family": 0.0035112589,
+          "Occupation": 0.0263362162,
+          "Survey year": 0.0038374415,
+          "Unexplained": 0.4910742615
+        },
+        {
+          "Period": "1990-1999",
+          "Age": 0.0010444052,
+          "Education": -0.0068371234,
+          "Family": 0.0065383155,
+          "Occupation": 0.0250451596,
+          "Survey year": 0.0003990628,
+          "Unexplained": 0.4031364708
+        },
+        {
+          "Period": "2000-2009",
+          "Age": -0.00189132,
+          "Education": -0.0167811523,
+          "Family": 0.0092308955,
+          "Occupation": 0.0075545646,
+          "Survey year": -0.0003336321,
+          "Unexplained": 0.3735597447
+        },
+        {
+          "Period": "2010-2018",
+          "Age": -0.001539519,
+          "Education": -0.0318012261,
+          "Family": 0.0058660491,
+          "Occupation": 0.0108424329,
+          "Survey year": -5.21592e-05,
+          "Unexplained": 0.3551732932
+        }
+      ]
+    }
+  },
+  "figures": {
+    "trend": "reports/figures/trend.pdf",
+    "detail": "reports/figures/detail.pdf"
+  }
+}

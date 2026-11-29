@@ -1,0 +1,359 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:mosaicData/Birthdays"
+      },
+      "analysis": {
+        "fourier_k": 10
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 3.1
+    }
+  },
+  "scalars": {
+    "n_days": {
+      "value": 7305,
+      "text": "7,305",
+      "note": ""
+    },
+    "total_births": {
+      "value": 70.486538,
+      "text": "70.5",
+      "note": ""
+    },
+    "mean_daily": {
+      "value": 9649.081177275839,
+      "text": "9,649",
+      "note": ""
+    },
+    "dispersion": {
+      "value": 8.567233405404439,
+      "text": "8.6",
+      "note": ""
+    },
+    "mape_fit": {
+      "value": 2.339685199149164,
+      "text": "2.3",
+      "note": ""
+    },
+    "sun_early": {
+      "value": -16.413608385963695,
+      "text": "-16.4",
+      "note": ""
+    },
+    "sun_late": {
+      "value": -19.91152853433622,
+      "text": "-19.9",
+      "note": ""
+    },
+    "sat_early": {
+      "value": -11.322209988366561,
+      "text": "-11.3",
+      "note": ""
+    },
+    "sat_late": {
+      "value": -16.470455268781837,
+      "text": "-16.5",
+      "note": ""
+    },
+    "sp_new_year": {
+      "value": -14.319083361063633,
+      "text": "-14.3",
+      "note": ""
+    },
+    "spci_new_year": {
+      "value": "-15.6 to -13.0",
+      "text": "-15.6 to -13.0",
+      "note": ""
+    },
+    "sp_july4": {
+      "value": -12.37758811968348,
+      "text": "-12.4",
+      "note": ""
+    },
+    "spci_july4": {
+      "value": "-13.6 to -11.1",
+      "text": "-13.6 to -11.1",
+      "note": ""
+    },
+    "sp_thanksgiving": {
+      "value": -19.688818404181074,
+      "text": "-19.7",
+      "note": ""
+    },
+    "spci_thanksgiving": {
+      "value": "-20.9 to -18.5",
+      "text": "-20.9 to -18.5",
+      "note": ""
+    },
+    "sp_christmas": {
+      "value": -17.983069033129915,
+      "text": "-18.0",
+      "note": ""
+    },
+    "spci_christmas": {
+      "value": "-19.2 to -16.7",
+      "text": "-19.2 to -16.7",
+      "note": ""
+    },
+    "sp_memorial": {
+      "value": -14.254240983777656,
+      "text": "-14.3",
+      "note": ""
+    },
+    "spci_memorial": {
+      "value": "-15.5 to -13.0",
+      "text": "-15.5 to -13.0",
+      "note": ""
+    },
+    "sp_labor": {
+      "value": -16.821344655961923,
+      "text": "-16.8",
+      "note": ""
+    },
+    "spci_labor": {
+      "value": "-18.0 to -15.6",
+      "text": "-18.0 to -15.6",
+      "note": ""
+    },
+    "sp_xmas_eve": {
+      "value": -12.930470281628404,
+      "text": "-12.9",
+      "note": ""
+    },
+    "spci_xmas_eve": {
+      "value": "-14.2 to -11.6",
+      "text": "-14.2 to -11.6",
+      "note": ""
+    },
+    "sp_xmas_week": {
+      "value": 5.17437141896433,
+      "text": "+5.2",
+      "note": ""
+    },
+    "spci_xmas_week": {
+      "value": "+4.5 to +5.9",
+      "text": "+4.5 to +5.9",
+      "note": ""
+    },
+    "sp_halloween": {
+      "value": -2.4547597567118107,
+      "text": "-2.5",
+      "note": ""
+    },
+    "spci_halloween": {
+      "value": "-3.8 to -1.1",
+      "text": "-3.8 to -1.1",
+      "note": ""
+    },
+    "sp_valentine": {
+      "value": 4.240762059894632,
+      "text": "+4.2",
+      "note": ""
+    },
+    "spci_valentine": {
+      "value": "+2.9 to +5.6",
+      "text": "+2.9 to +5.6",
+      "note": ""
+    },
+    "sp_fri13": {
+      "value": -2.7299218314507545,
+      "text": "-2.7",
+      "note": ""
+    },
+    "spci_fri13": {
+      "value": "-3.7 to -1.7",
+      "text": "-3.7 to -1.7",
+      "note": ""
+    },
+    "sp_day13": {
+      "value": -0.9265035518115639,
+      "text": "-0.9",
+      "note": ""
+    },
+    "spci_day13": {
+      "value": "-1.3 to -0.5",
+      "text": "-1.3 to -0.5",
+      "note": ""
+    },
+    "sp_leap": {
+      "value": -5.143447287908587,
+      "text": "-5.1",
+      "note": ""
+    },
+    "spci_leap": {
+      "value": "-7.7 to -2.6",
+      "text": "-7.7 to -2.6",
+      "note": ""
+    },
+    "season_peak_day": {
+      "value": "1987-09-22 00:00:00",
+      "text": "22 September",
+      "note": ""
+    },
+    "season_trough_day": {
+      "value": "1987-04-26 00:00:00",
+      "text": "26 April",
+      "note": ""
+    },
+    "season_amp": {
+      "value": 13.74717876536533,
+      "text": "13.7",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.051666666666666666,
+      "text": "0.1",
+      "note": ""
+    }
+  },
+  "tables": {
+    "weekday": {
+      "caption": "Day-of-week effects on births relative to the Monday-Friday mean, by decade",
+      "rows": [
+        {
+          "Day": "Monday",
+          "1969-1978 (% vs weekday mean)": -1.0746864616,
+          "1979-1988 (% vs weekday mean)": -2.5546917358
+        },
+        {
+          "Day": "Tuesday",
+          "1969-1978 (% vs weekday mean)": 2.6161187142,
+          "1979-1988 (% vs weekday mean)": 2.157262707
+        },
+        {
+          "Day": "Wednesday",
+          "1969-1978 (% vs weekday mean)": -0.4304062317,
+          "1979-1988 (% vs weekday mean)": 0.2348792921
+        },
+        {
+          "Day": "Thursday",
+          "1969-1978 (% vs weekday mean)": -1.3228309116,
+          "1979-1988 (% vs weekday mean)": -0.2971041562
+        },
+        {
+          "Day": "Friday",
+          "1969-1978 (% vs weekday mean)": 0.2613535715,
+          "1979-1988 (% vs weekday mean)": 0.5174627779
+        },
+        {
+          "Day": "Saturday",
+          "1969-1978 (% vs weekday mean)": -11.3222099884,
+          "1979-1988 (% vs weekday mean)": -16.4704552688
+        },
+        {
+          "Day": "Sunday",
+          "1969-1978 (% vs weekday mean)": -16.413608386,
+          "1979-1988 (% vs weekday mean)": -19.9115285343
+        }
+      ]
+    },
+    "special": {
+      "caption": "Special-day effects on births (percentage difference from an otherwise similar day)",
+      "rows": [
+        {
+          "Day": "Thanksgiving",
+          "Days in data": 20,
+          "Effect (%)": -19.6888184042,
+          "95% CI": "-20.9 to -18.5"
+        },
+        {
+          "Day": "Christmas Day",
+          "Days in data": 20,
+          "Effect (%)": -17.9830690331,
+          "95% CI": "-19.2 to -16.7"
+        },
+        {
+          "Day": "Labor Day",
+          "Days in data": 20,
+          "Effect (%)": -16.821344656,
+          "95% CI": "-18.0 to -15.6"
+        },
+        {
+          "Day": "New Year's Day",
+          "Days in data": 20,
+          "Effect (%)": -14.3190833611,
+          "95% CI": "-15.6 to -13.0"
+        },
+        {
+          "Day": "Memorial Day",
+          "Days in data": 20,
+          "Effect (%)": -14.2542409838,
+          "95% CI": "-15.5 to -13.0"
+        },
+        {
+          "Day": "Christmas Eve",
+          "Days in data": 20,
+          "Effect (%)": -12.9304702816,
+          "95% CI": "-14.2 to -11.6"
+        },
+        {
+          "Day": "Independence Day",
+          "Days in data": 20,
+          "Effect (%)": -12.3775881197,
+          "95% CI": "-13.6 to -11.1"
+        },
+        {
+          "Day": "29 February",
+          "Days in data": 5,
+          "Effect (%)": -5.1434472879,
+          "95% CI": "-7.7 to -2.6"
+        },
+        {
+          "Day": "Friday the 13th",
+          "Days in data": 34,
+          "Effect (%)": -2.7299218315,
+          "95% CI": "-3.7 to -1.7"
+        },
+        {
+          "Day": "Halloween",
+          "Days in data": 20,
+          "Effect (%)": -2.4547597567,
+          "95% CI": "-3.8 to -1.1"
+        },
+        {
+          "Day": "Other 13ths",
+          "Days in data": 206,
+          "Effect (%)": -0.9265035518,
+          "95% CI": "-1.3 to -0.5"
+        },
+        {
+          "Day": "Valentine's Day",
+          "Days in data": 20,
+          "Effect (%)": 4.2407620599,
+          "95% CI": "+2.9 to +5.6"
+        },
+        {
+          "Day": "26-31 December",
+          "Days in data": 120,
+          "Effect (%)": 5.174371419,
+          "95% CI": "+4.5 to +5.9"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "season_special": "reports/figures/season_special.pdf"
+  }
+}

@@ -1,0 +1,32 @@
+# Enough to watch the two numbers that matter: how much is being served stale,
+# and whether a join has been refused.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: fstore
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["fstore:8000"]
+
+# Suggested alerts, written as the queries rather than as rules, because the
+# thresholds belong to your pipelines and not to this repository.
+#
+#   stale share, per view:
+#     sum by (view) (rate(fstore_features_served_total{freshness="stale"}[5m]))
+#       / sum by (view) (rate(fstore_features_served_total[5m]))
+#     A rising number means a pipeline is late. Alert per view: the right threshold
+#     for a view with a four-day SLA is not the right one for a one-hour SLA.
+#
+#   a refused join:
+#     increase(fstore_leakage_refused_total[1h]) > 0
+#     Page on this. It means a training build produced a value that was not
+#     knowable, which is the failure this system exists to prevent.
+#
+#   skew:
+#     increase(fstore_skew_mismatches_total[1d]) > 0
+#     The offline and online paths disagree. Not urgent at 3am, urgent by morning.
+#
+#   the breaker:
+#     max_over_time(fstore_online_breaker_open[5m]) > 0
+#     Serving is on the offline fallback, which is correct and much slower.

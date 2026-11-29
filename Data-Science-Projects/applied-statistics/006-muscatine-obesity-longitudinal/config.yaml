@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:geepack/muscatine
+analysis:
+  quadrature_nodes: 30       # Gauss-Hermite nodes for the random-intercept logistic model
+  n_boot: 200                # cluster bootstrap (children) for GLMM-derived prevalence curves

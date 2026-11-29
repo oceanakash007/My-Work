@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering\small
+\caption{MAE (log scale) by epidemic phase at the forecast target}\label{tab:by_phase}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Phase & Forecasts & Naive (last week) & Damped trend & Ridge (global) & LightGBM (global) \\
+\midrule
+Rising (> +22\% in 2 weeks) & 727 & 0.492 & 0.380 & 0.257 & 0.229 \\
+Stable & 1169 & 0.098 & 0.127 & 0.152 & 0.140 \\
+Falling (> -18\% in 2 weeks) & 690 & 0.435 & 0.314 & 0.281 & 0.229 \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

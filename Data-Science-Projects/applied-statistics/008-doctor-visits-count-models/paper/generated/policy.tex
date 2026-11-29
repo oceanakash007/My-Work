@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Predicted annual physician visits under free care and 95\% coinsurance, averaged over the sample}\label{tab:policy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Model & Mean visits, free care & Mean visits, 95\% coinsurance & Change (\%) & 95\% CI (\%) \\
+\midrule
+Poisson & 3.16 & 2.55 & -19.2 & -33.1 to -4.3 \\
+Negative binomial (NB2) & 3.25 & 2.51 & -23.0 & -34.5 to -7.6 \\
+Zero-inflated Poisson & 3.13 & 2.57 & -18.0 & not computed \\
+Zero-inflated NB2 & 3.06 & 2.56 & -16.4 & not computed \\
+Hurdle NB2 & 3.13 & 2.58 & -17.6 & -30.4 to -1.6 \\
+Latent class NB2 (2 classes) & 3.21 & 2.52 & -21.6 & not computed \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Intervals from 100 cluster-bootstrap resamples of persons (computed for three models).\end{minipage}
+\end{table}

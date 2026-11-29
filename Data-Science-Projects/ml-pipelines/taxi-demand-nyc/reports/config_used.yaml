@@ -1,0 +1,42 @@
+# All experiment settings live here. Every run copies this file into reports/.
+seed: 42
+
+data:
+  # Real data: download consecutive monthly files from
+  # https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page into one folder,
+  # e.g. fhvhv_tripdata_2025-01.parquet ... (Uber/Lyft) or yellow_tripdata_*.parquet.
+  # Optionally add taxi_zone_lookup.csv from the same page for zone names.
+  dir: data/tlc_sample
+  drop_zones: [264, 265]   # TLC codes for unknown / outside-NYC pickups
+  min_trips_per_hour: 0.5  # zones averaging fewer pickups than this are left out
+
+backtest:
+  horizon: 24              # hours; fixed by the feature design (all lags >= 24 h)
+  n_folds: 3               # last 3 non-overlapping test blocks, oldest first
+  test_days: 14            # length of each test block
+  train_days: 365          # history used to fit each fold (capped by what exists)
+
+model:
+  lightgbm:
+    objective: poisson
+    n_estimators: 2000
+    learning_rate: 0.05
+    num_leaves: 63
+    min_child_samples: 50
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 1.0
+    early_stopping_rounds: 50
+  interval: [0.10, 0.90]   # lower and upper quantiles: an 80% prediction interval
+
+evaluation:
+  n_bootstrap: 1000        # resamples of whole days for the CI on improvement
+
+dashboard:
+  top_zones: 12            # busiest zones shown individually
+  days_shown: 7
+
+output:
+  reports_dir: reports
+  model_path: models/model.joblib

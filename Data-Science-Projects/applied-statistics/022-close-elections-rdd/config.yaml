@@ -1,0 +1,8 @@
+seed: 2026
+data:
+  source: rd:causaldata/close_elections_lmb
+analysis:
+  bandwidth: 0.10
+  bandwidths: [0.02, 0.03, 0.05, 0.075, 0.10, 0.15, 0.20, 0.30, 0.50]
+  n_boot: 300
+  density_bin: 0.005

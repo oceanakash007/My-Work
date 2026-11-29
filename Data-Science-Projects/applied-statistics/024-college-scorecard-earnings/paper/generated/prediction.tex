@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Predicting 2014 institution earnings (relative to the year mean) from earlier years (4,908 institutions)}\label{tab:prediction}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Predictor & MAE (log) & Lower 95\% & Upper 95\% & MAE, cohorts < 100 & MAE, cohorts >= 100 & Correlation \\
+\midrule
+Last year only & 0.0358 & 0.0347 & 0.0372 & 0.1133 & 0.0355 & 0.988 \\
+Mean of all training years & 0.0567 & 0.0552 & 0.0582 & 0.1237 & 0.0564 & 0.973 \\
+Empirical Bayes (noise-weighted, shrunk) & 0.0535 & 0.0521 & 0.0549 & 0.1177 & 0.0532 & 0.976 \\
+Last year shrunk towards own mean & 0.0431 & 0.0418 & 0.0444 & 0.1213 & 0.0427 & 0.982 \\
+Institution-type mean & 0.1871 & 0.1826 & 0.1911 & 0.3565 & 0.1864 & 0.695 \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

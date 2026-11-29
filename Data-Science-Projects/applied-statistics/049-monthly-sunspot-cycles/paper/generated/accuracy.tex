@@ -1,0 +1,20 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Mean absolute error of annual sunspot-number forecasts (73 origins, 1900-1972)}\label{tab:accuracy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & MAE h=1 & MAE h=3 & MAE h=6 & MAE h=11 & MAE (all h) & Skill vs climatology (\%) \\
+\midrule
+Climatology & 36.2 & 35.9 & 36.4 & 41.3 & 37.7 & +0 \\
+Naive & 20.9 & 53.1 & 67.9 & 23.6 & 45.9 & -22 \\
+Cycle naive (11 years earlier) & 23.6 & 23.3 & 22.1 & 23.6 & 23.1 & +39 \\
+AR (AIC) & 12.0 & 18.8 & 20.5 & 24.8 & 20.3 & +46 \\
+Harmonic + AR(2) & 13.2 & 24.0 & 27.1 & 30.9 & 26.0 & +31 \\
+NNAR & 11.5 & 19.9 & 19.7 & 24.6 & 20.2 & +46 \\
+Analog (nearest neighbours) & 16.8 & 22.1 & 23.6 & 32.0 & 24.4 & +35 \\
+Combination (AR, harmonic, NNAR) & 11.4 & 19.1 & 20.1 & 24.9 & 20.4 & +46 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Models fitted to square-root annual means and back-transformed. Skill: percentage reduction in MAE relative to the training-period mean.\end{minipage}
+\end{table}

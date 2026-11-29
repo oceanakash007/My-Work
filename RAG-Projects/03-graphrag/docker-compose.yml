@@ -1,0 +1,64 @@
+# Local development stack.
+#
+#   docker compose up -d neo4j    # just the database
+#   docker compose up             # database + API
+#   docker compose run --rm builder   # build the graph into the shared volume
+#
+# The API does not build the graph on startup: a service that rebuilds on boot
+# takes minutes to become ready and rebuilds again on every restart. Building
+# is a separate, explicit step, which is also how it works in production.
+
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/${RAG_NEO4J_PASSWORD:-devpassword1234567890}
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512M
+      # APOC is optional: the Neo4j adapter falls back to pure Cypher when the
+      # procedures are absent. Enabling it here makes the faster path the one
+      # that gets exercised locally.
+      NEO4J_PLUGINS: '["apoc"]'
+    ports:
+      - "7474:7474"   # browser
+      - "7687:7687"   # bolt
+    volumes:
+      - neo4j-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  builder:
+    build: .
+    profiles: ["tools"]
+    environment:
+      RAG_ENV: dev
+      RAG_JWT_SECRET: ${RAG_JWT_SECRET:-dev-only-insecure-change-me}
+    volumes:
+      - graph-data:/app/var
+      - ./data/corpus:/app/data/corpus:ro
+    command: ["kg", "build"]
+
+  api:
+    build: .
+    depends_on:
+      builder:
+        condition: service_completed_successfully
+    environment:
+      RAG_ENV: ${RAG_ENV:-dev}
+      RAG_JWT_SECRET: ${RAG_JWT_SECRET:-dev-only-insecure-change-me}
+      RAG_OBSERVABILITY__LOG_JSON: "true"
+      RAG_OPENAI_API_KEY: ${RAG_OPENAI_API_KEY:-}
+      RAG_ANTHROPIC_API_KEY: ${RAG_ANTHROPIC_API_KEY:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - graph-data:/app/var
+    restart: unless-stopped
+
+volumes:
+  neo4j-data:
+  graph-data:

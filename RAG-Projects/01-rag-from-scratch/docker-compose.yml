@@ -1,0 +1,48 @@
+# `docker compose up` gives a working, queryable RAG service with NO API keys.
+#
+# The `bootstrap` service ingests the demo corpus once and exits; `api` waits
+# for it to finish before starting. Without that ordering the first request
+# after startup hits an empty index, which looks exactly like a bug.
+
+services:
+  bootstrap:
+    build: .
+    image: rag-from-scratch:local
+    command: ["rag", "ingest", "data"]
+    environment:
+      RAG_ENV: ${RAG_ENV:-dev}
+      RAG_INDEX__DIR: /var/lib/rag/index
+      # Uncomment to use real models instead of the offline defaults:
+      # RAG_EMBEDDING__PROVIDER: openai
+      # RAG_EMBEDDING__MODEL: text-embedding-3-large
+      # RAG_LLM__PROVIDER: openai
+      # RAG_LLM__MODEL: gpt-4o-mini
+      # RAG_OPENAI_API_KEY: ${OPENAI_API_KEY}
+    volumes:
+      - rag-index:/var/lib/rag
+
+  api:
+    build: .
+    image: rag-from-scratch:local
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    ports:
+      - "8000:8000"
+    environment:
+      RAG_ENV: ${RAG_ENV:-dev}
+      RAG_INDEX__DIR: /var/lib/rag/index
+      RAG_OBSERVABILITY__LOG_JSON: "true"
+      # RAG_OPENAI_API_KEY: ${OPENAI_API_KEY}
+    volumes:
+      - rag-index:/var/lib/rag
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health', timeout=4).status==200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  rag-index:

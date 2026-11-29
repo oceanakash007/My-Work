@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Do restaurants improve after a poor health inspection? Variance components, a regression-to-the-mean benchmark and a data audit of Anchorage inspection records}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Restaurants with poor health inspections usually score better at their next inspection, which is often read as evidence that inspections induce improvement. Some of this rebound is expected from regression to the mean alone. We separate the two using repeated inspection records.
+
+\noindent\textbf{Methods.} We analysed \RN{} inspections of \RNBus{} business names in Anchorage, Alaska (\RYears; no data for \RMissingYears). We audited the variables, estimated between- and within-business variance in scores, estimated the weekend inspection effect with business and year fixed effects, and compared score changes after a business-year with a mean below \num{90} with the change expected from regression to the mean given each business's reliability.
+
+\noindent\textbf{Results.} Scores were high and capped (mean \RMeanScore{}; \RPctPerfect\% perfect). The variable described as the number of locations correlated \RCorrNlocRows{} with the number of inspection records per business name and reached \RMcdNloc{} for McDonald's, so it is not a location count. Between- and within-business standard deviations were similar (\RVcBetweenSd{} and \RVcWithinSd{} points), so a single inspection had reliability \RRelOne{}. After a poor year (\RNPoor{} business-years), scores rose by \RPoorObs{} points; regression to the mean predicted \RPoorPred{}. The excess improvement was \RPoorExcessCi{} points, or \RExcessDiffCi{} beyond the excess seen after other years. Weekend inspections showed no difference after fixed effects (\RWeekendCi{}).
+
+\noindent\textbf{Conclusions.} Regression to the mean explains only about a quarter of the rebound after a poor inspection year; the rest is consistent with improvement in response to inspection, though business-name aggregation and score ceilings limit causal interpretation. Public datasets should be audited before variables are used as labelled.
+\end{abstract}
+
+\keywords{restaurant inspections; food safety; regression to the mean; reliability; variance components; data quality}
+
+\section{Introduction}
+
+Restaurant hygiene inspections are a central tool of food safety regulation, and public disclosure of their results can change restaurant behaviour \citep{jin2003effects, jin2009reputational, ho2012fudging, makofske2020inspection}. A common observation is that restaurants with poor scores score better next time. Because inspection scores contain measurement error and short-term fluctuation, units selected for low scores are expected to score closer to the average next time even if nothing changes \citep{galton1886regression, barnett2005regression}. Whether poor inspections cause real improvement therefore requires a benchmark for regression to the mean.
+
+We use a public Anchorage dataset, popularised in a textbook \citep{huntington2021effect}, to (i) audit the variables, (ii) estimate how reliable a single inspection is, (iii) test whether weekend inspections differ, and (iv) estimate improvement after poor years beyond regression to the mean.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data, distributed in the R \texttt{causaldata} package, contain \RN{} inspection records with business name, score (0--100), year, whether the inspection took place at a weekend, and a variable labelled as the number of locations in the restaurant chain. Inspections span \RYears, with no records for \RMissingYears. Records are identified only by business name, so all premises sharing a name are combined.
+
+\subsection{Audit}
+
+We compared the reported number of locations with the number of inspection records and years observed for each business name.
+
+\subsection{Variance components and weekend effect}
+
+After removing year means, scores were decomposed into between-business and within-business variance by one-way random-effects analysis of variance \citep{searle1992variance}; the reliability of the mean of $n$ inspections is $\sigma_b^2/(\sigma_b^2+\sigma_w^2/n)$. The weekend effect was estimated by ordinary least squares with business and year fixed effects and business-clustered standard errors.
+
+\subsection{Regression-to-the-mean benchmark}
+
+For each business-year we computed the mean score and number of inspections, and paired it with the business's next observed year. If a business's true level did not change, its expected next mean is the next year's overall mean plus its current deviation shrunk by its reliability \citep{kane2002promise}. We compared observed and expected changes after poor years (mean below 90) and other years, with bootstrap confidence intervals resampling businesses (\num{500} replications). Because the benchmark may be biased overall, we also report the difference in excess improvement between poor and other years. Analyses used Python with pandas and statsmodels (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Audit}
+
+The variable labelled ``number of locations'' was constant within business name and correlated \RCorrNlocRows{} with the number of inspection records per name (Table~\ref{tab:audit}); its median ratio to the number of records was \RRatioNlocRows{}. It reached \RMcdNloc{} for McDonald's and had a median of \RSingleSiteMedianNloc{} among names that are evidently single sites (pubs, school cafeterias, senior centres). It therefore appears to count inspection records in a fuller source dataset, not chain locations, and we did not use it.
+
+\input{generated/audit.tex}
+
+\subsection{Score distribution and reliability}
+
+Scores clustered near the maximum (Figure~\ref{fig:scores}): the mean was \RMeanScore{}, \RPctPerfect\% of inspections scored 100, and \RPctBelowNineZero\% scored below 90. The distribution was stable between 2000--2009 and 2015--2019 (\RPerfectEarly\% and \RPerfectLate\% perfect). Between-business and within-business standard deviations were \RVcBetweenSd{} and \RVcWithinSd{} points, so a single inspection had reliability \RRelOne{} and the mean of five inspections \RRelFive{}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{scores}
+\caption{(A) Distribution of inspection scores. (B) Share of inspections with a perfect score and with a score below 90, by year.}
+\label{fig:scores}
+\end{figure}
+
+\subsection{Weekend inspections}
+
+Only \RNWeekend{} inspections occurred at weekends. They scored \RWeekendRaw{} points higher on average, but with business and year fixed effects the difference was \RWeekendCi{}.
+
+\subsection{Improvement after poor years}
+
+Table~\ref{tab:rtm} shows the changes. After a business-year with a mean below 90, the next year's mean was \RPoorObs{} points higher. Regression to the mean predicted an increase of \RPoorPred{} points, about \RPctRtm\% of the observed change, leaving an excess improvement of \RPoorExcessCi{} points. The benchmark under-predicted next-year scores after other years too (excess \ROtherExcess{} points), so the excess specific to poor years was \RExcessDiffCi{} points.
+
+\input{generated/rtm.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Restaurants in Anchorage improved after poor inspection years by more than regression to the mean alone predicts: about three points of the five-and-a-half-point rebound remain after allowing for measurement error and for a general bias in the benchmark. A single inspection is a noisy measure (reliability about one half), so naive comparisons overstate the rebound, but they do not account for all of it. The variable labelled as chain size turned out not to measure locations.
+
+\subsection{Interpretation}
+
+The excess improvement is consistent with restaurants responding to poor inspections, for example through follow-up visits and corrective action, as found in studies of disclosure \citep{jin2003effects, makofske2020inspection}. Alternative explanations remain: poor scores may trigger re-inspections that are more lenient or scheduled after corrections; business names combine several premises whose mix may change; scores are capped at 100, which makes linear shrinkage approximate; and businesses that close after poor years are not observed. The general under-prediction for other years suggests survivorship or composition effects that the benchmark does not capture, which is why we also report the difference between poor and other years.
+
+The audit illustrates why variable labels in packaged datasets should be checked before use \citep{gebru2021datasheets}. A naive analysis of ``chain size'' would have regressed scores on a proxy for inspection frequency, which itself depends on past scores.
+
+\subsection{Strengths and limitations}
+
+Strengths include many repeated inspections, an explicit benchmark for regression to the mean, cluster bootstrap inference and a data audit. Limitations: no premises identifier, no inspection dates within years and a five-year gap; scores are bounded; inspection type (routine or follow-up) is unknown; and the weekend analysis rests on few inspections.
+
+\section{Conclusions}
+
+Poor inspection years are followed by improvement beyond what regression to the mean predicts, but naive before-and-after comparisons overstate it by about a quarter. Inspection analytics should account for score reliability, and dataset variables should be validated before use.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{restaurant\_inspections} from the R \texttt{causaldata} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public regulatory records about businesses; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Cost sharing and the use of medical care: a reproducible reanalysis of the RAND Health Insurance Experiment}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} The RAND Health Insurance Experiment remains the only large randomised trial of health insurance cost sharing, and its estimate that the demand for medical care has a price elasticity of about $-0.2$ is still widely used in policy analysis. Public-use extracts of the data make independent reanalysis possible.
+
+\noindent\textbf{Methods.} We analysed \RNObs{} person-years from \RNPersons{} participants at \RNSites{} sites randomised to free care, 25\%, 50\% or 95\% coinsurance, or an individual-deductible plan. Plan effects on any use, spending, physician visits and hospital admission were estimated with site and year fixed effects, baseline covariates and standard errors clustered by person. Mean spending under each plan was predicted with two-part models, and the arc elasticity between the 25\% and 95\% plans was computed with bootstrap intervals.
+
+\noindent\textbf{Results.} Compared with free care, the 95\% coinsurance plan reduced the probability of any use by \RAnyUseNineFiveCi{} percentage points, physician visits by a rate ratio of \RMdvisNineFiveCi{}, and the probability of any hospital admission by \RAnyInpatientNineFiveCi{} points. Predicted mean annual spending was \RPredFree{} dollars under free care and \RPredNineFive{} dollars under 95\% coinsurance, a relative reduction of \RRelNineFiveFreeCi{}\%. The arc elasticity of spending between the 25\% and 95\% plans was \RArcTwoFiveNineFiveCi{}.
+
+\noindent\textbf{Conclusions.} The public-use data reproduce the central RAND findings: cost sharing reduces the use of all types of care, mainly through fewer people seeking any care, with an arc elasticity close to $-0.2$. The estimate is imprecise, and its confidence interval is wide enough that policy analyses should carry this uncertainty forward.
+\end{abstract}
+
+\keywords{health insurance; cost sharing; randomised experiment; price elasticity; two-part model; RAND Health Insurance Experiment}
+
+\section{Introduction}
+
+How much people reduce their use of medical care when they must pay part of its cost is a central parameter for health policy. Observational comparisons are confounded, because people choose insurance in part according to their expected needs. Between 1974 and 1982, the RAND Health Insurance Experiment randomly assigned families in six US sites to insurance plans that differed only in cost sharing, and followed them for three or five years \citep{newhouse1993free}. Its main results \citep{manning1987health} established that cost sharing reduces use and that the elasticity of medical spending with respect to its price is about $-0.2$, a figure that has since been used in countless analyses \citep{arondine2013rand}.
+
+\citet{arondine2013rand} revisited the experiment three decades later and emphasised that the familiar $-0.2$ depends on specific analytic choices, that its uncertainty is substantial, and that differential participation and attrition across plans deserve attention. Public-use extracts of the data, distributed with \citet{cameron2005microeconometrics}, now allow anyone to check the core results. We provide a fully reproducible reanalysis of these data, report the effects of each plan on use and spending with appropriate clustering, compare two specifications for spending, and reproduce the arc elasticity with bootstrap uncertainty.
+
+\section{Methods}
+
+\subsection{Data}
+
+The public extract contains \RNObs{} person-years for \RNPersons{} participants, with plan, site, study year, annual medical spending (covered inpatient and outpatient services including drugs and supplies, excluding dental and outpatient psychotherapy), physician visits, inpatient spending and baseline characteristics. It was obtained from the R \texttt{sampleSelection} package via Rdatasets and is identified by its SHA-256 checksum in the accompanying repository. Spending is in nominal dollars of the study years.
+
+\subsection{Plans}
+
+Plans were grouped as free care (no coinsurance and no individual deductible), 25\%, 50\% and 95\% coinsurance, and individual-deductible plans. In this extract, the coinsurance variable takes values 0 or 100 within individual-deductible plans, so plan membership was defined from the individual-deductible indicator first and the coinsurance rate otherwise. All plans had an annual maximum on out-of-pocket spending, which this extract does not record separately.
+
+\subsection{Outcomes and estimation}
+
+Outcomes per person-year were any medical spending, total medical spending, physician visits and any inpatient spending. Plan effects relative to free care were estimated with linear models for binary outcomes and spending and with a Poisson model for visits. All models included site and study-year fixed effects, reflecting the design, and baseline covariates (age, sex, child status and its interaction with sex, race, log family income, log family size, education, self-rated health, number of chronic diseases, physical limitation and mental health index), which add precision but are not required for unbiasedness under randomisation. Standard errors were clustered by person. Family identifiers, the unit of randomisation, are not available in the extract; clustering by person may therefore understate uncertainty slightly \citep{cameron2015practitioner}.
+
+\subsection{Two-part models and elasticity}
+
+Because a quarter of person-years had no spending and spending among users is highly skewed, mean spending under each plan was also estimated with two-part models \citep{deb2018modeling}: a logistic model for any spending and, for positive spending, either a gamma generalised linear model with log link or an ordinary least squares model for log spending retransformed with plan-specific Duan smearing \citep{duan1983smearing, manning2001estimating}. Each model was used to predict mean spending for the whole sample under each plan in turn. The arc elasticity between the 25\% and 95\% plans was
+\[
+\eta=\frac{(q_{95}-q_{25})/(q_{95}+q_{25})}{(0.95-0.25)/(0.95+0.25)},
+\]
+where $q$ is predicted mean spending, following the approach popularised by the RAND investigators \citep{arondine2013rand}. Intervals for predictions and the elasticity came from \RNBoot{} bootstrap resamples of persons. Analyses used Python with statsmodels \citep{seabold2010statsmodels}; the pipeline runs in \RRuntimeMin{} minutes and produces every number reported.
+
+\section{Results}
+
+\subsection{Participants and unadjusted outcomes}
+
+Table~\ref{tab:raw_means} shows participants and unadjusted outcomes. Every outcome was highest under free care and lowest or near lowest under 95\% coinsurance. The mean number of years observed per participant was lowest in the 95\% plan, consistent with the differential attrition noted by \citet{arondine2013rand}.
+
+\input{generated/raw_means.tex}
+
+\subsection{Plan effects}
+
+Table~\ref{tab:plan_effects} and Figure~\ref{fig:effects} show adjusted effects. The probability of any use fell with cost sharing, by \RAnyUseTwoFiveCi{} percentage points in the 25\% plan, \RAnyUseFiveZeroCi{} in the 50\% plan and \RAnyUseNineFiveCi{} in the 95\% plan. Physician visits fell by a third in the 50\% and 95\% plans (rate ratios \RMdvisFiveZeroCi{} and \RMdvisNineFiveCi{}). Hospital admission was also less likely under cost sharing (95\% plan: \RAnyInpatientNineFiveCi{} points). Effects on mean spending were negative but imprecise, as expected for a highly skewed outcome: \RMeddolNineFiveCi{} dollars per year for the 95\% plan with covariate adjustment and \RMeddolNineFiveNoadjCi{} dollars without it.
+
+\input{generated/plan_effects.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{plan_effects}
+\caption{Effects of each plan relative to free care on annual spending (left) and on the probability of any use (right), with 95\% confidence intervals clustered by person.}
+\label{fig:effects}
+\end{figure}
+
+\subsection{Predicted spending and elasticity}
+
+The two specifications of the two-part model gave nearly identical predictions (Table~\ref{tab:two_part}, Figure~\ref{fig:spend}): \RPredFree{} and \RPredFreeLogols{} dollars under free care, \RPredNineFive{} and \RPredNineFiveLogols{} dollars under 95\% coinsurance. The relative reduction from free care to 95\% coinsurance was \RRelNineFiveFreeCi{}\%. The 50\% plan, with the fewest participants, had the least precise estimate and did not fall between the 25\% and 95\% plans. The arc elasticity between the 25\% and 95\% plans was \RArcTwoFiveNineFiveCi{}.
+
+\input{generated/two_part.tex}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\linewidth]{spending}
+\caption{Predicted mean annual spending per person under each plan from the two-part gamma model, averaged over the whole sample, with bootstrap 95\% intervals.}
+\label{fig:spend}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+In the public-use RAND data, cost sharing reduced every measure of medical care use. Most of the reduction came from the decision to seek any care: the 95\% plan reduced the probability of any use by about 20 percentage points. The arc elasticity of spending between the 25\% and 95\% plans was close to the classic value of $-0.2$, with a confidence interval that runs from close to zero to almost double that magnitude.
+
+\subsection{Comparison with previous work}
+
+The point estimate matches the figure reported by the RAND investigators \citep{manning1987health} and discussed by \citet{arondine2013rand}. The width of our interval reinforces their argument that the single number has often been treated as more precise than it is. The non-monotone estimate for the 50\% plan reflects its small size rather than any substantive pattern.
+
+\subsection{Strengths and limitations}
+
+Strengths are the randomised design, a transparent pipeline from public data, clustering by person, two specifications for skewed spending, and bootstrap uncertainty for derived quantities such as the elasticity. Limitations: the public extract does not identify families, so clustering at the level of randomisation is not possible; it does not record the out-of-pocket maximums, so the effective price faced by each participant cannot be modelled; differential attrition across plans was not corrected; spending is in nominal 1970s dollars; and the experiment's population and health system are far from today's, which limits direct transfer of the absolute numbers.
+
+\section{Conclusions}
+
+A reproducible reanalysis of the public RAND data confirms that cost sharing reduces the use of medical care, mainly by reducing the number of people who seek any care, and reproduces an arc elasticity close to $-0.2$. The estimate's uncertainty is large and should be propagated in policy work that relies on it.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} The public-use extract is available in the R \texttt{sampleSelection} package (\texttt{RandHIE}) and through the Rdatasets repository; the underlying data are archived at ICPSR (study 6439). Download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of publicly available, de-identified data. [Confirm with your institution whether ethical review is required.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

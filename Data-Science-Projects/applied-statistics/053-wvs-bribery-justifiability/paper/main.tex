@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{When can countries be ranked on an ordinal survey scale? Stochastic dominance and rescoring sensitivity for the justifiability of bribe-taking in the World Values Survey}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Cross-national comparisons often rank countries by the mean of a 1--10 survey item, implicitly treating it as interval-scaled. For heavily skewed items, rankings by the mean may depend on that arbitrary assumption.
+
+\noindent\textbf{Methods.} We analysed \RNResp{} answers from \RNCountries{} countries in \RNCw{} World Values Survey country-waves (\RYearMin--\RYearMax) to the question of whether ``someone accepting a bribe in the course of their duties'' is justifiable (1 = never, 10 = always). We compared summary measures, tested pairwise first-order stochastic dominance between countries at their latest survey, and recomputed means under concave and convex monotone rescorings of the scale.
+
+\noindent\textbf{Results.} \RPctOne\% of respondents chose ``never justifiable'', and the median was 1 in \RPctCwMedianOne\% of country-waves. Of \RNPairs{} country pairs, \RPctExactDom\% were ordered by exact empirical dominance and \RPctDom\% allowing for sampling error. Means differed significantly for \RPctMeanSig\% of pairs, but \RPctMeansigNotDom\% of those were not ordered by dominance. The order of means reversed between concave and convex rescorings for \RPctFlip\% of pairs, never for exactly dominance-ordered pairs, and one country moved \RMaxRankShift{} places. In \RPctChangeDisagree\% of within-country changes between waves, the shares choosing any justification and choosing 6--10 moved in opposite directions.
+
+\noindent\textbf{Conclusions.} Mean-based rankings on this scale are robust only where distributions are ordered by stochastic dominance. Reporting distributional summaries and dominance tests avoids conclusions that depend on an arbitrary scoring of the categories.
+\end{abstract}
+
+\keywords{ordinal data; Likert scales; stochastic dominance; cross-national comparison; corruption; World Values Survey; measurement}
+
+\section{Introduction}
+
+Survey items with ordered response categories are usually summarised by their mean, as if the categories were equally spaced \citep{stevens1946theory, liddell2018analyzing}. \citet{bond2019sad} showed that when such responses reflect an underlying continuous variable, the ranking of two groups by their mean is identified only if one group's distribution stochastically dominates the other's; otherwise some monotone transformation of the scale reverses it. Cross-cultural differences in response styles compound the problem \citep{king2004enhancing}.
+
+Attitudes toward corruption are a natural case. The World Values Survey (WVS) asks whether accepting a bribe is justifiable on a 1--10 scale \citep{inglehart2014wvs}; most people answer ``never'', so country differences arise in a thin upper tail. Country means of this item are used as indicators of tolerance of corruption, alongside measures of corruption itself \citep{treisman2000causes}. We ask how many cross-national comparisons are robust to the scoring of the scale.
+
+\section{Methods}
+
+\subsection{Data}
+
+The extract contains answers to the bribe item from all six WVS waves (\RYearMin--\RYearMax; \RNResp{} non-missing answers from \RNCountries{} countries and \RNCw{} country-waves). For pairwise comparisons we used each country's latest survey (\RNLatest{} countries, \RNPairs{} pairs). Survey weights were not available.
+
+\subsection{Summaries}
+
+For each country-wave we computed the mean (scores 1--10), the median, the share giving any justification (above 1) and the share choosing 6--10. Agreement between summaries was measured by Spearman correlation.
+
+\subsection{Stochastic dominance}
+
+For countries $i$ and $j$ with empirical cumulative distributions $F_i(k) = P(Y \le k)$, $k = 1, \ldots, 9$, country $i$ was ranked above $j$ by \emph{exact empirical dominance} if $F_i(k) \le F_j(k)$ for all $k$. Allowing for sampling error, $i$ was \emph{robustly above} $j$ if no difference $F_i(k) - F_j(k)$ was significantly positive and at least one was significantly negative ($|z| > 1.96$ with binomial standard errors), a simple version of dominance tests in the inequality literature \citep{davidson2000statistical}. Pairs with significantly different means were identified by $z$-tests.
+
+\subsection{Rescoring}
+
+Because any increasing transformation of the category scores is equally consistent with the ordinal data, we recomputed country means under the rescorings $s(y) = ((y - 1)/9)^p$ with $p = 0.25$ (concave, emphasising the move away from ``never'') and $p = 4$ (convex, emphasising extreme permissiveness) and counted pairs whose order reversed. Analyses used Python with NumPy and SciPy.
+
+\section{Results}
+
+The distribution was extremely skewed (Figure~\ref{fig:dr}, left): \RPctOne\% chose 1, and answers above 5 were rare, with heaping at the midpoint 5 (\RPctFive\%, against \RPctFour\% at 4 and \RPctSix\% at 6) and at the extreme 10 (\RPctTen\%, against \RPctNine\% at 9). The median was 1 in \RPctCwMedianOne\% of country-waves, so it carries almost no information. The share giving any justification ranged from \RAnyMin\% to \RAnyMax\% across country-waves. The mean ranked country-waves similarly to the share giving any justification (Spearman \RRhoMeanAny) and to the share choosing 6--10 (\RRhoMeanHigh), but these two shares agreed less with each other (\RRhoAnyHigh).
+
+Pairwise comparisons are summarised in Table~\ref{tab:robustness}. Exact empirical dominance ordered \RPctExactDom\% of the \RNPairs{} pairs, and dominance allowing for sampling error \RPctDom\%. Means differed significantly for \RPctMeanSig\% of pairs, but \RPctMeansigNotDom\% of these significant differences were not supported by dominance. Changing from concave to convex scoring reversed the order of means for \RPctFlip\% of pairs; no pair ordered by exact dominance reversed (\RNFlipExact{} reversals), whereas \RPctFlipNonexact\% of pairs without exact dominance did. Country ranks under the two scorings were only moderately correlated (Spearman \RRhoLoHi; Figure~\ref{fig:dr}, right), and \RMaxShiftCountry{} moved from rank \RMaxShiftLo{} to \RMaxShiftHi.
+
+\input{generated/robustness.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{dist_ranks}
+\caption{Left: distribution of answers across all respondents (log scale). Right: country ranks (1 = most permissive) at the latest survey under concave and convex rescorings of the 1--10 scale; orange points are countries robustly ordered against fewer than half of the others.}
+\label{fig:dr}
+\end{figure}
+
+The most permissive countries by mean (Table~\ref{tab:top}) were robustly above most other countries, but even among them ranks changed with the scoring: countries with many mild justifications rose under concave scoring, and countries with a small group choosing the extreme rose under convex scoring.
+
+\input{generated/top.tex}
+
+Within countries, the direction of change between waves also depended on the summary: in \RPctChangeDisagree\% of the \RNChanges{} wave-to-wave changes, the share giving any justification and the share choosing 6--10 moved in opposite directions, and in \RPctChangeDisagreeMeanAny\% the mean and the share giving any justification did.
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+The bribe item is information-poor: three-quarters of answers are at the floor, and the median is uninformative. Most country comparisons are nevertheless robust, because one distribution dominates the other. But about a quarter of pairs, and many apparent changes over time, depend on how the categories are scored, and significance tests on means do not reveal this.
+
+\subsection{Interpretation}
+
+As \citet{bond2019sad} show, mean comparisons on ordinal scales implicitly choose a cardinal scale. When distributions cross, a concave scale emphasising occasional mild tolerance and a convex scale emphasising extreme tolerance tell different stories, and both are defensible. Heaping at 5 and 10 suggests response styles that differ across countries \citep{king2004enhancing, krosnick1999survey}, which makes the cardinal reading even less secure. Dominance-based comparison and reporting the share giving any justification together with the share at the top of the scale are simple remedies.
+
+\subsection{Strengths and limitations}
+
+Strengths: a large multi-country dataset, formal dominance criteria, and explicit sensitivity analysis. Limitations: the sampling-error version of dominance uses pointwise tests without multiplicity correction; survey weights and design effects were not available, so standard errors are too small; the two rescorings are illustrative rather than exhaustive; and the latent-variable interpretation underlying \citet{bond2019sad} is itself an assumption.
+
+\section{Conclusions}
+
+Rankings of countries by mean scores on skewed ordinal items should be accompanied by distributional summaries and stochastic-dominance checks. For tolerance of bribe-taking in the WVS, about a quarter of country comparisons hinge on an arbitrary choice of scale.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{wvs\_justifbribe} from the R \texttt{stevedata} package (extract of World Values Survey waves 1--6), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of anonymised public survey data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,21 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Mean absolute error (births per 1000 women) by region, all horizons}\label{tab:by_region}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Region & Naive (last year's curve) & Age-wise random walk with drift & Lee-Carter & FDM (random walk with drift) & FDM (damped trend) \\
+\midrule
+Australia & 5.12 & 4.85 & 6.10 & 4.60 & 4.95 \\
+Australian Capital Territory & 7.04 & 6.48 & 11.17 & 5.95 & 7.82 \\
+New South Wales & 5.60 & 4.84 & 6.07 & 4.60 & 4.90 \\
+Northern Territory & 8.49 & 8.36 & 14.89 & 8.63 & 10.48 \\
+Queensland & 5.87 & 6.02 & 7.25 & 5.42 & 6.89 \\
+South Australia & 5.08 & 6.14 & 6.08 & 5.08 & 5.62 \\
+Tasmania & 7.64 & 8.41 & 11.68 & 7.44 & 8.21 \\
+Victoria & 5.34 & 5.12 & 7.31 & 5.03 & 5.58 \\
+Western Australia & 5.33 & 5.44 & 6.09 & 5.04 & 5.93 \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

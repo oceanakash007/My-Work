@@ -1,0 +1,45 @@
+# Enough to watch the numbers that matter: what each variant is doing, and whether
+# the gateway has had to act.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: mgate
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["mgate:8000"]
+
+# Suggested alerts, written as the queries rather than as rules, because the
+# thresholds belong to your service and not to this repository.
+#
+#   an automatic rollback happened:
+#     increase(mgate_rollbacks_total[15m]) > 0
+#     Page on this. Something was serving traffic badly enough to be stopped, and the
+#     `reason` label says whether it was errors, latency, or a lost statistical test —
+#     three different investigations.
+#
+#   error rate per variant:
+#     sum by (reference) (rate(mgate_requests_total{outcome="error"}[5m]))
+#       / sum by (reference) (rate(mgate_requests_total[5m]))
+#     Compare against `decision.max_error_rate`. If the *baseline* is near the limit,
+#     the guardrail will roll back every canary, including the good ones.
+#
+#   shadows being shed:
+#     increase(mgate_shadow_dropped_total[30m]) > 0
+#     Not urgent, but it means the shadow budget is too small to answer the question
+#     the shadow was set up to answer, so its statistics are a biased sample.
+#
+#   a shadow failing:
+#     increase(mgate_shadow_errors_total[15m]) > 0
+#     By design this never fails a request. It is still the earliest signal that a
+#     candidate is broken — before it has served anybody.
+#
+#   verdicts:
+#     sum by (verdict, reason) (increase(mgate_decisions_total[1d]))
+#     Mostly `hold`, with `insufficient_sample`, is the expected shape. A day of
+#     nothing but promotions and rollbacks means the correction has been turned off.
+#
+#   caller-visible latency, per variant:
+#     histogram_quantile(0.99, sum by (le, reference) (rate(mgate_predict_latency_seconds_bucket[5m])))
+#     A step change in the *baseline's* p99 after adding a shadow is a shadow that has
+#     become a dependency.

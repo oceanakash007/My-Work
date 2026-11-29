@@ -1,0 +1,11 @@
+budget:
+  max_seconds: 20.0
+  max_cost_usd: 0.15
+auth:
+  require_auth: true
+  rate_limit_per_minute: 30
+observability:
+  log_level: INFO
+  log_json: true
+  trace_exporter: otlp
+  otlp_endpoint: http://otel-collector:4318/v1/traces

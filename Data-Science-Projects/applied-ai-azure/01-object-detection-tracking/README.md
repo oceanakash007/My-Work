@@ -20,4 +20,4 @@ Your own test images / video.
 
 ## How to run
 
-Create an Azure AI Vision resource and set `AZURE_VISION_KEY` as an environment variable. Replace `<YOUR_AZURE_VISION_ENDPOINT>` in the notebook with your endpoint.
+Create an Azure AI Vision resource, copy the repo-root `.env.example` to `.env`, and fill in `AZURE_VISION_KEY` and `AZURE_VISION_ENDPOINT`. Then load it (for example `pip install python-dotenv` and `%load_ext dotenv` / `%dotenv`) before running the cells.

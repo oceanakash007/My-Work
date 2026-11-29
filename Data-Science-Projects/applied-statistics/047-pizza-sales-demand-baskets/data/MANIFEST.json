@@ -1,0 +1,10 @@
+{
+  "rd:gt/pizzaplace": {
+    "bytes": 3134738,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/gt/pizzaplace.html",
+    "file": "raw/gt__pizzaplace.csv",
+    "retrieved_utc": "2026-11-21T21:54:09Z",
+    "sha256": "243425c7184d31b35b09ae72c468154b1fb3434ec5d4f5cd32c8beb89d1b8801",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/gt/pizzaplace.csv"
+  }
+}

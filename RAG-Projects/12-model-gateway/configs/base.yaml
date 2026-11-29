@@ -1,0 +1,90 @@
+# Base configuration. Every environment inherits this; `MG_*` environment variables
+# override it.
+#
+# The `decision` block is the interesting one. Every number in it is a choice with a
+# cost, which is why each is named and documented rather than buried in the code —
+# a decision rule whose constants cannot be argued with is a decision rule nobody
+# trusts.
+
+decision:
+  # The overall false-positive rate across ALL looks, not per look. A gateway that
+  # tests at 0.05 after every request has a false-positive rate near one.
+  alpha: 0.05
+  power: 0.80
+  # How much worse the candidate may be and still be promoted. Not zero: zero means
+  # never promoting anything, which means the test gets switched off.
+  margin: 0.02
+  # The alpha is spread across these. Raising it is not free — it makes every look
+  # more conservative and a real regression slower to catch.
+  max_looks: 20
+  min_sample: 100
+  # Errors required per arm before the comparison runs. Without it, a baseline that
+  # happened to see no errors both shrinks the required sample and inflates the
+  # apparent difference, and the two errors compound.
+  min_events: 5
+  # Small on purpose. A quarter of requests failing is visible in twenty, and waiting
+  # for a comfortable sample while a deployment burns traffic is the wrong trade.
+  guardrail_min_sample: 20
+  # Requests over the latency limit before the latency guardrail fires. A p99 over
+  # twenty samples is the maximum of twenty; one outlier must not roll back a deploy.
+  guardrail_min_breaches: 3
+  max_error_rate: 0.10
+  max_p99_ms: 750.0
+  # Requests between evaluations. Each evaluation is a look.
+  evaluate_every: 50
+
+routing:
+  # `per_request` gives the two arms statistically identical populations, which is
+  # what makes the comparison valid. `sticky` is for when a user seeing two versions
+  # would be visibly inconsistent — and it makes the comparison one between two
+  # different sets of users. The default is the honest one.
+  assignment: per_request
+  sticky_key: entity_id
+  # Mixed into the hash so two experiments do not assign identically. Without it one
+  # unlucky cohort absorbs every canary a team ever runs.
+  salt: mgate
+
+shadow:
+  enabled: true
+  # A bound, because an unbounded shadow is a self-inflicted load test that arrives
+  # exactly when live traffic peaks.
+  max_concurrency: 8
+  timeout_ms: 200.0
+  sample_rate: 1.0
+
+registry:
+  path: registry/models.yaml
+  state_path: var/state.json
+
+auth:
+  require_auth: true
+  jwt_secret: dev-only-not-a-secret-000000000000
+  jwt_algorithm: HS256
+  jwt_audience: mgate
+  jwt_issuer: mgate-dev
+  rate_limit_per_minute: 1200
+
+eval:
+  golden_path: eval/golden/golden_set.yaml
+  baseline_path: eval_baseline.json
+  regression_tolerance: 0.0
+  # Decision accuracy and shadow isolation are gated with no tolerance. A gateway
+  # that reaches the wrong verdict, or lets a shadow reach a caller, has no useful
+  # partial credit.
+  min_decision_accuracy: 1.0
+  # Rollbacks only, on identical arms. Given enough traffic a promotion there is the
+  # *correct* answer -- the candidate really is non-inferior -- so counting it would be
+  # complaining that the rule works. What detects a missing sequential correction is a
+  # candidate just beyond the margin, which is a scenario case rather than an A/A one.
+  max_false_rollback_rate: 0.10
+  min_shadow_isolation: 1.0
+  min_assignment_balance: 0.95
+  min_rollback_integrity: 1.0
+  min_replay_fidelity: 1.0
+
+observability:
+  log_level: INFO
+  log_json: false
+  tracing: none
+  otlp_endpoint: ""
+  service_name: mgate

@@ -1,0 +1,5 @@
+seed: 2026
+data:
+  source: rd:sampleSelection/RandHIE
+analysis:
+  n_boot: 200           # bootstrap resamples of persons

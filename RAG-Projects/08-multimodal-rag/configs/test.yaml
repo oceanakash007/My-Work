@@ -1,0 +1,8 @@
+# The suite and the eval: offline, deterministic, quiet.
+observability:
+  log_json: false
+  log_level: WARNING
+ingest:
+  cache_dir: var/cache-test
+auth:
+  require_auth: false

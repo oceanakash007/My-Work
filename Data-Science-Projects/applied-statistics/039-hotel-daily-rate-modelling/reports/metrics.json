@@ -1,0 +1,335 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:modeldata/hotel_rates"
+      },
+      "analysis": {
+        "test_from": "2017-05-01",
+        "post_booking": [
+          "assigned_room_type",
+          "booking_changes"
+        ],
+        "min_count": 30,
+        "lightgbm": {
+          "n_estimators": 800,
+          "learning_rate": 0.03,
+          "num_leaves": 31,
+          "min_child_samples": 30,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "n_jobs": 2
+        },
+        "n_boot": 300
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "gbm_seconds": 2.79,
+      "total_seconds": 11.3
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 15402,
+      "text": "15,402",
+      "note": ""
+    },
+    "first": {
+      "value": "2016-07-02",
+      "text": "2016-07-02",
+      "note": ""
+    },
+    "last": {
+      "value": "2017-08-31",
+      "text": "2017-08-31",
+      "note": ""
+    },
+    "adr_med": {
+      "value": 82.0,
+      "text": "82",
+      "note": ""
+    },
+    "adr_p90": {
+      "value": 205.5,
+      "text": "206",
+      "note": ""
+    },
+    "pct_upgraded": {
+      "value": 20.18569017010778,
+      "text": "20",
+      "note": ""
+    },
+    "n_train": {
+      "value": 11022,
+      "text": "11,022",
+      "note": ""
+    },
+    "n_test": {
+      "value": 4380,
+      "text": "4,380",
+      "note": ""
+    },
+    "hist_ratio": {
+      "value": 1.0985974008061272,
+      "text": "1.099",
+      "note": ""
+    },
+    "mae_hist": {
+      "value": 39.091860382496975,
+      "text": "39.09",
+      "note": ""
+    },
+    "mae_hist_lo": {
+      "value": 36.628543460862545,
+      "text": "36.63",
+      "note": ""
+    },
+    "mae_hist_hi": {
+      "value": 41.24906614950415,
+      "text": "41.25",
+      "note": ""
+    },
+    "mae_hist_ci": {
+      "value": null,
+      "text": "39.09 (95% CI 36.63 to 41.25)",
+      "note": ""
+    },
+    "mape_hist": {
+      "value": 27.660155475603275,
+      "text": "27.7",
+      "note": ""
+    },
+    "mae_ridge": {
+      "value": 21.251787938325382,
+      "text": "21.25",
+      "note": ""
+    },
+    "mae_ridge_lo": {
+      "value": 19.727397763381862,
+      "text": "19.73",
+      "note": ""
+    },
+    "mae_ridge_hi": {
+      "value": 22.90379695267146,
+      "text": "22.90",
+      "note": ""
+    },
+    "mae_ridge_ci": {
+      "value": null,
+      "text": "21.25 (95% CI 19.73 to 22.90)",
+      "note": ""
+    },
+    "mape_ridge": {
+      "value": 15.088652935797237,
+      "text": "15.1",
+      "note": ""
+    },
+    "mae_gbm": {
+      "value": 18.582298542044068,
+      "text": "18.58",
+      "note": ""
+    },
+    "mae_gbm_lo": {
+      "value": 16.977192604149042,
+      "text": "16.98",
+      "note": ""
+    },
+    "mae_gbm_hi": {
+      "value": 20.10641948636772,
+      "text": "20.11",
+      "note": ""
+    },
+    "mae_gbm_ci": {
+      "value": null,
+      "text": "18.58 (95% CI 16.98 to 20.11)",
+      "note": ""
+    },
+    "mape_gbm": {
+      "value": 13.143522143659725,
+      "text": "13.1",
+      "note": ""
+    },
+    "mae_leak": {
+      "value": 18.35002874682386,
+      "text": "18.35",
+      "note": ""
+    },
+    "mae_leak_lo": {
+      "value": 16.788939914767145,
+      "text": "16.79",
+      "note": ""
+    },
+    "mae_leak_hi": {
+      "value": 19.787479748119445,
+      "text": "19.79",
+      "note": ""
+    },
+    "mae_leak_ci": {
+      "value": null,
+      "text": "18.35 (95% CI 16.79 to 19.79)",
+      "note": ""
+    },
+    "mape_leak": {
+      "value": 12.918327431291535,
+      "text": "12.9",
+      "note": ""
+    },
+    "diff_gbm_ridge": {
+      "value": -2.6694893962813135,
+      "text": "-2.67",
+      "note": ""
+    },
+    "diff_gbm_ridge_lo": {
+      "value": -3.4041389270929163,
+      "text": "-3.40",
+      "note": ""
+    },
+    "diff_gbm_ridge_hi": {
+      "value": -1.9860395856932573,
+      "text": "-1.99",
+      "note": ""
+    },
+    "diff_gbm_ridge_ci": {
+      "value": null,
+      "text": "-2.67 (95% CI -3.40 to -1.99)",
+      "note": ""
+    },
+    "mae_random": {
+      "value": 9.398459612713,
+      "text": "9.40",
+      "note": ""
+    },
+    "mape_random": {
+      "value": 9.34053596238298,
+      "text": "9.3",
+      "note": ""
+    },
+    "top_feat": {
+      "value": "historical_adr",
+      "text": "historical_adr",
+      "note": ""
+    },
+    "top_feat_imp": {
+      "value": 25.983498615702526,
+      "text": "26.0",
+      "note": ""
+    },
+    "second_feat": {
+      "value": "reserved_room_type",
+      "text": "reserved_room_type",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.18833333333333335,
+      "text": "0.2",
+      "note": ""
+    }
+  },
+  "tables": {
+    "accuracy": {
+      "caption": "Prediction of the average daily rate for arrivals from 2017-05-01 (4,380 bookings), models trained on earlier arrivals",
+      "rows": [
+        {
+          "Model": "Last year's rate for the date (rescaled)",
+          "MAE (EUR)": 39.0918603825,
+          "Lower 95%": 36.6285434609,
+          "Upper 95%": 41.2490661495,
+          "RMSE (EUR)": 52.5015701827,
+          "MAPE (%)": 27.6601554756
+        },
+        {
+          "Model": "Ridge (log rate; one-hot + seasonal splines)",
+          "MAE (EUR)": 21.2517879383,
+          "Lower 95%": 19.7273977634,
+          "Upper 95%": 22.9037969527,
+          "RMSE (EUR)": 28.1849359554,
+          "MAPE (%)": 15.0886529358
+        },
+        {
+          "Model": "LightGBM (booking-time features)",
+          "MAE (EUR)": 18.582298542,
+          "Lower 95%": 16.9771926041,
+          "Upper 95%": 20.1064194864,
+          "RMSE (EUR)": 25.3810845422,
+          "MAPE (%)": 13.1435221437
+        },
+        {
+          "Model": "LightGBM + post-booking fields (leaky)",
+          "MAE (EUR)": 18.3500287468,
+          "Lower 95%": 16.7889399148,
+          "Upper 95%": 19.7874797481,
+          "RMSE (EUR)": 25.0624309557,
+          "MAPE (%)": 12.9183274313
+        }
+      ]
+    },
+    "importance": {
+      "caption": "Permutation importance on the test set (booking-time LightGBM), top ten features",
+      "rows": [
+        {
+          "Feature": "historical_adr",
+          "Increase in MAE (EUR)": 25.9834986157
+        },
+        {
+          "Feature": "reserved_room_type",
+          "Increase in MAE (EUR)": 7.7485935873
+        },
+        {
+          "Feature": "lead_time",
+          "Increase in MAE (EUR)": 7.5126649992
+        },
+        {
+          "Feature": "agent",
+          "Increase in MAE (EUR)": 6.603838787
+        },
+        {
+          "Feature": "meal",
+          "Increase in MAE (EUR)": 5.7683896916
+        },
+        {
+          "Feature": "market_segment",
+          "Increase in MAE (EUR)": 2.3624950807
+        },
+        {
+          "Feature": "adults",
+          "Increase in MAE (EUR)": 1.8617732954
+        },
+        {
+          "Feature": "children",
+          "Increase in MAE (EUR)": 0.8322683414
+        },
+        {
+          "Feature": "doy",
+          "Increase in MAE (EUR)": 0.7302869686
+        },
+        {
+          "Feature": "required_car_parking_spaces",
+          "Increase in MAE (EUR)": 0.3147456043
+        }
+      ]
+    }
+  },
+  "figures": {
+    "test_period": "reports/figures/test_period.pdf"
+  }
+}

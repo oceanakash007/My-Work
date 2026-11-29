@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Nested logistic models of reported Trump vote among white respondents (n = 29,815; all include state fixed effects)}\label{tab:nested}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Parameters & McFadden R2 & CV AUC & CV log loss & AIC \\
+\midrule
+Demographics & 55 & 0.059 & 0.657 & 0.652 & 38,870 \\
++ Religiosity & 56 & 0.147 & 0.748 & 0.591 & 35,248 \\
++ Partisanship and ideology & 58 & 0.530 & 0.934 & 0.327 & 19,466 \\
++ Racial attitudes & 60 & 0.580 & 0.947 & 0.292 & 17,405 \\
+LightGBM (all predictors) &  &  & 0.955 & 0.269 &  \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Cross-validated (CV) metrics from 5-fold stratified cross-validation. Each block adds variables to the previous model.\end{minipage}
+\end{table}

@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{What do the four Cs explain, and how wide should a price interval be? Hedonic diamond pricing with conformal prediction}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Diamond prices are set by carat, cut, colour and clarity. Hedonic regression quantifies these implicit prices, and machine learning can predict prices more accurately, but buyers and valuers also need honest uncertainty. Conformal prediction gives intervals with guaranteed marginal coverage under exchangeability.
+
+\noindent\textbf{Methods.} Using \RN{} round diamonds from the ggplot2 dataset after removing \RNBadDims{} records with impossible dimensions and \RNDup{} duplicates, we fitted a log-linear hedonic model and a LightGBM model on half of the data. On a calibration quarter we constructed 90\% intervals by split conformal prediction, normalised conformal prediction and conformalised quantile regression (CQR), and evaluated coverage and width on a test quarter, overall and by carat band.
+
+\noindent\textbf{Results.} Log carat alone explained \RRTwoCaratOnly{} of the variance of log price and the full hedonic model \RHedRTwo; price rose by \RElastCaratCi\% per 1\% increase in carat. Holding carat fixed, flawless clarity commanded a \RPremIf\% premium over the lowest grade, colour D \RPremD\% and ideal cut only \RPremIdeal\%. LightGBM reduced the mean absolute percentage error from \RMapeHed\% to \RMapeGbm\%. All conformal methods achieved close to 90\% coverage (\RCovGbmsc\% to \RCovHedsc\%), while uncalibrated quantile regression covered only \RCovQraw\%. LightGBM-based intervals were much narrower (median relative width \RRwGbmsc\% vs \RRwHedsc\% for the hedonic model). Coverage for diamonds of two carats or more was lowest; CQR raised it from \RWorstGbmsc\% to \RWorstCqr\%.
+
+\noindent\textbf{Conclusions.} Carat dominates diamond prices, followed by clarity and colour, with cut a minor factor. Conformal methods turn any price model into calibrated intervals, and adaptive versions improve coverage for the most valuable stones, but conditional coverage is not guaranteed.
+\end{abstract}
+
+\keywords{hedonic pricing; diamonds; conformal prediction; conformalised quantile regression; prediction intervals; gradient boosting}
+
+\section{Introduction}
+
+Hedonic regression decomposes the price of a differentiated good into implicit prices of its characteristics \citep{rosen1974hedonic}. For diamonds, the characteristics are the ``four Cs'': carat, cut, colour and clarity \citep{chu2001pricing}. Point predictions from flexible models can be accurate, but without calibrated uncertainty they can mislead buyers, insurers and valuers.
+
+Conformal prediction provides prediction intervals with finite-sample marginal coverage for any model, requiring only that data are exchangeable \citep{vovk2005algorithmic, lei2018distribution, angelopoulos2023conformal}. Split conformal prediction uses a constant interval width; normalised conformal prediction scales it by an estimate of local difficulty; and CQR conformalises quantile regression bounds \citep{romano2019conformalized}. Coverage conditional on covariates cannot be guaranteed in general \citep{barber2021limits}, so it must be checked empirically.
+
+We estimate the implicit prices of the four Cs and compare interval methods for diamond prices.
+
+\section{Methods}
+
+\subsection{Data}
+
+The \texttt{diamonds} dataset distributed with the R \texttt{ggplot2} package \citep{wickham2016ggplot2} contains \RNRaw{} round-cut diamonds with price (US\$), carat, cut (five grades), colour (seven grades, J worst to D best), clarity (eight grades, I1 to IF), depth, table and dimensions. We removed \RNBadDims{} records with a zero dimension or implausibly large width or depth and \RNDup{} exact duplicates, leaving \RN{}. Prices range up to \$\RPriceMax{} (median \$\RPriceMed). Data were split randomly into training (\RNTrain), calibration (\RNCal) and test (\RNTest) sets.
+
+\subsection{Models}
+
+The hedonic model regressed log price on log carat and indicators for each grade of cut, colour and clarity. The LightGBM model \citep{ke2017lightgbm} used carat, depth, table, the three dimensions and ordinal codes for the grades, predicting log price.
+
+\subsection{Prediction intervals}
+
+All intervals were built for log price and exponentiated. Methods were: normal-theory intervals from the hedonic model; split conformal intervals around hedonic and LightGBM predictions, using absolute residuals on the calibration set; normalised conformal intervals, dividing residuals by a LightGBM prediction of the absolute residual; LightGBM quantile regression at the 5th and 95th percentiles without calibration; and the same quantiles with CQR. Conformal quantiles used the finite-sample rank $\lceil (n+1)(1-\alpha) \rceil$. We report test-set coverage, median width in dollars and relative to price, and coverage by carat band. Analyses used Python with statsmodels and LightGBM (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Implicit prices}
+
+Table~\ref{tab:hedonic} gives the hedonic estimates. The carat elasticity was \RElastCaratCi{}: price increased more than proportionally with size. Log carat alone explained \RRTwoCaratOnly{} of the variance in log price; removing clarity, colour or cut from the full model reduced $R^2$ by \RRTwodropClarity, \RRTwodropColor{} and \RRTwodropCut{} respectively. Holding carat fixed, prices increased steadily with clarity (up to \RPremIf\% for internally flawless stones relative to I1) and colour (\RPremD\% for D relative to J), whereas the best cut added only \RPremIdeal\% relative to fair.
+
+\input{generated/hedonic.tex}
+
+\subsection{Point predictions}
+
+LightGBM predicted test-set prices with a root mean squared log error of \RRmseGbm{} (mean absolute percentage error \RMapeGbm\%), compared with \RRmseHed{} (\RMapeHed\%) for the hedonic model.
+
+\subsection{Intervals}
+
+Table~\ref{tab:intervals} compares interval methods. Normal-theory and conformal hedonic intervals both achieved nominal coverage, but were wide (median relative width \RRwHedsc\%). LightGBM-based conformal intervals were about 40\% narrower with the same marginal coverage. Uncalibrated LightGBM quantiles under-covered (\RCovQraw\%), and CQR corrected this (\RCovCqr\%). Coverage varied by size (Table~\ref{tab:bands}, Figure~\ref{fig:int}): for diamonds of two carats or more, constant-width LightGBM intervals covered only \RWorstGbmsc\%, normalised conformal \RWorstGbmnc\% and CQR \RWorstCqr\%.
+
+\input{generated/intervals.tex}
+
+\input{generated/bands.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{intervals}
+\caption{Observed prices and 90\% CQR prediction intervals for a sample of test diamonds, ordered by carat (log price scale).}
+\label{fig:int}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Carat explains most of the variation in diamond prices, followed by clarity and colour; cut contributes little once the other characteristics are fixed. A gradient-boosting model reduced prediction errors by about 40\%, and conformal methods produced intervals with nominal marginal coverage for both models. Adaptive methods, particularly CQR, improved coverage for large diamonds but did not reach the nominal level there.
+
+\subsection{Interpretation}
+
+The super-proportional carat elasticity reflects the scarcity of large stones. Lower coverage for large diamonds arises because price variation is greater for them and because their prices approach the maximum in the dataset, which compresses the upper tail; marginal guarantees do not imply conditional ones \citep{barber2021limits}. Mondrian (group-wise) conformal prediction by carat band would guarantee coverage within bands at the cost of wider intervals for small groups.
+
+\subsection{Strengths and limitations}
+
+Strengths include a large dataset, an interpretable hedonic model alongside a flexible one, several conformal methods and subgroup evaluation of coverage. Limitations: the data come from a single source and period with unknown provenance; prices may be list prices; the maximum price suggests truncation; we used one random split; and certification lab and fluorescence are not recorded.
+
+\section{Conclusions}
+
+The four Cs are priced very unequally, with carat dominant and cut minor. Conformal prediction makes accurate machine-learning price models honest about their uncertainty, and adaptive variants should be preferred when heteroskedasticity is strong.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{diamonds} from the R \texttt{ggplot2} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public product data; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

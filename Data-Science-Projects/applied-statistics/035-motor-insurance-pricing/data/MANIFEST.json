@@ -1,0 +1,10 @@
+{
+  "rd:insuranceData/dataCar": {
+    "bytes": 4426766,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/insuranceData/dataCar.html",
+    "file": "raw/insuranceData__dataCar.csv",
+    "retrieved_utc": "2026-11-21T20:39:58Z",
+    "sha256": "62709d9e060c12bc8321a3afd9ae5e47a8a6dde6c52c3a245caa8186f3ae187b",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/insuranceData/dataCar.csv"
+  }
+}

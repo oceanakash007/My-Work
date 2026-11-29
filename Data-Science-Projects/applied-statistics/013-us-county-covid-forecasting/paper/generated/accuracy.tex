@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{County-level two-week-ahead accuracy (3,221 counties, 257,631 forecasts)}\label{tab:accuracy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Model & MAE (log scale) & Lower 95\% & Upper 95\% & WAPE \\
+\midrule
+Naive (last week) & 0.681 & 0.634 & 0.731 & 55.5\% \\
+Four-week mean & 0.839 & 0.773 & 0.915 & 75.4\% \\
+State-growth trend & 0.645 & 0.610 & 0.689 & 55.9\% \\
+LightGBM (global) & 0.648 & 0.605 & 0.698 & 52.4\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize MAE on log(1 + weekly cases). WAPE on weekly case counts (dominated by large counties). Intervals: bootstrap over forecast weeks.\end{minipage}
+\end{table}

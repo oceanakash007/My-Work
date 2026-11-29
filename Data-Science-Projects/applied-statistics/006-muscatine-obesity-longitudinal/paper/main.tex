@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Population-averaged and child-specific trajectories of obesity: GEE and random-intercept models in the Muscatine Coronary Risk Factor study}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Repeated binary outcomes can be analysed with marginal models, which describe how the prevalence of a condition changes in the population, or with random-effects models, which describe how the risk changes for an individual. The two give different coefficients and answer different questions, and both are affected by incomplete follow-up.
+
+\noindent\textbf{Methods.} We analysed obesity status in \RNChildren{} school children aged 6 to 18 years, surveyed up to three times in a cohort-sequential design (\RNObs{} observations; \RPctMissing{}\% of planned observations missing). We described missing-data patterns and tested whether earlier obesity predicted later non-response. We fitted generalised estimating equations (GEE) with three working correlation structures and a random-intercept logistic model by maximum likelihood with Gauss--Hermite quadrature, and compared the resulting coefficients and prevalence curves.
+
+\noindent\textbf{Results.} Only \RPctComplete{}\% of children were observed at all three surveys. Obesity at the second survey was associated with missing the third (odds ratio \RMissOrTThreeCi{}). Obesity was strongly persistent within children: the random-intercept standard deviation was \RSigmaCi{} on the logit scale (latent intraclass correlation \RIccLatent{}). Consequently every GEE coefficient was close to \RAttenuationTheory{} times its random-effects counterpart, matching the theoretical attenuation factor (observed ratios \RRatioFemale{} for sex and \RRatioAge{} for age). Population prevalence peaked in early adolescence at about a quarter of children, whereas a ``typical'' child with a random effect of zero had a risk below 7\% at every age. A complete-case analysis underestimated prevalence in girls.
+
+\noindent\textbf{Conclusions.} When outcomes are strongly clustered, marginal and subject-specific coefficients can differ by more than a factor of two; the choice must follow the scientific question. Likelihood-based random-effects estimates remain valid under missing-at-random dropout, whereas complete-case analyses can be biased.
+\end{abstract}
+
+\keywords{longitudinal data; generalised estimating equations; generalised linear mixed models; marginal versus conditional effects; missing data; childhood obesity}
+
+\section{Introduction}
+
+Longitudinal studies of children often record a binary outcome, such as obesity, at several ages. Two families of regression models are used to analyse such data \citep{fitzmaurice2011applied}. Marginal models, usually fitted by generalised estimating equations (GEE) \citep{liang1986longitudinal, zeger1988models}, describe how the proportion of children with the outcome varies with covariates in the population. Random-effects models, such as the random-intercept logistic model, describe how the probability for a given child varies with covariates, conditional on that child's latent propensity. For linear models the two coincide; for logistic models they do not, because averaging a logistic curve over children with different propensities flattens it. The difference grows with the heterogeneity between children \citep{zeger1988models}, and the choice between the models has been the subject of extensive discussion \citep{hubbard2010gee}.
+
+A second feature of longitudinal studies is incomplete follow-up. GEE with standard working correlations is consistent only when data are missing completely at random, whereas likelihood-based random-effects models remain valid when missingness depends on observed outcomes, that is, under missing at random \citep{little1995modeling, fitzmaurice2011applied}.
+
+The Muscatine Coronary Risk Factor study \citep{lauer1975coronary}, analysed by \citet{woolson1984analysis} and widely used in teaching \citep{fitzmaurice2011applied}, recorded obesity in nearly five thousand children at up to three biennial surveys. We use it to quantify, on real data, how large the difference between marginal and subject-specific effects can be, how well the theoretical approximation to that difference holds, and how the missing-data mechanism bears on the choice of analysis.
+
+\section{Methods}
+
+\subsection{Data}
+
+Children in Muscatine, Iowa, were surveyed in 1977, 1979 and 1981. In this cohort-sequential design, children entered at ages 6, 8, 10, 12 or 14, so that the three surveys together span ages 6 to 18. At each survey a child was classified as obese or not obese by comparing weight with age- and sex-specific norms. The data were obtained from the public distribution of the R \texttt{geepack} package through the Rdatasets repository (\RNChildren{} children, three planned observations each).
+
+\subsection{Missing data}
+
+Missing-data patterns were tabulated. To examine the mechanism, the probability of missing a survey was modelled by logistic regression on obesity at the previous survey, adjusted for sex and age, among children observed at that previous survey. An association indicates that data are not missing completely at random.
+
+\subsection{Models}
+
+Age was centred at 12 years and scaled per two years (the survey interval), with linear and quadratic terms; sex and its interactions with both age terms were included. GEE logistic models were fitted with independence, exchangeable and first-order autoregressive working correlations, with robust (sandwich) standard errors \citep{liang1986longitudinal}. The random-intercept logistic model,
+\[
+\operatorname{logit}\,P(y_{ij}=1\mid b_i)=x_{ij}^\top\beta+b_i,\qquad b_i\sim N(0,\sigma^2),
+\]
+was fitted by maximising the marginal likelihood, with the random intercept integrated out by 30-point Gauss--Hermite quadrature \citep{pinheiro1995approximations}; standard errors came from the numerically differentiated observed information. The implementation was verified on simulated data, where it recovered the generating parameters and reduced to ordinary logistic regression when $\sigma=0$. All available observations were used in every model.
+
+\subsection{Comparing marginal and subject-specific effects}
+
+Under the random-intercept logistic model, marginal coefficients are approximately $\beta/\sqrt{1+c^2\sigma^2}$ with $c=16\sqrt3/(15\pi)$ \citep{zeger1988models}. We compared this factor with the observed ratio of GEE to random-intercept coefficients. Prevalence by age and sex was estimated from the exchangeable GEE model (with delta-method intervals), from the random-intercept model by integrating over the random-effect distribution (population-averaged), and from the random-intercept model at $b_i=0$ (a ``typical'' child), and compared with observed proportions. As a sensitivity analysis, the GEE model was refitted to the \RNCcChildren{} children observed at all three surveys.
+
+Analyses used Python with statsmodels \citep{seabold2010statsmodels}; the complete pipeline runs in \RRuntimeMin{} minutes and generates every number reported.
+
+\section{Results}
+
+\subsection{Missing data}
+
+Of the planned observations, \RPctMissing{}\% were missing; \RPctComplete{}\% of children were observed at all three surveys and the remainder followed six other patterns, including intermittent ones (Table~\ref{tab:patterns}). Obesity at the first survey was not clearly associated with missing the second (odds ratio \RMissOrTTwoCi{}), but obesity at the second survey was associated with missing the third (\RMissOrTThreeCi{}; Table~\ref{tab:mechanism}). The data are therefore unlikely to be missing completely at random.
+
+\input{generated/patterns.tex}
+\input{generated/mechanism.tex}
+
+\subsection{Marginal and subject-specific coefficients}
+
+Table~\ref{tab:coefficients} shows the coefficients. The three GEE working correlations gave similar estimates; the exchangeable working correlation was \RGeeExchCorr{}. The random-intercept standard deviation was \RSigmaCi{}, corresponding to a latent-scale intraclass correlation of \RIccLatent{}: a child's obesity status is highly persistent across surveys. Every GEE coefficient was close to \RAttenuationTheory{} times the corresponding random-intercept coefficient, as predicted by the approximation: the ratio was \RRatioFemale{} for sex and \RRatioAge{} for age. The odds ratio for girls versus boys at age 12 was \ROrFemaleGeeCi{} in the marginal model and \ROrFemaleGlmmCi{} in the subject-specific model. There was no evidence that the age trajectory differed by sex (Wald $\chi^2=\RWaldSexAgeChiTwo{}$ on 2 df, $P=\RWaldSexAgeP{}$).
+
+\input{generated/coefficients.tex}
+
+\subsection{Prevalence curves}
+
+Figure~\ref{fig:prev} and Table~\ref{tab:prevalence} show prevalence by age. Marginal prevalence from GEE rose from \RPrevMSix{}\% in boys at age 6 to a peak in early adolescence and was \RPrevFOneTwo{}\% in girls at 12. The population-averaged curve from the random-intercept model was almost identical to the GEE curve. In contrast, the curve for a typical child with $b_i=0$ remained below 7\% at all ages (for example \RCondMOneTwo{}\% for a boy and \RCondFOneTwo{}\% for a girl at age 12): most children have a low propensity, and population prevalence is driven by a minority with high propensity. In the complete-case analysis, estimated prevalence in girls was lower than in the analysis of all available data, for example \RPrevccFOneTwo{}\% against \RPrevFOneTwo{}\% at age 12.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{prevalence}
+\caption{Prevalence of obesity by age and sex. Points: observed proportions with Wilson 95\% intervals. Lines: marginal prevalence from GEE, population-averaged prevalence from the random-intercept model, and the risk for a typical child ($b_i=0$) from the random-intercept model.}
+\label{fig:prev}
+\end{figure}
+
+\input{generated/prevalence.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+In nearly five thousand children followed through school, obesity was highly persistent within children. As a result, coefficients describing population prevalence were less than half the size of coefficients describing change within a child, and the classical approximation predicted this ratio almost exactly. The population-averaged curve implied by the random-effects model reproduced the GEE curve, confirming that the models agree once their different targets are recognised. Non-response at the final survey was associated with earlier obesity.
+
+\subsection{Interpretation}
+
+Neither model is ``correct''; they estimate different quantities. A public health planner wanting to know how many children will be obese at age 14 needs the marginal prevalence. A clinician interested in how a given child's risk evolves needs the subject-specific trajectory. Reporting a conditional odds ratio as if it described the population would, here, more than double the apparent effects. The ``typical child'' curve also illustrates a common pitfall: the risk at $b_i=0$ is not the average risk, because the logistic transformation is non-linear.
+
+Because missingness depended on earlier obesity, GEE with standard working correlations rests on an assumption the data contradict, whereas the random-intercept likelihood remains valid under missing at random. The close agreement of the GEE and population-averaged curves suggests that the bias from the mild dependence observed here is small, but the complete-case analysis, which discards a selected subset of children, gave visibly different prevalence in girls. Weighted GEE or multiple imputation would be natural extensions.
+
+\subsection{Strengths and limitations}
+
+The study uses real data with a clear cohort-sequential design, examines the missing-data mechanism directly, compares several working correlations, and verifies a custom likelihood implementation against known behaviour. Limitations: obesity is a dichotomisation of relative weight, which loses information; the definition and reference norms date from the 1970s; the random-intercept model assumes normal, time-constant heterogeneity, and random slopes were not considered; and missingness was assessed only through the previous observed outcome, so missing-not-at-random mechanisms cannot be excluded.
+
+\section{Conclusions}
+
+When binary outcomes are strongly clustered within individuals, marginal and subject-specific logistic coefficients can differ by more than a factor of two, and the choice between GEE and random-effects models must follow the question being asked. Missing-data mechanisms should be examined rather than assumed, and complete-case analysis should be avoided.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} The data are publicly available in the R \texttt{geepack} package (\texttt{muscatine}) and through the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code, including the quadrature-based mixed model and its tests, is provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Secondary analysis of publicly available, de-identified data. [Confirm with your institution whether ethical review is required.]
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

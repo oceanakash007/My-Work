@@ -1,0 +1,10 @@
+{
+  "rd:wooldridge/countymurders": {
+    "bytes": 4204671,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/wooldridge/countymurders.html",
+    "file": "raw/wooldridge__countymurders.csv",
+    "retrieved_utc": "2026-11-21T20:17:47Z",
+    "sha256": "c3506e1a348b9f17d42020de5d3a39d6a9b012056492e570ca8ac7dd58240aa6",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/wooldridge/countymurders.csv"
+  }
+}

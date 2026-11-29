@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Period trends and two-factor age-period-cohort models (all two-factor models adjust for sex, nativity and education)}\label{tab:models}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Model & Period trend per decade & 95\% CI & R2 & AIC \\
+\midrule
+Raw & +0.040 & +0.019 to +0.062 & 0.000 &  \\
++ age, sex, nativity & +0.049 & +0.027 to +0.071 & 0.035 &  \\
++ education & -0.118 & -0.137 to -0.098 & 0.271 &  \\
+Age + period (no cohort) &  &  & 0.273 & 109,927 \\
+Age + cohort (no period) &  &  & 0.273 & 109,917 \\
+Period + cohort (no age) &  &  & 0.272 & 109,974 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Trend models: OLS with robust SEs. Because cohort = period - age, only two of the three can enter freely; comparing two-factor fits is informative only under the assumption that the omitted dimension has no effect.\end{minipage}
+\end{table}

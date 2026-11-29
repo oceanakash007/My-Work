@@ -1,0 +1,7 @@
+seed: 2026
+data:
+  source: rd:Ecdat/BudgetFood
+analysis:
+  n_boot: 200
+  lowess_frac: 0.15
+  ref_size: 2

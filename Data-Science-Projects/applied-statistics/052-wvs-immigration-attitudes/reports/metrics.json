@@ -1,0 +1,371 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:stevedata/wvs_immig"
+      },
+      "analysis": {
+        "n_boot": 1000,
+        "min_waves_for_trend": 2
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "boot_seconds": 25.21,
+      "total_seconds": 26.2
+    }
+  },
+  "scalars": {
+    "n_rows": {
+      "value": 310388,
+      "text": "310,388",
+      "note": ""
+    },
+    "n_cw_all": {
+      "value": 212,
+      "text": "212",
+      "note": ""
+    },
+    "n_cw_not_asked": {
+      "value": 72,
+      "text": "72",
+      "note": ""
+    },
+    "n_resp": {
+      "value": 184924,
+      "text": "184,924",
+      "note": ""
+    },
+    "n_countries": {
+      "value": 80,
+      "text": "80",
+      "note": ""
+    },
+    "n_cw": {
+      "value": 140,
+      "text": "140",
+      "note": ""
+    },
+    "year_min": {
+      "value": 1994,
+      "text": "1994",
+      "note": ""
+    },
+    "year_max": {
+      "value": 2009,
+      "text": "2009",
+      "note": ""
+    },
+    "pct_cat_1": {
+      "value": 11.955722350803573,
+      "text": "12",
+      "note": ""
+    },
+    "pct_cat_2": {
+      "value": 40.406329086543664,
+      "text": "40",
+      "note": ""
+    },
+    "pct_cat_3": {
+      "value": 36.59016677121412,
+      "text": "37",
+      "note": ""
+    },
+    "pct_cat_4": {
+      "value": 11.047781791438645,
+      "text": "11",
+      "note": ""
+    },
+    "pct_restrict": {
+      "value": 47.63794856265277,
+      "text": "48",
+      "note": ""
+    },
+    "pct_country": {
+      "value": 8.195322382806559,
+      "text": "8.2",
+      "note": ""
+    },
+    "pct_country_lo": {
+      "value": 5.387999805112221,
+      "text": "5.4",
+      "note": ""
+    },
+    "pct_country_hi": {
+      "value": 10.940683641045267,
+      "text": "10.9",
+      "note": ""
+    },
+    "pct_country_ci": {
+      "value": null,
+      "text": "8.2 (95% CI 5.4 to 10.9)",
+      "note": ""
+    },
+    "pct_wave": {
+      "value": 3.0561576494531297,
+      "text": "3.1",
+      "note": ""
+    },
+    "pct_wave_lo": {
+      "value": 2.1032799511356743,
+      "text": "2.1",
+      "note": ""
+    },
+    "pct_wave_hi": {
+      "value": 3.904186868548876,
+      "text": "3.9",
+      "note": ""
+    },
+    "pct_wave_ci": {
+      "value": null,
+      "text": "3.1 (95% CI 2.1 to 3.9)",
+      "note": ""
+    },
+    "pct_indiv": {
+      "value": 88.74851996774032,
+      "text": "88.7",
+      "note": ""
+    },
+    "pct_country_bin": {
+      "value": 7.799321400853765,
+      "text": "7.8",
+      "note": ""
+    },
+    "pct_wave_bin": {
+      "value": 2.951839927502374,
+      "text": "3.0",
+      "note": ""
+    },
+    "icc_cw": {
+      "value": 11.251480032259689,
+      "text": "11.3",
+      "note": ""
+    },
+    "cw_mean_min": {
+      "value": 1.6991584852734922,
+      "text": "1.70",
+      "note": ""
+    },
+    "cw_mean_max": {
+      "value": 3.0683333333333334,
+      "text": "3.07",
+      "note": ""
+    },
+    "cw_restrict_min": {
+      "value": 10.51912568306011,
+      "text": "11",
+      "note": ""
+    },
+    "cw_restrict_max": {
+      "value": 90.33333333333333,
+      "text": "90",
+      "note": ""
+    },
+    "corr_mean_restrict": {
+      "value": 0.9589031510354029,
+      "text": "0.96",
+      "note": ""
+    },
+    "least_country": {
+      "value": "Burkina Faso",
+      "text": "Burkina Faso",
+      "note": ""
+    },
+    "most_country": {
+      "value": "Malaysia",
+      "text": "Malaysia",
+      "note": ""
+    },
+    "n_trend_countries": {
+      "value": 46,
+      "text": "46",
+      "note": ""
+    },
+    "trend_mu": {
+      "value": -0.05382331207610636,
+      "text": "-0.05",
+      "note": ""
+    },
+    "trend_mu_lo": {
+      "value": -0.12715524058199001,
+      "text": "-0.13",
+      "note": ""
+    },
+    "trend_mu_hi": {
+      "value": 0.019508616429777297,
+      "text": "+0.02",
+      "note": ""
+    },
+    "trend_mu_ci": {
+      "value": null,
+      "text": "-0.05 (95% CI -0.13 to +0.02)",
+      "note": ""
+    },
+    "trend_tau": {
+      "value": 0.24842635138990757,
+      "text": "0.25",
+      "note": ""
+    },
+    "trend_itwo": {
+      "value": 98.18242094124155,
+      "text": "98",
+      "note": ""
+    },
+    "n_sig_up": {
+      "value": 15,
+      "text": "15",
+      "note": ""
+    },
+    "n_sig_down": {
+      "value": 24,
+      "text": "24",
+      "note": ""
+    },
+    "pred_lo": {
+      "value": -0.5407389608003252,
+      "text": "-0.54",
+      "note": ""
+    },
+    "pred_hi": {
+      "value": 0.4330923366481125,
+      "text": "+0.43",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.43666666666666665,
+      "text": "0.4",
+      "note": ""
+    }
+  },
+  "tables": {
+    "variance": {
+      "caption": "Decomposition of variance in immigration-policy attitudes (80 countries, 140 country-waves, 184,924 respondents)",
+      "rows": [
+        {
+          "Outcome": "Policy score (1-4)",
+          "Country (%)": 8.1953223828,
+          "Wave within country (%)": 3.0561576495,
+          "Individual (%)": 88.7485199677,
+          "Total variance": 0.7096624229
+        },
+        {
+          "Outcome": "Restrictive (strict limits or prohibit)",
+          "Country (%)": 7.7993214009,
+          "Wave within country (%)": 2.9518399275,
+          "Individual (%)": 89.2488386716,
+          "Total variance": 0.2496645456
+        }
+      ]
+    },
+    "extremes": {
+      "caption": "Least and most restrictive countries at their latest survey",
+      "rows": [
+        {
+          "Country": "Burkina Faso",
+          "Survey year": 2007,
+          "Mean score": 1.6991584853,
+          "Restrictive (%)": 11.7812061711,
+          "Respondents": 1426
+        },
+        {
+          "Country": "Rwanda",
+          "Survey year": 2007,
+          "Mean score": 1.7151639344,
+          "Restrictive (%)": 10.5191256831,
+          "Respondents": 1464
+        },
+        {
+          "Country": "Vietnam",
+          "Survey year": 2006,
+          "Mean score": 1.750371471,
+          "Restrictive (%)": 23.4769687964,
+          "Respondents": 1346
+        },
+        {
+          "Country": "Mali",
+          "Survey year": 2007,
+          "Mean score": 1.897254902,
+          "Restrictive (%)": 20.0,
+          "Respondents": 1275
+        },
+        {
+          "Country": "Ethiopia",
+          "Survey year": 2007,
+          "Mean score": 1.9607293128,
+          "Restrictive (%)": 31.6269284712,
+          "Respondents": 1426
+        },
+        {
+          "Country": "Uruguay",
+          "Survey year": 2006,
+          "Mean score": 2.0063694268,
+          "Restrictive (%)": 20.5944798301,
+          "Respondents": 942
+        },
+        {
+          "Country": "Thailand",
+          "Survey year": 2007,
+          "Mean score": 2.8778576094,
+          "Restrictive (%)": 79.0333115611,
+          "Respondents": 1531
+        },
+        {
+          "Country": "Egypt",
+          "Survey year": 2008,
+          "Mean score": 2.915982934,
+          "Restrictive (%)": 69.7079094191,
+          "Respondents": 3047
+        },
+        {
+          "Country": "Jordan",
+          "Survey year": 2007,
+          "Mean score": 2.9178321678,
+          "Restrictive (%)": 69.1433566434,
+          "Respondents": 1144
+        },
+        {
+          "Country": "South Africa",
+          "Survey year": 2006,
+          "Mean score": 2.9868603043,
+          "Restrictive (%)": 76.4522821577,
+          "Respondents": 2892
+        },
+        {
+          "Country": "Iran",
+          "Survey year": 2007,
+          "Mean score": 2.9905695964,
+          "Restrictive (%)": 77.4424745379,
+          "Respondents": 2651
+        },
+        {
+          "Country": "Malaysia",
+          "Survey year": 2006,
+          "Mean score": 3.0683333333,
+          "Restrictive (%)": 90.3333333333,
+          "Respondents": 1200
+        }
+      ]
+    }
+  },
+  "figures": {
+    "countries_trends": "reports/figures/countries_trends.pdf"
+  }
+}

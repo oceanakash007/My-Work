@@ -1,0 +1,10 @@
+{
+  "rd:fpp3/aus_inbound": {
+    "bytes": 895251,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/fpp3/aus_inbound.html",
+    "file": "raw/fpp3__aus_inbound.csv",
+    "retrieved_utc": "2026-11-21T22:08:02Z",
+    "sha256": "65bac6c610b2af24d92b6976c9217442c986c8096e540cea47662e0b15360e55",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/fpp3/aus_inbound.csv"
+  }
+}

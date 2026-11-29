@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Which volatility model gives the best one-day Value-at-Risk? An out-of-sample comparison on the S\&P 500, \RFirstTest{} to \RLastTest{}}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Value-at-Risk (VaR) remains a core risk measure, and its accuracy depends on how volatility is forecast. Banks often use historical simulation, while the academic literature favours conditional volatility models.
+
+\noindent\textbf{Methods.} Using daily S\&P 500 index returns from 1950, we produced one-day 99\% and 95\% VaR forecasts for \RNTest{} trading days from 1990 to 2018 with historical simulation (500 days), exponentially weighted moving average (EWMA) with normal quantiles, GARCH(1,1) and GJR-GARCH(1,1) with Student-$t$ errors (re-estimated every 250 days), and a heterogeneous autoregressive (HAR) model on the daily high--low range with filtered historical simulation. Forecasts were backtested with Kupiec and Christoffersen tests and compared with the quantile (tick) loss and, for volatility, the QLIKE loss.
+
+\noindent\textbf{Results.} Returns were strongly fat-tailed (excess kurtosis \RKurt{}). At 99\%, all models had more violations than the nominal 1\%: historical simulation \RViolHsNineNine\%, EWMA \RViolEwmaNineNine\%, GARCH \RViolGarchNineNine\%, GJR-GARCH \RViolGjrNineNine\% and HAR \RViolHarNineNine\%. Only HAR passed the Kupiec test ($p=\RPkHarNineNine{}$); historical simulation and EWMA violations were clustered. GJR-GARCH had the lowest 99\% tick loss and QLIKE. During September 2008 to March 2009, historical simulation was violated on \RCrisisViolHs\% of days, compared with \RCrisisViolGjr\% for GJR-GARCH.
+
+\noindent\textbf{Conclusions.} Conditional models with leverage effects and fat tails, or range-based models, produce more accurate and better-timed VaR than historical simulation, which reacts too slowly in crises. Even the best models slightly underestimate extreme losses.
+\end{abstract}
+
+\keywords{Value-at-Risk; GARCH; GJR-GARCH; HAR; historical simulation; backtesting; S\&P 500; volatility forecasting}
+
+\section{Introduction}
+
+Volatility clustering in financial returns, first modelled by ARCH and GARCH processes \citep{engle1982autoregressive, bollerslev1986generalized}, means that risk varies predictably over time. Asymmetric models capture the tendency of volatility to rise more after falls than after rises \citep{glosten1993relation}, and models using intraday ranges or realised measures exploit more information than daily closes \citep{parkinson1980extreme, corsi2009simple}. In practice, many institutions rely on historical simulation, which uses the empirical distribution of recent returns and adapts slowly to changing conditions \citep{pritsker2006hidden}.
+
+We compare these approaches for one-day VaR on the S\&P 500 over nearly three decades of out-of-sample data, using formal backtests of coverage and independence \citep{kupiec1995techniques, christoffersen1998evaluating} and consistent scoring functions \citep{gneiting2011making, patton2011volatility}.
+
+\section{Methods}
+
+\subsection{Data}
+
+Daily open, high, low and close prices of the S\&P 500 index from 1950 to 2018 were taken from the R \texttt{openintro} package. Returns were 100 times log differences of the close (\RNDays{} days). The high--low range is uninformative before 1962 (high equal to low), so range-based models used only later data. Forecasts were evaluated from \RFirstTest{} to \RLastTest.
+
+\subsection{Models}
+
+\emph{Historical simulation} used the empirical 1\% and 5\% quantiles of the previous 500 returns. \emph{EWMA} used the RiskMetrics recursion with $\lambda=0.94$ and normal quantiles \citep{jpmorgan1996riskmetrics}. \emph{GARCH(1,1)} and \emph{GJR-GARCH(1,1)} had a constant mean and standardised Student-$t$ errors; parameters were estimated on all data before each 250-day block and held fixed within it, with one-step conditional variances computed by filtering. The \emph{HAR} model regressed the log Parkinson range variance on its lagged daily, weekly and monthly averages; forecasts were scaled to the return variance and converted to VaR with quantiles of standardised returns from the previous ten years (filtered historical simulation \citep{barone2002backtesting}).
+
+\subsection{Evaluation}
+
+A violation occurs when the return is below the VaR. We report violation rates, the Kupiec test of unconditional coverage, the Christoffersen test of independence, the tick (quantile) loss, which is a consistent scoring function for quantiles \citep{gneiting2011making}, and the QLIKE loss for variance forecasts with squared returns as proxy \citep{patton2011volatility}. Analyses used Python with the \texttt{arch} package (run time \RRuntimeMin{} minutes).
+
+\section{Results}
+
+\subsection{Returns and model estimates}
+
+Annualised volatility over 1950--2018 was \RAnnVol\%, with excess kurtosis of \RKurt{} and a minimum daily return of \RMinRet\% on \RMinRetDate. Estimated GARCH persistence was \RGarchPersist{} (median across re-estimations) and Student-$t$ degrees of freedom \RNuMedian{}. In the GJR model, negative returns raised volatility much more than positive ones (asymmetry coefficient \RGjrGamma{} vs ARCH coefficient \RGjrAlpha{}).
+
+\subsection{99\% VaR}
+
+Table~\ref{tab:var99} shows the 99\% backtests. All models were violated more often than 1\% of days. Historical simulation (\RViolHsNineNine\%) and EWMA (\RViolEwmaNineNine\%) failed both the coverage and independence tests. GARCH and GJR-GARCH violations were not clustered, but their rates (\RViolGarchNineNine\% and \RViolGjrNineNine\%) still exceeded 1\%. The HAR model came closest (\RViolHarNineNine\%, Kupiec $p=\RPkHarNineNine{}$). GJR-GARCH had the lowest tick loss and QLIKE, closely followed by HAR on tick loss. Figure~\ref{fig:var} shows how historical simulation lagged volatility changes, especially in 2008.
+
+\input{generated/var99.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{var}
+\caption{Daily S\&P 500 returns with one-day 99\% VaR from historical simulation and GJR-GARCH; dots mark GJR-GARCH violations.}
+\label{fig:var}
+\end{figure}
+
+\subsection{95\% VaR and the 2008 crisis}
+
+At 95\% (Table~\ref{tab:var95}), EWMA (\RViolEwmaNineFive\%) and HAR (\RViolHarNineFive\%) passed the coverage test, whereas the Student-$t$ GARCH models were violated too often (\RViolGarchNineFive\% and \RViolGjrNineFive\%), because fat-tailed quantiles are less extreme than normal ones at moderate levels. HAR had the lowest 95\% tick loss. Between September 2008 and March 2009 (\RNCrisis{} days), 99\% historical-simulation VaR was violated on \RCrisisViolHs\% of days, EWMA on \RCrisisViolEwma\%, GARCH on \RCrisisViolGarch\%, GJR-GARCH on \RCrisisViolGjr\% and HAR on \RCrisisViolHar\%.
+
+\input{generated/var95.tex}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Conditional volatility models clearly outperformed historical simulation for one-day VaR on the S\&P 500. GJR-GARCH with Student-$t$ errors produced the best volatility forecasts and 99\% quantile scores, and the range-based HAR model gave the best coverage. No model fully captured the frequency of extreme losses.
+
+\subsection{Interpretation}
+
+Historical simulation fails because a 500-day window adapts slowly: in calm periods it overstates risk, and when volatility rises suddenly, as in 2008, it is violated repeatedly \citep{pritsker2006hidden}. EWMA adapts quickly but its normal quantiles are too thin in the tail. The asymmetry captured by GJR-GARCH reflects the well-documented leverage effect \citep{glosten1993relation}, and the range contains information on intraday volatility that closing prices miss \citep{parkinson1980extreme}. Slight under-coverage by all models suggests that tail risk is time-varying in ways that fixed Student-$t$ parameters and ten-year filtered quantiles do not fully capture.
+
+\subsection{Strengths and limitations}
+
+Strengths include a long out-of-sample period, models representative of practice and research, formal backtests and consistent scoring functions. Limitations: the index excludes dividends; parameters were re-estimated only every 250 days; the range is computed from daily highs and lows rather than intraday data; we evaluated one asset and a one-day horizon; and backtests have limited power for 1\% events even over 29 years.
+
+\section{Conclusions}
+
+For one-day VaR on a major equity index, asymmetric GARCH and range-based HAR models are preferable to historical simulation and RiskMetrics. Risk managers should expect modest under-coverage at the 99\% level even with good models.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{sp500\_1950\_2018} from the R \texttt{openintro} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public market data; no human participants.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:openintro/yrbss
+analysis:
+  n_imputations: 20
+  bmi_plausible: [12, 60]

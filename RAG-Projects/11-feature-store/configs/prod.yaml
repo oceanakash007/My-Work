@@ -1,0 +1,21 @@
+# Production. `Settings._guard_prod` refuses to start if any of the properties
+# below has been relaxed, so this file is the statement of what must be true
+# rather than a set of hopes.
+online:
+  sqlite_path: /var/lib/fstore/online.sqlite
+  # Tighter than the default: in production a feature a day old is a feature
+  # worth flagging, and the pipeline's SLA is what this number encodes.
+  stale_after: PT8H
+  # A stale value is served with its flag rather than withheld. Flip this to
+  # false for a use case where a wrong answer costs more than no answer -- and
+  # know that serving then fails closed when the pipeline is late.
+  serve_stale: true
+observability:
+  log_level: INFO
+  log_json: true
+  tracing: otlp
+auth:
+  require_auth: true
+  # Supplied by the environment. The guard refuses to start if it is still the
+  # development string.
+  rate_limit_per_minute: 6000

@@ -1,0 +1,162 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LQ_ENV: test
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      - name: ruff
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: mypy --strict
+        run: mypy
+
+      # The corpus is generated, not authored: every expected value in the golden set and in the
+      # tests is a number read out of these files, so a hand-edited row makes the gate quietly
+      # wrong. It also catches a test that writes to the committed annotation log, which happened.
+      - name: the corpus matches its generator
+        run: python scripts/make_corpus.py --check
+
+      - name: the baseline matches the golden set
+        run: python scripts/check_baseline.py
+
+      - name: tests
+        run: pytest -q --cov=labelq --cov-report=term-missing
+
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      # The gate runs offline — no API key, no network, no spend — which is the only reason it can
+      # block a pull request. A gate that costs money or flakes on a network call is a gate somebody
+      # switches off in week two.
+      - name: the quality gate
+        run: |
+          set -o pipefail
+          lq eval --env test --json | tee eval_result.json
+
+      # The demonstrations are assertions, not printouts.
+      #
+      # prevalence_demo exits non-zero if raw agreement on a 95%-lopsided task stops looking like
+      # success, or if the corrected coefficient stops being ~0 there, or if it stops *rising* on
+      # annotators who are actually working. All three halves matter: a coefficient that always read
+      # zero would pass the first two.
+      - name: raw agreement still looks like success where it means nothing
+        run: python scripts/prevalence_demo.py
+
+      # circularity_demo exits non-zero if a circular score stops inflating the bad annotators, if
+      # the honest score stops exposing a colluder, or if the annotator who is right and alone
+      # starts getting suspended.
+      - name: a circular annotator score still flatters the wrong people
+        run: python scripts/circularity_demo.py
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-result
+          path: eval_result.json
+          if-no-files-found: ignore
+
+  packaging:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      # `data/`, `configs/` and the golden set live outside the package in a checkout and inside it
+      # in the wheel. This job runs the installed CLI from a directory that is not the repository,
+      # which is the only way that difference is visible before a user hits it.
+      - name: the wheel carries its data, run from elsewhere
+        run: pytest tests/integration/test_cli_and_packaging.py -q
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      - name: dependency vulnerability scan
+        run: pip-audit --strict
+
+      - name: the auth and privacy tests, on their own so a failure is unmissable
+        run: pytest tests/integration/test_service_and_api.py -q -k "token or scope or redact or honeypot or unauthenticated"
+
+      - name: prod refuses a development configuration
+        run: |
+          set +e
+          lq status --env prod
+          if [ $? -eq 0 ]; then
+            echo "prod started with the development signing secret; the guard is broken"
+            exit 1
+          fi
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: labelq:ci
+
+      # The container has to be able to do the thing the repository is about, not merely start.
+      # This scores a batch inside it and fails unless the three constructed spammers were
+      # suspended and the corrected coefficient came out below the raw figure — which is also what
+      # catches a packaging mistake that leaves the corpus outside the wheel.
+      - name: a batch, scored inside the container
+        run: |
+          docker run --rm -e LQ_ENV=test labelq:ci \
+            batch --task triage --guideline v1 --env test --json \
+            > out.json
+          python - <<'PY'
+          import json, sys
+          payload = json.load(open("out.json"))
+          suspended = set(payload["suspended"])
+          if suspended != {"eli", "fay", "gus"}:
+              sys.exit(f"expected the three constructed spammers to be suspended, got {sorted(suspended)}")
+          alpha = float(payload["agreement"]["coefficient"])
+          if not payload["raw_agreement"] > alpha:
+              sys.exit(f"raw agreement {payload['raw_agreement']} did not exceed alpha {alpha}")
+          print(f"the container scored the batch: alpha {alpha:.3f}, raw {payload['raw_agreement']:.3f}")
+          PY

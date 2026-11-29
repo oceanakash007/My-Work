@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-09-13T17:41:06.952152+00:00",
+  "n_examples": 34,
+  "isolation_rate": 1.0,
+  "answer_rate": 1.0,
+  "precision": 1.0,
+  "groundedness": 0.9688
+}

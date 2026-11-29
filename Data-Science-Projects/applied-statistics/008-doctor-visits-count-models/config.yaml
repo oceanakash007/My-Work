@@ -1,0 +1,7 @@
+seed: 2026
+data:
+  source: rd:Ecdat/DoctorContacts
+analysis:
+  cv_folds: 5
+  n_boot: 300              # cluster bootstrap (persons) for CV log-score differences
+  n_boot_policy: 100       # cluster bootstrap refits for the coinsurance effect

@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Police use of force in Minneapolis, 2016--2021: trends around May 2020, changing force types and spatial concentration in administrative records}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Use-of-force records are a primary source for monitoring police behaviour, but changes in recording can masquerade as changes in behaviour. We describe Minneapolis Police Department records before and after the killing of George Floyd in May 2020.
+
+\noindent\textbf{Methods.} \RNActions{} force actions (\RFirst--\RLast) were grouped into \RNIncidents{} incidents. Monthly incident counts were modelled by negative binomial regression with a pre-existing trend, calendar month and level shifts for June--August 2020 and from September 2020. We describe force types, the recorded race of subjects, injuries and concentration across \RNNbhd{} neighbourhoods.
+
+\noindent\textbf{Results.} Before 2020, recorded incidents declined (rate ratio \RIrrPretrendCi{} per year). After May 2020 they fell to about half the expected level in June--August (\RIrrSummerCi), then rose abruptly from September 2020 to \RIrrLaterCi{} times the expected level (\RAugTwoZeroTwoZero{} incidents in August vs \RSepTwoZeroTwoZero{} in September). Chemical irritant fell from \RChemTwoZeroOneSix\% of force actions in 2016 to \RChemTwoZeroTwoOne\% in 2021 and Taser use rose from \RTaserTwoZeroOneSix\% to \RTaserTwoZeroTwoOne\%. Black subjects accounted for \RPctBlack\% of actions with recorded race in every year. Ten neighbourhoods accounted for \RTopTenShare\% of incidents (Gini \RGiniNbhd).
+
+\noindent\textbf{Conclusions.} The September 2020 step is too abrupt to reflect behaviour alone and probably marks a change in recording; trend analyses of these records should treat it as a break in the series. The racial composition of force subjects and the spatial concentration of force were stable.
+\end{abstract}
+
+\keywords{police use of force; administrative data; interrupted time series; data quality; Minneapolis; racial disparities}
+
+\section{Introduction}
+
+Records of police use of force underpin research on racial disparities \citep{fryer2019empirical} and public accountability, but they are produced by the agencies being studied and can change with policy, software or reporting rules \citep{knox2020administrative}. The killing of George Floyd by a Minneapolis police officer on 25 May 2020 led to protests, changes in policing and scrutiny of the department's data. We examine the department's published use-of-force records from 2016 to August 2021 with three questions: how did recorded force change after May 2020; did the type of force and the people subjected to it change; and how concentrated was force in space?
+
+\section{Methods}
+
+\subsection{Data}
+
+The records list each use of force with response time, problem type, force type, subject race, sex and injury, precinct and neighbourhood (\RNActions{} rows). Rows sharing a response time, precinct and neighbourhood were treated as one incident (\RNIncidents{} incidents, \RActionsPerIncident{} actions on average). Race was missing for \RPctRaceMissing\% of actions, and subject injury was recorded for only \RPctInjuryRecorded\%.
+
+\subsection{Analysis}
+
+Monthly incident counts were analysed as an interrupted time series \citep{bernal2017interrupted} using negative binomial regression \citep{cameron1986econometric} with a linear pre-existing trend, calendar-month effects and two level-shift indicators, for June--August 2020 and for September 2020 onwards. May 2020, a partial month containing the event and the start of the protests, was excluded from the model. The second break was chosen after inspecting the series, so its estimate is descriptive. Annual distributions of force type and subject race, injury rates by force type, and concentration across neighbourhoods (Gini coefficient and the share of the top ten) were computed; the stability of neighbourhood rankings before and after May 2020 was measured by Spearman correlation. Analyses used Python with statsmodels.
+
+\section{Results}
+
+Recorded incidents averaged \RMeanPreYear{} a month from June 2019 to April 2020 and had been declining (Figure~\ref{fig:tm}, left; rate ratio \RIrrPretrendCi{} per year). There were \RMayTwoZeroTwoZero{} incidents in May 2020. From June to August 2020 the average fell to \RMeanSummer{} a month (rate ratio relative to the trend \RIrrSummerCi). In September 2020 recorded incidents jumped to \RSepTwoZeroTwoZero{} from \RAugTwoZeroTwoZero{} in August and averaged \RMeanLater{} a month thereafter (rate ratio \RIrrLaterCi). The number of actions per incident changed little (\RApiPre{} before May 2020, \RApiLater{} from September 2020).
+
+\input{generated/annual.tex}
+
+The mix of force changed gradually (Table~\ref{tab:annual}; Figure~\ref{fig:tm}, right): chemical irritant fell from \RChemTwoZeroOneSix\% of actions in 2016 to \RChemTwoZeroTwoOne\% in 2021, and Taser use rose from \RTaserTwoZeroOneSix\% to \RTaserTwoZeroTwoOne\%. Black subjects made up between 61\% and 67\% of actions with recorded race in every year (\RPctBlack\% overall; White \RPctWhite\%, Native American \RPctNative\%), while the share with missing race rose. Where injury was recorded, subjects were injured in \RInjBodily\% of bodily-force actions, \RInjTaser\% of Taser actions and \RInjChemical\% of chemical-irritant actions.
+
+Force was spatially concentrated: \RTopNbhd{} accounted for \RTopNbhdShare\% of incidents, the ten most affected neighbourhoods for \RTopTenShare\%, and the Gini coefficient across neighbourhoods was \RGiniNbhd. Neighbourhood rankings before and after May 2020 were highly correlated (Spearman \RRhoNbhdPrepost).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{trend_mix}
+\caption{Left: monthly use-of-force incidents, fitted values from the two-break model, and the pre-2020 model extrapolated; vertical lines mark 25 May 2020 and September 2020. Right: Taser and chemical-irritant shares of force actions and the share of Black subjects, by year (2021: January--August).}
+\label{fig:tm}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Recorded use of force fell sharply in the summer of 2020 and then more than doubled from one month to the next in September 2020, remaining high through August 2021. Gradual shifts from chemical irritant to Taser, a stable racial composition of subjects and stable spatial concentration contrast with that abrupt step.
+
+\subsection{Interpretation}
+
+A more than fourfold rise in recorded incidents from August to September 2020, without a corresponding change in actions per incident or in the composition of subjects, is more consistent with a change in what was recorded, such as reporting rules or data systems, than with a change in police behaviour. We could not verify this from the data, and analysts should check with the department before interpreting post-2020 levels. The summer 2020 decline coincides with widely reported reductions in proactive policing after the protests but could also reflect recording disruption. The stability of the racial composition and of the neighbourhood distribution shows that, whatever happened to levels, the people and places affected changed little, consistent with the concentration of police activity in a few places \citep{weisburd2015law}. Shares of Black subjects cannot be interpreted as evidence of bias without appropriate benchmarks.
+
+\subsection{Strengths and limitations}
+
+Strengths: complete published records over five and a half years, an explicit incident definition, a count model with seasonality and a transparent data-quality assessment. Limitations: incident grouping is approximate; the second break was identified from the data; there are no population or encounter denominators; race and injury information is incomplete and became more so after 2020; and the data are the department's own records.
+
+\section{Conclusions}
+
+Minneapolis use-of-force records show a likely recording break in September 2020 that dominates any naive before-and-after comparison. Monitoring based on administrative records needs documented definitions and explicit checks for structural breaks.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{mn\_police\_use\_of\_force} from the R \texttt{openintro} package (Minneapolis open data), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public administrative records without personal identifiers.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

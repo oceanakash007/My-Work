@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Ranking metrics for held-out genes on the raw and deduplicated networks}\label{tab:ranking}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & AUC raw & AUC deduplicated & AP raw & AP deduplicated & MRR raw & MRR deduplicated \\
+\midrule
+Gene popularity & 0.684 & 0.660 & 0.076 & 0.027 & 0.203 & 0.065 \\
+Disease kNN (cosine) & 0.995 & 0.933 & 0.917 & 0.482 & 0.951 & 0.684 \\
+Gene cosine & 0.937 & 0.843 & 0.572 & 0.279 & 0.778 & 0.458 \\
+Resource allocation & 0.992 & 0.945 & 0.874 & 0.526 & 0.941 & 0.708 \\
+Truncated SVD & 0.966 & 0.914 & 0.621 & 0.321 & 0.731 & 0.498 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize AP: average precision; MRR: mean reciprocal rank of the first held-out gene.\end{minipage}
+\end{table}

@@ -1,0 +1,14 @@
+bus:
+  provider: redis
+store:
+  provider: qdrant
+auth:
+  require_auth: true
+  rate_limit_per_minute: 60
+cache:
+  ttl_seconds: 120.0
+observability:
+  log_level: INFO
+  log_json: true
+  trace_exporter: otlp
+  otlp_endpoint: http://otel-collector:4318/v1/traces

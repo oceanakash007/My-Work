@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Week-ahead accuracy of hourly footfall forecasts (4 sensors, 26 weekly origins, July-December 2016)}\label{tab:accuracy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Method & MAE (counts) & RMSE (counts) & MASE & MASE (ordinary days) & MASE (holiday-affected days) \\
+\midrule
+Same hour last week & 145 & 390 & 1.079 & 0.905 & 3.498 \\
+Mean of last 4 weeks & 129 & 337 & 0.962 & 0.815 & 3.010 \\
+LightGBM (no holiday features) & 125 & 306 & 0.914 & 0.837 & 1.971 \\
+LightGBM (global, with holidays) & 122 & 301 & 0.881 & 0.826 & 1.644 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Holiday-affected days: public holidays, days one week after a public holiday (when the weekly lag is a holiday), and 24 December to 2 January. MASE scales by each sensor's 2015 mean absolute week-on-week change.\end{minipage}
+\end{table}

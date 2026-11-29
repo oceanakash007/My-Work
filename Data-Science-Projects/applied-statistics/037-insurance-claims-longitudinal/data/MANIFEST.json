@@ -1,0 +1,10 @@
+{
+  "rd:insuranceData/ClaimsLong": {
+    "bytes": 2643146,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/insuranceData/ClaimsLong.html",
+    "file": "raw/insuranceData__ClaimsLong.csv",
+    "retrieved_utc": "2026-11-21T20:48:10Z",
+    "sha256": "8d1a79b1f4374e2155d61b499e360cfa95fc94b47cafa1d9f49a177c763ef341",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/insuranceData/ClaimsLong.csv"
+  }
+}

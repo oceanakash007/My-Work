@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Racial disparities in Minneapolis police stops, 2017: search rates and a veil-of-darkness test}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Public stop records allow descriptive and quasi-experimental tests of disparities in policing. We apply two standard approaches to all stops by the Minneapolis Police Department in 2017.
+
+\noindent\textbf{Methods.} Of \RNStops{} stops, \RNKnown{} had mobile-computer records with an officer-recorded race. We compared rates of person or vehicle searches by race, adjusting for stop type, gender, time of day and neighbourhood. For traffic stops of Black and White drivers between 16:30 and 21:30, a veil-of-darkness test compared the odds that the stopped driver was Black after dark versus in daylight at the same clock time, using computed sunset and civil-dusk times and excluding twilight.
+
+\noindent\textbf{Results.} Black people made up \RShareBlack\% of stops with recorded race and White people \RShareWhite\%. Searches occurred in \RSrateBlack\% of stops of Black people and \RSrateWhite\% of stops of White people (adjusted odds ratio \ROrBlackCi); Native American people had the highest search rate (\RSrateNative\%; \ROrNativeCi), while East African people were searched at rates similar to White people (\ROrEastCi). In \RNVod{} traffic stops in the inter-twilight window, \RBlackLight\% of drivers stopped in daylight and \RBlackDark\% of those stopped after dark were Black (odds ratio \RVodOrDow, 95\% CI \RVodCiDow; \RVodOrNbhd{} with neighbourhood adjustment, \RVodCiNbhd).
+
+\noindent\textbf{Conclusions.} Search rates differed substantially by race even within neighbourhoods. The veil-of-darkness estimate pointed in the direction of more stops of Black drivers when visibility was better, but was imprecise and consistent with no effect. Neither analysis alone establishes discrimination.
+\end{abstract}
+
+\keywords{policing; racial disparities; traffic stops; veil of darkness; searches; Minneapolis}
+
+\section{Introduction}
+
+Racial disparities in police stops and searches are well documented across the United States \citep{pierson2020large}, but interpreting them requires care. Differences in search rates may reflect differences in behaviour, deployment or officer bias; outcome tests based on contraband hit rates suffer from infra-marginality \citep{knowles2001racial, simoiu2017problem}; and stop data themselves may be shaped by biased decisions to stop \citep{knox2020administrative}. The veil-of-darkness test \citep{grogger2006testing} addresses the stop decision: if officers use race in deciding whom to stop, the racial composition of stopped drivers should differ between daylight, when race is visible, and darkness, when it is less so, at the same clock time.
+
+We apply descriptive search-rate comparisons and a veil-of-darkness test to the 2017 Minneapolis stop data \citep{fox2019r}.
+
+\section{Methods}
+
+\subsection{Data}
+
+The data include all \RNStops{} stops in 2017 (\RPctTraffic\% traffic and the rest ``suspicious person or vehicle'' stops), with time, location, neighbourhood and precinct. Race, gender and search outcomes were recorded only for the \RNMdc{} stops entered on mobile data computers; \RNNonmdc{} other stops lack them. Race was unknown for \RPctRaceUnknown\% of computer-recorded stops; we analysed the \RNKnown{} stops with a recorded race. Race is as recorded by officers. Times were converted from UTC to local time.
+
+\subsection{Search rates}
+
+A search was a person or vehicle search. We report raw rates by race and stop type and odds ratios relative to White people from logistic regression adjusting for stop type, gender, time-of-day band and neighbourhood fixed effects.
+
+\subsection{Veil of darkness}
+
+For each day we computed sunset and the end of civil twilight in Minneapolis with the NOAA solar-position approximation. We kept traffic stops of Black or White drivers made between 16:30 and 21:30 local time, a window that is light on some days and dark on others, and excluded stops between sunset and the end of civil twilight. Logistic regression modelled the probability that the driver was Black as a function of darkness, a spline in clock time (six degrees of freedom) and, in extended models, day of week and neighbourhood. Because clock time is held fixed, the darkness contrast relies on seasonal and daylight-saving variation in sunset times \citep{grogger2006testing}. Analyses used Python with statsmodels.
+
+\section{Results}
+
+\input{generated/search.tex}
+
+Search rates differed markedly by race (Table~\ref{tab:search}; Figure~\ref{fig:sv}, left). Stops of Black people involved a search in \RSrateBlack\% of cases, compared with \RSrateWhite\% for White people; after adjustment the odds ratio was \ROrBlackCi. Native American people were searched most often (\RSrateNative\%; adjusted odds ratio \ROrNativeCi), Latino people and the Other group more often than White people (\ROrLatinoCi; \ROrOtherCi), and East African people at a similar rate (\ROrEastCi).
+
+\input{generated/vod.tex}
+
+In the veil-of-darkness sample of \RNVod{} traffic stops (\RPctDark\% after dark), \RBlackLight\% of drivers stopped in daylight and \RBlackDark\% stopped in darkness were Black. Holding clock time constant, the odds ratio for darkness was \RVodOrBase{} (95\% CI \RVodCiBase), \RVodOrDow{} with day-of-week adjustment and \RVodOrNbhd{} (\RVodCiNbhd) with neighbourhood fixed effects (Table~\ref{tab:vod}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{search_vod}
+\caption{Left: share of stops with a person or vehicle search by officer-recorded race, with 95\% confidence intervals. Right: share of stopped drivers who were Black, by local clock time, in daylight and after dark (half-hour bins with at least 40 stops).}
+\label{fig:sv}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Searches were about twice as likely in stops of Black people and three times as likely in stops of Native American people as in stops of White people, after accounting for neighbourhood and stop characteristics. The veil-of-darkness estimates were below one, the direction expected if race influenced stop decisions, but the intervals included no difference.
+
+\subsection{Interpretation}
+
+Adjusted search disparities describe how stops unfold but cannot separate bias from differences in circumstances not recorded in the data; without contraband outcomes, outcome tests are not possible. The veil-of-darkness test targets the stop decision but has limited power here, because few traffic stops occurred in the inter-twilight window, and it assumes that the population of drivers and police deployment do not change with darkness at a given clock time, assumptions that may fail across seasons. It also cannot detect bias in stops where race is visible regardless of light, as with street lighting.
+
+\subsection{Strengths and limitations}
+
+Strengths: a complete year of stops, neighbourhood adjustment and a quasi-experimental test with computed twilight times. Limitations: missing race and search information for a fifth of computer-recorded stops and all other stops; officer-recorded race; no information on driving behaviour, contraband or stop outcomes beyond citations; and modest power for the veil-of-darkness test.
+
+\section{Conclusions}
+
+Minneapolis stop records from 2017 show large racial disparities in searches. Tests of bias in the decision to stop were inconclusive. Better data on stop reasons and outcomes are needed to distinguish discrimination from other explanations.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{MplsStops} from the R \texttt{carData} package (Minneapolis Police Department open data), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of public administrative records without personal identifiers.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

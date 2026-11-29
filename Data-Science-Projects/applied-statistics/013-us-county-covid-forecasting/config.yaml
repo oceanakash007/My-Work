@@ -1,0 +1,17 @@
+seed: 2026
+data:
+  source: https://raw.githubusercontent.com/nytimes/covid-19-data/master/us-counties.csv
+  min_weeks: 60            # counties with at least this many weeks of reports
+analysis:
+  horizon_weeks: 2
+  first_origin: "2020-10-05"
+  last_origin: "2022-04-11"
+  origin_every_weeks: 8
+  quantiles: [0.1, 0.9]
+  lightgbm: {n_estimators: 250, learning_rate: 0.05, num_leaves: 31, min_child_samples: 50, subsample: 0.7, subsample_freq: 1, colsample_bytree: 0.8, n_jobs: 2}
+  quantile_estimators: 150
+  periods:
+    "Autumn-winter 2020/21": ["2020-10-01", "2021-03-31"]
+    "Spring 2021 (vaccine roll-out)": ["2021-04-01", "2021-06-30"]
+    "Delta (Jul-Nov 2021)": ["2021-07-01", "2021-11-30"]
+    "Omicron (Dec 2021-May 2022)": ["2021-12-01", "2022-05-31"]

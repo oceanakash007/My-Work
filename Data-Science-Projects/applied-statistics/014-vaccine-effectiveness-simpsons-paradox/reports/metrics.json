@@ -1,0 +1,467 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:openintro/simpsons_paradox_covid"
+      },
+      "analysis": {
+        "age_log_slope_per_year": 0.1207,
+        "age_shifts": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "n_boot": 2000,
+        "sim_reps": 2000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "simulation_seconds": 10.89,
+      "total_seconds": 11.7
+    }
+  },
+  "scalars": {
+    "n_cases": {
+      "value": 268166,
+      "text": "268,166",
+      "note": ""
+    },
+    "n_deaths": {
+      "value": 734,
+      "text": "734",
+      "note": ""
+    },
+    "n_vax": {
+      "value": 117114,
+      "text": "117,114",
+      "note": ""
+    },
+    "n_unvax": {
+      "value": 151052,
+      "text": "151,052",
+      "note": ""
+    },
+    "rr_young": {
+      "value": 0.719100404200118,
+      "text": "0.72",
+      "note": ""
+    },
+    "rr_young_lo": {
+      "value": 0.4306409781244464,
+      "text": "0.43",
+      "note": ""
+    },
+    "rr_young_hi": {
+      "value": 1.20078073752503,
+      "text": "1.20",
+      "note": ""
+    },
+    "rr_young_ci": {
+      "value": null,
+      "text": "0.72 (95% CI 0.43 to 1.20)",
+      "note": ""
+    },
+    "risk_vax_young": {
+      "value": 0.023383477902613383,
+      "text": "0.023",
+      "note": ""
+    },
+    "risk_unvax_young": {
+      "value": 0.032517681489309815,
+      "text": "0.033",
+      "note": ""
+    },
+    "rr_old": {
+      "value": 0.28267566522297954,
+      "text": "0.28",
+      "note": ""
+    },
+    "rr_old_lo": {
+      "value": 0.2407058007696742,
+      "text": "0.24",
+      "note": ""
+    },
+    "rr_old_hi": {
+      "value": 0.3319634651668148,
+      "text": "0.33",
+      "note": ""
+    },
+    "rr_old_ci": {
+      "value": null,
+      "text": "0.28 (95% CI 0.24 to 0.33)",
+      "note": ""
+    },
+    "risk_vax_old": {
+      "value": 1.68454974914857,
+      "text": "1.685",
+      "note": ""
+    },
+    "risk_unvax_old": {
+      "value": 5.959302325581396,
+      "text": "5.959",
+      "note": ""
+    },
+    "rr_crude": {
+      "value": 2.4521228294096202,
+      "text": "2.45",
+      "note": ""
+    },
+    "rr_crude_lo": {
+      "value": 2.106290732974442,
+      "text": "2.11",
+      "note": ""
+    },
+    "rr_crude_hi": {
+      "value": 2.85473713404255,
+      "text": "2.85",
+      "note": ""
+    },
+    "rr_crude_ci": {
+      "value": null,
+      "text": "2.45 (95% CI 2.11 to 2.85)",
+      "note": ""
+    },
+    "risk_vax_crude": {
+      "value": 0.4107109312294004,
+      "text": "0.411",
+      "note": ""
+    },
+    "risk_unvax_crude": {
+      "value": 0.167491989513545,
+      "text": "0.167",
+      "note": ""
+    },
+    "pct_old_vax": {
+      "value": 23.316597503287394,
+      "text": "23.3",
+      "note": ""
+    },
+    "pct_old_unvax": {
+      "value": 2.277361438445039,
+      "text": "2.3",
+      "note": ""
+    },
+    "pct_vax_old": {
+      "value": 88.81191660975054,
+      "text": "89",
+      "note": ""
+    },
+    "pct_vax_young": {
+      "value": 37.82637446876619,
+      "text": "38",
+      "note": ""
+    },
+    "old_share_deaths": {
+      "value": 90.59945504087193,
+      "text": "91",
+      "note": ""
+    },
+    "rr_mh": {
+      "value": 0.3222519932591587,
+      "text": "0.32",
+      "note": ""
+    },
+    "rr_mh_lo": {
+      "value": 0.27639724251407455,
+      "text": "0.28",
+      "note": ""
+    },
+    "rr_mh_hi": {
+      "value": 0.37571412151194983,
+      "text": "0.38",
+      "note": ""
+    },
+    "rr_mh_ci": {
+      "value": null,
+      "text": "0.32 (95% CI 0.28 to 0.38)",
+      "note": ""
+    },
+    "q_homog": {
+      "value": 11.599354318937202,
+      "text": "11.6",
+      "note": ""
+    },
+    "p_homog": {
+      "value": 0.0006597472104556842,
+      "text": "6.6e-04",
+      "note": ""
+    },
+    "rr_std_all": {
+      "value": 0.3003206994176828,
+      "text": "0.30",
+      "note": ""
+    },
+    "rr_std_all_lo": {
+      "value": 0.25658789684381245,
+      "text": "0.26",
+      "note": ""
+    },
+    "rr_std_all_hi": {
+      "value": 0.35150731428936904,
+      "text": "0.35",
+      "note": ""
+    },
+    "rr_std_all_ci": {
+      "value": null,
+      "text": "0.30 (95% CI 0.26 to 0.35)",
+      "note": ""
+    },
+    "rr_std_unvax": {
+      "value": 0.3654756157008556,
+      "text": "0.37",
+      "note": ""
+    },
+    "rr_std_unvax_lo": {
+      "value": 0.29691693401606767,
+      "text": "0.30",
+      "note": ""
+    },
+    "rr_std_unvax_hi": {
+      "value": 0.4498646266658918,
+      "text": "0.45",
+      "note": ""
+    },
+    "rr_std_unvax_ci": {
+      "value": null,
+      "text": "0.37 (95% CI 0.30 to 0.45)",
+      "note": ""
+    },
+    "rr_std_vax": {
+      "value": 0.29036953980547114,
+      "text": "0.29",
+      "note": ""
+    },
+    "rr_std_vax_lo": {
+      "value": 0.24799103084990892,
+      "text": "0.25",
+      "note": ""
+    },
+    "rr_std_vax_hi": {
+      "value": 0.3399899962425276,
+      "text": "0.34",
+      "note": ""
+    },
+    "rr_std_vax_ci": {
+      "value": null,
+      "text": "0.29 (95% CI 0.25 to 0.34)",
+      "note": ""
+    },
+    "diff_crude": {
+      "value": 0.24321894171585542,
+      "text": "+0.243",
+      "note": ""
+    },
+    "diff_rate": {
+      "value": -0.5550045110653131,
+      "text": "-0.555",
+      "note": ""
+    },
+    "diff_comp": {
+      "value": 0.7982234527811685,
+      "text": "+0.798",
+      "note": ""
+    },
+    "or_vax_young": {
+      "value": 0.7190347047447673,
+      "text": "0.72",
+      "note": ""
+    },
+    "or_vax_old": {
+      "value": 0.2703849365010573,
+      "text": "0.27",
+      "note": ""
+    },
+    "p_interaction": {
+      "value": 0.00038394446093887577,
+      "text": "3.8e-04",
+      "note": ""
+    },
+    "or_crude": {
+      "value": 2.458111452520738,
+      "text": "2.46",
+      "note": ""
+    },
+    "rr_old_shift_five": {
+      "value": 0.1545936684834114,
+      "text": "0.15",
+      "note": ""
+    },
+    "doubling_years": {
+      "value": 5.742727262302778,
+      "text": "5.7",
+      "note": ""
+    },
+    "shift_to_null_years": {
+      "value": 9.136125607284814,
+      "text": "9.1",
+      "note": ""
+    },
+    "evalue_old": {
+      "value": 6.533813293047171,
+      "text": "6.5",
+      "note": ""
+    },
+    "evalue_old_ci": {
+      "value": 5.474503102426173,
+      "text": "5.5",
+      "note": ""
+    },
+    "evalue_mh": {
+      "value": 5.657853355069716,
+      "text": "5.7",
+      "note": ""
+    },
+    "sim_reps": {
+      "value": 2000,
+      "text": "2,000",
+      "note": ""
+    },
+    "sim_crude_median": {
+      "value": 4.229954794298327,
+      "text": "4.23",
+      "note": ""
+    },
+    "sim_pct_paradox": {
+      "value": 100.0,
+      "text": "100",
+      "note": ""
+    },
+    "threshold_pct_old": {
+      "value": 5.120776405396418,
+      "text": "5.1",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.19499999999999998,
+      "text": "0.2",
+      "note": ""
+    }
+  },
+  "tables": {
+    "risks": {
+      "caption": "Case fatality by age group and vaccination status, Delta variant cases in England",
+      "rows": [
+        {
+          "Age group": "Under 50",
+          "Vaccinated: deaths / cases": "21 / 89,807",
+          "Risk (%)": 0.0233834779,
+          "Unvaccinated: deaths / cases": "48 / 147,612",
+          "Risk (%) ": 0.0325176815,
+          "Risk ratio": 0.7191004042,
+          "95% CI": "0.43 to 1.20"
+        },
+        {
+          "Age group": "50 and over",
+          "Vaccinated: deaths / cases": "460 / 27,307",
+          "Risk (%)": 1.6845497491,
+          "Unvaccinated: deaths / cases": "205 / 3,440",
+          "Risk (%) ": 5.9593023256,
+          "Risk ratio": 0.2826756652,
+          "95% CI": "0.24 to 0.33"
+        },
+        {
+          "Age group": "All ages (crude)",
+          "Vaccinated: deaths / cases": "481 / 117,114",
+          "Risk (%)": 0.4107109312,
+          "Unvaccinated: deaths / cases": "253 / 151,052",
+          "Risk (%) ": 0.1674919895,
+          "Risk ratio": 2.4521228294,
+          "95% CI": "2.11 to 2.85"
+        }
+      ]
+    },
+    "standardised": {
+      "caption": "Age-standardised case fatality and risk ratios under three standard populations",
+      "rows": [
+        {
+          "Standard population": "All cases",
+          "Vaccinated risk (%)": 0.2138471435,
+          "Unvaccinated risk (%)": 0.712062618,
+          "Risk ratio": 0.3003206994,
+          "95% CI": "0.26 to 0.35"
+        },
+        {
+          "Standard population": "Unvaccinated cases",
+          "Vaccinated risk (%)": 0.061214238,
+          "Unvaccinated risk (%)": 0.1674919895,
+          "Risk ratio": 0.3654756157,
+          "95% CI": "0.30 to 0.45"
+        },
+        {
+          "Standard population": "Vaccinated cases",
+          "Vaccinated risk (%)": 0.4107109312,
+          "Unvaccinated risk (%)": 1.4144422018,
+          "Risk ratio": 0.2903695398,
+          "95% CI": "0.25 to 0.34"
+        }
+      ]
+    },
+    "bias": {
+      "caption": "Risk ratio in the 50-and-over stratum after correcting for residual confounding by age within the stratum",
+      "rows": [
+        {
+          "Vaccinated cases older by (years)": 0,
+          "Adjusted risk ratio, 50 and over": 0.2826756652,
+          "Lower 95%": 0.2407058008,
+          "Upper 95%": 0.3319634652
+        },
+        {
+          "Vaccinated cases older by (years)": 2,
+          "Adjusted risk ratio, 50 and over": 0.2220494669,
+          "Lower 95%": 0.1890809904,
+          "Upper 95%": 0.260766382
+        },
+        {
+          "Vaccinated cases older by (years)": 4,
+          "Adjusted risk ratio, 50 and over": 0.1744259299,
+          "Lower 95%": 0.1485282898,
+          "Upper 95%": 0.2048391257
+        },
+        {
+          "Vaccinated cases older by (years)": 6,
+          "Adjusted risk ratio, 50 and over": 0.137016339,
+          "Lower 95%": 0.1166730343,
+          "Upper 95%": 0.1609067361
+        },
+        {
+          "Vaccinated cases older by (years)": 8,
+          "Adjusted risk ratio, 50 and over": 0.107630082,
+          "Lower 95%": 0.0916498598,
+          "Upper 95%": 0.1263966424
+        },
+        {
+          "Vaccinated cases older by (years)": 10,
+          "Adjusted risk ratio, 50 and over": 0.0845463734,
+          "Lower 95%": 0.0719934717,
+          "Upper 95%": 0.0992880199
+        }
+      ]
+    }
+  },
+  "figures": {
+    "paradox": "reports/figures/paradox.pdf",
+    "bias": "reports/figures/bias.pdf"
+  }
+}

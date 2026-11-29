@@ -1,0 +1,10 @@
+{
+  "rd:Ecdat/Tuna": {
+    "bytes": 564011,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Ecdat/Tuna.html",
+    "file": "raw/Ecdat__Tuna.csv",
+    "retrieved_utc": "2026-11-21T20:09:27Z",
+    "sha256": "ff7d413a61736bb9db04eb1e5249a99636393dacda025154c9dfbf7c634168c2",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/Ecdat/Tuna.csv"
+  }
+}
