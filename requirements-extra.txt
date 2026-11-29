@@ -11,4 +11,4 @@ scikit-surprise>=1.1.4
 # Azure AI (Data-Science-Projects/applied-ai-azure)
 openai>=1.30
 azure-cognitiveservices-speech>=1.37
-sounddevice>=0.4
+sounddevice>=0.5.6
