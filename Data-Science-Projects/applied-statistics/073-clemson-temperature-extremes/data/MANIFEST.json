@@ -1,0 +1,10 @@
+{
+  "rd:stevedata/clemson_temps": {
+    "bytes": 927510,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/stevedata/clemson_temps.html",
+    "file": "raw/stevedata__clemson_temps.csv",
+    "retrieved_utc": "2026-11-28T22:08:04Z",
+    "sha256": "e71e67953c6060fc312100afee89d888354daab90fa62f5b0590230189474fab",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/stevedata/clemson_temps.csv"
+  }
+}

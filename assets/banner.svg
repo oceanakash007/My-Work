@@ -33,7 +33,7 @@
   <!-- text -->
   <text x="80" y="140" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="78" font-weight="800" fill="#f8fafc" letter-spacing="-1">My Work</text>
   <rect x="82" y="162" width="250" height="6" rx="3" fill="url(#accent)"/>
-  <text x="80" y="214" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="27" fill="#cbd5e1">168 hands-on projects: AI · Data Science · RAG · FDE · Robotics —</text>
+  <text x="80" y="214" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="27" fill="#cbd5e1">195 hands-on projects: AI · Data Science · RAG · FDE · Robotics —</text>
   <text x="80" y="252" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="27" fill="#cbd5e1">from raw data to models, services, agents and simulations.</text>
 
   <!-- pills -->

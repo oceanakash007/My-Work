@@ -1,0 +1,10 @@
+{
+  "rd:agridat/barrero.maize": {
+    "bytes": 1278457,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/agridat/barrero.maize.html",
+    "file": "raw/agridat__barrero.maize.csv",
+    "retrieved_utc": "2026-11-28T22:21:16Z",
+    "sha256": "7ecfbe18cec6dc5730c22fee41a19f8580ee6c1d480dd93ab028269c99d5a6e8",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/agridat/barrero.maize.csv"
+  }
+}

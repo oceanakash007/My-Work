@@ -1,0 +1,8 @@
+seed: 2026
+data:
+  source: nltk:conll2002
+analysis:
+  c1: 0.1
+  c2: 0.1
+  max_iter: 100
+  boot: 500

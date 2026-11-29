@@ -1,0 +1,278 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "surveys": "rd:ratdat/surveys",
+        "plots": "rd:ratdat/plots",
+        "species": "rd:ratdat/species"
+      },
+      "analysis": {
+        "krats": [
+          "DM",
+          "DO",
+          "DS"
+        ],
+        "periods": [
+          [
+            1977,
+            1987
+          ],
+          [
+            1988,
+            1996
+          ],
+          [
+            1997,
+            2002
+          ]
+        ]
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 1.1
+    }
+  },
+  "scalars": {
+    "n_captures": {
+      "value": 34247,
+      "text": "34,247",
+      "note": ""
+    },
+    "n_species": {
+      "value": 29,
+      "text": "29",
+      "note": ""
+    },
+    "pct_krat": {
+      "value": 47.0902560808246,
+      "text": "47",
+      "note": ""
+    },
+    "rr_krat_1977": {
+      "value": 0.085478158205431,
+      "text": "0.09",
+      "note": ""
+    },
+    "rrci_krat_1977": {
+      "value": "0.06-0.13",
+      "text": "0.06-0.13",
+      "note": ""
+    },
+    "rr_krat_1988": {
+      "value": 0.0447030006123701,
+      "text": "0.04",
+      "note": ""
+    },
+    "rrci_krat_1988": {
+      "value": "0.01-0.18",
+      "text": "0.01-0.18",
+      "note": ""
+    },
+    "rr_krat_1997": {
+      "value": 0.08796895213454077,
+      "text": "0.09",
+      "note": ""
+    },
+    "rrci_krat_1997": {
+      "value": "0.02-0.34",
+      "text": "0.02-0.34",
+      "note": ""
+    },
+    "rr_other_1977": {
+      "value": 1.52569659442724,
+      "text": "1.53",
+      "note": ""
+    },
+    "rrci_other_1977": {
+      "value": "1.06-2.19",
+      "text": "1.06-2.19",
+      "note": ""
+    },
+    "rr_other_1988": {
+      "value": 2.0290587492103556,
+      "text": "2.03",
+      "note": ""
+    },
+    "rrci_other_1988": {
+      "value": "1.24-3.33",
+      "text": "1.24-3.33",
+      "note": ""
+    },
+    "rr_other_1997": {
+      "value": 1.5008169934640518,
+      "text": "1.50",
+      "note": ""
+    },
+    "rrci_other_1997": {
+      "value": "1.17-1.92",
+      "text": "1.17-1.92",
+      "note": ""
+    },
+    "rr_total_1977": {
+      "value": 0.4830769230769224,
+      "text": "0.48",
+      "note": ""
+    },
+    "rrci_total_1977": {
+      "value": "0.36-0.64",
+      "text": "0.36-0.64",
+      "note": ""
+    },
+    "rr_total_1988": {
+      "value": 0.6925139203959597,
+      "text": "0.69",
+      "note": ""
+    },
+    "rrci_total_1988": {
+      "value": "0.45-1.07",
+      "text": "0.45-1.07",
+      "note": ""
+    },
+    "rr_total_1997": {
+      "value": 0.8135095447870788,
+      "text": "0.81",
+      "note": ""
+    },
+    "rrci_total_1997": {
+      "value": "0.66-1.00",
+      "text": "0.66-1.00",
+      "note": ""
+    },
+    "comp_late": {
+      "value": 57.96690307328606,
+      "text": "58",
+      "note": ""
+    },
+    "comp_early": {
+      "value": 21.920991479473276,
+      "text": "22",
+      "note": ""
+    },
+    "top_comp": {
+      "value": "PB",
+      "text": "PB",
+      "note": ""
+    },
+    "pb_first_year": {
+      "value": 1995,
+      "text": "1995",
+      "note": ""
+    },
+    "shannon_ctrl": {
+      "value": 1.3918722272512734,
+      "text": "1.39",
+      "note": ""
+    },
+    "shannon_excl": {
+      "value": 1.414263151149541,
+      "text": "1.41",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.018333333333333333,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "effects": {
+      "caption": "Captures on long-term kangaroo rat exclosures relative to control plots",
+      "rows": [
+        {
+          "Outcome": "Kangaroo rats (manipulation check)",
+          "Period": "1977-1987",
+          "Control mean per plot-year": 48.125,
+          "Exclosure mean": 4.1136363636,
+          "Rate ratio": 0.0854781582,
+          "95% CI": "0.06-0.13"
+        },
+        {
+          "Outcome": "Kangaroo rats (manipulation check)",
+          "Period": "1988-1996",
+          "Control mean per plot-year": 45.3611111111,
+          "Exclosure mean": 2.0277777778,
+          "Rate ratio": 0.0447030006,
+          "95% CI": "0.01-0.18"
+        },
+        {
+          "Outcome": "Kangaroo rats (manipulation check)",
+          "Period": "1997-2002",
+          "Control mean per plot-year": 48.3125,
+          "Exclosure mean": 4.25,
+          "Rate ratio": 0.0879689521,
+          "95% CI": "0.02-0.34"
+        },
+        {
+          "Outcome": "Other rodents (compensation)",
+          "Period": "1977-1987",
+          "Control mean per plot-year": 18.3522727273,
+          "Exclosure mean": 28.0,
+          "Rate ratio": 1.5256965944,
+          "95% CI": "1.06-2.19"
+        },
+        {
+          "Outcome": "Other rodents (compensation)",
+          "Period": "1988-1996",
+          "Control mean per plot-year": 21.9861111111,
+          "Exclosure mean": 44.6111111111,
+          "Rate ratio": 2.0290587492,
+          "95% CI": "1.24-3.33"
+        },
+        {
+          "Outcome": "Other rodents (compensation)",
+          "Period": "1997-2002",
+          "Control mean per plot-year": 51.0,
+          "Exclosure mean": 76.5416666667,
+          "Rate ratio": 1.5008169935,
+          "95% CI": "1.17-1.92"
+        },
+        {
+          "Outcome": "All rodents",
+          "Period": "1977-1987",
+          "Control mean per plot-year": 66.4772727273,
+          "Exclosure mean": 32.1136363636,
+          "Rate ratio": 0.4830769231,
+          "95% CI": "0.36-0.64"
+        },
+        {
+          "Outcome": "All rodents",
+          "Period": "1988-1996",
+          "Control mean per plot-year": 67.3472222222,
+          "Exclosure mean": 46.6388888889,
+          "Rate ratio": 0.6925139204,
+          "95% CI": "0.45-1.07"
+        },
+        {
+          "Outcome": "All rodents",
+          "Period": "1997-2002",
+          "Control mean per plot-year": 99.3125,
+          "Exclosure mean": 80.7916666667,
+          "Rate ratio": 0.8135095448,
+          "95% CI": "0.66-1.00"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "portal": "reports/figures/portal.pdf"
+  }
+}

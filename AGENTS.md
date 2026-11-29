@@ -4,7 +4,7 @@ Instructions for AI coding agents (Claude Code, Codex, Cursor, Copilot, Gemini C
 
 ## What this repo is
 
-A portfolio of 168 self-contained projects. There is **no shared package or build step at the root**: each project folder stands alone (the only shared code is `Data-Science-Projects/applied-statistics/core/`, used by the 62 studies there).
+A portfolio of 195 self-contained projects. There is **no shared package or build step at the root**: each project folder stands alone (the only shared code is `Data-Science-Projects/applied-statistics/core/`, used by the 89 studies there).
 
 ```
 AI-ML-Projects/<NN-project>/          Python notebooks (deep learning, recommenders, CV)

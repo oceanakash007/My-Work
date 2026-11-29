@@ -1,0 +1,7 @@
+seed: 2026
+data:
+  growth: rd:fishdata/juvenile_growth
+  fish: rd:fishdata/juveniles
+analysis:
+  min_days: 100
+  n_boot: 1000

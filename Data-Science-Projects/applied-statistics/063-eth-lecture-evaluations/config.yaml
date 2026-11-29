@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:lme4/InstEval
+analysis:
+  backfit_iter: 50
+  n_boot: 200

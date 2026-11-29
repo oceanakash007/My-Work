@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "batting": "rd:Lahman/Batting",
+        "people": "rd:Lahman/People"
+      },
+      "analysis": {
+        "first_year": 1980,
+        "min_pa": 200,
+        "ages": [
+          21,
+          38
+        ]
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 1.8
+    }
+  },
+  "scalars": {
+    "n_seasons": {
+      "value": 14723,
+      "text": "14,723",
+      "note": ""
+    },
+    "n_players": {
+      "value": 2721,
+      "text": "2,721",
+      "note": ""
+    },
+    "year_max": {
+      "value": 2025,
+      "text": "2025",
+      "note": ""
+    },
+    "mean_ops": {
+      "value": 0.7609724837795266,
+      "text": "0.761",
+      "note": ""
+    },
+    "n_fe": {
+      "value": 18906,
+      "text": "18,906",
+      "note": ""
+    },
+    "peak_cs": {
+      "value": 35,
+      "text": "35",
+      "note": ""
+    },
+    "drop_cs": {
+      "value": 0.0,
+      "text": "+0.000",
+      "note": ""
+    },
+    "gain_cs": {
+      "value": 0.018073386195124885,
+      "text": "+0.018",
+      "note": ""
+    },
+    "peak_delta": {
+      "value": 26,
+      "text": "26",
+      "note": ""
+    },
+    "drop_delta": {
+      "value": -0.11782297623606831,
+      "text": "-0.118",
+      "note": ""
+    },
+    "gain_delta": {
+      "value": 0.04702280726616859,
+      "text": "+0.047",
+      "note": ""
+    },
+    "peak_fe": {
+      "value": 26,
+      "text": "26",
+      "note": ""
+    },
+    "drop_fe": {
+      "value": -0.044981479500914814,
+      "text": "-0.045",
+      "note": ""
+    },
+    "gain_fe": {
+      "value": 0.05917160896414297,
+      "text": "+0.059",
+      "note": ""
+    },
+    "or_dlast": {
+      "value": 0.8699188159528991,
+      "text": "0.87",
+      "note": ""
+    },
+    "or_ops": {
+      "value": 2.596931257814543,
+      "text": "2.60",
+      "note": ""
+    },
+    "pct_cont_30": {
+      "value": 80.27272727272728,
+      "text": "80",
+      "note": ""
+    },
+    "pct_cont_35": {
+      "value": 62.91079812206573,
+      "text": "63",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.030000000000000002,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "curves": {
+      "caption": "Aging curves for OPS among MLB hitters, 1980-2025",
+      "rows": [
+        {
+          "Method": "Cross-section",
+          "Peak age": 35,
+          "Gain from 21 to peak": 0.0180733862,
+          "Change peak to 35": 0.0,
+          "Change peak to 38": -0.0195345889
+        },
+        {
+          "Method": "Delta method",
+          "Peak age": 26,
+          "Gain from 21 to peak": 0.0470228073,
+          "Change peak to 35": -0.1178229762,
+          "Change peak to 38": -0.206899879
+        },
+        {
+          "Method": "Within-player (fixed effects)",
+          "Peak age": 26,
+          "Gain from 21 to peak": 0.059171609,
+          "Change peak to 35": -0.0449814795,
+          "Change peak to 38": -0.0921932271
+        }
+      ]
+    }
+  },
+  "figures": {
+    "curves": "reports/figures/curves.pdf"
+  }
+}

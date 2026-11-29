@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "growth": "rd:fishdata/juvenile_growth",
+        "fish": "rd:fishdata/juveniles"
+      },
+      "analysis": {
+        "min_days": 100,
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 9.28,
+      "total_seconds": 11.9
+    }
+  },
+  "scalars": {
+    "n_fish": {
+      "value": 494,
+      "text": "494",
+      "note": ""
+    },
+    "n_incr": {
+      "value": 86739,
+      "text": "86,739",
+      "note": ""
+    },
+    "n_wainuiomata": {
+      "value": 183,
+      "text": "183",
+      "note": ""
+    },
+    "n_hutt": {
+      "value": 311,
+      "text": "311",
+      "note": ""
+    },
+    "age_median": {
+      "value": 177.0,
+      "text": "177",
+      "note": ""
+    },
+    "n_fit": {
+      "value": 494,
+      "text": "494",
+      "note": ""
+    },
+    "median_rmse": {
+      "value": 3.3280093853315185,
+      "text": "3.33",
+      "note": ""
+    },
+    "pct_linf_bound": {
+      "value": 50.80971659919028,
+      "text": "51",
+      "note": ""
+    },
+    "rho_linf_k": {
+      "value": -0.9100999068544708,
+      "text": "-0.91",
+      "note": ""
+    },
+    "hutt_r100": {
+      "value": 169.546,
+      "text": "169.5",
+      "note": ""
+    },
+    "wai_r100": {
+      "value": 169.191,
+      "text": "169.2",
+      "note": ""
+    },
+    "p_r100": {
+      "value": 0.2933422806015945,
+      "text": "0.293",
+      "note": ""
+    },
+    "hutt_w1_30": {
+      "value": 1.7303666666666662,
+      "text": "1.73",
+      "note": ""
+    },
+    "wai_w1_30": {
+      "value": 1.7409666666666668,
+      "text": "1.74",
+      "note": ""
+    },
+    "p_w1_30": {
+      "value": 0.8746393888494391,
+      "text": "0.875",
+      "note": ""
+    },
+    "hutt_w61_90": {
+      "value": 1.6873999999999998,
+      "text": "1.69",
+      "note": ""
+    },
+    "wai_w61_90": {
+      "value": 1.659433333333333,
+      "text": "1.66",
+      "note": ""
+    },
+    "p_w61_90": {
+      "value": 0.1168656374019981,
+      "text": "0.117",
+      "note": ""
+    },
+    "hutt_w_last30": {
+      "value": 1.6496000000000002,
+      "text": "1.65",
+      "note": ""
+    },
+    "wai_w_last30": {
+      "value": 1.6300333333333332,
+      "text": "1.63",
+      "note": ""
+    },
+    "p_w_last30": {
+      "value": 0.3547091749892556,
+      "text": "0.355",
+      "note": ""
+    },
+    "hutt_age": {
+      "value": 176.0,
+      "text": "176",
+      "note": ""
+    },
+    "wai_age": {
+      "value": 178.0,
+      "text": "178",
+      "note": ""
+    },
+    "p_age": {
+      "value": 0.0011955334019997542,
+      "text": "0.001",
+      "note": ""
+    },
+    "hutt_k": {
+      "value": 0.00037659965592541617,
+      "text": "0.0004",
+      "note": ""
+    },
+    "wai_k": {
+      "value": 0.00033652553601383223,
+      "text": "0.0003",
+      "note": ""
+    },
+    "p_k": {
+      "value": 0.489411098206005,
+      "text": "0.489",
+      "note": ""
+    },
+    "mm_slope": {
+      "value": -0.001462666884916966,
+      "text": "-0.001",
+      "note": ""
+    },
+    "mm_slope_diff": {
+      "value": -0.012563975976223071,
+      "text": "-0.013",
+      "note": ""
+    },
+    "mm_p_diff": {
+      "value": 0.3344856802192344,
+      "text": "0.334",
+      "note": ""
+    },
+    "mm_level_diff": {
+      "value": 0.03575033781508782,
+      "text": "+0.036",
+      "note": ""
+    },
+    "mm_n": {
+      "value": 250,
+      "text": "250",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.19833333333333333,
+      "text": "0.2",
+      "note": ""
+    }
+  },
+  "tables": {
+    "sites": {
+      "caption": "Otolith growth by river (n = 494 fish)",
+      "rows": [
+        {
+          "Measure": "Otolith radius at day 100 (um)",
+          "Hutt (median)": 169.546,
+          "Wainuiomata (median)": 169.191,
+          "Difference in means": 1.8391596296,
+          "Welch p": 0.2933422806
+        },
+        {
+          "Measure": "Mean increment, days 1-30 (um)",
+          "Hutt (median)": 1.7303666667,
+          "Wainuiomata (median)": 1.7409666667,
+          "Difference in means": -0.0041005523,
+          "Welch p": 0.8746393888
+        },
+        {
+          "Measure": "Mean increment, days 61-90 (um)",
+          "Hutt (median)": 1.6874,
+          "Wainuiomata (median)": 1.6594333333,
+          "Difference in means": 0.0352624766,
+          "Welch p": 0.1168656374
+        },
+        {
+          "Measure": "Mean increment, last 30 days (um)",
+          "Hutt (median)": 1.6496,
+          "Wainuiomata (median)": 1.6300333333,
+          "Difference in means": 0.0256355923,
+          "Welch p": 0.354709175
+        },
+        {
+          "Measure": "Age at capture (days)",
+          "Hutt (median)": 176.0,
+          "Wainuiomata (median)": 178.0,
+          "Difference in means": -5.2942385747,
+          "Welch p": 0.0011955334
+        },
+        {
+          "Measure": "VB growth coefficient k (per day)",
+          "Hutt (median)": 0.0003765997,
+          "Wainuiomata (median)": 0.0003365255,
+          "Difference in means": -7.24723e-05,
+          "Welch p": 0.4894110982
+        }
+      ]
+    }
+  },
+  "figures": {
+    "growth": "reports/figures/growth.pdf"
+  }
+}

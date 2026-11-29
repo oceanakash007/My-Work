@@ -1,0 +1,10 @@
+{
+  "rd:fivethirtyeight/congress_age": {
+    "bytes": 1497224,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/fivethirtyeight/congress_age.html",
+    "file": "raw/fivethirtyeight__congress_age.csv",
+    "retrieved_utc": "2026-11-28T18:44:52Z",
+    "sha256": "4393d4c0bcd704812dff7d3ebfefe9f1caada9e186713bfc51999dd4f7847d60",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/fivethirtyeight/congress_age.csv"
+  }
+}

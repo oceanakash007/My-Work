@@ -1,0 +1,10 @@
+{
+  "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv": {
+    "bytes": 15242657,
+    "documentation": null,
+    "file": "raw/owid-co2-data.csv",
+    "retrieved_utc": "2026-11-28T22:03:53Z",
+    "sha256": "300fb68fe6b0d514ed7f5cf773df77d7e24a495438d84b76e2f39eba1584a0f7",
+    "url": "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv"
+  }
+}

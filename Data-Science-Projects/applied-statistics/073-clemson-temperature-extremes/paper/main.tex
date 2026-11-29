@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Warming nights and a delayed warming of days: trends in daily temperature extremes at Clemson, South Carolina, 1930--2020}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} The south-eastern United States is known for a ``warming hole'' in which daytime temperatures cooled in the mid-twentieth century. Long station records show how this played out across the distribution of daily temperatures.
+
+\noindent\textbf{Methods.} We analysed \RNDays{} days of maximum and minimum temperature at Clemson (1930--2020). Anomalies relative to a 1951--1980 seasonal climatology were analysed with quantile regression at the 5th, 50th and 95th percentiles for 1930--2020 and 1970--2020, and annual counts of hot ($\ge$95\,\textdegree F) and frost ($\le$32\,\textdegree F) days with quasi-Poisson trends.
+
+\noindent\textbf{Results.} Between 1930--1959 and 1991--2020, mean daily maxima changed by \RTmaxChg\,\textdegree C and minima by \RTminChg\,\textdegree C, shrinking the diurnal range by \RDtrChg\,\textdegree C. Over the full period median maxima trended \RQtTmaxFiveZeroOneNineThreeZero\,\textdegree C per decade but rose \RQtTmaxFiveZeroOneNineSevenZero{} since 1970; median minima rose \RQtTminFiveZeroOneNineThreeZero{} and \RQtTminFiveZeroOneNineSevenZero{} per decade, fastest in the cold tail (\RQtTminFiveOneNineSevenZero{} since 1970). Frost days fell from \RFrostEarly{} to \RFrostLate{} a year; hot days, after a mid-century collapse, increased by \RCntHotOneNineSevenZero\% per decade since 1970.
+
+\noindent\textbf{Conclusions.} Clemson shows the regional warming hole in daytime temperatures, followed by warming since 1970, while nights warmed throughout, especially cold nights.
+\end{abstract}
+
+\keywords{climate change; temperature extremes; warming hole; quantile regression; frost days; diurnal temperature range}
+
+\section{Introduction}
+
+Global warming has been stronger in minimum than maximum temperatures \citep{vose2005maximum}. In the south-eastern United States, daytime temperatures fell between the 1930s and 1970s, the ``warming hole'' \citep{meehl2012mechanisms, partridge2018spatially}. A single long daily record allows the whole distribution to be examined with quantile regression \citep{koenker1978regression}.
+
+\section{Methods}
+
+Daily maxima and minima (\textdegree F, converted to \textdegree C) were available for 1930--2020 with \RPctMissing\% missing. A three-harmonic day-of-year climatology was fitted for 1951--1980 and subtracted to give anomalies. Linear quantile-regression trends were estimated at the 5th, 50th and 95th percentiles for 1930--2020 and 1970--2020; intervals ignore serial correlation and are too narrow. Annual counts of days with maxima at least 95\,\textdegree F and minima at most 32\,\textdegree F were modelled by quasi-Poisson regression on year. Analyses used Python with statsmodels.
+
+\section{Results}
+
+\input{generated/quantiles.tex}
+
+Daily maxima declined over the full record but increased across the distribution after 1970 (Table~\ref{tab:quantiles}; Figure~\ref{fig:tr}, left). Minima increased in both periods, by most in the cold tail. The annual anomaly series shows high daytime temperatures in the 1930s--1950s, a cool period in the 1960s--1980s, and recovery afterwards, with a marked rise in minima from the late 1980s.
+
+\input{generated/extremes.tex}
+
+Frost days declined, especially after 1970, and hot days fell sharply around 1960 before increasing again (Table~\ref{tab:extremes}; Figure~\ref{fig:tr}, right); the 1991--2020 mean (\RHotLate{} a year) remained below the 1930--1959 mean (\RHotEarly).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{trends}
+\caption{Left: annual mean daily maximum and minimum anomalies (thin) with 11-year means (thick). Right: 11-year means of annual counts of hot and frost days.}
+\label{fig:tr}
+\end{figure}
+
+\section{Discussion}
+
+The record reproduces the south-eastern warming hole in daytime temperatures and shows that nights warmed steadily. Reduced diurnal range is consistent with changes in cloud, humidity, land use and urbanisation. The abrupt rise in minima in the late 1980s may partly reflect changes in instruments, siting or surroundings; the series has not been homogenised as in USHCN \citep{menne2009us}, so trends should be interpreted with caution. Single-station results are also noisy compared with regional averages.
+
+\section{Conclusions}
+
+At Clemson, warming has been dominated by nights and by the cold tail of the distribution, and daytime warming resumed only after 1970.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{clemson\_temps} from the R \texttt{stevedata} package, via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public environmental data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

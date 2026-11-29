@@ -1,0 +1,19 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Topic stability across 8 NMF initialisations}\label{tab:grid}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Topics (k) & Mean stability & Min stability & Topics with stability of 0.9 or more \\
+\midrule
+6 & 0.957 & 0.840 & 5 \\
+8 & 0.892 & 0.647 & 5 \\
+10 & 0.838 & 0.182 & 5 \\
+12 & 0.891 & 0.345 & 9 \\
+15 & 0.905 & 0.685 & 8 \\
+20 & 0.920 & 0.368 & 14 \\
+25 & 0.893 & 0.105 & 18 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Stability: cosine similarity of each topic's term vector to its optimally matched topic in the reference run, averaged over runs.\end{minipage}
+\end{table}

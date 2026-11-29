@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{The emoticon is the label: leakage and transfer in a distant-supervision tweet sentiment benchmark}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Tweet sentiment corpora are often built by distant supervision: emoticons serve as noisy labels. If the emoticons remain in the text, classifiers can recover the labelling rule rather than learn sentiment.
+
+\noindent\textbf{Methods.} We audited the NLTK \texttt{twitter\_samples} corpus (\RNTweets{} tweets, balanced). We compared logistic regression on word and character $n$-grams trained and tested with emoticons kept, removed, or removed together with all punctuation. Cross-validation grouped duplicate texts. As an external check, we applied the tweet-trained models to \RNSent{} movie-review sentences with polarity labels and compared them with an in-domain model and a sentiment lexicon.
+
+\noindent\textbf{Results.} \RPosPe\% of positive tweets contained a positive emoticon and \RNegNe\% of negative tweets a negative one. A two-line emoticon rule labelled \RRuleCov\% of tweets with \RRuleAcc\% accuracy. With emoticons kept, cross-validated accuracy was \RCvFullCi, and all \RNTopAll{} of the model's strongest features were emoticon fragments. With emoticons removed, accuracy fell to \RCvStripCi; removing all punctuation as well changed little (\RCvNpCi). On movie-review sentences, tweet-trained models reached only 57--58\%. That is below the untrained opinion lexicon (\RTrLexCi) and far below an in-domain model (\RTrInCi).
+
+\noindent\textbf{Conclusions.} Near-perfect accuracy on this benchmark measures emoticon detection. Once emoticons are removed, the corpus supports about 78\% in-domain accuracy and transfers poorly to other text. Distant-supervision corpora should be evaluated with the labelling signal removed.
+\end{abstract}
+
+\keywords{sentiment analysis; Twitter; distant supervision; emoticons; data leakage; domain transfer}
+
+\section{Introduction}
+
+Emoticons were among the first sources of cheap sentiment labels \citep{read2005using}. Distant supervision on Twitter uses tweets containing ``:)'' or ``:('' as positive and negative examples \citep{go2009twitter}. In that design the emoticons are removed before training, because otherwise the classifier sees the label. Corpora distributed for teaching do not always come with this step done. The \texttt{twitter\_samples} corpus in NLTK \citep{bird2009nltk} is a widely used example, and high reported accuracies on it may reflect target leakage \citep{kaufman2012leakage}.
+
+We ask three questions. How much of the classification relies on emoticons? What accuracy is achievable without them? And does what is learned transfer to sentiment in other text?
+
+\section{Methods}
+
+\paragraph{Data.} The corpus has 5{,}000 tweets in each class. URLs and user mentions were replaced by placeholders. We detected Western emoticons with regular expressions. Positive emoticons included \texttt{:)}, \texttt{:-)}, \texttt{:D}, \texttt{:p}, \texttt{;)} and \texttt{<3}, and negative ones \texttt{:(}, \texttt{:-(} and \texttt{:'(}; repeated mouths such as \texttt{:)))} were included. Unit tests guard against matches inside times, ratios and URLs. The ``stripped'' text removes all detected emoticons; a stricter variant also removes every punctuation character.
+
+\paragraph{Models.} We used L2-regularised logistic regression ($C=4$) on sublinear TF-IDF features: word unigrams and bigrams plus character 2--5-grams within word boundaries. Five-fold cross-validation was stratified and grouped so that tweets identical after stripping (\RNDup{} duplicates) never appeared in both training and test folds. We report pooled accuracy with Wilson 95\% intervals \citep{wilson1927probable}.
+
+\paragraph{External check.} We trained models on all tweets and tested them on the sentence polarity dataset of \citet{pang2005seeing}: \RNSent{} review snippets, half positive. For reference we report a five-fold in-domain model on the sentences. We also report the opinion lexicon of \citet{hu2004mining} applied without training: positive minus negative word counts, with ties broken at random.
+
+\section{Results}
+
+The labels coincide almost exactly with emoticons (Table~\ref{tab:audit}). Only \RPosNone\% of positive and \RNegNone\% of negative tweets contained no detected emoticon. On inspection, most of these contained a space-separated emoticon such as ``: )'', which our patterns do not match, and a few were truncated. A rule that predicts positive for a positive emoticon and negative for a negative one labelled \RRuleCov\% of tweets and made no errors.
+
+\input{generated/audit.tex}
+
+Table~\ref{tab:acc} and Figure~\ref{fig:acc} show the consequences. With emoticons kept, the classifier was nearly perfect (\RCvFullCi), and all of its 15 most positive and 15 most negative features were emoticon fragments. Retrained on stripped text, it reached \RCvStripCi. Removing all punctuation as well gave \RCvNpCi, so residual fragments such as a space-separated ``: )'' played little part. The full-text model applied to stripped tweets scored \RCvCrossCi: once its main cue is gone it does somewhat worse than a model trained without it. After stripping, the strongest features were ordinary sentiment words (``sad'', ``miss'', ``sorry'', ``nice'', ``happy'', ``glad'') together with platform-specific phrases such as ``followed me'' and ``come back''.
+
+\input{generated/acc.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{acc}
+\caption{Accuracy of tweet sentiment classifiers. Left: five-fold grouped cross-validation on tweets with emoticons kept or removed. Right: models applied to movie-review sentences, with an in-domain model and an untrained lexicon for comparison. The dotted line is chance.}
+\label{fig:acc}
+\end{figure}
+
+Transfer was poor. Tweet-trained models classified movie-review sentences with 57--58\% accuracy whether or not emoticons had been removed (\RTrFullCi{} and \RTrStripCi). An untrained lexicon did better (\RTrLexCi), and a model trained on the sentences themselves reached \RTrInCi. On tweets, the lexicon gave a verdict for only \RLexCov\% of stripped texts; where it did, it was \RLexAccCov\% accurate.
+
+\section{Discussion}
+
+The corpus is consistent with emoticon-based distant labelling, and its emoticons have not been removed. Accuracy close to 100\% on it is therefore not evidence of sentiment understanding, and figures from models that keep emoticons should not be compared with those from benchmarks with human labels. Once the labelling signal is removed, about 78\% accuracy remains. Some of that comes from Twitter-specific conventions such as complaints about not being followed back. These conventions are real correlates of the distant labels but do not transfer: on edited review text, the tweet-trained models were beaten by a 2004 lexicon.
+
+Two further cautions follow. First, distant labels describe the author's choice of emoticon, which is not the same thing as the sentiment of the text. Sarcastic or mixed tweets are labelled by the emoticon alone. Second, an evaluation cannot show that a model has learned the target concept if its test set shares the labelling artefact. An external, differently labelled test set, even from another domain, gives a useful lower bound.
+
+\paragraph{Limitations.} Our emoticon patterns cover Western ASCII emoticons; emoji and Eastern emoticons were not modelled, although they were rare here. Movie-review sentences differ from tweets in both domain and labelling, so the transfer gap mixes domain shift and label noise. We used one model family.
+
+\section{Conclusions}
+
+In \texttt{twitter\_samples} the emoticon is effectively the label. Classifiers should be trained and evaluated on text with emoticons removed. Even then, about 78\% in-domain accuracy and weak transfer show that the corpus is better suited to teaching distant supervision than to benchmarking sentiment analysis.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} NLTK \texttt{twitter\_samples}, \texttt{sentence\_polarity} and \texttt{opinion\_lexicon} corpora. Download URLs and SHA-256 checksums are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public research corpora; tweets are analysed in aggregate and none are reproduced.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

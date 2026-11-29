@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:dplyr/storms"
+      },
+      "analysis": {
+        "test_from": 2013,
+        "ri_threshold": 30,
+        "lightgbm": {
+          "n_estimators": 400,
+          "learning_rate": 0.03,
+          "num_leaves": 31,
+          "min_child_samples": 40,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "n_jobs": 2,
+          "verbose": -1
+        },
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 6.4
+    }
+  },
+  "scalars": {
+    "n_storms": {
+      "value": 631,
+      "text": "631",
+      "note": ""
+    },
+    "n_cases": {
+      "value": 14753,
+      "text": "14,753",
+      "note": ""
+    },
+    "n_test": {
+      "value": 4593,
+      "text": "4,593",
+      "note": ""
+    },
+    "n_test_storms": {
+      "value": 191,
+      "text": "191",
+      "note": ""
+    },
+    "pct_ri": {
+      "value": 4.223818854779012,
+      "text": "4.2",
+      "note": ""
+    },
+    "n_ri": {
+      "value": 194,
+      "text": "194",
+      "note": ""
+    },
+    "mae_pers": {
+      "value": 11.413019812758545,
+      "text": "11.41",
+      "note": ""
+    },
+    "maeri_pers": {
+      "value": 38.144329896907216,
+      "text": "38.1",
+      "note": ""
+    },
+    "mae_trend": {
+      "value": 11.502286087524494,
+      "text": "11.50",
+      "note": ""
+    },
+    "maeri_trend": {
+      "value": 29.0979381443299,
+      "text": "29.1",
+      "note": ""
+    },
+    "mae_lin": {
+      "value": 10.488719949305798,
+      "text": "10.49",
+      "note": ""
+    },
+    "maeri_lin": {
+      "value": 34.95488901187304,
+      "text": "35.0",
+      "note": ""
+    },
+    "mae_gbm": {
+      "value": 8.770157835852627,
+      "text": "8.77",
+      "note": ""
+    },
+    "maeri_gbm": {
+      "value": 26.947643348871402,
+      "text": "26.9",
+      "note": ""
+    },
+    "d_gbm_lin": {
+      "value": -1.7185621134531706,
+      "text": "-1.72",
+      "note": ""
+    },
+    "d_gbm_lin_lo": {
+      "value": -2.16166450665857,
+      "text": "-2.16",
+      "note": ""
+    },
+    "d_gbm_lin_hi": {
+      "value": -1.2296251705862475,
+      "text": "-1.23",
+      "note": ""
+    },
+    "d_gbm_lin_ci": {
+      "value": null,
+      "text": "-1.72 (95% CI -2.16 to -1.23)",
+      "note": ""
+    },
+    "skill_gbm": {
+      "value": 23.156552956751007,
+      "text": "23",
+      "note": ""
+    },
+    "auc_lr": {
+      "value": 0.8249086601219116,
+      "text": "0.82",
+      "note": ""
+    },
+    "bss_lr": {
+      "value": 6.479381693861419,
+      "text": "6",
+      "note": ""
+    },
+    "pod_lr": {
+      "value": 5.154639175257732,
+      "text": "5",
+      "note": ""
+    },
+    "far_lr": {
+      "value": 68.75,
+      "text": "69",
+      "note": ""
+    },
+    "auc_gbm": {
+      "value": 0.8635784140256806,
+      "text": "0.86",
+      "note": ""
+    },
+    "bss_gbm": {
+      "value": 10.189447021997433,
+      "text": "10",
+      "note": ""
+    },
+    "pod_gbm": {
+      "value": 15.97938144329897,
+      "text": "16",
+      "note": ""
+    },
+    "far_gbm": {
+      "value": 61.25,
+      "text": "61",
+      "note": ""
+    },
+    "top_feature": {
+      "value": "long",
+      "text": "long",
+      "note": ""
+    },
+    "second_feature": {
+      "value": "lat",
+      "text": "lat",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.10666666666666667,
+      "text": "0.1",
+      "note": ""
+    }
+  },
+  "tables": {
+    "intensity": {
+      "caption": "24-hour intensity-change forecasts for 4,593 test cases (2013-2024)",
+      "rows": [
+        {
+          "Model": "Persistence (no change)",
+          "MAE (kt)": 11.4130198128,
+          "RMSE (kt)": 16.5625969222,
+          "Bias (kt)": 0.9492706292,
+          "MAE when RI (kt)": 38.1443298969
+        },
+        {
+          "Model": "Trend persistence (last 24 h)",
+          "MAE (kt)": 11.5022860875,
+          "RMSE (kt)": 17.2448429106,
+          "Bias (kt)": 1.8996298715,
+          "MAE when RI (kt)": 29.0979381443
+        },
+        {
+          "Model": "Linear regression",
+          "MAE (kt)": 10.4887199493,
+          "RMSE (kt)": 14.6764651756,
+          "Bias (kt)": 0.6084707292,
+          "MAE when RI (kt)": 34.9548890119
+        },
+        {
+          "Model": "LightGBM",
+          "MAE (kt)": 8.7701578359,
+          "RMSE (kt)": 12.4636485206,
+          "Bias (kt)": -0.6769527326,
+          "MAE when RI (kt)": 26.9476433489
+        }
+      ]
+    },
+    "ri": {
+      "caption": "Rapid intensification (>= 30 kt in 24 h) probability forecasts",
+      "rows": [
+        {
+          "Model": "Climatology",
+          "Brier score": 0.0404736193,
+          "Brier skill (%)": 0.0,
+          "AUC": 0.5,
+          "Detected at P>=0.3 (%)": 0.0,
+          "False alarms at P>=0.3 (%)": 0.0
+        },
+        {
+          "Model": "Logistic regression",
+          "Brier score": 0.0378511791,
+          "Brier skill (%)": 6.4793816939,
+          "AUC": 0.8249086601,
+          "Detected at P>=0.3 (%)": 5.1546391753,
+          "False alarms at P>=0.3 (%)": 68.75
+        },
+        {
+          "Model": "LightGBM",
+          "Brier score": 0.0363495813,
+          "Brier skill (%)": 10.189447022,
+          "AUC": 0.863578414,
+          "Detected at P>=0.3 (%)": 15.9793814433,
+          "False alarms at P>=0.3 (%)": 61.25
+        }
+      ]
+    }
+  },
+  "figures": {
+    "intensity": "reports/figures/intensity.pdf"
+  }
+}

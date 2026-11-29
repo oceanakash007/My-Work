@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{How far do hand-crafted features go? A feature-ablation study of CRF named entity recognition for Spanish and Dutch}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Feature-based conditional random fields (CRFs) were the standard approach to named entity recognition before neural taggers, and they remain useful when resources are small or models must be easy to inspect. Which feature groups matter, and how well such models handle unfamiliar names, varies by language.
+
+\noindent\textbf{Methods.} We trained linear-chain CRFs on the CoNLL-2002 Spanish and Dutch data, adding feature groups in turn: word identity; word shape and affixes; a $\pm 2$-token context window; and part-of-speech tags. We report exact-match entity F1 on the official final test sets with sentence-bootstrap intervals, F1 by entity type, and recall of entities seen and unseen in training.
+
+\noindent\textbf{Results.} A most-frequent-tag baseline reached \REspBase{} (Spanish) and \RNedBase{} (Dutch) F1. A CRF on word identity reached \REspFZeroCi{} and \RNedFZeroCi. Shape and affix features gave the largest gain, to \REspFOne{} and \RNedFOne. Context added about four points, and part of speech less than one, for final scores of \REspFThreeCi{} and \RNedFThreeCi. These are close to the best systems in the original shared task. Recall was \REspRecSeen\%/\RNedRecSeen\% for entity strings seen in training and \REspRecUnseen\%/\RNedRecUnseen\% for unseen ones. Unseen strings made up \REspUnseenShare\% of Spanish and \RNedUnseenShare\% of Dutch test entities.
+
+\noindent\textbf{Conclusions.} Orthographic features carry most of the benefit of feature engineering in both languages, and part of speech adds little once context is available. The remaining errors come mostly from names never seen in training, which is where external lexicons or pretrained representations are needed.
+\end{abstract}
+
+\keywords{named entity recognition; conditional random fields; feature engineering; Spanish; Dutch; CoNLL-2002}
+
+\section{Introduction}
+
+The CoNLL-2002 shared task introduced language-independent named entity recognition for Spanish and Dutch \citep{tjongkimsang2002introduction}. Its best systems combined many hand-built features with discriminative learners \citep{carreras2002named}. Conditional random fields \citep{lafferty2001conditional} soon became the dominant choice \citep{mccallum2003early}, and design studies examined which features and encodings matter \citep{ratinov2009design}. Neural taggers later surpassed them \citep{lample2016neural}.
+
+Feature-based CRFs are still small, fast and interpretable. Practitioners therefore still ask which features are worth building, and how much performance depends on memorising names seen in training \citep{augenstein2017generalisation}. We answer both questions with a controlled ablation in two languages.
+
+\section{Methods}
+
+\paragraph{Data.} We used the NLTK distribution of CoNLL-2002 (Table~\ref{tab:data}). Entities are persons (PER), locations (LOC), organisations (ORG) and miscellaneous names (MISC), in IOB2 format. We trained on the training sets and evaluated once on the final test sets (\texttt{testb}). Document-start markers were removed, and the development sets were not used for tuning.
+
+\input{generated/data.tex}
+
+\paragraph{Features.} The groups were added cumulatively.
+\begin{enumerate}
+\item Word identity: the lower-cased token and sentence-boundary indicators.
+\item Shape and affixes: title case, all capitals and digit indicators; a compressed shape pattern (e.g.\ ``Xx-d''); and prefixes and suffixes of one to four characters.
+\item Context: the identity and shape features of tokens at offsets $-2$ to $+2$.
+\item Part of speech: the corpus tags of the token and its neighbours.
+\end{enumerate}
+
+\paragraph{Model and evaluation.} Linear-chain CRFs were trained with CRFsuite \citep{okazaki2007crfsuite} by L-BFGS with fixed elastic-net penalties ($c_1=c_2=0.1$, 100 iterations), the same for all settings. Evaluation follows the shared task: an entity counts as correct only if both its span and its type match exactly. We report micro-averaged F1 with 95\% intervals from 500 bootstrap resamples of test sentences. As a baseline, each word was given its most frequent training tag. For the full model, we split test entities by whether their exact string occurred as an entity in the training data.
+
+\section{Results}
+
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} show the ablation. The most-frequent-tag baseline already recovers half the entities in Spanish, but its fragmentary spans keep precision low (\REspMfP\% and \RNedMfP\%). A CRF on word identity raised F1 from \REspBase{} to \REspFZero{} in Spanish and from \RNedBase{} to \RNedFZero{} in Dutch. Shape and affix features gave the largest single improvement in both languages and closed most of the gap between them. Dutch gained more (to \RNedFOne), consistent with its compounding and capitalisation conventions, which make the word form informative. The context window added about four points, and part-of-speech tags under one point, within the confidence intervals.
+
+\input{generated/ablation.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{ablation}
+\caption{Entity-level F1 on the CoNLL-2002 test sets as feature groups are added.}
+\label{fig:ablation}
+\end{figure}
+
+The full models reached \REspFThree{} F1 in Spanish (precision \REspP, recall \REspR) and \RNedFThree{} in Dutch (precision \RNedP, recall \RNedR). Persons were easiest in Spanish (\REspPer) and locations in Dutch (\RNedLoc; Table~\ref{tab:types}). The miscellaneous class was hardest in Spanish (\REspMisc), and organisations hardest in Dutch (\RNedOrg).
+
+\input{generated/types.tex}
+
+Familiarity dominated the error profile (Table~\ref{tab:seen}). Entities whose exact string had appeared in training were recalled at \REspRecSeen\% (Spanish) and \RNedRecSeen\% (Dutch). Unseen entities were recalled at only \REspRecUnseen\% and \RNedRecUnseen\%. Because Dutch has the larger share of unseen entities, its overall score is held down more by this gap.
+
+\input{generated/seen.tex}
+
+\section{Discussion}
+
+The ablation gives a clear ordering. Orthography first: capitalisation, shape and affixes generalise beyond the training vocabulary. Then local context. Part of speech adds almost nothing once both are present. Our full models score comparably to the best systems in the original shared task \citep{tjongkimsang2002introduction, carreras2002named}, using a short, language-independent feature set and no tuning.
+
+The gap between seen and unseen entities, about 25 points of recall in both languages, is the main limitation of such models. It also shows how much benchmark F1 depends on overlap between training and test names \citep{augenstein2017generalisation}. Gazetteers, word clusters or pretrained embeddings target exactly this gap \citep{ratinov2009design, lample2016neural}. A test set with less name overlap would lower the scores of all memorising systems.
+
+\paragraph{Limitations.} We used fixed regularisation instead of tuning on the development sets, a single feature order, and the corpus part-of-speech tags, which are gold-standard and so overstate what an automatic tagger would provide. The intervals reflect sampling of test sentences only.
+
+\section{Conclusions}
+
+For Spanish and Dutch NER with CRFs, shape and affix features provide most of the gain over word identity, context provides a little more, and part of speech almost nothing. The resulting simple models are close to the shared-task state of the art, and their weakness is names never seen in training.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} NLTK \texttt{conll2002} corpus. The download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public research corpus of newswire text.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

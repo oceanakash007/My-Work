@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: nltk:reuters
+analysis:
+  C: 1.0
+  min_train_docs: 1

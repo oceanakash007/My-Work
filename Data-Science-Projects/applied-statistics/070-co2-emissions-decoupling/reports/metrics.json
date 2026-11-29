@@ -1,0 +1,247 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv"
+      },
+      "analysis": {
+        "start": 1990,
+        "decouple_start": 2005,
+        "end": 2022,
+        "min_pop": 1000000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 0.7
+    }
+  },
+  "scalars": {
+    "world_co2_start": {
+      "value": 22.779531,
+      "text": "22.8",
+      "note": ""
+    },
+    "world_co2_end": {
+      "value": 37.471129,
+      "text": "37.5",
+      "note": ""
+    },
+    "world_pop": {
+      "value": 12.078223525290266,
+      "text": "+12.1",
+      "note": ""
+    },
+    "world_aff": {
+      "value": 20.581579606223666,
+      "text": "+20.6",
+      "note": ""
+    },
+    "world_ei": {
+      "value": -15.910640164180437,
+      "text": "-15.9",
+      "note": ""
+    },
+    "world_ci": {
+      "value": -2.057564967333486,
+      "text": "-2.1",
+      "note": ""
+    },
+    "world_chg": {
+      "value": 14.691598000000003,
+      "text": "+14.7",
+      "note": ""
+    },
+    "n_countries": {
+      "value": 117,
+      "text": "117",
+      "note": ""
+    },
+    "n_abs_terr": {
+      "value": 36,
+      "text": "36",
+      "note": ""
+    },
+    "n_abs_cons": {
+      "value": 30,
+      "text": "30",
+      "note": ""
+    },
+    "n_both": {
+      "value": 29,
+      "text": "29",
+      "note": ""
+    },
+    "share_co2_decoupled": {
+      "value": 27.864509194269562,
+      "text": "28",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.011666666666666665,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "world": {
+      "caption": "LMDI decomposition of the change in world fossil and industry CO2 emissions (Gt CO2)",
+      "rows": [
+        {
+          "Period": "1990-2000",
+          "CO2 change (Gt)": 2.728293,
+          "Population": 3.5462048846,
+          "Affluence (GDP per person)": 4.4285516549,
+          "Energy intensity (energy per GDP)": -4.5642696679,
+          "Carbon intensity (CO2 per energy)": -0.6821938716
+        },
+        {
+          "Period": "2000-2010",
+          "CO2 change (Gt)": 7.816121,
+          "Population": 3.7732441094,
+          "Affluence (GDP per person)": 8.0707343387,
+          "Energy intensity (energy per GDP)": -4.5696822551,
+          "Carbon intensity (CO2 per energy)": 0.5418248069
+        },
+        {
+          "Period": "2010-2022",
+          "CO2 change (Gt)": 4.147184,
+          "Population": 4.7061571139,
+          "Affluence (GDP per person)": 8.4017153607,
+          "Energy intensity (energy per GDP)": -6.8411218671,
+          "Carbon intensity (CO2 per energy)": -2.1195666075
+        },
+        {
+          "Period": "1990-2022",
+          "CO2 change (Gt)": 14.691598,
+          "Population": 12.0782235253,
+          "Affluence (GDP per person)": 20.5815796062,
+          "Energy intensity (energy per GDP)": -15.9106401642,
+          "Carbon intensity (CO2 per energy)": -2.0575649673
+        }
+      ]
+    },
+    "countries": {
+      "caption": "GDP and CO2 change for the twelve largest emitters, 2005-2022",
+      "rows": [
+        {
+          "Country": "China",
+          "GDP growth (%)": 213.4511926611,
+          "Territorial CO2 (%)": 97.7499814002,
+          "Consumption CO2 (%)": 122.8135346553,
+          "Driver of largest reduction": "Energy intensity",
+          "Absolute decoupling": "no"
+        },
+        {
+          "Country": "United States",
+          "GDP growth (%)": 32.8431309744,
+          "Territorial CO2 (%)": -17.2928601632,
+          "Consumption CO2 (%)": -16.3021602362,
+          "Driver of largest reduction": "Energy intensity",
+          "Absolute decoupling": "yes"
+        },
+        {
+          "Country": "India",
+          "GDP growth (%)": 179.1710133027,
+          "Territorial CO2 (%)": 138.7797849517,
+          "Consumption CO2 (%)": 114.2323738769,
+          "Driver of largest reduction": "Energy intensity",
+          "Absolute decoupling": "no"
+        },
+        {
+          "Country": "Russia",
+          "GDP growth (%)": 60.0620038276,
+          "Territorial CO2 (%)": 7.0206373669,
+          "Consumption CO2 (%)": 6.08068601,
+          "Driver of largest reduction": "Energy intensity",
+          "Absolute decoupling": "no"
+        },
+        {
+          "Country": "Japan",
+          "GDP growth (%)": 7.2775375214,
+          "Territorial CO2 (%)": -20.0137778573,
+          "Consumption CO2 (%)": -20.6938359391,
+          "Driver of largest reduction": "Energy intensity",
+          "Absolute decoupling": "yes"
+        },
+        {
+          "Country": "Iran",
+          "GDP growth (%)": 72.9876912844,
+          "Territorial CO2 (%)": 66.1886077375,
+          "Consumption CO2 (%)": 58.2136266554,
+          "Driver of largest reduction": "Carbon intensity",
+          "Absolute decoupling": "no"
+        },
+        {
+          "Country": "Indonesia",
+          "GDP growth (%)": 137.3145423585,
+          "Territorial CO2 (%)": 113.1495453502,
+          "Consumption CO2 (%)": 115.059517642,
+          "Driver of largest reduction": "Energy intensity",
+          "Absolute decoupling": "no"
+        },
+        {
+          "Country": "Germany",
+          "GDP growth (%)": 32.7334785923,
+          "Territorial CO2 (%)": -22.7120462332,
+          "Consumption CO2 (%)": -19.6869724012,
+          "Driver of largest reduction": "Energy intensity",
+          "Absolute decoupling": "yes"
+        },
+        {
+          "Country": "Saudi Arabia",
+          "GDP growth (%)": 137.1812109329,
+          "Territorial CO2 (%)": 55.1901785578,
+          "Consumption CO2 (%)": 73.6476396282,
+          "Driver of largest reduction": "Energy intensity",
+          "Absolute decoupling": "no"
+        },
+        {
+          "Country": "South Korea",
+          "GDP growth (%)": 61.647915306,
+          "Territorial CO2 (%)": 21.7056424283,
+          "Consumption CO2 (%)": 21.5634040075,
+          "Driver of largest reduction": "Energy intensity",
+          "Absolute decoupling": "no"
+        },
+        {
+          "Country": "Canada",
+          "GDP growth (%)": 34.442059537,
+          "Territorial CO2 (%)": -4.6586873005,
+          "Consumption CO2 (%)": -14.1293032156,
+          "Driver of largest reduction": "Energy intensity",
+          "Absolute decoupling": "yes"
+        },
+        {
+          "Country": "Brazil",
+          "GDP growth (%)": 49.6990022475,
+          "Territorial CO2 (%)": 31.9117053772,
+          "Consumption CO2 (%)": 33.2992387452,
+          "Driver of largest reduction": "Carbon intensity",
+          "Absolute decoupling": "no"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "decoupling": "reports/figures/decoupling.pdf"
+  }
+}

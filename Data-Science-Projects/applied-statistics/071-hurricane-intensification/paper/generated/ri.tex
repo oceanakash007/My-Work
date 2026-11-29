@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Rapid intensification (>= 30 kt in 24 h) probability forecasts}\label{tab:ri}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Brier score & Brier skill (\%) & AUC & Detected at P>=0.3 (\%) & False alarms at P>=0.3 (\%) \\
+\midrule
+Climatology & 0.0405 & 0 & 0.50 & 0 & 0 \\
+Logistic regression & 0.0379 & 6 & 0.82 & 5 & 69 \\
+LightGBM & 0.0363 & 10 & 0.86 & 16 & 61 \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

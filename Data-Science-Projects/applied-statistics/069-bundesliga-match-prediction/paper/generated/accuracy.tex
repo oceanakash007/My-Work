@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Out-of-sample accuracy for 2,754 Bundesliga matches, 2000-2008}\label{tab:accuracy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Method & RPS & Log loss & Accuracy (\%) & Mean P(draw) \\
+\midrule
+Base rates & 0.2240 & 1.0523 & 48.2 & 0.254 \\
+Elo (ordered logit) & 0.2084 & 1.0106 & 51.6 & 0.290 \\
+Independent Poisson & 0.2145 & 1.0489 & 50.1 & 0.231 \\
+Dixon-Coles & 0.2146 & 1.0518 & 50.3 & 0.245 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Ranked probability score (lower is better). Models refitted before each round using only earlier matches.\end{minipage}
+\end{table}

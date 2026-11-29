@@ -1,0 +1,465 @@
+{
+  "meta": {
+    "synthetic": false,
+    "msl_max_addr": "1797 Adams",
+    "msl_min_addr": "2021 Biden",
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "nltk:inaugural"
+      },
+      "analysis": {
+        "window": 500,
+        "tau_min": 1820,
+        "tau_max": 1990
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 1.9
+    }
+  },
+  "scalars": {
+    "n_addr": {
+      "value": 60,
+      "text": "60",
+      "note": ""
+    },
+    "year_min": {
+      "value": 1789,
+      "text": "1789",
+      "note": ""
+    },
+    "year_max": {
+      "value": 2025,
+      "text": "2025",
+      "note": ""
+    },
+    "n_words": {
+      "value": 140978,
+      "text": "140,978",
+      "note": ""
+    },
+    "syl_cov": {
+      "value": 99.50985260111507,
+      "text": "99.5",
+      "note": ""
+    },
+    "syl_agree": {
+      "value": 95.63608887494921,
+      "text": "95.6",
+      "note": ""
+    },
+    "fk_corr": {
+      "value": 0.9998216590705304,
+      "text": "1.000",
+      "note": ""
+    },
+    "msl_first": {
+      "value": 43.200627954246414,
+      "text": "43",
+      "note": ""
+    },
+    "fk_first": {
+      "value": 20.237831268550945,
+      "text": "20",
+      "note": ""
+    },
+    "we_first": {
+      "value": 17.551132986254327,
+      "text": "18",
+      "note": ""
+    },
+    "mslc_first": {
+      "value": 32.87685438492271,
+      "text": "33",
+      "note": ""
+    },
+    "msl_last": {
+      "value": 18.853567673716576,
+      "text": "19",
+      "note": ""
+    },
+    "fk_last": {
+      "value": 9.204784272971624,
+      "text": "9",
+      "note": ""
+    },
+    "we_last": {
+      "value": 62.88894409031208,
+      "text": "63",
+      "note": ""
+    },
+    "mslc_last": {
+      "value": 16.18060853286397,
+      "text": "16",
+      "note": ""
+    },
+    "rho_len": {
+      "value": 0.008446908126796373,
+      "text": "+0.01",
+      "note": ""
+    },
+    "n_short": {
+      "value": 1,
+      "text": "1",
+      "note": ""
+    },
+    "rho_msl": {
+      "value": -0.8750208391219786,
+      "text": "-0.88",
+      "note": ""
+    },
+    "tau_msl": {
+      "value": 1937,
+      "text": "1937",
+      "note": ""
+    },
+    "taulo_msl": {
+      "value": 1820.0,
+      "text": "1820",
+      "note": ""
+    },
+    "tauhi_msl": {
+      "value": 1972.0,
+      "text": "1972",
+      "note": ""
+    },
+    "before_msl": {
+      "value": -18.2290138225218,
+      "text": "-18.2",
+      "note": ""
+    },
+    "after_msl": {
+      "value": -2.7295643319617064,
+      "text": "-2.7",
+      "note": ""
+    },
+    "rho_fk": {
+      "value": -0.8858571825507088,
+      "text": "-0.89",
+      "note": ""
+    },
+    "tau_fk": {
+      "value": 1954,
+      "text": "1954",
+      "note": ""
+    },
+    "taulo_fk": {
+      "value": 1820.0,
+      "text": "1820",
+      "note": ""
+    },
+    "tauhi_fk": {
+      "value": 1990.0,
+      "text": "1990",
+      "note": ""
+    },
+    "before_fk": {
+      "value": -7.742796669128728,
+      "text": "-7.7",
+      "note": ""
+    },
+    "after_fk": {
+      "value": -0.631500493773593,
+      "text": "-0.6",
+      "note": ""
+    },
+    "rho_mslc": {
+      "value": -0.8501806057238123,
+      "text": "-0.85",
+      "note": ""
+    },
+    "tau_mslc": {
+      "value": 1953,
+      "text": "1953",
+      "note": ""
+    },
+    "taulo_mslc": {
+      "value": 1820.0,
+      "text": "1820",
+      "note": ""
+    },
+    "tauhi_mslc": {
+      "value": 1990.0,
+      "text": "1990",
+      "note": ""
+    },
+    "before_mslc": {
+      "value": -10.144252162989147,
+      "text": "-10.1",
+      "note": ""
+    },
+    "after_mslc": {
+      "value": -5.622457838793695,
+      "text": "-5.6",
+      "note": ""
+    },
+    "rho_mattr": {
+      "value": -0.2620689655172414,
+      "text": "-0.26",
+      "note": ""
+    },
+    "tau_mattr": {
+      "value": 1973,
+      "text": "1973",
+      "note": ""
+    },
+    "taulo_mattr": {
+      "value": 1930.0,
+      "text": "1930",
+      "note": ""
+    },
+    "tauhi_mattr": {
+      "value": 1990.0,
+      "text": "1990",
+      "note": ""
+    },
+    "before_mattr": {
+      "value": -0.018561334603385157,
+      "text": "-0.0",
+      "note": ""
+    },
+    "after_mattr": {
+      "value": 0.05123506277098029,
+      "text": "+0.1",
+      "note": ""
+    },
+    "rho_we": {
+      "value": 0.8292859127535428,
+      "text": "+0.83",
+      "note": ""
+    },
+    "tau_we": {
+      "value": 1865,
+      "text": "1865",
+      "note": ""
+    },
+    "taulo_we": {
+      "value": 1828.0,
+      "text": "1828",
+      "note": ""
+    },
+    "tauhi_we": {
+      "value": 1903.0,
+      "text": "1903",
+      "note": ""
+    },
+    "before_we": {
+      "value": 9.727268001928376,
+      "text": "+9.7",
+      "note": ""
+    },
+    "after_we": {
+      "value": 32.56060263584081,
+      "text": "+32.6",
+      "note": ""
+    },
+    "rho_poly": {
+      "value": -0.6482911919977773,
+      "text": "-0.65",
+      "note": ""
+    },
+    "tau_poly": {
+      "value": 1989,
+      "text": "1989",
+      "note": ""
+    },
+    "taulo_poly": {
+      "value": 1820.0,
+      "text": "1820",
+      "note": ""
+    },
+    "tauhi_poly": {
+      "value": 1990.0,
+      "text": "1990",
+      "note": ""
+    },
+    "before_poly": {
+      "value": -3.6996630404031934,
+      "text": "-3.7",
+      "note": ""
+    },
+    "after_poly": {
+      "value": 3.4822167765525394,
+      "text": "+3.5",
+      "note": ""
+    },
+    "p_mattr": {
+      "value": 0.04495080145650502,
+      "text": "0.04",
+      "note": ""
+    },
+    "msl_max": {
+      "value": 62.729729729729726,
+      "text": "63",
+      "note": ""
+    },
+    "msl_min": {
+      "value": 15.524390243902438,
+      "text": "16",
+      "note": ""
+    },
+    "msl_max_year": {
+      "value": 1797,
+      "text": "1797",
+      "note": ""
+    },
+    "msl_min_year": {
+      "value": 2021,
+      "text": "2021",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.03166666666666666,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "eras": {
+      "caption": "Inaugural addresses by era: length and complexity",
+      "rows": [
+        {
+          "Era": "1789--1849",
+          "Addresses": 16,
+          "Median words": 1948.0,
+          "Words per sentence": 43.2006279542,
+          "Words per clause": 32.8768543849,
+          "Flesch-Kincaid grade": 20.2378312686,
+          "Words with 3+ syllables (%)": 17.2816151211,
+          "MATTR": 0.5089527334,
+          "We/us/our per 1,000 words": 17.5511329863
+        },
+        {
+          "Era": "1850--1899",
+          "Addresses": 12,
+          "Median words": 2661.5,
+          "Words per sentence": 31.4999855152,
+          "Words per clause": 28.8270286606,
+          "Flesch-Kincaid grade": 15.3975206927,
+          "Words with 3+ syllables (%)": 15.9456868391,
+          "MATTR": 0.5030074448,
+          "We/us/our per 1,000 words": 18.289691258
+        },
+        {
+          "Era": "1900--1949",
+          "Addresses": 13,
+          "Median words": 1881.0,
+          "Words per sentence": 23.4640999504,
+          "Words per clause": 21.0254190832,
+          "Flesch-Kincaid grade": 11.6760907823,
+          "Words with 3+ syllables (%)": 14.0605165826,
+          "MATTR": 0.4911790959,
+          "We/us/our per 1,000 words": 44.9182263963
+        },
+        {
+          "Era": "1950--1999",
+          "Addresses": 12,
+          "Median words": 1964.0,
+          "Words per sentence": 20.5817710141,
+          "Words per clause": 18.1003304247,
+          "Flesch-Kincaid grade": 9.3910378476,
+          "Words with 3+ syllables (%)": 10.6779293586,
+          "MATTR": 0.4856533517,
+          "We/us/our per 1,000 words": 59.7263803461
+        },
+        {
+          "Era": "2000--2025",
+          "Addresses": 7,
+          "Median words": 2107.0,
+          "Words per sentence": 18.8535676737,
+          "Words per clause": 16.1806085329,
+          "Flesch-Kincaid grade": 9.204784273,
+          "Words with 3+ syllables (%)": 11.9895155357,
+          "MATTR": 0.5030664897,
+          "We/us/our per 1,000 words": 62.8889440903
+        }
+      ]
+    },
+    "trends": {
+      "caption": "Trends in complexity measures over 1789--2025: rank correlation with year and a continuous broken-line fit",
+      "rows": [
+        {
+          "Measure": "Words per sentence",
+          "Spearman rho": -0.8750208391,
+          "Break year": 1937,
+          "Approx. 95% set": "1820--1972",
+          "Slope before (per century)": -18.2290138225,
+          "Slope after (per century)": -2.729564332,
+          "R2 linear": 0.6776565501,
+          "R2 broken": 0.724903639
+        },
+        {
+          "Measure": "Words per clause",
+          "Spearman rho": -0.8501806057,
+          "Break year": 1953,
+          "Approx. 95% set": "1820--1990",
+          "Slope before (per century)": -10.144252163,
+          "Slope after (per century)": -5.6224578388,
+          "R2 linear": 0.6694135488,
+          "R2 broken": 0.675802187
+        },
+        {
+          "Measure": "Flesch-Kincaid grade",
+          "Spearman rho": -0.8858571826,
+          "Break year": 1954,
+          "Approx. 95% set": "1820--1990",
+          "Slope before (per century)": -7.7427966691,
+          "Slope after (per century)": -0.6315004938,
+          "R2 linear": 0.7068010345,
+          "R2 broken": 0.7423837303
+        },
+        {
+          "Measure": "Words with 3+ syllables (%)",
+          "Spearman rho": -0.648291192,
+          "Break year": 1989,
+          "Approx. 95% set": "1820--1990",
+          "Slope before (per century)": -3.6996630404,
+          "Slope after (per century)": 3.4822167766,
+          "R2 linear": 0.4243201504,
+          "R2 broken": 0.444315851
+        },
+        {
+          "Measure": "MATTR",
+          "Spearman rho": -0.2620689655,
+          "Break year": 1973,
+          "Approx. 95% set": "1930--1990",
+          "Slope before (per century)": -0.0185613346,
+          "Slope after (per century)": 0.0512350628,
+          "R2 linear": 0.081827819,
+          "R2 broken": 0.1828303335
+        },
+        {
+          "Measure": "We/us/our per 1,000 words",
+          "Spearman rho": 0.8292859128,
+          "Break year": 1865,
+          "Approx. 95% set": "1828--1903",
+          "Slope before (per century)": 9.7272680019,
+          "Slope after (per century)": 32.5606026358,
+          "R2 linear": 0.7171621794,
+          "R2 broken": 0.7390062245
+        }
+      ]
+    }
+  },
+  "figures": {
+    "trends": "reports/figures/trends.pdf"
+  }
+}

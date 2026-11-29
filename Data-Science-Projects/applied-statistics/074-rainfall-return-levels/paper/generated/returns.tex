@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Daily rainfall return levels (mm); GPD threshold 30 mm, 48 years}\label{tab:returns}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Return period (years) & GPD (all exceedances) & GPD 95\% CI & GPD (declustered) & GEV (annual maxima) & GEV 95\% CI & Empirical \\
+\midrule
+10 & 66 & 57-77 & 66 & 66 & 58-74 & 69 \\
+50 & 92 & 71-120 & 92 & 90 & 73-122 &  \\
+100 & 106 & 78-149 & 105 & 102 & 78-167 &  \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Bootstrap intervals resample years (GPD) or annual maxima (GEV), 1,000 replicates. Empirical: quantile of annual maxima.\end{minipage}
+\end{table}

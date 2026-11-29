@@ -1,0 +1,307 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:agridat/barrero.maize"
+      },
+      "analysis": {
+        "min_envs_fw": 20,
+        "n_envs_h2": [
+          1,
+          5,
+          10
+        ]
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 1.8
+    }
+  },
+  "scalars": {
+    "n_plots": {
+      "value": 14247,
+      "text": "14,247",
+      "note": ""
+    },
+    "n_gen": {
+      "value": 847,
+      "text": "847",
+      "note": ""
+    },
+    "n_env": {
+      "value": 107,
+      "text": "107",
+      "note": ""
+    },
+    "n_loc": {
+      "value": 16,
+      "text": "16",
+      "note": ""
+    },
+    "year_min": {
+      "value": 2000,
+      "text": "2000",
+      "note": ""
+    },
+    "year_max": {
+      "value": 2010,
+      "text": "2010",
+      "note": ""
+    },
+    "pct_gen_one_env": {
+      "value": 40.023612750885476,
+      "text": "40",
+      "note": ""
+    },
+    "median_env_per_gen": {
+      "value": 2.0,
+      "text": "2",
+      "note": ""
+    },
+    "mean_yield": {
+      "value": 9.176418966306942,
+      "text": "9.18",
+      "note": ""
+    },
+    "s2g": {
+      "value": 0.6021133447212177,
+      "text": "0.602",
+      "note": ""
+    },
+    "s2ge": {
+      "value": 0.28269231344091283,
+      "text": "0.283",
+      "note": ""
+    },
+    "s2e": {
+      "value": 0.9030344802674195,
+      "text": "0.903",
+      "note": ""
+    },
+    "ratio_ge_g": {
+      "value": 0.46950016291667007,
+      "text": "0.5",
+      "note": ""
+    },
+    "h2_1": {
+      "value": 0.5464022404993719,
+      "text": "0.55",
+      "note": ""
+    },
+    "h2_5": {
+      "value": 0.8576103454906763,
+      "text": "0.86",
+      "note": ""
+    },
+    "h2_10": {
+      "value": 0.9233479427722973,
+      "text": "0.92",
+      "note": ""
+    },
+    "naive_idx_sd_ratio": {
+      "value": 0.6219421392110218,
+      "text": "0.62",
+      "note": ""
+    },
+    "pct_env_loc": {
+      "value": 66.24451884512845,
+      "text": "66",
+      "note": ""
+    },
+    "pct_env_year": {
+      "value": 9.361668570083038,
+      "text": "9",
+      "note": ""
+    },
+    "env_range": {
+      "value": 14.79450929675959,
+      "text": "14.8",
+      "note": ""
+    },
+    "n_fw": {
+      "value": 12,
+      "text": "12",
+      "note": ""
+    },
+    "fw_min": {
+      "value": 0.9429147191058919,
+      "text": "0.94",
+      "note": ""
+    },
+    "fw_max": {
+      "value": 1.1209538624636255,
+      "text": "1.12",
+      "note": ""
+    },
+    "rho_mean_slope": {
+      "value": 0.14685314685314685,
+      "text": "0.15",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.030000000000000002,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "components": {
+      "caption": "Variance components of hybrid grain yield (Mg/ha) and entry-mean heritability",
+      "rows": [
+        {
+          "Component": "Genotype",
+          "Variance": 0.6021133447,
+          "Share (%)": 33.6782541
+        },
+        {
+          "Component": "Genotype x environment",
+          "Variance": 0.2826923134,
+          "Share (%)": 15.8119457867
+        },
+        {
+          "Component": "Plot error",
+          "Variance": 0.9030344803,
+          "Share (%)": 50.5098001134
+        },
+        {
+          "Component": "h2 with 1 env.",
+          "Variance": 0.5464022405,
+          "Share (%)": null
+        },
+        {
+          "Component": "h2 with 5 env.",
+          "Variance": 0.8576103455,
+          "Share (%)": null
+        },
+        {
+          "Component": "h2 with 10 env.",
+          "Variance": 0.9233479428,
+          "Share (%)": null
+        }
+      ]
+    },
+    "fw": {
+      "caption": "Finlay-Wilkinson stability of hybrids tested in at least 20 environments",
+      "rows": [
+        {
+          "Hybrid": "2841RRB",
+          "Environments": 27,
+          "Mean yield": 10.7666284101,
+          "FW slope": 0.9995723783,
+          "Slope 95% CI": "0.92-1.08",
+          "Deviation variance": 0.5475067521
+        },
+        {
+          "Hybrid": "58P59",
+          "Environments": 33,
+          "Mean yield": 10.4045866294,
+          "FW slope": 1.0564263086,
+          "Slope 95% CI": "0.98-1.13",
+          "Deviation variance": 0.5200659341
+        },
+        {
+          "Hybrid": "1866Bt",
+          "Environments": 31,
+          "Mean yield": 10.1534530845,
+          "FW slope": 1.1209538625,
+          "Slope 95% CI": "1.03-1.22",
+          "Deviation variance": 0.707547299
+        },
+        {
+          "Hybrid": "F3175",
+          "Environments": 23,
+          "Mean yield": 9.6807339033,
+          "FW slope": 1.0414959375,
+          "Slope 95% CI": "0.92-1.16",
+          "Deviation variance": 0.9479253925
+        },
+        {
+          "Hybrid": "57P12",
+          "Environments": 28,
+          "Mean yield": 9.6593953827,
+          "FW slope": 1.0430412739,
+          "Slope 95% CI": "0.98-1.11",
+          "Deviation variance": 0.203256885
+        },
+        {
+          "Hybrid": "31G98",
+          "Environments": 21,
+          "Mean yield": 9.4583308395,
+          "FW slope": 0.9429147191,
+          "Slope 95% CI": "0.76-1.12",
+          "Deviation variance": 0.9922237066
+        },
+        {
+          "Hybrid": "DKC6971RR2YGCB",
+          "Environments": 27,
+          "Mean yield": 9.4552122516,
+          "FW slope": 1.1063817025,
+          "Slope 95% CI": "1.01-1.20",
+          "Deviation variance": 0.4534818044
+        },
+        {
+          "Hybrid": "58K22",
+          "Environments": 28,
+          "Mean yield": 9.3025550537,
+          "FW slope": 1.0381071279,
+          "Slope 95% CI": "0.94-1.13",
+          "Deviation variance": 0.3541735884
+        },
+        {
+          "Hybrid": "DKC6723RR2YGCB",
+          "Environments": 34,
+          "Mean yield": 9.17104287,
+          "FW slope": 1.0086854676,
+          "Slope 95% CI": "0.96-1.05",
+          "Deviation variance": 0.2374438125
+        },
+        {
+          "Hybrid": "31B13",
+          "Environments": 50,
+          "Mean yield": 8.9535402733,
+          "FW slope": 0.9546298826,
+          "Slope 95% CI": "0.87-1.04",
+          "Deviation variance": 0.4597820325
+        },
+        {
+          "Hybrid": "31R88",
+          "Environments": 27,
+          "Mean yield": 8.2938087607,
+          "FW slope": 1.1088940762,
+          "Slope 95% CI": "1.01-1.21",
+          "Deviation variance": 0.3231597354
+        },
+        {
+          "Hybrid": "7237",
+          "Environments": 24,
+          "Mean yield": 7.7978867174,
+          "FW slope": 1.0150547825,
+          "Slope 95% CI": "0.91-1.12",
+          "Deviation variance": 0.3151724199
+        }
+      ]
+    }
+  },
+  "figures": {
+    "fw": "reports/figures/fw.pdf"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "rd:bayesrules/bird_counts": {
+    "bytes": 1229815,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/bayesrules/bird_counts.html",
+    "file": "raw/bayesrules__bird_counts.csv",
+    "retrieved_utc": "2026-11-28T22:18:01Z",
+    "sha256": "362314123333355b957d420898c34c72f8c6d8de4d2a221867f1a9796882edc3",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/bayesrules/bird_counts.csv"
+  }
+}

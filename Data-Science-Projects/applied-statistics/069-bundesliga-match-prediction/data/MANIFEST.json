@@ -1,0 +1,10 @@
+{
+  "rd:vcd/Bundesliga": {
+    "bytes": 985778,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/vcd/Bundesliga.html",
+    "file": "raw/vcd__Bundesliga.csv",
+    "retrieved_utc": "2026-11-28T18:49:17Z",
+    "sha256": "aa8eb38bf5ba3e1e3dac62bc9954575e8ec543d9fdf33d7ff6ab470747add1de",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/vcd/Bundesliga.csv"
+  }
+}

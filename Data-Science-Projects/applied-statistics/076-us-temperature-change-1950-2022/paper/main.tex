@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Two years, 26 stations: what a 1950 versus 2022 comparison of daily temperatures can and cannot show about US warming}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Comparisons of two individual years are a common but noisy way to illustrate climate change. We quantify the signal and noise in a teaching dataset of daily temperatures for 1950 and 2022.
+
+\noindent\textbf{Methods.} Daily maximum and minimum temperatures for 1950 and 2022 at \RNStations{} US stations with near-complete records were compared station by station. We estimated mean changes with bootstrap intervals and sign tests, the share of 2022 days exceeding each station's 1950 90th percentile, and geographic patterns.
+
+\noindent\textbf{Results.} Mean daily minima were \RChgTminCi\,\textdegree C warmer in 2022 (warmer at \RNWarmTmin{} of \RNStations{} stations; sign test $p = \RSignPTmin$), while mean maxima changed by \RChgTmaxCi\,\textdegree C (\RNWarmTmax{} warmer; $p = \RSignPTmax$). On average \RHotShare\% of 2022 days exceeded the station's 1950 90th percentile of maxima, against 10\% expected without change. Station-to-station differences were large (SD \RSdTmin\,\textdegree C for minima), and location explained \RRTwoGeo{} of the variation in minimum-temperature change.
+
+\noindent\textbf{Conclusions.} The comparison shows warmer nights consistent with long-term warming, but two single years cannot separate climate change from year-to-year weather variability, and maxima show no clear change. Trends should be estimated from full series.
+
+\end{abstract}
+
+\keywords{climate change; temperature; station data; natural variability; two-year comparison}
+
+\section{Introduction}
+
+US station records show warming since the mid-twentieth century, stronger in minimum than maximum temperature \citep{vose2005maximum, menne2009us}. Internal variability makes comparisons of short periods unreliable \citep{deser2012communication}. A teaching extract of GHCN-Daily records \citep{menne2012overview} includes only 1950 and 2022; we ask what conclusions it supports.
+
+\section{Methods}
+
+For each station with at least 300 days in both years, we computed the difference in annual mean daily maximum and minimum temperature (\textdegree C), the share of 2022 days with maxima above the station's 1950 90th percentile, and the share with minima below the 1950 10th percentile. Mean changes were given bootstrap intervals over stations (2,000 replicates) and tested by sign tests. A regression of minimum-temperature change on latitude, longitude and elevation described geography. Analyses used Python.
+
+\section{Results}
+
+\input{generated/stations.tex}
+
+Minimum temperatures rose on average and at most stations, while maximum-temperature changes were centred near zero with wide spread (Table~\ref{tab:stations}; Figure~\ref{fig:st}). Warm-day exceedances rose from the expected 10\% to \RHotShare\%, whereas cold-night exceedances (\RColdShare\%) were close to 10\%. Monthly differences within stations varied with a median SD of \RMonthSdTmin\,\textdegree C, illustrating the noise in any single-year contrast.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{stations}
+\caption{Left: station changes in mean maximum and minimum temperature, 2022 minus 1950. Right: change in mean minimum temperature by location.}
+\label{fig:st}
+\end{figure}
+
+\section{Discussion}
+
+The direction of change in minima agrees with long-term records, but the magnitude at individual stations reflects the particular weather of 1950 and 2022, as well as station moves, instrument changes and land-use change, which the raw data do not adjust for \citep{menne2009us}. The absence of a clear change in maxima is consistent with both modest long-term daytime warming in parts of the US and large interannual variability. With 25 stations and two years, uncertainty is substantial.
+
+\section{Conclusions}
+
+A two-year comparison provides weak evidence of warming nights and no reliable estimate of trends. Teaching and communication should use full, homogenised series.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{us\_temperature} from the R \texttt{openintro} package (NOAA GHCN-Daily extract), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public environmental data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

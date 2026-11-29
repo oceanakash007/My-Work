@@ -1,0 +1,7 @@
+seed: 2026
+data:
+  source: rd:openintro/us_temperature
+analysis:
+  min_days: 300
+  hot_q: 0.9
+  n_boot: 2000

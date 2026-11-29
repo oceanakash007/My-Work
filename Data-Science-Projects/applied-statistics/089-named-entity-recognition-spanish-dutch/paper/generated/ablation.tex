@@ -1,0 +1,22 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Entity-level F1 (percent) on the CoNLL-2002 test sets as feature groups are added}\label{tab:ablation}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Language & Features & F1 & 95\% CI \\
+\midrule
+Spanish & Most frequent tag per word & 51.8 & 49.6--53.7 \\
+Spanish & Word identity & 64.7 & 62.7--66.7 \\
+Spanish & + shape and affixes & 75.8 & 74.1--77.5 \\
+Spanish & + context window & 79.4 & 77.7--81.0 \\
+Spanish & + part of speech & 79.7 & 78.1--81.2 \\
+Dutch & Most frequent tag per word & 46.9 & 45.1--48.8 \\
+Dutch & Word identity & 55.1 & 53.4--56.8 \\
+Dutch & + shape and affixes & 73.6 & 71.7--75.5 \\
+Dutch & + context window & 77.9 & 76.2--79.5 \\
+Dutch & + part of speech & 78.7 & 77.0--80.4 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Linear-chain CRF (L1 = L2 = 0.1). Exact span and type match required. CI: sentence bootstrap.\end{minipage}
+\end{table}

@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Do college athletes graduate less often? Simpson's paradox, standardisation and effect heterogeneity in six-year graduation rates}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Male football and basketball players in US colleges appear to graduate less often than other male students. Because athletes and non-athletes differ in racial composition, and graduation rates differ by race, the comparison may be confounded.
+
+\noindent\textbf{Methods.} We reanalysed six-year graduation data for \RN{} male students (\RNAth{} athletes) from the 2004 reporting cohort. We compared crude and race-stratified differences, computed Mantel--Haenszel risk differences and odds ratios, standardised to alternative race distributions, and tested heterogeneity.
+
+\noindent\textbf{Results.} Overall, \RAthAll\% of athletes and \RNonAll\% of non-athletes graduated (difference \RCrudeRdCi{} points). Within race, athletes graduated more often: Black \RAthBlack\% vs \RNonBlack\% (\RDiffBlack) and White \RAthWhite\% vs \RNonWhite\% (\RDiffWhite). \RPctBlackAth\% of athletes but \RPctBlackNon\% of non-athletes were Black. The Mantel--Haenszel difference was \RMhRdCi{} points (odds ratio \RMhOrCi), and the advantage was larger for Black students (interaction $p < 0.001$).
+
+\noindent\textbf{Conclusions.} The crude athlete deficit is a Simpson's paradox driven by racial composition; within each race athletes graduated more often. These are aggregate descriptive data, and institution-level confounding cannot be excluded.
+\end{abstract}
+
+\keywords{Simpson's paradox; confounding; standardisation; Mantel--Haenszel; graduation rates; college athletes}
+
+\section{Introduction}
+
+Simpson's paradox occurs when an association in aggregated data reverses within every subgroup \citep{simpson1951interpretation}. Whether the aggregate or stratified comparison is relevant depends on the causal structure \citep{pearl2009causality}. \citet{matheson2007research} showed that the apparent graduation deficit of college athletes reverses after accounting for race. We reanalyse the student-level reconstruction of those data \citep{cannon2019stat2} with modern stratified estimators.
+
+\section{Methods}
+
+The data contain race (Black or White), athletic status (football or basketball player, or not) and six-year graduation for male students. We computed crude rates and differences; Mantel--Haenszel pooled risk differences with Sato's variance \citep{mantel1959statistical, sato1989asymptotic} and odds ratios; risk differences standardised to the race distribution of athletes and of all students; the Breslow--Day test and a logistic interaction test for heterogeneity; and the share of Black athletes at which the crude athlete rate would equal the non-athlete rate. Analyses used Python with statsmodels.
+
+\section{Results}
+
+\input{generated/cells.tex}
+
+Table~\ref{tab:cells} and Figure~\ref{fig:sp} show the reversal. Athletes graduated less often overall (\RCrudeRdCi{} points) but more often within each race, because athletes were much more often Black (\RPctBlackAth\% vs \RPctBlackNon\%) and Black students graduated less often overall. The Mantel--Haenszel risk difference was \RMhRdCi{} points; standardising to the athletes' race mix gave \RStdRdAth{} points and to the whole population's mix \RStdRdAll. The pooled odds ratio was \RMhOrCi. The athlete advantage differed by race (Breslow--Day $p = \RBdP$; interaction $p = \RPInteraction$): \RDiffBlack{} points for Black and \RDiffWhite{} for White students. The crude comparison would show no deficit if \RBreakevenBlackShare\% of athletes were Black.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.65\linewidth]{simpson}
+\caption{Six-year graduation rates of non-athletes and athletes by race and overall.}
+\label{fig:sp}
+\end{figure}
+
+\section{Discussion}
+
+Race confounds the crude comparison: it is associated with athletic status and with graduation, so the race-adjusted comparison is the relevant one for asking whether athletes graduate at different rates from comparable students. The larger advantage for Black athletes is consistent with academic support, scholarships and eligibility requirements, but these data cannot identify mechanisms. Limitations: the data are reconstructed from aggregate tables; institutions differ in graduation rates and in the share of athletes, a further confounder that may also generate paradoxes; athletes may differ in admission and transfer patterns; and only men, two races and two sports are covered.
+
+\section{Conclusions}
+
+The apparent graduation deficit of college athletes reverses after stratifying by race. Comparisons of group outcomes should consider composition before drawing conclusions.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{AthleteGrad} from the R \texttt{Stat2Data} package (derived from Matheson 2007), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Analysis of aggregate public data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

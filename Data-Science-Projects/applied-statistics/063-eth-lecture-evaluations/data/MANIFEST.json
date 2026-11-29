@@ -1,0 +1,10 @@
+{
+  "rd:lme4/InstEval": {
+    "bytes": 1859932,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/lme4/InstEval.html",
+    "file": "raw/lme4__InstEval.csv",
+    "retrieved_utc": "2026-11-28T18:40:24Z",
+    "sha256": "13498ab015df1c2c2af465d13965cca0e91868029b0e4328557b3c709cddf476",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/lme4/InstEval.csv"
+  }
+}

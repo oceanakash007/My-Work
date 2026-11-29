@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{When do bird strikes disrupt flights? Phase of flight, bird size and flock size in US wildlife strike reports, 1990--1999}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Most wildlife strikes are harmless, but some force aborted take-offs, precautionary landings or engine shutdowns. Identifying high-risk circumstances supports airport wildlife management.
+
+\noindent\textbf{Methods.} We analysed \RN{} strike reports from US airlines (1990--1999). The outcome was any reported effect on flight (\RPctDisrupted\%). Logistic regression on \RNModel{} reports with complete height and speed related disruption to phase of flight, bird size (derived from species), number of birds struck, aircraft mass class, time of day, height and speed. Prediction was assessed by training on 1990--1996 and testing on \RNTest{} reports from 1997--1999.
+
+\noindent\textbf{Results.} Disruption followed \RRateTakeoff\% of strikes during the take-off run and \RRateApproach\% during approach. Adjusted odds ratios were \ROrTakeoff{} (95\% CI \ROrciTakeoff) for the take-off run and \ROrClimb{} for climb versus approach; \ROrLarge{} for large and \ROrMedium{} for medium versus small birds; and \ROrFlock{} for 11--100 versus one bird struck. Out of sample, logistic regression achieved AUC \RAucLr{} and LightGBM \RAucGbm.
+
+\noindent\textbf{Conclusions.} Departure-phase strikes with large birds or flocks are the main drivers of disruption; simple models identify them well, supporting targeted management of departure corridors.
+\end{abstract}
+
+\keywords{wildlife strikes; aviation safety; logistic regression; risk factors; bird strike}
+
+\section{Introduction}
+
+Bird strikes cost civil aviation substantially and occasionally cause accidents. Hazard increases with bird mass and flocking \citep{dolbeer2000ranking}, and most strikes occur near the ground \citep{dolbeer2006height}. We quantify which circumstances lead to operational disruption using a public extract of the US Federal Aviation Administration strike database \citep{diez2019openintro}.
+
+\section{Methods}
+
+Reports include airline, aircraft type and mass class, phase of flight, height, speed, time of day, sky condition, species and number of birds struck, and effect on flight. Disruption was any reported effect (precautionary landing \RNPrecautionary, aborted take-off \RNAborted, engine shutdown \RNEngine, other \RNOther). Bird size was derived from species names (large: geese, swans, raptors, herons and similar; medium: gulls, ducks, hawks, pigeons and similar). Reports lacking height or speed were excluded from models. A logistic model with all factors was estimated; for prediction it was refitted on 1990--1996 and compared with LightGBM on 1997--1999 by AUC and Brier skill. Analyses used Python with statsmodels and LightGBM.
+
+\section{Results}
+
+\input{generated/odds.tex}
+
+Phase of flight dominated (Table~\ref{tab:odds}; Figure~\ref{fig:rt}): strikes during the take-off run and climb were far more likely to disrupt flights than those during approach. Large birds, flocks and higher altitude increased risk; higher speed was associated with lower risk after adjustment, probably because fast phases at altitude differ from slow ground phases. Logistic regression and LightGBM predicted disruption similarly well (AUC \RAucLr{} and \RAucGbm; Brier skill \RBssLr\% and \RBssGbm\%), and the top tenth of predicted risk contained \RCaptureTopOneZero\% of disrupted flights.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{rates}
+\caption{Share of strikes with flight disruption by phase of flight (left) and bird size (right).}
+\label{fig:rt}
+\end{figure}
+
+\section{Discussion}
+
+The dominance of the take-off run partly reflects how disruption is defined: an aborted take-off is only possible during that phase, and pilots must decide quickly whether to continue. Nevertheless, large birds and flocks raised risk after adjustment for phase, supporting habitat management and detection near departure paths. Limitations: reporting was voluntary and incomplete in the 1990s; bird size was inferred from text; many reports lacked height or speed; and disruption is not damage.
+
+\section{Conclusions}
+
+Flight disruption after bird strikes is concentrated in departures and in strikes involving large birds or flocks, and is predictable from basic report fields.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{birds} from the R \texttt{openintro} package (FAA wildlife strike extract), via the Rdatasets repository; download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public administrative data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,10 @@
+{
+  "rd:Stat2Data/AthleteGrad": {
+    "bytes": 5455883,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/AthleteGrad.html",
+    "file": "raw/Stat2Data__AthleteGrad.csv",
+    "retrieved_utc": "2026-11-28T18:42:22Z",
+    "sha256": "02a15ee8f61a55ecb87440f71c2e3bd0111dff6c8c67c6cb3025bce9152de089",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/Stat2Data/AthleteGrad.csv"
+  }
+}

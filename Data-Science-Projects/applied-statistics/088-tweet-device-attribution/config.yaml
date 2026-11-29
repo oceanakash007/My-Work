@@ -1,0 +1,8 @@
+seed: 2026
+data:
+  source: rd:dslabs/trump_tweets
+analysis:
+  start: "2015-06-16"
+  split: "2016-07-01"
+  C: 2.0
+  fpr: 0.10

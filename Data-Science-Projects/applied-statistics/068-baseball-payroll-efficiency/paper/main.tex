@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{How much do wins cost? Relative payroll and winning in Major League Baseball, 1985--2016}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Payrolls in Major League Baseball differ several-fold between teams. How strongly spending translates into wins, and whether some teams consistently do better than their payroll predicts, are central questions in sports economics.
+
+\noindent\textbf{Methods.} We combined salary and team records for \RN{} team-seasons (\RYearMin--\RYearMax, excluding the strike-shortened 1994 season). Winning percentage was regressed on log relative payroll within three eras, with and without franchise fixed effects; residual wins measured efficiency.
+
+\noindent\textbf{Results.} The payroll--wins relationship strengthened after the mid-1990s: doubling relative payroll was associated with \RWinsEOne{} more wins in 1985--1994, \RWinsETwo{} in 1995--2005 and \RWinsEThree{} in 2006--2016, with payroll explaining \RRtwoEOne, \RRtwoETwo{} and \RRtwoEThree{} of the variance. Within franchises, the association was weaker. Efficiency persisted modestly from year to year (correlation \REffPersist); \RBestTeam{} averaged \RBestEff{} wins above payroll expectation and \RWorstTeam{} \RWorstEff. Payroll was unrelated to winning more than run differential predicts (slope \RLuckSlope, $p = \RLuckP$).
+
+\noindent\textbf{Conclusions.} Payroll buys wins, but explains only a fifth or less of the variance in a season; persistent efficiency differences exist but are modest.
+\end{abstract}
+
+\keywords{sports economics; payroll; competitive balance; baseball; efficiency; Moneyball}
+
+\section{Introduction}
+
+The relationship between spending and success shapes debates on competitive balance and revenue sharing \citep{szymanski2003economic}. In baseball, the Moneyball account of the Oakland Athletics popularised the idea that some teams win more efficiently than others \citep{lewis2003moneyball, hakes2006economic}. Causality may run both ways, since winning teams earn more and spend more \citep{hall2002testing}. We describe how the association evolved and how persistent efficiency is, using the Lahman database \citep{lahman2024}.
+
+\section{Methods}
+
+Team payroll was the sum of recorded player salaries; relative payroll was payroll divided by the season's league mean. Winning percentage was regressed on log relative payroll within 1985--1994, 1995--2005 and 2006--2016, with franchise-clustered standard errors, and with franchise fixed effects to remove stable market differences. Efficiency was the residual from a pooled model with year effects, expressed in wins over 162 games. We also regressed the gap between actual and Pythagorean winning percentage (from runs scored and allowed) on payroll. Analyses used Python with statsmodels.
+
+\section{Results}
+
+\input{generated/eras.tex}
+
+Payroll dispersion widened after the 1980s (SD of log relative payroll \RSdEOne{} to \RSdEThree), and the association with winning strengthened (Table~\ref{tab:eras}; Figure~\ref{fig:pay}, left). Within franchises, slopes were smaller (\RSlopefeEOne, \RSlopefeETwo{} and \RSlopefeEThree), indicating that part of the cross-sectional association reflects persistent franchise differences. Residual efficiency correlated \REffPersist{} from one season to the next; over the period, \RBestTeam{} was the most efficient franchise (\RBestEff{} wins per season) and \RWorstTeam{} the least (\RWorstEff; Figure~\ref{fig:pay}, right). Higher payroll did not produce more wins than run differential implied.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{payroll}
+\caption{Left: winning percentage against relative payroll by era. Right: mean wins above the payroll-based expectation by franchise, 1985--2016.}
+\label{fig:pay}
+\end{figure}
+
+\section{Discussion}
+
+Doubling a team's payroll relative to the league bought about seven to nine wins per season after 1995, an economically important but noisy relationship. Oakland's position as the most efficient franchise matches the Moneyball narrative. The associations are not causal: payroll responds to expected success, and salaries in a season reflect contracts signed in earlier years. Limitations: salaries recorded in the database may omit bonuses and in-season moves; data end in 2016; and the fixed-effects models are estimated from short within-team variation.
+
+\section{Conclusions}
+
+Payroll matters for winning, but most seasonal variation in success is unrelated to spending, and efficiency differences between franchises are real but modest.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{Salaries} and \texttt{Teams} from the R \texttt{Lahman} package, via the Rdatasets repository; download URLs and SHA-256 checksums are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public sports statistics.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

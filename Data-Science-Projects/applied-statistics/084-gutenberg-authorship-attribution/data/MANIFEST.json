@@ -1,0 +1,10 @@
+{
+  "nltk:gutenberg": {
+    "bytes": 4251829,
+    "documentation": null,
+    "file": "raw/nltk__gutenberg.zip",
+    "retrieved_utc": "2026-11-28T22:28:38Z",
+    "sha256": "2d3c3ab548c653944310f37f536443ec85d0a0ad855fcae217a0c9efdce2d611",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/gutenberg.zip"
+  }
+}

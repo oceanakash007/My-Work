@@ -1,0 +1,26 @@
+{
+  "nltk:opinion_lexicon": {
+    "bytes": 24947,
+    "documentation": null,
+    "file": "raw/nltk__opinion_lexicon.zip",
+    "retrieved_utc": "2026-11-28T22:40:10Z",
+    "sha256": "7a5da68d53016c5d1fca38f7dd81844cff73466371f90968d1ef15c85b873193",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/opinion_lexicon.zip"
+  },
+  "nltk:sentence_polarity": {
+    "bytes": 490256,
+    "documentation": null,
+    "file": "raw/nltk__sentence_polarity.zip",
+    "retrieved_utc": "2026-11-28T22:38:50Z",
+    "sha256": "6e1ed4405b65c7eabf1d199a7f7c437091ac21da0ea7467b410a74062574566b",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/sentence_polarity.zip"
+  },
+  "nltk:twitter_samples": {
+    "bytes": 16007673,
+    "documentation": null,
+    "file": "raw/nltk__twitter_samples.zip",
+    "retrieved_utc": "2026-11-28T22:38:50Z",
+    "sha256": "aac71c20e1e05003b7812321936c5635dfede61902aca2b94419a1124979c6dd",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/twitter_samples.zip"
+  }
+}

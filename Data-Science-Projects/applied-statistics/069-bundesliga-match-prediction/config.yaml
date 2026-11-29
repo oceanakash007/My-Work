@@ -1,0 +1,11 @@
+seed: 2026
+data:
+  source: rd:vcd/Bundesliga
+analysis:
+  test_years: [2000, 2008]
+  train_seasons: 3       # seasons of history for the Poisson models
+  xi: 0.0065             # time-decay per day (Dixon & Coles 1997 style)
+  elo_k: 20
+  elo_home: 70
+  max_goals: 10
+  n_boot: 1000

@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: rd:agridat/barrero.maize
+analysis:
+  min_envs_fw: 20
+  n_envs_h2: [1, 5, 10]

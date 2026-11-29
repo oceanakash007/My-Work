@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{When do hitters peak? Aging curves, survivor bias and selection in Major League Baseball, 1980--2025}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Estimates of when baseball hitters peak depend on method, because players who decline leave the league and playing time depends on performance.
+
+\noindent\textbf{Methods.} Using \RNSeasons{} player-seasons with at least 200 plate appearances (\RNPlayers{} players, 1980--\RYearMax), we estimated aging curves for on-base plus slugging (OPS) by cross-sectional means, the delta method (changes between consecutive qualifying seasons) and a within-player fixed-effects model using \RNFe{} seasons with at least 100 plate appearances. We modelled which players earn another qualifying season.
+
+\noindent\textbf{Results.} The cross-sectional curve peaked at age \RPeakCs{} and barely declined, the delta method and the fixed-effects model peaked at \RPeakDelta{} and \RPeakFe. From peak to age 35, OPS fell by \RDropDelta{} with the delta method and \RDropFe{} with fixed effects. Continuing to a qualifying season depended strongly on current OPS (odds ratio \ROrOps{} per 0.1 OPS); \RPctContThreeZero\% of qualifying 30-year-olds and \RPctContThreeFive\% of 35-year-olds qualified again.
+
+\noindent\textbf{Conclusions.} Hitters peak around 26, not in their mid-thirties as cross-sectional averages suggest. Survivor bias inflates cross-sectional curves; playing-time thresholds induce regression to the mean that steepens delta-method declines; within-player models give intermediate estimates.
+\end{abstract}
+
+\keywords{aging curves; baseball; survivor bias; selection; fixed effects; delta method; sports analytics}
+
+\section{Introduction}
+
+How performance changes with age matters for player contracts and roster planning. Estimates differ widely: some studies find peaks in the late twenties \citep{schall2000career, fair2008estimated}, and analysts debate how to correct for players leaving the league \citep{tango2007book}. We compare three common estimators on modern data from the Lahman database \citep{lahman2024}.
+
+\section{Methods}
+
+Seasons were aggregated over teams; baseball age was age on 30 June. OPS was on-base percentage plus slugging percentage. The cross-sectional curve was the plate-appearance-weighted mean OPS by age among seasons with at least 200 plate appearances. The delta method averaged changes in OPS between consecutive seasons in which a player qualified, weighted by the harmonic mean of plate appearances, and chained them from age 21. The within-player model regressed OPS on age indicators after removing player means (weighted by plate appearances), using seasons with at least 100 plate appearances. A logistic model related having a qualifying next season to current OPS, the change from the previous season and age. Curves are expressed relative to age 21 for ages 21--38. Analyses used Python with statsmodels.
+
+\section{Results}
+
+\input{generated/curves.tex}
+
+The three estimators disagreed sharply (Table~\ref{tab:curves}; Figure~\ref{fig:cv}). Cross-sectional means rose slowly to a peak at \RPeakCs: older players still in the league are those good enough to keep their jobs. Both within-player methods placed the peak at \RPeakDelta--\RPeakFe, with a gain of about 0.05 OPS from age 21. The decline after the peak was more than twice as steep with the delta method as with fixed effects (\RDropDelta{} vs \RDropFe{} by age 35).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{curves}
+\caption{OPS aging curves relative to age 21 estimated by three methods.}
+\label{fig:cv}
+\end{figure}
+
+Selection was strong: each 0.1 higher OPS multiplied the odds of another qualifying season by \ROrOps, and continuation fell from \RPctContThreeZero\% at 30 to \RPctContThreeFive\% at 35.
+
+\section{Discussion}
+
+The cross-sectional curve is distorted by survivor bias. The delta method removes between-player differences, but because qualifying for a season depends on performing well, players observed in consecutive qualifying seasons are often coming off lucky years, so their next-season changes regress downward, steepening the apparent decline. Fixed-effects models using all seasons with a lower threshold reduce this regression effect but still condition on staying in the league. The truth probably lies between the delta and fixed-effects curves for decline, while both agree on a mid-twenties peak. Limitations: OPS ignores defence and park effects; league-wide offensive environments change over time; and no correction model for missing seasons was fitted.
+
+\section{Conclusions}
+
+Hitters peak at about 26. Analysts should not use cross-sectional averages, and should recognise that delta-method estimates of decline depend on playing-time thresholds.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{Batting} and \texttt{People} from the R \texttt{Lahman} package, via the Rdatasets repository; download URLs and SHA-256 checksums are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public sports statistics.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

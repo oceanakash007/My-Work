@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{24-hour intensity-change forecasts for 4,593 test cases (2013-2024)}\label{tab:intensity}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Model & MAE (kt) & RMSE (kt) & Bias (kt) & MAE when RI (kt) \\
+\midrule
+Persistence (no change) & 11.41 & 16.56 & +0.95 & 38.1 \\
+Trend persistence (last 24 h) & 11.50 & 17.24 & +1.90 & 29.1 \\
+Linear regression & 10.49 & 14.68 & +0.61 & 35.0 \\
+LightGBM & 8.77 & 12.46 & -0.68 & 26.9 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Trend persistence: half of the previous 24-hour change. Models trained on 1975-2012.\end{minipage}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Discrimination (AUC) of Android versus iPhone tweets: random cross-validation within 2015--2016-07 versus training on that period and testing on 2016-07 to 2017-03}\label{tab:auc}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Features & Random 5-fold CV (training period) & Later period (temporal test) & Temporal 95\% CI \\
+\midrule
+Metadata only & 0.923 & 0.944 & 0.934--0.954 \\
+Text only (links removed) & 0.923 & 0.898 & 0.884--0.912 \\
+Text + metadata & 0.949 & 0.950 & 0.940--0.959 \\
+Text only (links kept) &  & 0.936 & 0.925--0.946 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Logistic regression on word (1-2) and character (2-4) n-grams and/or metadata (local time, link, leading @, hashtags, mentions, exclamation marks, capitals, length). Bootstrap CI resamples test tweets.\end{minipage}
+\end{table}

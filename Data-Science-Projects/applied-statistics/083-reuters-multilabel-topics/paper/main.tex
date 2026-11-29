@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{The long tail in multi-label text classification: per-label thresholds and rare categories in Reuters-21578}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Reuters-21578 is a standard multi-label benchmark whose category frequencies are extremely skewed. Micro-averaged scores hide poor performance on rare categories.
+
+\noindent\textbf{Methods.} Using the ModApte split (\RNTrain{} training, \RNTest{} test documents, \RNLabels{} categories), we trained one-vs-rest linear support vector machines on TF-IDF unigrams and bigrams and compared the default decision threshold with per-label thresholds tuned by cross-validation, with or without forcing at least one label per document.
+
+\noindent\textbf{Results.} Ten categories held \RTopOneZeroShare\% of label assignments and \RNRare{} had fewer than ten training documents. With the default threshold, micro-F1 was \RMicroDef{} but macro-F1 only \RMacroDef; \RNZeroFOne{} categories had zero F1 and \REmptyDef\% of documents received no label. Tuned thresholds raised macro-F1 to \RMacroTuned{} at a small cost in micro-F1 (\RMicroTuned), with the largest gains for rare categories (mean F1 \RFOneRareDef{} to \RFOneRareTun).
+
+\noindent\textbf{Conclusions.} Threshold choice matters more than the classifier for the long tail. Reports should give macro-averaged and frequency-stratified results.
+\end{abstract}
+
+\keywords{text classification; multi-label; thresholding; class imbalance; Reuters-21578; support vector machines}
+
+\section{Introduction}
+
+Linear SVMs on bag-of-words features remain strong baselines for news categorisation \citep{joachims1998text, yang1999reexamination}. Multi-label problems require a decision rule per label \citep{tsoumakas2007multi}, and threshold strategies strongly affect rare-category performance \citep{yang2001study, lewis2004rcv1}. We quantify these effects on Reuters-21578.
+
+\section{Methods}
+
+Categories with at least one training and one test document were kept. Documents were represented by sublinear TF-IDF of unigrams and bigrams (minimum document frequency 2, English stop words removed). A linear SVM ($C = 1$) was trained per category. Decision rules were: score above zero; score above a per-label threshold maximising F1 in three-fold cross-validated training scores; and the tuned rule plus assignment of the top-scoring label to documents left unlabelled. We report micro- and macro-F1 and per-label F1 by training frequency. Analyses used Python with NLTK and scikit-learn.
+
+\section{Results}
+
+\input{generated/rules.tex}
+
+\input{generated/freq.tex}
+
+Per-label F1 correlated strongly with training frequency (Spearman \RRhoFreqFOne; Figure~\ref{fig:f}). Threshold tuning barely changed common categories but substantially improved rare ones (Table~\ref{tab:freq}), and reduced unlabelled documents from \REmptyDef\% to \REmptyTuned\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\linewidth]{freq}
+\caption{Per-category test F1 against training frequency, with default and tuned thresholds.}
+\label{fig:f}
+\end{figure}
+
+\section{Discussion}
+
+Default SVM thresholds are calibrated for balanced classes; for rare categories the margin rarely exceeds zero, so the classifier almost never predicts them. Cross-validated thresholds trade a little precision on frequent categories for much better recall on rare ones. Even so, categories with fewer than ten examples remain poorly predicted, which is a data limitation rather than a modelling one. Limitations: no hyperparameter tuning of $C$, no label-dependency modelling, and threshold estimates are noisy for the rarest categories.
+
+\section{Conclusions}
+
+For skewed multi-label text data, tune decision thresholds per label and report macro- and frequency-stratified metrics alongside micro-F1.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} NLTK \texttt{reuters} corpus (Reuters-21578, ModApte split); download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public research corpus.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

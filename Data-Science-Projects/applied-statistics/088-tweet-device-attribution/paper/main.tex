@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Device is not author: temporal validation and label drift in attributing a politician's tweets to Android or iPhone}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} During the 2016 US presidential campaign, tweets on Donald Trump's account posted from an Android phone differed markedly in style from those posted from an iPhone. This led to the inference that the Android tweets were written by the candidate and the iPhone tweets by staff. We ask how well the posting device can be predicted from text and timing, whether accuracy holds up over time, and what happens when the device stops tracking the writer.
+
+\noindent\textbf{Methods.} We used the \texttt{dslabs} archive of the account (\RNRaw{} tweets) and restricted it to original Android and iPhone tweets. We trained logistic regression on word and character $n$-grams (links removed), on metadata (local posting time, links, hashtags, mentions and punctuation), and on both. Training used June 2015--June 2016 (\RNTr{} tweets). Testing used July 2016 to the last Android tweet in March 2017 (\RNTe{} tweets) and was compared with random cross-validation. Finally, we scored the \RNPost{} tweets posted after the account moved entirely to an iPhone.
+
+\noindent\textbf{Results.} Device was highly predictable. \RUrlIph\% of iPhone tweets contained a link versus \RUrlAnd\% of Android tweets, and \RMornAnd\% of Android tweets were posted between 05:00 and 10:00 Eastern versus \RMornIph\% of iPhone tweets. Temporal-test AUC was \RAucBothCi{} for text plus metadata, \RAucMetaCi{} for metadata alone and \RAucTextCi{} for text without links; random cross-validation gave similar values. At a threshold flagging 10\% of iPhone tweets in the test period, \RThrTpr\% of Android tweets were flagged. After the switch, \RPostFlag\% of tweets, all from an iPhone, were flagged as Android-like.
+
+\noindent\textbf{Conclusions.} Device can be predicted from style and timing, and the signal was stable over the campaign. Device is only a proxy for authorship, however: once the account changed phones the device label became uninformative, while the ``Android'' writing style continued. Models trained on such proxy labels should be validated over time and checked for drift in what the label means.
+\end{abstract}
+
+\keywords{authorship attribution; Twitter; temporal validation; concept drift; text classification; proxy labels}
+
+\section{Introduction}
+
+In August 2016, an analysis of the Trump account showed that Android tweets were angrier, posted earlier in the day and almost never contained pictures or links. This was taken as evidence that the candidate wrote the Android tweets himself \citep{robinson2016text}. The analysis became a teaching example \citep{irizarry2019introduction}. It also raises two general questions for authorship attribution \citep{stamatatos2009survey}. First, a classifier trained on a proxy label, here the device, may be evaluated as if it predicted the target, here the writer. Second, a random split can hide decay over time \citep{hand2006classifier, gama2014survey}.
+
+We address both questions with a temporal design and by following the account past the date when it stopped posting from Android.
+
+\section{Methods}
+
+\paragraph{Data.} The \texttt{trump\_tweets} data in the R package \texttt{dslabs} contain \RNRaw{} tweets from 2009 to January 2018. We kept tweets posted from ``Twitter for Android'' or ``Twitter for iPhone'' that were not retweets. The study window ran from the campaign launch (16 June 2015) to the last Android tweet (25 March 2017). The training period ended on 30 June 2016 (\RNTr{} tweets, \RAndrTr\% Android). The temporal test covered 1 July 2016 to 25 March 2017 (\RNTe{} tweets, \RAndrTe\% Android). The \RNPost{} later tweets were all from an iPhone.
+
+\paragraph{Features and models.} Text features were TF-IDF word unigrams and bigrams (keeping hashtags, mentions and punctuation tokens) and character 2--4-grams, computed after removing URLs. Metadata were posting time in US Eastern time (cyclic encoding and three-hour bins), weekend, presence of a link, a leading @, counts of hashtags, mentions and exclamation marks, a word in capitals, and length. We fitted L2-regularised logistic regression ($C=2$) on text, on metadata and on both, plus a text model that keeps URLs. Discrimination is the area under the ROC curve \citep{hanley1982meaning}, with bootstrap 95\% intervals that resample test tweets. For comparison we also ran five-fold random cross-validation within the training period.
+
+\paragraph{After the switch.} We fixed the threshold at which 10\% of test-period iPhone tweets were flagged, and computed the share of post-switch tweets above it, by month.
+
+\section{Results}
+
+The two devices differed sharply in surface features (Table~\ref{tab:desc}). Links and hashtags were almost exclusive to the iPhone, which reflects campaign announcements and media posts. Android tweets clustered in the early morning. Exclamation marks and words in capitals, often seen as signatures of the candidate's style, were equally common on both devices.
+
+\input{generated/desc.tex}
+
+All models discriminated well (Table~\ref{tab:auc}). Metadata alone reached \RAucMetaCi{} on the later period, mainly from links, hashtags and time of day. Text with links removed reached \RAucTextCi. Combining the two gave \RAucBothCi. Keeping links in the text raised text-only AUC to \RAucUrlCi. Random cross-validation within the training period did not overstate temporal performance for the combined model (\RCvBoth{} versus \RAucBoth). Quarterly AUC in the test period ranged from \RAucQMin{} to \RAucQMax{} (Table~\ref{tab:quarters}). It was lowest in the first quarter of 2017, the period leading up to the switch. The text features most indicative of Android were function words, quotation marks, ``big'' and the mention \texttt{@cnn}. Those indicative of iPhone were campaign hashtags, ``thank you'', ``join'' and ``via''.
+
+\input{generated/auc.tex}
+
+\input{generated/quarters.tex}
+
+Figure~\ref{fig:drift} follows the share of tweets flagged as Android-like. Throughout the test period, about \RThrTpr\% of Android tweets and, by construction, about 10\% of iPhone tweets were flagged. In March 2017 the share of iPhone tweets flagged rose sharply, and after the last Android tweet it settled at about 60\%: \RPostFlag\% of all post-switch tweets were flagged. Links were also less common after the switch (\RPostUrl\% of tweets, against \RTeIphUrl\% of iPhone tweets before it). Both observations are consistent with the Android-style writer having moved to the iPhone.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{drift}
+\caption{Monthly percentage of tweets flagged as Android-like by the text + metadata model, at a threshold that flags 10\% of iPhone tweets in the test period. The dotted line marks the last Android tweet (25 March 2017). Months with fewer than 20 tweets are omitted.}
+\label{fig:drift}
+\end{figure}
+
+\section{Discussion}
+
+Within its period of validity, the device label is learnable and stable. A model trained on the first year of the campaign predicted the next nine months as well as random cross-validation suggested. Much of the signal comes from the workflow rather than the voice. Links, hashtags and posting time are what staff-managed and personal accounts typically differ in. These are legitimate predictors of device but weaker evidence of authorship than stylistic features. The text model without links still performed well (AUC about 0.9), and this supports the original stylistic contrast.
+
+The key limitation of proxy labels appears after March 2017. When the account changed phones, the label ``iPhone'' merged the two styles. A model evaluated against device would now count most Android-like tweets as false positives, although they very likely reflect the same writer. This is concept drift in the label rather than in the inputs \citep{gama2014survey}, and a random split, or a temporal split that ends before the switch, cannot reveal it. It is also a form of leakage in reverse \citep{kaufman2012leakage}: the label carries information about the writing context, not the writer.
+
+\paragraph{Limitations.} We have no ground truth about authorship. Staff could have used Android, or the candidate an iPhone, at any time. The archive may omit deleted tweets. We used a single linear model family, and different thresholds would change the flagged shares, though not the pattern.
+
+\section{Conclusions}
+
+Text and timing predict the posting device of this account's tweets with AUC about 0.95, and the signal was stable through the campaign. Device is a proxy for authorship that broke down when the account changed phones. Attribution studies built on such proxies need temporal validation and an explicit check that the label still means what it is taken to mean.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} \texttt{trump\_tweets} from the R package \texttt{dslabs}, obtained via Rdatasets. The download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public posts by a public official, analysed in aggregate.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

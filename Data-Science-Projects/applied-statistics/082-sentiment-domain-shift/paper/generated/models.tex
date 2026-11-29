@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Sentiment of 1,815 held-out product-review sentences}\label{tab:models}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Model & Target labels & Accuracy (\%) & Balanced accuracy (\%) & AUC \\
+\midrule
+Movie-trained logistic (threshold 0.5) & 0 & 63.3 & 66.0 & 0.716 \\
+Movie-trained logistic (prior-matched threshold) & 0 & 67.5 & 64.9 & 0.716 \\
+Opinion lexicon (Hu and Liu) & 0 & 72.7 & 65.4 & 0.758 \\
+In-domain logistic (all pool labels) & 1,815 & 78.9 & 76.7 & 0.856 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Positive sentences are 64\% of the target data; balanced accuracy averages accuracy on positive and negative sentences.\end{minipage}
+\end{table}

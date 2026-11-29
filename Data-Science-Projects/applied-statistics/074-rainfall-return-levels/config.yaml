@@ -1,0 +1,10 @@
+seed: 2026
+data:
+  source: rd:texmex/rain
+analysis:
+  thresholds: [10, 15, 20, 25, 30, 35, 40]
+  u: 30
+  run_length: 1
+  return_periods: [10, 50, 100]
+  days_per_year: 365.25
+  n_boot: 1000

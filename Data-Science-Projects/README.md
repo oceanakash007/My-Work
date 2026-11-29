@@ -1,6 +1,6 @@
 # Data Science Projects
 
-Machine learning, data wrangling, optimisation, applied-AI (Azure), **62 applied-statistics studies** and **4 end-to-end ML pipelines**.
+Machine learning, data wrangling, optimisation, applied-AI (Azure), **89 applied-statistics studies** and **4 end-to-end ML pipelines**.
 
 
 ## Machine Learning
@@ -42,7 +42,7 @@ Machine learning, data wrangling, optimisation, applied-AI (Azure), **62 applied
 | [Object Detection and Tracking with Azure AI Vision](applied-ai-azure/01-object-detection-tracking/) | Detect and track objects in images and video using a cloud vision API. |
 | [Multimodal Recommendation Bot (Text, Voice, Image)](applied-ai-azure/02-multimodal-recommendation-bot/) | Build an assistant that gives recommendations from text, voice or food-photo input using cloud AI services. |
 
-## Applied Statistics & Econometrics (62)
+## Applied Statistics & Econometrics (89)
 
 Reproducible studies with a pipeline, tests, a LaTeX paper and a report each. Full table: [applied-statistics/](applied-statistics/).
 
@@ -110,6 +110,33 @@ Reproducible studies with a pipeline, tests, a LaTeX paper and a report each. Fu
 | 060 | [Weekday, holiday and seasonal effects in 70 million US births, 1969–1988](applied-statistics/060-us-birthdays-seasonality/) | 7,305 daily national counts. |
 | 061 | [Small classes and early achievement: Tennessee Project STAR reanalysis](applied-statistics/061-star-class-size-experiment/) | 26,796 student-year records (K–3), 80 schools, 1,387 teachers. |
 | 062 | [School value-added in A-level chemistry: how much can league tables tell us?](applied-statistics/062-chem97-school-value-added/) | 31,022 pupils, 2,410 schools (England, 1997). |
+| 063 | [Raters, ratees and noise: crossed random effects in ETH Zurich lecture evaluations](applied-statistics/063-eth-lecture-evaluations/) | 73,421 ratings (1–5), 2,972 students × 1,128 lecturers. |
+| 064 | [Athletes, race and graduation: a Simpson's paradox](applied-statistics/064-athlete-graduation-simpson/) | 214,555 male students (3,823 football/basketball athletes), six-year graduation. |
+| 065 | [Gender representation among Marvel and DC characters, 1935–2013](applied-statistics/065-comic-character-representation/) | 21,821 characters (fan-wiki census). |
+| 066 | [The ageing of the US Congress, 1947–2013: older entrants or longer careers?](applied-statistics/066-congress-age-trends/) | 18,631 member–Congress records, 80th–113th Congress. |
+| 067 | [When do hitters peak? MLB aging curves and survivor bias](applied-statistics/067-baseball-aging-curves/) | 14,723 qualifying player-seasons (1980–2025). |
+| 068 | [How much do wins cost? Payroll and winning in MLB, 1985–2016](applied-statistics/068-baseball-payroll-efficiency/) | 890 team-seasons (1994 strike season excluded). |
+| 069 | [Predicting Bundesliga results: Poisson, Dixon–Coles and Elo](applied-statistics/069-bundesliga-match-prediction/) | 14,018 matches (1963–2008); 2,754 test matches 2000–2008 forecast round by round with only earlier data. |
+| 070 | [Growth without emissions? Kaya–LMDI decomposition and absolute decoupling, 1990–2022](applied-statistics/070-co2-emissions-decoupling/) | World CO2 change decomposed (LMDI-I) into population, affluence, energy intensity, carbon intensity; |
+| 071 | [Predicting Atlantic tropical cyclone intensity change from tracks alone](applied-statistics/071-hurricane-intensification/) | 14,753 six-hourly cases from 631 storms (1975–2024); train ≤2012, test 2013–2024. |
+| 072 | [A one-line rule matches ML: label drift in Seattle daily weather](applied-statistics/072-seattle-weather-classification/) | 1,461 days (2012–2015). |
+| 073 | [Warming nights and delayed warming of days at Clemson, SC, 1930–2020](applied-statistics/073-clemson-temperature-extremes/) | 33,148 days. |
+| 074 | [Extreme daily rainfall return levels: POT (GPD) vs annual maxima (GEV)](applied-statistics/074-rainfall-return-levels/) | 17,531 daily totals (48 years, SW England; Coles 2001). |
+| 075 | [When do bird strikes disrupt flights? US wildlife strike reports, 1990–1999](applied-statistics/075-bird-strike-damage/) | 19,302 airline strike reports; outcome = any effect on flight (10.2%). |
+| 076 | [Two years, 26 stations: US temperature change between 1950 and 2022](applied-statistics/076-us-temperature-change-1950-2022/) | GHCN-Daily extract with only 1950 and 2022. |
+| 077 | [Linear, not asymptotic: otolith growth of juvenile inanga and non-identifiable von Bertalanffy curves](applied-statistics/077-fish-growth-von-bertalanffy/) | 86,739 daily increments from 494 juvenile Galaxias maculatus (Hutt and Wainuiomata rivers). |
+| 078 | [Winners and losers among wintering birds: Ontario Christmas Bird Count, 1970–2017](applied-statistics/078-bird-count-trends/) | 108 species; per-species NB trends with log-effort offset, BH-FDR, empirical-Bayes shrinkage; effort sensitivity. |
+| 079 | [Removing a keystone competitor: kangaroo rat exclosures at Portal, 1977–2002](applied-statistics/079-portal-rodent-dynamics/) | 34,247 rodent captures; 4 long-term kangaroo rat exclosures vs 8 controls; quasi-Poisson with year FE and |
+| 080 | [Genotype, environment and stability in unbalanced Texas maize trials, 2000–2010](applied-statistics/080-maize-genotype-environment/) | 14,247 plots, 847 hybrids, 107 environments. |
+| 081 | [Measuring potato late-blight resistance: AUDPC vs single-date scores (Pukekohe, 1983–2005)](applied-statistics/081-potato-blight-resistance/) | 14,570 scores, 337 genotypes, 11 trials. |
+| 082 | [Sentiment under domain shift: movie reviews → product-review sentences](applied-statistics/082-sentiment-domain-shift/) | 2,000 movie reviews (source) and 3,630 annotated product-review sentences (target, 13 products). |
+| 083 | [The long tail in multi-label text classification: Reuters-21578](applied-statistics/083-reuters-multilabel-topics/) | ModApte split (7,769 train / 3,019 test, 90 categories). |
+| 084 | [How short can a passage be? Authorship attribution on Project Gutenberg](applied-statistics/084-gutenberg-authorship-attribution/) | The corpus is the NLTK Gutenberg selection: 18 books by 12 authors, about 2.1M words. |
+| 085 | [Sixty years of presidential addresses: stable NMF topics and their trends](applied-statistics/085-state-of-the-union-topics/) | The corpus is NLTK state_union: 65 addresses by 11 presidents, 1945–2006, about 400k words and 4,683 paragraphs. |
+| 086 | [The emoticon is the label: leakage in a distant-supervision tweet sentiment corpus](applied-statistics/086-tweet-sentiment-short-text/) | The corpus is NLTK twitter_samples: 5,000 positive and 5,000 negative tweets. |
+| 087 | [Have inaugural addresses become simpler?](applied-statistics/087-inaugural-address-complexity/) | The data are all 60 US inaugural addresses in NLTK, 1789–2025. |
+| 088 | [Device is not author: Android vs iPhone attribution of a politician's tweets](applied-statistics/088-tweet-device-attribution/) | The data are the dslabs::trump_tweets archive (20,761 tweets). |
+| 089 | [How far do hand-crafted features go? CRF NER for Spanish and Dutch (CoNLL-2002)](applied-statistics/089-named-entity-recognition-spanish-dutch/) | The model is a linear-chain CRF (CRFsuite) on CoNLL-2002. |
 
 ## End-to-End ML Pipelines (4)
 

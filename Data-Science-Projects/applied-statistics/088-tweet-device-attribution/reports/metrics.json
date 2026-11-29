@@ -1,0 +1,377 @@
+{
+  "meta": {
+    "synthetic": false,
+    "last_android": "2017-03-25",
+    "top_android": [
+      "and",
+      "\"",
+      "big",
+      "m",
+      "@cnn",
+      "00",
+      "now",
+      "u",
+      "that",
+      "so",
+      "u s",
+      "p",
+      "the u",
+      "is",
+      "a m"
+    ],
+    "top_iphone": [
+      "#trump2016",
+      "w",
+      "2",
+      "#makeamericagreatagain",
+      "thank you",
+      "thank",
+      "you for",
+      "dishonest",
+      "join",
+      "fox",
+      "#gopdebate",
+      "support",
+      "is in",
+      "! #trump2016",
+      "via"
+    ],
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:dslabs/trump_tweets"
+      },
+      "analysis": {
+        "start": "2015-06-16",
+        "split": "2016-07-01",
+        "C": 2.0,
+        "fpr": 0.1
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 15.9,
+      "total_seconds": 19.6
+    }
+  },
+  "scalars": {
+    "n_raw": {
+      "value": 20761,
+      "text": "20,761",
+      "note": ""
+    },
+    "n_tr": {
+      "value": 2745,
+      "text": "2,745",
+      "note": ""
+    },
+    "n_te": {
+      "value": 1853,
+      "text": "1,853",
+      "note": ""
+    },
+    "n_post": {
+      "value": 1607,
+      "text": "1,607",
+      "note": ""
+    },
+    "andr_tr": {
+      "value": 52.89617486338798,
+      "text": "53",
+      "note": ""
+    },
+    "andr_te": {
+      "value": 44.19859686994064,
+      "text": "44",
+      "note": ""
+    },
+    "url_and": {
+      "value": 0.6605019815059445,
+      "text": "1",
+      "note": ""
+    },
+    "url_iph": {
+      "value": 68.9299527288354,
+      "text": "69",
+      "note": ""
+    },
+    "at_and": {
+      "value": 7.749889916336415,
+      "text": "8",
+      "note": ""
+    },
+    "at_iph": {
+      "value": 3.6097980232058444,
+      "text": "4",
+      "note": ""
+    },
+    "hash_and": {
+      "value": 1.893439013650374,
+      "text": "2",
+      "note": ""
+    },
+    "hash_iph": {
+      "value": 47.872797593467986,
+      "text": "48",
+      "note": ""
+    },
+    "morn_and": {
+      "value": 44.517833553500665,
+      "text": "45",
+      "note": ""
+    },
+    "morn_iph": {
+      "value": 8.079071766222604,
+      "text": "8",
+      "note": ""
+    },
+    "auc_meta": {
+      "value": 0.9443452528558912,
+      "text": "0.944",
+      "note": ""
+    },
+    "auc_meta_lo": {
+      "value": 0.9343795480885267,
+      "text": "0.934",
+      "note": ""
+    },
+    "auc_meta_hi": {
+      "value": 0.9542120219403567,
+      "text": "0.954",
+      "note": ""
+    },
+    "auc_meta_ci": {
+      "value": null,
+      "text": "0.944 (95% CI 0.934 to 0.954)",
+      "note": ""
+    },
+    "cv_meta": {
+      "value": 0.9225486248266253,
+      "text": "0.923",
+      "note": ""
+    },
+    "auc_text": {
+      "value": 0.8978562808350042,
+      "text": "0.898",
+      "note": ""
+    },
+    "auc_text_lo": {
+      "value": 0.8843945888600196,
+      "text": "0.884",
+      "note": ""
+    },
+    "auc_text_hi": {
+      "value": 0.9117705274408144,
+      "text": "0.912",
+      "note": ""
+    },
+    "auc_text_ci": {
+      "value": null,
+      "text": "0.898 (95% CI 0.884 to 0.912)",
+      "note": ""
+    },
+    "cv_text": {
+      "value": 0.9225174653090704,
+      "text": "0.923",
+      "note": ""
+    },
+    "auc_both": {
+      "value": 0.9497216731259286,
+      "text": "0.950",
+      "note": ""
+    },
+    "auc_both_lo": {
+      "value": 0.9398745814616629,
+      "text": "0.940",
+      "note": ""
+    },
+    "auc_both_hi": {
+      "value": 0.9588045953412746,
+      "text": "0.959",
+      "note": ""
+    },
+    "auc_both_ci": {
+      "value": null,
+      "text": "0.950 (95% CI 0.940 to 0.959)",
+      "note": ""
+    },
+    "cv_both": {
+      "value": 0.9491290249041779,
+      "text": "0.949",
+      "note": ""
+    },
+    "auc_url": {
+      "value": 0.9358879890794783,
+      "text": "0.936",
+      "note": ""
+    },
+    "auc_url_lo": {
+      "value": 0.9245376395108895,
+      "text": "0.925",
+      "note": ""
+    },
+    "auc_url_hi": {
+      "value": 0.94648730601659,
+      "text": "0.946",
+      "note": ""
+    },
+    "auc_url_ci": {
+      "value": null,
+      "text": "0.936 (95% CI 0.925 to 0.946)",
+      "note": ""
+    },
+    "auc_q_min": {
+      "value": 0.9024553124234802,
+      "text": "0.90",
+      "note": ""
+    },
+    "auc_q_max": {
+      "value": 0.9780985104106658,
+      "text": "0.98",
+      "note": ""
+    },
+    "thr_tpr": {
+      "value": 82.53968253968253,
+      "text": "83",
+      "note": ""
+    },
+    "fpr": {
+      "value": 10.0,
+      "text": "10",
+      "note": ""
+    },
+    "post_flag": {
+      "value": 58.74299937772246,
+      "text": "59",
+      "note": ""
+    },
+    "post_url": {
+      "value": 24.76664592408214,
+      "text": "25",
+      "note": ""
+    },
+    "te_iph_url": {
+      "value": 76.69245647969052,
+      "text": "77",
+      "note": ""
+    },
+    "te_and_url": {
+      "value": 0.0,
+      "text": "0",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.3266666666666667,
+      "text": "0.3",
+      "note": ""
+    }
+  },
+  "tables": {
+    "desc": {
+      "caption": "Tweet characteristics by device, 2015-06 to 2017-03",
+      "rows": [
+        {
+          "Feature": "Contains a link",
+          "Android": 0.6605019815,
+          "iPhone": 68.9299527288
+        },
+        {
+          "Feature": "Starts with @ (reply or quoted user)",
+          "Android": 7.7498899163,
+          "iPhone": 3.6097980232
+        },
+        {
+          "Feature": "Has a hashtag",
+          "Android": 1.8934390137,
+          "iPhone": 47.8727975935
+        },
+        {
+          "Feature": "Exclamation marks per tweet",
+          "Android": 0.7697049758,
+          "iPhone": 0.7511817791
+        },
+        {
+          "Feature": "Word in capitals (4+ letters)",
+          "Android": 23.3817701453,
+          "iPhone": 22.518263859
+        },
+        {
+          "Feature": "Posted 05:00--09:59 Eastern (%)",
+          "Android": 44.5178335535,
+          "iPhone": 8.0790717662
+        }
+      ]
+    },
+    "auc": {
+      "caption": "Discrimination (AUC) of Android versus iPhone tweets: random cross-validation within 2015--2016-07 versus training on that period and testing on 2016-07 to 2017-03",
+      "rows": [
+        {
+          "Features": "Metadata only",
+          "Random 5-fold CV (training period)": 0.9225486248,
+          "Later period (temporal test)": 0.9443452529,
+          "Temporal 95% CI": "0.934--0.954"
+        },
+        {
+          "Features": "Text only (links removed)",
+          "Random 5-fold CV (training period)": 0.9225174653,
+          "Later period (temporal test)": 0.8978562808,
+          "Temporal 95% CI": "0.884--0.912"
+        },
+        {
+          "Features": "Text + metadata",
+          "Random 5-fold CV (training period)": 0.9491290249,
+          "Later period (temporal test)": 0.9497216731,
+          "Temporal 95% CI": "0.940--0.959"
+        },
+        {
+          "Features": "Text only (links kept)",
+          "Random 5-fold CV (training period)": null,
+          "Later period (temporal test)": 0.9358879891,
+          "Temporal 95% CI": "0.925--0.946"
+        }
+      ]
+    },
+    "quarters": {
+      "caption": "Temporal test period by quarter",
+      "rows": [
+        {
+          "Quarter": "2016Q3",
+          "Tweets": 766.0,
+          "AUC (text + metadata)": 0.9423784254,
+          "Android (%)": 41.5143603133
+        },
+        {
+          "Quarter": "2016Q4",
+          "Tweets": 651.0,
+          "AUC (text + metadata)": 0.9780985104,
+          "Android (%)": 35.6374807988
+        },
+        {
+          "Quarter": "2017Q1",
+          "Tweets": 436.0,
+          "AUC (text + metadata)": 0.9024553124,
+          "Android (%)": 61.6972477064
+        }
+      ]
+    }
+  },
+  "figures": {
+    "drift": "reports/figures/drift.pdf"
+  }
+}

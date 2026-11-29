@@ -1,0 +1,10 @@
+{
+  "rd:dslabs/trump_tweets": {
+    "bytes": 3928365,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/dslabs/trump_tweets.html",
+    "file": "raw/dslabs__trump_tweets.csv",
+    "retrieved_utc": "2026-11-28T22:47:21Z",
+    "sha256": "005d9235e3d2d6a948e5d3dc7ff2e02127ea9718ea5ee2ca9ab83d8c2168ceeb",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/dslabs/trump_tweets.csv"
+  }
+}

@@ -1,0 +1,5 @@
+seed: 2026
+data:
+  source: rd:openintro/comics
+analysis:
+  century_pivot: 39   # two-digit years >= 39 are 19xx (first comics 1939), else 20xx

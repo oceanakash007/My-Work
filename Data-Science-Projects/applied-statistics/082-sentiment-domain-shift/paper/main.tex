@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{From movie reviews to product-review sentences: how much does domain shift cost sentiment classifiers, and how many target labels recover it?}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Sentiment classifiers trained in one domain often transfer poorly to another. We quantify the loss when a movie-review classifier is applied to product-review sentences and compare remedies.
+
+\noindent\textbf{Methods.} A TF-IDF logistic regression was trained on \RNMovie{} movie reviews (cross-validated in-domain accuracy \RAccMovieCv\%) and applied to \RNSent{} annotated product-review sentences from \RNProducts{} products, labelled by the sign of their annotated feature opinions. We compared it with the Hu--Liu opinion lexicon, an in-domain classifier and learning curves using 50--1,000 target labels alone or combined with the movie data.
+
+\noindent\textbf{Results.} The movie classifier reached a balanced accuracy of \RBalSrc\% (AUC \RAucSrc) on held-out product sentences, similar to the lexicon (\RBalLex\%, AUC \RAucLex; \RPctLexTies\% of sentences had no net lexicon signal). An in-domain classifier trained on \RNPool{} labelled sentences achieved \RBalInd\% (AUC \RAucInd). With 100 target labels, combining them with movie data gave \RBalCOneZeroZero\% versus \RBalTOneZeroZero\% for target labels alone; the advantage of combining vanished by 1,000 labels (\RBalCOneZeroZeroZero\% vs \RBalTOneZeroZeroZero\%).
+
+\noindent\textbf{Conclusions.} Shifting from long movie reviews to short product sentences cost about 20 points of accuracy. Source data help when target labels are scarce, but a few hundred to a thousand in-domain labels are needed to approach in-domain performance.
+\end{abstract}
+
+\keywords{sentiment analysis; domain adaptation; transfer learning; opinion lexicon; text classification; learning curves}
+
+\section{Introduction}
+
+Sentiment classifiers depend on domain vocabulary and text length \citep{blitzer2007biographies}. Movie-review polarity \citep{pang2004sentimental} is a standard benchmark, while product reviews annotated at the feature level \citep{hu2004mining} represent a different genre and granularity. We measure transfer between them using corpora distributed with NLTK \citep{bird2009natural} and compare simple adaptation \citep{daume2007frustratingly}.
+
+\section{Methods}
+
+Movie reviews (average \RMovieLen{} tokens) were labelled positive or negative. Product-review sentences (average \RSentLen{} tokens) were labelled by the sign of the sum of their annotated feature opinion strengths, discarding neutral or unannotated sentences (\RPctPosTarget\% positive). Half of the sentences were held out for testing. Models were: movie-trained logistic regression on word unigrams and bigrams (TF-IDF), with a threshold of 0.5 or matched to the target prior; the Hu--Liu opinion lexicon (net count of positive minus negative words, ties assigned the majority class); target-only models trained on $n$ randomly sampled labelled sentences from the pool; and combined models adding $n$ target sentences (weight 5) to the movie data. Results were averaged over 10 samples. Analyses used Python with NLTK and scikit-learn.
+
+\section{Results}
+
+\input{generated/models.tex}
+
+Transfer cost was large (Table~\ref{tab:models}): the movie model's balanced accuracy on product sentences was about 22 points below its in-domain accuracy and 11 points below an in-domain product model. Prior-matched thresholding did not help. The lexicon, built partly from product reviews, achieved similar balanced accuracy with better ranking (AUC).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\linewidth]{curve}
+\caption{Balanced accuracy on held-out product sentences by number of labelled product sentences, for target-only and combined models, with movie-only and lexicon baselines.}
+\label{fig:c}
+\end{figure}
+
+Learning curves (Figure~\ref{fig:c}) showed that target-only models needed about 500 labels to match the movie model, while combining movie and target data helped most at small budgets.
+
+\section{Discussion}
+
+Domain shift here combines vocabulary change (cinema versus devices) and granularity change (documents versus sentences); short sentences carry fewer cues, and many contain sentiment about specific features rather than overall evaluation. Practical implications are to label a few hundred in-domain examples early and to combine them with source data. Limitations: labels derived from feature annotations may disagree with sentence-level sentiment; only linear bag-of-words models were tested; and modern pretrained models would transfer better.
+
+\section{Conclusions}
+
+Sentiment models do not transfer freely across genres. Modest amounts of target labelling, combined with source data, recover much of the lost accuracy.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} NLTK corpora \texttt{movie\_reviews}, \texttt{product\_reviews\_1}, \texttt{product\_reviews\_2} and \texttt{opinion\_lexicon}; download URLs and SHA-256 checksums are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public research corpora.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}

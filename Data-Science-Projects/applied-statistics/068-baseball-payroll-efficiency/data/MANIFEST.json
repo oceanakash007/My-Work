@@ -1,0 +1,18 @@
+{
+  "rd:Lahman/Salaries": {
+    "bytes": 921695,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Lahman/Salaries.html",
+    "file": "raw/Lahman__Salaries.csv",
+    "retrieved_utc": "2026-11-28T18:47:37Z",
+    "sha256": "d54690e39429c70745258e00ce844d91c7a17edcbbd43eb38b69fbcbeae0473c",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/Lahman/Salaries.csv"
+  },
+  "rd:Lahman/Teams": {
+    "bytes": 714740,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/Lahman/Teams.html",
+    "file": "raw/Lahman__Teams.csv",
+    "retrieved_utc": "2026-11-28T18:47:37Z",
+    "sha256": "9d1c390df5d2a422175f6bcfb56d099cfb9c5805586ba5e3f8c895a9952423ad",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/Lahman/Teams.csv"
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:agridat/lee.potatoblight"
+      },
+      "analysis": {
+        "min_years_gen": 2
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 1.9
+    }
+  },
+  "scalars": {
+    "n_obs": {
+      "value": 14570,
+      "text": "14,570",
+      "note": ""
+    },
+    "n_years": {
+      "value": 11,
+      "text": "11",
+      "note": ""
+    },
+    "n_gen": {
+      "value": 337,
+      "text": "337",
+      "note": ""
+    },
+    "n_plots": {
+      "value": 2566,
+      "text": "2,566",
+      "note": ""
+    },
+    "rep_audpc_med": {
+      "value": 0.8740064309970663,
+      "text": "0.87",
+      "note": ""
+    },
+    "rep_best_med": {
+      "value": 0.8955319426074348,
+      "text": "0.90",
+      "note": ""
+    },
+    "rep_last_med": {
+      "value": 0.879541050170722,
+      "text": "0.88",
+      "note": ""
+    },
+    "rel_entry_med": {
+      "value": 0.9719766796860829,
+      "text": "0.97",
+      "note": ""
+    },
+    "rowcol_med": {
+      "value": 42.00638900887632,
+      "text": "42",
+      "note": ""
+    },
+    "n_years_audpc_better": {
+      "value": 5,
+      "text": "5",
+      "note": ""
+    },
+    "n_gen_multi": {
+      "value": 104,
+      "text": "104",
+      "note": ""
+    },
+    "s2g": {
+      "value": 1.0692017515966596,
+      "text": "1.07",
+      "note": ""
+    },
+    "s2gy": {
+      "value": 0.469022757423932,
+      "text": "0.47",
+      "note": ""
+    },
+    "rep_years": {
+      "value": 0.6950882301813244,
+      "text": "0.70",
+      "note": ""
+    },
+    "most_resistant": {
+      "value": "R.RUBY",
+      "text": "R.RUBY",
+      "note": ""
+    },
+    "most_susceptible": {
+      "value": "R.BURBANK",
+      "text": "R.BURBANK",
+      "note": ""
+    },
+    "n_gen_four": {
+      "value": 36,
+      "text": "36",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.03166666666666666,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "years": {
+      "caption": "Trial years: disease level and reliability of AUDPC versus single-date scores",
+      "rows": [
+        {
+          "Year": 1983,
+          "Genotypes": 20,
+          "Reps": 5,
+          "Dates": 10,
+          "Mean disease (AUDPC)": 3.422734375,
+          "AUDPC plot repeatability": 0.9655246372,
+          "AUDPC entry-mean reliability": 0.9929093657,
+          "Best single-date repeatability": 0.9632761287,
+          "Last-date repeatability": 0.7404683965,
+          "Row/column share of residual (%)": 33.0267208391
+        },
+        {
+          "Year": 1985,
+          "Genotypes": 30,
+          "Reps": 5,
+          "Dates": 7,
+          "Mean disease (AUDPC)": 3.1322222222,
+          "AUDPC plot repeatability": 0.8974418075,
+          "AUDPC entry-mean reliability": 0.977655034,
+          "Best single-date repeatability": 0.9072832887,
+          "Last-date repeatability": 0.9072832887,
+          "Row/column share of residual (%)": 20.614216372
+        },
+        {
+          "Year": 1987,
+          "Genotypes": 35,
+          "Reps": 5,
+          "Dates": 8,
+          "Mean disease (AUDPC)": 2.6580571429,
+          "AUDPC plot repeatability": 0.8595823889,
+          "AUDPC entry-mean reliability": 0.9683625091,
+          "Best single-date repeatability": 0.8239933739,
+          "Last-date repeatability": 0.8213778611,
+          "Row/column share of residual (%)": 28.6242339598
+        },
+        {
+          "Year": 1991,
+          "Genotypes": 35,
+          "Reps": 5,
+          "Dates": 6,
+          "Mean disease (AUDPC)": 1.5300287356,
+          "AUDPC plot repeatability": 0.9134193146,
+          "AUDPC entry-mean reliability": 0.9813952106,
+          "Best single-date repeatability": 0.8979353047,
+          "Last-date repeatability": 0.8979353047,
+          "Row/column share of residual (%)": 25.0388043781
+        },
+        {
+          "Year": 1993,
+          "Genotypes": 40,
+          "Reps": 5,
+          "Dates": 5,
+          "Mean disease (AUDPC)": 1.2103775854,
+          "AUDPC plot repeatability": 0.874006431,
+          "AUDPC entry-mean reliability": 0.9719766797,
+          "Best single-date repeatability": 0.8955319426,
+          "Last-date repeatability": 0.8955319426,
+          "Row/column share of residual (%)": 39.5876270368
+        },
+        {
+          "Year": 1995,
+          "Genotypes": 30,
+          "Reps": 5,
+          "Dates": 5,
+          "Mean disease (AUDPC)": 2.3779961649,
+          "AUDPC plot repeatability": 0.8526049776,
+          "AUDPC entry-mean reliability": 0.9665802746,
+          "Best single-date repeatability": 0.8290480959,
+          "Last-date repeatability": 0.8290480959,
+          "Row/column share of residual (%)": 42.4923380869
+        },
+        {
+          "Year": 1997,
+          "Genotypes": 60,
+          "Reps": 4,
+          "Dates": 6,
+          "Mean disease (AUDPC)": 3.5157188438,
+          "AUDPC plot repeatability": 0.8990587909,
+          "AUDPC entry-mean reliability": 0.9726977566,
+          "Best single-date repeatability": 0.9107752849,
+          "Last-date repeatability": 0.8927535247,
+          "Row/column share of residual (%)": 60.3666079178
+        },
+        {
+          "Year": 1999,
+          "Genotypes": 80,
+          "Reps": 4,
+          "Dates": 5,
+          "Mean disease (AUDPC)": 3.7698717949,
+          "AUDPC plot repeatability": 0.7453645518,
+          "AUDPC entry-mean reliability": 0.9213139435,
+          "Best single-date repeatability": 0.8331630566,
+          "Last-date repeatability": 0.8331630566,
+          "Row/column share of residual (%)": 55.4707268315
+        },
+        {
+          "Year": 2001,
+          "Genotypes": 84,
+          "Reps": 4,
+          "Dates": 5,
+          "Mean disease (AUDPC)": 4.1764030612,
+          "AUDPC plot repeatability": 0.9133298701,
+          "AUDPC entry-mean reliability": 0.9768261041,
+          "Best single-date repeatability": 0.9040148189,
+          "Last-date repeatability": 0.9018850801,
+          "Row/column share of residual (%)": 52.0451286096
+        },
+        {
+          "Year": 2003,
+          "Genotypes": 90,
+          "Reps": 4,
+          "Dates": 5,
+          "Mean disease (AUDPC)": 3.9723290598,
+          "AUDPC plot repeatability": 0.6726656303,
+          "AUDPC entry-mean reliability": 0.8915391959,
+          "Best single-date repeatability": 0.8795410502,
+          "Last-date repeatability": 0.8795410502,
+          "Row/column share of residual (%)": 70.6991454623
+        },
+        {
+          "Year": 2005,
+          "Genotypes": 90,
+          "Reps": 4,
+          "Dates": 5,
+          "Mean disease (AUDPC)": 1.8992975657,
+          "AUDPC plot repeatability": 0.7721324416,
+          "AUDPC entry-mean reliability": 0.9312906337,
+          "Best single-date repeatability": 0.8275789881,
+          "Last-date repeatability": 0.8275789881,
+          "Row/column share of residual (%)": 42.0063890089
+        }
+      ]
+    }
+  },
+  "figures": {
+    "reliability": "reports/figures/reliability.pdf"
+  }
+}

@@ -1,0 +1,9 @@
+seed: 2026
+data:
+  source: nltk:movie_reviews
+  target: [nltk:product_reviews_1, nltk:product_reviews_2]
+  lexicon: nltk:opinion_lexicon
+analysis:
+  target_budgets: [0, 50, 100, 250, 500, 1000]
+  n_repeats: 10
+  test_frac: 0.5

@@ -1,0 +1,15 @@
+\begin{table}[tbp]
+\centering\small
+\caption{Variance components of a 1-5 lecture rating (crossed students x lecturers)}\label{tab:components}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Component & Variance & Share (\%) & 95\% CI (share) \\
+\midrule
+Student (rater) & 0.125 & 7.0 &  \\
+Lecturer (ratee) & 0.287 & 16.2 & 13.3-18.6 \\
+Residual (student x lecturer, noise) & 1.367 & 76.8 &  \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Unbiased moment (U-statistic) estimators for crossed random effects; interval for the lecturer share from 200 bootstrap resamples of lecturers.\end{minipage}
+\end{table}

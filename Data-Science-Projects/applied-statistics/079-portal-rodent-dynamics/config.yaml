@@ -1,0 +1,8 @@
+seed: 2026
+data:
+  surveys: rd:ratdat/surveys
+  plots: rd:ratdat/plots
+  species: rd:ratdat/species
+analysis:
+  krats: ["DM", "DO", "DS"]
+  periods: [[1977, 1987], [1988, 1996], [1997, 2002]]

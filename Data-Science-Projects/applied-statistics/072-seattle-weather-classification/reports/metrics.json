@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "https://raw.githubusercontent.com/vega/vega-datasets/main/data/seattle-weather.csv"
+      },
+      "analysis": {
+        "test_year": 2015,
+        "n_boot": 1000
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 3.5
+    }
+  },
+  "scalars": {
+    "n_days": {
+      "value": 1461,
+      "text": "1,461",
+      "note": ""
+    },
+    "pct_sun": {
+      "value": 43.80561259411362,
+      "text": "43.8",
+      "note": ""
+    },
+    "pct_rain": {
+      "value": 43.87405886379192,
+      "text": "43.9",
+      "note": ""
+    },
+    "pct_fog": {
+      "value": 6.913073237508556,
+      "text": "6.9",
+      "note": ""
+    },
+    "pct_drizzle": {
+      "value": 3.6276522929500343,
+      "text": "3.6",
+      "note": ""
+    },
+    "pct_snow": {
+      "value": 1.7796030116358659,
+      "text": "1.8",
+      "note": ""
+    },
+    "chi_labels": {
+      "value": 98.61939859716395,
+      "text": "99",
+      "note": ""
+    },
+    "p_labels": {
+      "value": 4.869839965291933e-19,
+      "text": "4.9e-19",
+      "note": ""
+    },
+    "fog_2012": {
+      "value": 5,
+      "text": "5",
+      "note": ""
+    },
+    "drizzle_2012": {
+      "value": 31,
+      "text": "31",
+      "note": ""
+    },
+    "fog_2015": {
+      "value": 52,
+      "text": "52",
+      "note": ""
+    },
+    "drizzle_2015": {
+      "value": 7,
+      "text": "7",
+      "note": ""
+    },
+    "pct_dry_rain": {
+      "value": 6.86427457098284,
+      "text": "7",
+      "note": ""
+    },
+    "fog_recall": {
+      "value": 7.6923076923076925,
+      "text": "8",
+      "note": ""
+    },
+    "fog_as_sun": {
+      "value": 90.38461538461539,
+      "text": "90",
+      "note": ""
+    },
+    "cv_rule": {
+      "value": 84.94182067077344,
+      "text": "84.9",
+      "note": ""
+    },
+    "ho_rule": {
+      "value": 83.83561643835617,
+      "text": "83.8",
+      "note": ""
+    },
+    "bal_rule": {
+      "value": 50.0,
+      "text": "50.0",
+      "note": ""
+    },
+    "cv_lr": {
+      "value": 84.94182067077344,
+      "text": "84.9",
+      "note": ""
+    },
+    "ho_lr": {
+      "value": 83.56164383561644,
+      "text": "83.6",
+      "note": ""
+    },
+    "bal_lr": {
+      "value": 49.82638888888889,
+      "text": "49.8",
+      "note": ""
+    },
+    "cv_gbm": {
+      "value": 84.66803559206024,
+      "text": "84.7",
+      "note": ""
+    },
+    "ho_gbm": {
+      "value": 82.1917808219178,
+      "text": "82.2",
+      "note": ""
+    },
+    "bal_gbm": {
+      "value": 50.341286799620136,
+      "text": "50.3",
+      "note": ""
+    },
+    "dry_majority_2015": {
+      "value": 73.30316742081448,
+      "text": "73",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.058333333333333334,
+      "text": "0.1",
+      "note": ""
+    }
+  },
+  "tables": {
+    "labels": {
+      "caption": "Weather labels by year",
+      "rows": [
+        {
+          "Year": 2012,
+          "sun": 118,
+          "rain": 191,
+          "fog": 5,
+          "drizzle": 31,
+          "snow": 21
+        },
+        {
+          "Year": 2013,
+          "sun": 173,
+          "rain": 158,
+          "fog": 16,
+          "drizzle": 15,
+          "snow": 3
+        },
+        {
+          "Year": 2014,
+          "sun": 187,
+          "rain": 148,
+          "fog": 28,
+          "drizzle": 0,
+          "snow": 2
+        },
+        {
+          "Year": 2015,
+          "sun": 162,
+          "rain": 144,
+          "fog": 52,
+          "drizzle": 7,
+          "snow": 0
+        }
+      ]
+    },
+    "models": {
+      "caption": "Classification of daily weather labels",
+      "rows": [
+        {
+          "Model": "Rule (wet -> rain, cold wet -> snow, else sun)",
+          "Accuracy, random 5-fold CV (%)": 84.9418206708,
+          "Accuracy, 2015 hold-out (%)": 83.8356164384,
+          "Balanced accuracy, 2015 (%)": 50.0,
+          "Macro F1, 2015": 0.4614882507
+        },
+        {
+          "Model": "Multinomial logistic",
+          "Accuracy, random 5-fold CV (%)": 84.9418206708,
+          "Accuracy, 2015 hold-out (%)": 83.5616438356,
+          "Balanced accuracy, 2015 (%)": 49.8263888889,
+          "Macro F1, 2015": 0.3684937364
+        },
+        {
+          "Model": "LightGBM",
+          "Accuracy, random 5-fold CV (%)": 84.6680355921,
+          "Accuracy, 2015 hold-out (%)": 82.1917808219,
+          "Balanced accuracy, 2015 (%)": 50.3412867996,
+          "Macro F1, 2015": 0.3906124858
+        }
+      ]
+    }
+  },
+  "figures": {
+    "labels": "reports/figures/labels.pdf"
+  }
+}

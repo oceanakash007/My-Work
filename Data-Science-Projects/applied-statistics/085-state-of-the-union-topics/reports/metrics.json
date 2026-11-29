@@ -1,0 +1,625 @@
+{
+  "meta": {
+    "synthetic": false,
+    "up_topic": "know, right, want, say",
+    "down_topic": "labor, farm, prices, production",
+    "top_terms": {
+      "program, national, energy, shall": [
+        "program",
+        "national",
+        "energy",
+        "shall",
+        "legislation",
+        "resources",
+        "development",
+        "act"
+      ],
+      "dollars, fiscal, million, billion": [
+        "dollars",
+        "fiscal",
+        "million",
+        "billion",
+        "expenditures",
+        "estimated",
+        "total",
+        "appropriations"
+      ],
+      "children, school, schools, parents": [
+        "children",
+        "school",
+        "schools",
+        "parents",
+        "education",
+        "help",
+        "child",
+        "teachers"
+      ],
+      "percent, rate, crime, inflation": [
+        "percent",
+        "rate",
+        "crime",
+        "inflation",
+        "cut",
+        "half",
+        "increase",
+        "rates"
+      ],
+      "freedom, rights, democracy, free": [
+        "freedom",
+        "rights",
+        "democracy",
+        "free",
+        "human",
+        "equal",
+        "justice",
+        "cause"
+      ],
+      "health, care, insurance, medical": [
+        "health",
+        "care",
+        "insurance",
+        "medical",
+        "coverage",
+        "costs",
+        "medicare",
+        "families"
+      ],
+      "budget, spending, deficit, billion": [
+        "budget",
+        "spending",
+        "deficit",
+        "billion",
+        "balanced",
+        "cut",
+        "federal",
+        "debt"
+      ],
+      "history, today, come, future": [
+        "history",
+        "today",
+        "come",
+        "future",
+        "century",
+        "ago",
+        "life",
+        "better"
+      ],
+      "war, ii, end, cold": [
+        "war",
+        "ii",
+        "end",
+        "cold",
+        "vietnam",
+        "win",
+        "terror",
+        "won"
+      ],
+      "union, state, report, soviet": [
+        "union",
+        "state",
+        "report",
+        "soviet",
+        "message",
+        "good",
+        "house",
+        "chamber"
+      ],
+      "tax, income, taxes, rates": [
+        "tax",
+        "income",
+        "taxes",
+        "rates",
+        "families",
+        "credit",
+        "pay",
+        "plan"
+      ],
+      "work, welfare, reform, hard": [
+        "work",
+        "welfare",
+        "reform",
+        "hard",
+        "support",
+        "jobs",
+        "job",
+        "responsibility"
+      ],
+      "security, social, retirement, benefits": [
+        "security",
+        "social",
+        "retirement",
+        "benefits",
+        "medicare",
+        "workers",
+        "surplus",
+        "programs"
+      ],
+      "federal, local, programs, governments": [
+        "federal",
+        "local",
+        "programs",
+        "governments",
+        "state",
+        "public",
+        "private",
+        "partnership"
+      ],
+      "peace, east, middle, strong": [
+        "peace",
+        "east",
+        "middle",
+        "strong",
+        "continue",
+        "seek",
+        "lasting",
+        "future"
+      ],
+      "labor, farm, prices, production": [
+        "labor",
+        "farm",
+        "prices",
+        "production",
+        "price",
+        "business",
+        "wage",
+        "high"
+      ],
+      "defense, military, forces, nuclear": [
+        "defense",
+        "military",
+        "forces",
+        "nuclear",
+        "weapons",
+        "strength",
+        "armed",
+        "power"
+      ],
+      "economy, economic, jobs, growth": [
+        "economy",
+        "economic",
+        "jobs",
+        "growth",
+        "create",
+        "trade",
+        "growing",
+        "unemployment"
+      ],
+      "nations, free, trade, international": [
+        "nations",
+        "free",
+        "trade",
+        "international",
+        "asia",
+        "europe",
+        "countries",
+        "help"
+      ],
+      "know, right, want, say": [
+        "know",
+        "right",
+        "want",
+        "say",
+        "ask",
+        "thank",
+        "think",
+        "believe"
+      ]
+    },
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "nltk:state_union"
+      },
+      "analysis": {
+        "min_para_words": 30,
+        "min_df": 5,
+        "max_df": 0.3,
+        "extra_stop": [
+          "applause",
+          "ve",
+          "ll",
+          "don",
+          "let",
+          "just",
+          "year",
+          "years",
+          "new",
+          "make",
+          "america",
+          "american",
+          "americans",
+          "nation",
+          "people",
+          "world",
+          "congress",
+          "country",
+          "great",
+          "time",
+          "government",
+          "united",
+          "states",
+          "president",
+          "mr",
+          "speaker",
+          "tonight"
+        ],
+        "k_grid": [
+          6,
+          8,
+          10,
+          12,
+          15,
+          20,
+          25
+        ],
+        "n_seeds": 8,
+        "stab_target": 0.9
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "grid_seconds": 32.71,
+      "total_seconds": 33.9
+    }
+  },
+  "scalars": {
+    "n_addr": {
+      "value": 65,
+      "text": "65",
+      "note": ""
+    },
+    "n_para": {
+      "value": 4683,
+      "text": "4,683",
+      "note": ""
+    },
+    "n_pres": {
+      "value": 11,
+      "text": "11",
+      "note": ""
+    },
+    "n_words": {
+      "value": 399822,
+      "text": "399,822",
+      "note": ""
+    },
+    "year_min": {
+      "value": 1945,
+      "text": "1945",
+      "note": ""
+    },
+    "year_max": {
+      "value": 2006,
+      "text": "2006",
+      "note": ""
+    },
+    "n_terms": {
+      "value": 3873,
+      "text": "3,873",
+      "note": ""
+    },
+    "k": {
+      "value": 20,
+      "text": "20",
+      "note": ""
+    },
+    "n_trend_sig": {
+      "value": 8,
+      "text": "8",
+      "note": ""
+    },
+    "n_party_sig": {
+      "value": 2,
+      "text": "2",
+      "note": ""
+    },
+    "n_stable": {
+      "value": 14,
+      "text": "14",
+      "note": ""
+    },
+    "stab_mean": {
+      "value": 0.9200795037494778,
+      "text": "0.92",
+      "note": ""
+    },
+    "up_slope": {
+      "value": 1.7196786168082305,
+      "text": "+1.7",
+      "note": ""
+    },
+    "down_slope": {
+      "value": -1.648919655653054,
+      "text": "-1.6",
+      "note": ""
+    },
+    "sign_agree": {
+      "value": 89.28571428571429,
+      "text": "89",
+      "note": ""
+    },
+    "slope_corr": {
+      "value": 0.9418006328535543,
+      "text": "0.94",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.565,
+      "text": "0.6",
+      "note": ""
+    }
+  },
+  "tables": {
+    "grid": {
+      "caption": "Topic stability across 8 NMF initialisations",
+      "rows": [
+        {
+          "Topics (k)": 6,
+          "Mean stability": 0.9566055233,
+          "Min stability": 0.8397706697,
+          "Topics with stability of 0.9 or more": 5
+        },
+        {
+          "Topics (k)": 8,
+          "Mean stability": 0.8919285539,
+          "Min stability": 0.6473141795,
+          "Topics with stability of 0.9 or more": 5
+        },
+        {
+          "Topics (k)": 10,
+          "Mean stability": 0.838282693,
+          "Min stability": 0.1815411436,
+          "Topics with stability of 0.9 or more": 5
+        },
+        {
+          "Topics (k)": 12,
+          "Mean stability": 0.8910948628,
+          "Min stability": 0.3451838218,
+          "Topics with stability of 0.9 or more": 9
+        },
+        {
+          "Topics (k)": 15,
+          "Mean stability": 0.9045088195,
+          "Min stability": 0.6852534836,
+          "Topics with stability of 0.9 or more": 8
+        },
+        {
+          "Topics (k)": 20,
+          "Mean stability": 0.9200795037,
+          "Min stability": 0.3683556924,
+          "Topics with stability of 0.9 or more": 14
+        },
+        {
+          "Topics (k)": 25,
+          "Mean stability": 0.8926025203,
+          "Min stability": 0.1054248282,
+          "Topics with stability of 0.9 or more": 18
+        }
+      ]
+    },
+    "topics": {
+      "caption": "The 20 NMF topics: stability, average share of an address, linear trend and party difference",
+      "rows": [
+        {
+          "Topic (top terms)": "labor, farm, prices, production",
+          "Stability": 0.8742686309,
+          "Share (%)": 4.9424900707,
+          "Trend (pp/decade)": -1.6489196557,
+          "q (trend)": 3.5112e-06,
+          "R minus D (pp)": -0.1882423429,
+          "q (party)": 0.8906526596,
+          "Peak decade": "1940s"
+        },
+        {
+          "Topic (top terms)": "nations, free, trade, international",
+          "Stability": 0.9944642295,
+          "Share (%)": 6.8970388397,
+          "Trend (pp/decade)": -1.2008277676,
+          "q (trend)": 1.1986e-06,
+          "R minus D (pp)": -0.2074052886,
+          "q (party)": 0.8906526596,
+          "Peak decade": "1950s"
+        },
+        {
+          "Topic (top terms)": "program, national, energy, shall",
+          "Stability": 0.9699967013,
+          "Share (%)": 3.8130947583,
+          "Trend (pp/decade)": -0.8978947265,
+          "q (trend)": 2.0287e-05,
+          "R minus D (pp)": 1.3240812714,
+          "q (party)": 0.0237450336,
+          "Peak decade": "1950s"
+        },
+        {
+          "Topic (top terms)": "federal, local, programs, governments",
+          "Stability": 0.9951820877,
+          "Share (%)": 5.0722452599,
+          "Trend (pp/decade)": -0.7200990959,
+          "q (trend)": 0.0679751516,
+          "R minus D (pp)": 3.0944072214,
+          "q (party)": 0.0010812922,
+          "Peak decade": "1970s"
+        },
+        {
+          "Topic (top terms)": "peace, east, middle, strong",
+          "Stability": 0.9689837496,
+          "Share (%)": 5.3566547329,
+          "Trend (pp/decade)": -0.5765251465,
+          "q (trend)": 3.5112e-06,
+          "R minus D (pp)": -0.1659687065,
+          "q (party)": 0.8906526596,
+          "Peak decade": "1940s"
+        },
+        {
+          "Topic (top terms)": "defense, military, forces, nuclear",
+          "Stability": 0.9867043515,
+          "Share (%)": 6.5141219679,
+          "Trend (pp/decade)": -0.4623068315,
+          "q (trend)": 0.4777771664,
+          "R minus D (pp)": 1.4916299433,
+          "q (party)": 0.7767750107,
+          "Peak decade": "1950s"
+        },
+        {
+          "Topic (top terms)": "dollars, fiscal, million, billion",
+          "Stability": 0.9960227475,
+          "Share (%)": 2.130941891,
+          "Trend (pp/decade)": -0.432180912,
+          "q (trend)": 1e-10,
+          "R minus D (pp)": -0.0286439536,
+          "q (party)": 0.9315702811,
+          "Peak decade": "1940s"
+        },
+        {
+          "Topic (top terms)": "freedom, rights, democracy, free",
+          "Stability": 0.8551956656,
+          "Share (%)": 6.6511184073,
+          "Trend (pp/decade)": -0.2087250111,
+          "q (trend)": 0.7768351855,
+          "R minus D (pp)": 0.2983342635,
+          "q (party)": 0.8906526596,
+          "Peak decade": "2000s"
+        },
+        {
+          "Topic (top terms)": "war, ii, end, cold",
+          "Stability": 0.7522379442,
+          "Share (%)": 4.1643109192,
+          "Trend (pp/decade)": -0.0135462532,
+          "q (trend)": 0.9758554457,
+          "R minus D (pp)": -0.4728526691,
+          "q (party)": 0.8906526596,
+          "Peak decade": "1940s"
+        },
+        {
+          "Topic (top terms)": "union, state, report, soviet",
+          "Stability": 0.9972883955,
+          "Share (%)": 3.758689285,
+          "Trend (pp/decade)": 0.0049494439,
+          "q (trend)": 0.9758554457,
+          "R minus D (pp)": 1.1878681007,
+          "q (party)": 0.2539074391,
+          "Peak decade": "1970s"
+        },
+        {
+          "Topic (top terms)": "economy, economic, jobs, growth",
+          "Stability": 0.9327755391,
+          "Share (%)": 5.6311211289,
+          "Trend (pp/decade)": 0.059932244,
+          "q (trend)": 0.7768351855,
+          "R minus D (pp)": 0.529785958,
+          "q (party)": 0.8906526596,
+          "Peak decade": "1980s"
+        },
+        {
+          "Topic (top terms)": "history, today, come, future",
+          "Stability": 0.3683556924,
+          "Share (%)": 9.4230903793,
+          "Trend (pp/decade)": 0.2404044988,
+          "q (trend)": 0.6871979757,
+          "R minus D (pp)": 0.6441097521,
+          "q (party)": 0.8906526596,
+          "Peak decade": "1970s"
+        },
+        {
+          "Topic (top terms)": "percent, rate, crime, inflation",
+          "Stability": 0.8652054612,
+          "Share (%)": 3.4032513964,
+          "Trend (pp/decade)": 0.3237163022,
+          "q (trend)": 0.1817582755,
+          "R minus D (pp)": -0.4503073374,
+          "q (party)": 0.8906526596,
+          "Peak decade": "1980s"
+        },
+        {
+          "Topic (top terms)": "security, social, retirement, benefits",
+          "Stability": 0.9997109496,
+          "Share (%)": 3.5719474684,
+          "Trend (pp/decade)": 0.3393176084,
+          "q (trend)": 0.3013872319,
+          "R minus D (pp)": 0.4086167098,
+          "q (party)": 0.8906526596,
+          "Peak decade": "2000s"
+        },
+        {
+          "Topic (top terms)": "tax, income, taxes, rates",
+          "Stability": 0.9921229229,
+          "Share (%)": 3.2541581635,
+          "Trend (pp/decade)": 0.3442556494,
+          "q (trend)": 0.0002903811,
+          "R minus D (pp)": 0.265254151,
+          "q (party)": 0.8906526596,
+          "Peak decade": "1980s"
+        },
+        {
+          "Topic (top terms)": "health, care, insurance, medical",
+          "Stability": 0.9997085951,
+          "Share (%)": 2.6057437519,
+          "Trend (pp/decade)": 0.3954017153,
+          "q (trend)": 0.0574292277,
+          "R minus D (pp)": -0.937478902,
+          "q (party)": 0.3800154323,
+          "Peak decade": "2000s"
+        },
+        {
+          "Topic (top terms)": "budget, spending, deficit, billion",
+          "Stability": 0.9996077661,
+          "Share (%)": 3.585709778,
+          "Trend (pp/decade)": 0.51548198,
+          "q (trend)": 0.0574292277,
+          "R minus D (pp)": 0.8630400176,
+          "q (party)": 0.3800154323,
+          "Peak decade": "1980s"
+        },
+        {
+          "Topic (top terms)": "work, welfare, reform, hard",
+          "Stability": 0.9975841389,
+          "Share (%)": 5.0208236839,
+          "Trend (pp/decade)": 0.7890388142,
+          "q (trend)": 0.065328094,
+          "R minus D (pp)": -2.1991163353,
+          "q (party)": 0.093734013,
+          "Peak decade": "1990s"
+        },
+        {
+          "Topic (top terms)": "children, school, schools, parents",
+          "Stability": 0.9983158718,
+          "Share (%)": 5.4653307203,
+          "Trend (pp/decade)": 1.428848527,
+          "q (trend)": 0.0036015756,
+          "R minus D (pp)": -2.8407306738,
+          "q (party)": 0.1435904863,
+          "Peak decade": "1990s"
+        },
+        {
+          "Topic (top terms)": "know, right, want, say",
+          "Stability": 0.8578586346,
+          "Share (%)": 8.7381173975,
+          "Trend (pp/decade)": 1.7196786168,
+          "q (trend)": 0.0017678857,
+          "R minus D (pp)": -2.6163811796,
+          "q (party)": 0.1966811927,
+          "Peak decade": "1990s"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "heat": "reports/figures/heat.pdf"
+  }
+}

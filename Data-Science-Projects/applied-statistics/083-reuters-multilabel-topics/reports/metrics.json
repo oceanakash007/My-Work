@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "nltk:reuters"
+      },
+      "analysis": {
+        "C": 1.0,
+        "min_train_docs": 1
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "fit_seconds": 7.9,
+      "total_seconds": 17.5
+    }
+  },
+  "scalars": {
+    "n_train": {
+      "value": 7769,
+      "text": "7,769",
+      "note": ""
+    },
+    "n_test": {
+      "value": 3019,
+      "text": "3,019",
+      "note": ""
+    },
+    "n_labels": {
+      "value": 90,
+      "text": "90",
+      "note": ""
+    },
+    "cardinality": {
+      "value": 1.2336208006178402,
+      "text": "1.23",
+      "note": ""
+    },
+    "top10_share": {
+      "value": 75.04173622704508,
+      "text": "75",
+      "note": ""
+    },
+    "n_rare": {
+      "value": 30,
+      "text": "30",
+      "note": ""
+    },
+    "micro_def": {
+      "value": 0.8549640709781493,
+      "text": "0.855",
+      "note": ""
+    },
+    "macro_def": {
+      "value": 0.3775586013702567,
+      "text": "0.378",
+      "note": ""
+    },
+    "empty_def": {
+      "value": 9.70520039748261,
+      "text": "9.7",
+      "note": ""
+    },
+    "micro_tuned": {
+      "value": 0.8350451676772677,
+      "text": "0.835",
+      "note": ""
+    },
+    "macro_tuned": {
+      "value": 0.5357530354280456,
+      "text": "0.536",
+      "note": ""
+    },
+    "empty_tuned": {
+      "value": 1.4574362371646241,
+      "text": "1.5",
+      "note": ""
+    },
+    "micro_one": {
+      "value": 0.8381538461538461,
+      "text": "0.838",
+      "note": ""
+    },
+    "macro_one": {
+      "value": 0.5397735073640348,
+      "text": "0.540",
+      "note": ""
+    },
+    "empty_one": {
+      "value": 0.0,
+      "text": "0.0",
+      "note": ""
+    },
+    "rho_freq_f1": {
+      "value": 0.8303021364991938,
+      "text": "0.83",
+      "note": ""
+    },
+    "f1_rare_def": {
+      "value": 0.02952380952380952,
+      "text": "0.03",
+      "note": ""
+    },
+    "f1_rare_tun": {
+      "value": 0.22583086917389245,
+      "text": "0.23",
+      "note": ""
+    },
+    "f1_common": {
+      "value": 0.8654125585331028,
+      "text": "0.87",
+      "note": ""
+    },
+    "n_zero_f1": {
+      "value": 37,
+      "text": "37",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.2916666666666667,
+      "text": "0.3",
+      "note": ""
+    }
+  },
+  "tables": {
+    "rules": {
+      "caption": "One-vs-rest linear SVM on Reuters-21578 ModApte (90 categories, 3,019 test documents)",
+      "rows": [
+        {
+          "Decision rule": "Default threshold (0)",
+          "Micro-F1": 0.854964071,
+          "Macro-F1": 0.3775586014,
+          "Documents with no label (%)": 9.7052003975
+        },
+        {
+          "Decision rule": "Per-label tuned thresholds",
+          "Micro-F1": 0.8350451677,
+          "Macro-F1": 0.5357530354,
+          "Documents with no label (%)": 1.4574362372
+        },
+        {
+          "Decision rule": "Tuned + at least one label",
+          "Micro-F1": 0.8381538462,
+          "Macro-F1": 0.5397735074,
+          "Documents with no label (%)": 0.0
+        }
+      ]
+    },
+    "freq": {
+      "caption": "Per-label F1 by label frequency",
+      "rows": [
+        {
+          "Training documents per label": "1-9",
+          "Labels": 30,
+          "Mean F1 (default)": 0.0295238095,
+          "Mean F1 (tuned)": 0.2258308692
+        },
+        {
+          "Training documents per label": "10-49",
+          "Labels": 34,
+          "Mean F1 (default)": 0.4008514267,
+          "Mean F1 (tuned)": 0.6049945179
+        },
+        {
+          "Training documents per label": "50-199",
+          "Labels": 18,
+          "Mean F1 (default)": 0.6967950478,
+          "Mean F1 (tuned)": 0.7733450672
+        },
+        {
+          "Training documents per label": "200+",
+          "Labels": 8,
+          "Mean F1 (default)": 0.8654125585,
+          "Mean F1 (tuned)": 0.8691027869
+        }
+      ]
+    }
+  },
+  "figures": {
+    "freq": "reports/figures/freq.pdf"
+  }
+}

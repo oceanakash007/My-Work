@@ -1,0 +1,10 @@
+{
+  "rd:agridat/lee.potatoblight": {
+    "bytes": 540225,
+    "documentation": "https://vincentarelbundock.github.io/Rdatasets/doc/agridat/lee.potatoblight.html",
+    "file": "raw/agridat__lee.potatoblight.csv",
+    "retrieved_utc": "2026-11-28T22:23:08Z",
+    "sha256": "3d0750f503b551e439e77aaadf437780b673f08a5c508c86e7b2b3a1029c2c27",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/agridat/lee.potatoblight.csv"
+  }
+}

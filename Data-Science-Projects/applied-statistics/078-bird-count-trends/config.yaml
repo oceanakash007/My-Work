@@ -1,0 +1,7 @@
+seed: 2026
+data:
+  source: rd:bayesrules/bird_counts
+analysis:
+  start: 1970
+  min_years_present: 15
+  fdr: 0.05

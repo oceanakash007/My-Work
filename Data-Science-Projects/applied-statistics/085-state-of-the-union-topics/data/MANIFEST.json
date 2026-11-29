@@ -1,0 +1,10 @@
+{
+  "nltk:state_union": {
+    "bytes": 808757,
+    "documentation": null,
+    "file": "raw/nltk__state_union.zip",
+    "retrieved_utc": "2026-11-28T22:33:23Z",
+    "sha256": "366c1dc82b2abf896f42b2ec50ba802a0141a29f75d29ca48a7a243ce5bfbe8d",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/state_union.zip"
+  }
+}

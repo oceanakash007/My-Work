@@ -1,0 +1,496 @@
+{
+  "meta": {
+    "synthetic": false,
+    "top_full_pos": [
+      "w::)",
+      "c:) ",
+      "w::d",
+      "c::)",
+      "c: :)",
+      "w::-)",
+      "c::) ",
+      "c: :) ",
+      "w::p",
+      "c::d",
+      "c::d ",
+      "c: :d",
+      "c::-)",
+      "c:-)",
+      "c: :d "
+    ],
+    "top_full_neg": [
+      "w::(",
+      "c:( ",
+      "c::(",
+      "c: :(",
+      "c::( ",
+      "c: :( ",
+      "w::-(",
+      "c:((",
+      "w::((",
+      "c:-(",
+      "c::-(",
+      "c: :-(",
+      "c:-( ",
+      "c::-( ",
+      "w::( url"
+    ],
+    "top_strip_pos": [
+      "c:! ",
+      "c: #",
+      "w:: )",
+      "w:you",
+      "w:can't wait",
+      "w:nice",
+      "w:why not",
+      "w:love",
+      "w:great",
+      "w:you can",
+      "w:happy",
+      "w:hello",
+      "w:you too",
+      "w:an",
+      "w:hi"
+    ],
+    "top_strip_neg": [
+      "w:sad",
+      "w:(",
+      "w:miss",
+      "w:come back",
+      "w:oh no",
+      "w:followed me",
+      "w:love you",
+      "w:: (",
+      "c:sad",
+      "w:sorry",
+      "c:miss",
+      "c:iss",
+      "w:&gt;",
+      "w:follow me",
+      "w:why"
+    ],
+    "top_np_pos": [
+      "c: #",
+      "w:nice",
+      "w:can't wait",
+      "w:why not",
+      "w:be up",
+      "w:happy",
+      "w:you",
+      "w:glad"
+    ],
+    "top_np_neg": [
+      "w:sad",
+      "w:followed me",
+      "w:miss",
+      "w:why",
+      "w:oh no",
+      "w:come back",
+      "w:sorry",
+      "w:follow me"
+    ],
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "nltk:twitter_samples"
+      },
+      "analysis": {
+        "folds": 5,
+        "C": 4.0,
+        "n_top": 15
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "cv_seconds": 19.5,
+      "transfer_seconds": 21.85,
+      "total_seconds": 49.7
+    }
+  },
+  "scalars": {
+    "n_tweets": {
+      "value": 10000,
+      "text": "10,000",
+      "note": ""
+    },
+    "pos_pe": {
+      "value": 99.2,
+      "text": "99.2",
+      "note": ""
+    },
+    "neg_ne": {
+      "value": 99.11999999999999,
+      "text": "99.1",
+      "note": ""
+    },
+    "pos_none": {
+      "value": 0.8,
+      "text": "0.8",
+      "note": ""
+    },
+    "neg_none": {
+      "value": 0.86,
+      "text": "0.9",
+      "note": ""
+    },
+    "rule_cov": {
+      "value": 98.16,
+      "text": "98.2",
+      "note": ""
+    },
+    "rule_acc": {
+      "value": 99.98981255093724,
+      "text": "100.0",
+      "note": ""
+    },
+    "follow_pos": {
+      "value": 7.84,
+      "text": "7.8",
+      "note": ""
+    },
+    "follow_neg": {
+      "value": 3.54,
+      "text": "3.5",
+      "note": ""
+    },
+    "n_dup": {
+      "value": 527,
+      "text": "527",
+      "note": ""
+    },
+    "cv_np": {
+      "value": 77.37,
+      "text": "77.4",
+      "note": ""
+    },
+    "cv_np_lo": {
+      "value": 76.53944602691385,
+      "text": "76.5",
+      "note": ""
+    },
+    "cv_np_hi": {
+      "value": 78.17953313005322,
+      "text": "78.2",
+      "note": ""
+    },
+    "cv_np_ci": {
+      "value": null,
+      "text": "77.4 (95% CI 76.5 to 78.2)",
+      "note": ""
+    },
+    "cv_full": {
+      "value": 99.81,
+      "text": "99.8",
+      "note": ""
+    },
+    "cv_full_lo": {
+      "value": 99.70341811238531,
+      "text": "99.7",
+      "note": ""
+    },
+    "cv_full_hi": {
+      "value": 99.87832656457957,
+      "text": "99.9",
+      "note": ""
+    },
+    "cv_full_ci": {
+      "value": null,
+      "text": "99.8 (95% CI 99.7 to 99.9)",
+      "note": ""
+    },
+    "cv_strip": {
+      "value": 77.64999999999999,
+      "text": "77.6",
+      "note": ""
+    },
+    "cv_strip_lo": {
+      "value": 76.82295217089722,
+      "text": "76.8",
+      "note": ""
+    },
+    "cv_strip_hi": {
+      "value": 78.45581193908227,
+      "text": "78.5",
+      "note": ""
+    },
+    "cv_strip_ci": {
+      "value": null,
+      "text": "77.6 (95% CI 76.8 to 78.5)",
+      "note": ""
+    },
+    "cv_cross": {
+      "value": 75.12,
+      "text": "75.1",
+      "note": ""
+    },
+    "cv_cross_lo": {
+      "value": 74.26311878428523,
+      "text": "74.3",
+      "note": ""
+    },
+    "cv_cross_hi": {
+      "value": 75.95758842883177,
+      "text": "76.0",
+      "note": ""
+    },
+    "cv_cross_ci": {
+      "value": null,
+      "text": "75.1 (95% CI 74.3 to 76.0)",
+      "note": ""
+    },
+    "lex_cov": {
+      "value": 45.5,
+      "text": "45.5",
+      "note": ""
+    },
+    "lex_acc_cov": {
+      "value": 74.52747252747253,
+      "text": "74.5",
+      "note": ""
+    },
+    "n_sent": {
+      "value": 10662,
+      "text": "10,662",
+      "note": ""
+    },
+    "tr_full": {
+      "value": 57.89720502719939,
+      "text": "57.9",
+      "note": ""
+    },
+    "tr_full_lo": {
+      "value": 56.9573494535067,
+      "text": "57.0",
+      "note": ""
+    },
+    "tr_full_hi": {
+      "value": 58.83137180408256,
+      "text": "58.8",
+      "note": ""
+    },
+    "tr_full_ci": {
+      "value": null,
+      "text": "57.9 (95% CI 57.0 to 58.8)",
+      "note": ""
+    },
+    "tr_strip": {
+      "value": 57.26880510223222,
+      "text": "57.3",
+      "note": ""
+    },
+    "tr_strip_lo": {
+      "value": 56.32734662906608,
+      "text": "56.3",
+      "note": ""
+    },
+    "tr_strip_hi": {
+      "value": 58.20502745006893,
+      "text": "58.2",
+      "note": ""
+    },
+    "tr_strip_ci": {
+      "value": null,
+      "text": "57.3 (95% CI 56.3 to 58.2)",
+      "note": ""
+    },
+    "tr_np": {
+      "value": 57.37197523916714,
+      "text": "57.4",
+      "note": ""
+    },
+    "tr_np_lo": {
+      "value": 56.430769290082715,
+      "text": "56.4",
+      "note": ""
+    },
+    "tr_np_hi": {
+      "value": 58.30787074372391,
+      "text": "58.3",
+      "note": ""
+    },
+    "tr_np_ci": {
+      "value": null,
+      "text": "57.4 (95% CI 56.4 to 58.3)",
+      "note": ""
+    },
+    "tr_in": {
+      "value": 78.93453385856311,
+      "text": "78.9",
+      "note": ""
+    },
+    "tr_in_lo": {
+      "value": 78.15015508272003,
+      "text": "78.2",
+      "note": ""
+    },
+    "tr_in_hi": {
+      "value": 79.69806947744968,
+      "text": "79.7",
+      "note": ""
+    },
+    "tr_in_ci": {
+      "value": null,
+      "text": "78.9 (95% CI 78.2 to 79.7)",
+      "note": ""
+    },
+    "tr_lex": {
+      "value": 63.84355655599324,
+      "text": "63.8",
+      "note": ""
+    },
+    "tr_lex_lo": {
+      "value": 62.926735140840485,
+      "text": "62.9",
+      "note": ""
+    },
+    "tr_lex_hi": {
+      "value": 64.75040568600245,
+      "text": "64.8",
+      "note": ""
+    },
+    "tr_lex_ci": {
+      "value": null,
+      "text": "63.8 (95% CI 62.9 to 64.8)",
+      "note": ""
+    },
+    "top_emo": {
+      "value": 30,
+      "text": "30",
+      "note": ""
+    },
+    "n_top_all": {
+      "value": 30,
+      "text": "30",
+      "note": ""
+    },
+    "top_emo_strip": {
+      "value": 4,
+      "text": "4",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.8283333333333334,
+      "text": "0.8",
+      "note": ""
+    }
+  },
+  "tables": {
+    "audit": {
+      "caption": "Emoticons in the two label classes",
+      "rows": [
+        {
+          "Label": "Positive",
+          "Tweets": 5000,
+          "Positive emoticon (%)": 99.2,
+          "Negative emoticon (%)": 0.58,
+          "No emoticon detected (%)": 0.8,
+          "Empty after stripping (%)": 0.0
+        },
+        {
+          "Label": "Negative",
+          "Tweets": 5000,
+          "Positive emoticon (%)": 1.46,
+          "Negative emoticon (%)": 99.12,
+          "No emoticon detected (%)": 0.86,
+          "Empty after stripping (%)": 0.0
+        }
+      ]
+    },
+    "acc": {
+      "caption": "Accuracy of word and character n-gram logistic regression under different training and test conditions",
+      "rows": [
+        {
+          "Evaluation": "Tweets, 5-fold CV",
+          "Training text": "Full",
+          "Test text": "Full",
+          "n": 10000,
+          "Accuracy (%)": 99.81,
+          "95% CI": "99.7--99.9"
+        },
+        {
+          "Evaluation": "Tweets, 5-fold CV",
+          "Training text": "Emoticons removed",
+          "Test text": "Emoticons removed",
+          "n": 10000,
+          "Accuracy (%)": 77.65,
+          "95% CI": "76.8--78.5"
+        },
+        {
+          "Evaluation": "Tweets, 5-fold CV",
+          "Training text": "Emoticons and punctuation removed",
+          "Test text": "Emoticons and punctuation removed",
+          "n": 10000,
+          "Accuracy (%)": 77.37,
+          "95% CI": "76.5--78.2"
+        },
+        {
+          "Evaluation": "Tweets, 5-fold CV",
+          "Training text": "Full",
+          "Test text": "Emoticons removed",
+          "n": 10000,
+          "Accuracy (%)": 75.12,
+          "95% CI": "74.3--76.0"
+        },
+        {
+          "Evaluation": "Movie-review sentences",
+          "Training text": "Full tweets",
+          "Test text": "Sentences",
+          "n": 10662,
+          "Accuracy (%)": 57.8972050272,
+          "95% CI": "57.0--58.8"
+        },
+        {
+          "Evaluation": "Movie-review sentences",
+          "Training text": "Tweets, emoticons removed",
+          "Test text": "Sentences",
+          "n": 10662,
+          "Accuracy (%)": 57.2688051022,
+          "95% CI": "56.3--58.2"
+        },
+        {
+          "Evaluation": "Movie-review sentences",
+          "Training text": "Tweets, emoticons and punctuation removed",
+          "Test text": "Sentences, punctuation removed",
+          "n": 10662,
+          "Accuracy (%)": 57.3719752392,
+          "95% CI": "56.4--58.3"
+        },
+        {
+          "Evaluation": "Movie-review sentences",
+          "Training text": "Sentences (5-fold CV)",
+          "Test text": "Sentences",
+          "n": 10662,
+          "Accuracy (%)": 78.9345338586,
+          "95% CI": "78.2--79.7"
+        },
+        {
+          "Evaluation": "Movie-review sentences",
+          "Training text": "Opinion lexicon (no training)",
+          "Test text": "Sentences",
+          "n": 10662,
+          "Accuracy (%)": 63.843556556,
+          "95% CI": "62.9--64.8"
+        }
+      ]
+    }
+  },
+  "figures": {
+    "acc": "reports/figures/acc.pdf"
+  }
+}

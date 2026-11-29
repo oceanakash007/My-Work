@@ -1,0 +1,6 @@
+seed: 2026
+data:
+  source: https://raw.githubusercontent.com/vega/vega-datasets/main/data/seattle-weather.csv
+analysis:
+  test_year: 2015
+  n_boot: 1000

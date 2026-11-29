@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "synthetic": false,
+    "config": {
+      "seed": 2026,
+      "data": {
+        "source": "rd:openintro/birds"
+      },
+      "analysis": {
+        "test_from": 1997,
+        "lightgbm": {
+          "n_estimators": 300,
+          "learning_rate": 0.03,
+          "num_leaves": 31,
+          "min_child_samples": 30,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "n_jobs": 2,
+          "verbose": -1
+        }
+      }
+    },
+    "versions": {
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "numpy": "2.5.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "lightgbm": "4.7.0",
+      "lifelines": "0.30.3",
+      "sksurv": "0.28.0",
+      "linearmodels": "7.1",
+      "arch": "9.0.0",
+      "hmmlearn": "0.3.3",
+      "nltk": "3.10.4",
+      "matplotlib": "3.11.2"
+    },
+    "timing": {
+      "total_seconds": 2.2
+    }
+  },
+  "scalars": {
+    "n": {
+      "value": 19302,
+      "text": "19,302",
+      "note": ""
+    },
+    "pct_disrupted": {
+      "value": 10.221738679929542,
+      "text": "10.2",
+      "note": ""
+    },
+    "n_precautionary": {
+      "value": 965,
+      "text": "965",
+      "note": ""
+    },
+    "n_aborted": {
+      "value": 544,
+      "text": "544",
+      "note": ""
+    },
+    "n_other": {
+      "value": 348,
+      "text": "348",
+      "note": ""
+    },
+    "n_engine": {
+      "value": 116,
+      "text": "116",
+      "note": ""
+    },
+    "n_model": {
+      "value": 12161,
+      "text": "12,161",
+      "note": ""
+    },
+    "or_large": {
+      "value": 4.564215190018185,
+      "text": "4.56",
+      "note": ""
+    },
+    "orci_large": {
+      "value": "3.72-5.59",
+      "text": "3.72-5.59",
+      "note": ""
+    },
+    "or_medium": {
+      "value": 1.8174900430195944,
+      "text": "1.82",
+      "note": ""
+    },
+    "orci_medium": {
+      "value": "1.57-2.10",
+      "text": "1.57-2.10",
+      "note": ""
+    },
+    "or_takeoff": {
+      "value": 24.973421271903867,
+      "text": "24.97",
+      "note": ""
+    },
+    "orci_takeoff": {
+      "value": "17.50-35.65",
+      "text": "17.50-35.65",
+      "note": ""
+    },
+    "or_flock": {
+      "value": 6.7800276118173235,
+      "text": "6.78",
+      "note": ""
+    },
+    "orci_flock": {
+      "value": "4.47-10.28",
+      "text": "4.47-10.28",
+      "note": ""
+    },
+    "or_flocktwo": {
+      "value": 1.6504698068781023,
+      "text": "1.65",
+      "note": ""
+    },
+    "orci_flocktwo": {
+      "value": "1.42-1.92",
+      "text": "1.42-1.92",
+      "note": ""
+    },
+    "or_climb": {
+      "value": 8.731323093116494,
+      "text": "8.73",
+      "note": ""
+    },
+    "orci_climb": {
+      "value": "7.11-10.72",
+      "text": "7.11-10.72",
+      "note": ""
+    },
+    "rate_takeoff": {
+      "value": 25.377015080603226,
+      "text": "25",
+      "note": ""
+    },
+    "rate_approach": {
+      "value": 3.068450039339103,
+      "text": "3",
+      "note": ""
+    },
+    "n_test": {
+      "value": 2014,
+      "text": "2,014",
+      "note": ""
+    },
+    "auc_lr": {
+      "value": 0.8474642863449349,
+      "text": "0.847",
+      "note": ""
+    },
+    "auc_gbm": {
+      "value": 0.8558541258321415,
+      "text": "0.856",
+      "note": ""
+    },
+    "bss_lr": {
+      "value": 21.156643407997887,
+      "text": "21.2",
+      "note": ""
+    },
+    "bss_gbm": {
+      "value": 23.058476385952474,
+      "text": "23.1",
+      "note": ""
+    },
+    "capture_top10": {
+      "value": 39.92248062015504,
+      "text": "40",
+      "note": ""
+    },
+    "runtime_min": {
+      "value": 0.03666666666666667,
+      "text": "0.0",
+      "note": ""
+    }
+  },
+  "tables": {
+    "odds": {
+      "caption": "Factors associated with flight disruption after a strike (n = 12,161)",
+      "rows": [
+        {
+          "Factor": "Phase: Climb",
+          "Odds ratio": 8.7313230931,
+          "95% CI": "7.11-10.72",
+          "p": 2.737903283e-95
+        },
+        {
+          "Factor": "Phase: Descent",
+          "Odds ratio": 1.5206605838,
+          "95% CI": "0.94-2.46",
+          "p": 0.0879779633
+        },
+        {
+          "Factor": "Phase: En Route",
+          "Odds ratio": 5.6350689896,
+          "95% CI": "4.02-7.90",
+          "p": 1.214362566e-23
+        },
+        {
+          "Factor": "Phase: Landing Roll",
+          "Odds ratio": 1.4949504198,
+          "95% CI": "0.96-2.32",
+          "p": 0.0741201384
+        },
+        {
+          "Factor": "Phase: Take-off run",
+          "Odds ratio": 24.9734212719,
+          "95% CI": "17.50-35.65",
+          "p": 2.784104089e-70
+        },
+        {
+          "Factor": "Phase: Taxi",
+          "Odds ratio": 2.2826820298,
+          "95% CI": "0.50-10.43",
+          "p": 0.2871126026
+        },
+        {
+          "Factor": "Bird size: large",
+          "Odds ratio": 4.56421519,
+          "95% CI": "3.72-5.59",
+          "p": 1.842012087e-48
+        },
+        {
+          "Factor": "Bird size: medium",
+          "Odds ratio": 1.817490043,
+          "95% CI": "1.57-2.10",
+          "p": 9.721706431e-16
+        },
+        {
+          "Factor": "Birds struck: 11-100",
+          "Odds ratio": 6.7800276118,
+          "95% CI": "4.47-10.28",
+          "p": 2.054552363e-19
+        },
+        {
+          "Factor": "Birds struck: 2-10",
+          "Odds ratio": 1.6504698069,
+          "95% CI": "1.42-1.92",
+          "p": 0.0
+        },
+        {
+          "Factor": "Birds struck: Over 100",
+          "Odds ratio": 10.3968822127,
+          "95% CI": "2.72-39.77",
+          "p": 0.0006249846
+        },
+        {
+          "Factor": "Aircraft mass class: 1",
+          "Odds ratio": 2.5602976451,
+          "95% CI": "1.96-3.34",
+          "p": 0.0
+        },
+        {
+          "Factor": "Aircraft mass class: 2",
+          "Odds ratio": 2.3123711669,
+          "95% CI": "1.87-2.86",
+          "p": 0.0
+        },
+        {
+          "Factor": "Aircraft mass class: 3",
+          "Odds ratio": 2.0573975249,
+          "95% CI": "1.71-2.48",
+          "p": 0.0
+        },
+        {
+          "Factor": "Aircraft mass class: 5",
+          "Odds ratio": 2.6789772048,
+          "95% CI": "1.53-4.68",
+          "p": 0.0005420971
+        },
+        {
+          "Factor": "log(1 + height, ft)",
+          "Odds ratio": 1.1572484849,
+          "95% CI": "1.09-1.23",
+          "p": 1.1418e-06
+        },
+        {
+          "Factor": "Speed (per 100 kt)",
+          "Odds ratio": 0.4389655899,
+          "95% CI": "0.34-0.57",
+          "p": 4e-10
+        }
+      ]
+    }
+  },
+  "figures": {
+    "rates": "reports/figures/rates.pdf"
+  }
+}

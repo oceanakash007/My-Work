@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\input{dsr-preamble.tex}
+\input{generated/macros.tex}
+
+\title{Growth without emissions? A Kaya--LMDI decomposition of global CO\textsubscript{2} and absolute decoupling across countries, 1990--2022}
+\author[1]{[Author name]}
+\affil[1]{[Department, Institution, City, Country]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Climate targets require emissions to fall while economies grow. We quantify the drivers of global CO\textsubscript{2} change and identify countries that have absolutely decoupled emissions from GDP.
+
+\noindent\textbf{Methods.} Using Our World in Data series, global fossil and industry CO\textsubscript{2} change from 1990 to 2022 was decomposed into population, GDP per person, energy intensity and carbon intensity with the additive log-mean Divisia index (LMDI-I). For \RNCountries{} countries with at least one million people and complete data, we classified absolute decoupling between 2005 and 2022 using territorial and consumption-based emissions.
+
+\noindent\textbf{Results.} World emissions rose from \RWorldCoTwoStart{} to \RWorldCoTwoEnd{} Gt (\RWorldChg{} Gt). Rising GDP per person contributed \RWorldAff{} Gt and population \RWorldPop{} Gt, offset by falling energy intensity (\RWorldEi{} Gt) and, to a much smaller extent, carbon intensity (\RWorldCi{} Gt). Between 2005 and 2022, \RNAbsTerr{} countries cut territorial emissions while growing, \RNAbsCons{} cut consumption-based emissions, and \RNBoth{} did both; decoupled countries accounted for \RShareCoTwoDecoupled\% of 2022 emissions in the sample.
+
+\noindent\textbf{Conclusions.} Absolute decoupling is real and not an artefact of offshoring for most countries achieving it, but it covers a minority of emissions, and global decarbonisation of energy has barely begun to offset growth.
+\end{abstract}
+
+\keywords{CO2 emissions; decoupling; Kaya identity; LMDI; energy intensity; carbon intensity; consumption-based emissions}
+
+\section{Introduction}
+
+The Kaya identity expresses emissions as the product of population, GDP per person, energy per unit GDP and CO\textsubscript{2} per unit energy \citep{kaya1990impact}; the LMDI method decomposes changes exactly into these factors \citep{ang2005lmdi}. Whether economic growth can be absolutely decoupled from emissions is debated \citep{haberl2020systematic}, and territorial reductions may be offset by imports \citep{peters2011growth}. We provide an updated decomposition and decoupling census.
+
+\section{Methods}
+
+Data were the Our World in Data CO\textsubscript{2} dataset \citep{owid2024co2}: territorial fossil and industry CO\textsubscript{2}, consumption-based CO\textsubscript{2}, GDP (constant international dollars), population and primary energy, with GDP available to 2022. The change in emissions between two years was decomposed as $\Delta C = \sum_k L(C_1, C_0)\ln(f_{k,1}/f_{k,0})$, where $L$ is the logarithmic mean and $f_k$ the Kaya factors; contributions sum exactly to $\Delta C$. A country absolutely decoupled if GDP grew and emissions fell between 2005 and 2022. For the twelve largest emitters we report the factor with the largest negative contribution. Analyses used Python.
+
+\section{Results}
+
+\input{generated/world.tex}
+
+Globally, affluence was the dominant upward driver in every period, and reductions in energy intensity the main offset; carbon intensity contributed little, rising in 2000--2010 and falling most in 2010--2022 (Table~\ref{tab:world}; Figure~\ref{fig:dc}, left).
+
+\input{generated/countries.tex}
+
+Across countries, decoupling was concentrated among high-income economies (Table~\ref{tab:countries}; Figure~\ref{fig:dc}, right); most decoupled on both territorial and consumption bases, so the reductions were not merely outsourced. Large emerging economies continued to increase emissions rapidly, although their emissions grew more slowly than GDP.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{decoupling}
+\caption{Left: LMDI contributions to the change in world CO\textsubscript{2}. Right: GDP growth against territorial emission change, 2005--2022; blue points decoupled absolutely, point size proportional to 2022 emissions.}
+\label{fig:dc}
+\end{figure}
+
+\section{Discussion}
+
+Energy efficiency has done most of the work against emissions, while switching to low-carbon energy has contributed little at the global scale until recently. Absolute decoupling is achievable and robust to consumption accounting, but the countries achieving it emit about a quarter of the total and their reduction rates are far from those required by climate targets. Limitations: GDP and consumption-based emissions are modelled estimates; land-use emissions are excluded; primary-energy accounting conventions affect the split between energy and carbon intensity; and the 2005--2022 window includes the 2008 and 2020 shocks.
+
+\section{Conclusions}
+
+Global emissions growth since 1990 reflects rising prosperity only partly offset by efficiency. Decoupling is real in a minority of countries and must spread, and deepen, for emissions to fall.
+
+\section*{Declarations}
+
+\noindent\textbf{Data availability.} Our World in Data CO\textsubscript{2} dataset (GitHub \texttt{owid/co2-data}); download URL and SHA-256 checksum are recorded by the analysis code.
+
+\noindent\textbf{Code availability.} All code and tests are provided in the accompanying repository.
+
+\noindent\textbf{Ethics.} Public aggregate data.
+
+\noindent\textbf{Funding.} [State funding, or ``None''.]
+
+\noindent\textbf{Competing interests.} [Declare, or state ``None''.]
+
+\noindent\textbf{Use of generative AI.} The analysis code and an initial draft of this manuscript were prepared with the assistance of an AI system (Claude, Anthropic). The authors reviewed and verified all content, including every reference, and take full responsibility for it. [Adapt to the target journal's policy.]
+
+\bibliography{refs}
+
+\end{document}
