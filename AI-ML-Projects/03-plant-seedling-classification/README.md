@@ -4,6 +4,23 @@
 
 Classifies images of 12 plant-seedling species. The same image data is used to compare a Support Vector Machine, a fully connected neural network and a convolutional neural network. In this run the CNN reached about 87% accuracy, compared with about 56% for the DNN and 45% for the SVM.
 
+## Pipeline
+
+```mermaid
+flowchart LR
+  A["Public data"]
+  B["Image preprocessing and resizing"]
+  C["SVM on flattened pixels"]
+  D["Dense neural network (Keras)"]
+  E["Evaluate"]
+  F["Results"]
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E --> F
+```
+
 ## Techniques
 
 - Image preprocessing and resizing

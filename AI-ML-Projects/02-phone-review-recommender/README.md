@@ -4,6 +4,24 @@
 
 Builds product recommendations from about a million mobile-phone ratings. Covers popularity-based recommendations, collaborative filtering with SVD and KNN (user- and item-based), RMSE evaluation, cross-validation, grid-search tuning and top-5 recommendations per user.
 
+## Pipeline
+
+```mermaid
+flowchart LR
+  A["Public data"]
+  B["Popularity-based recommender"]
+  C["Collaborative filtering (SVD, KNNWithMeans) us"]
+  D["Cross-validation and grid search"]
+  E["Evaluate"]
+  F["Results"]
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E --> F
+```
+
+
 ## Techniques
 
 - Popularity-based recommender

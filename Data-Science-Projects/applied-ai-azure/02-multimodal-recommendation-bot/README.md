@@ -4,6 +4,24 @@
 
 A nutrition/recommendation assistant that takes text, speech (Azure Speech-to-Text) or a food photo (Azure AI Vision). It turns the input into context for an Azure OpenAI GPT-4o deployment, which returns a personalised recommendation.
 
+## Pipeline
+
+```mermaid
+flowchart LR
+  A["Public data"]
+  B["Azure OpenAI (GPT-4o) chat completions"]
+  C["Azure Speech SDK"]
+  D["Azure AI Vision image analysis"]
+  E["Evaluate"]
+  F["Results"]
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E --> F
+```
+
+
 ## Techniques
 
 - Azure OpenAI (GPT-4o) chat completions

@@ -4,6 +4,35 @@
 
 Predicts which telecom customers are likely to leave. Two customer tables are merged and cleaned, categorical features are explored with pie charts and encoded, and an XGBoost model is trained and tuned. A second part wraps the steps in reusable functions that train several base models, pick the best one automatically and save it as a pickle file.
 
+## Pipeline
+
+```mermaid
+flowchart LR
+  A["Public data"]
+  B["pandas data merging and cleaning"]
+  C["Categorical encoding and scaling"]
+  D["XGBoost with hyperparameter tuning"]
+  E["Evaluate"]
+  F["Results"]
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E --> F
+```
+
+## Results
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="images/notebook-output-1.png" alt="Notebook output 1" width="100%"/><br/><sub>Notebook output 1</sub></td>
+    <td align="center" width="50%"><img src="images/notebook-output-2.png" alt="Notebook output 2" width="100%"/><br/><sub>Notebook output 2</sub></td>
+  </tr>
+</table>
+
+<sub>Figures saved from the executed notebook.</sub>
+
+
 ## Techniques
 
 - pandas data merging and cleaning

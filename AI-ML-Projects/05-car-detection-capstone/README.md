@@ -6,6 +6,17 @@ End-to-end capstone on fine-grained car recognition over 196 car make/model/year
 
 `images/` holds result screenshots: data exploration (1.x) and model training and detection results (2.x).
 
+## Pipeline
+
+```mermaid
+flowchart LR
+  A["Road-scene images"] --> B["Pre-process & anchor boxes"]
+  B --> C["YOLO detection"]
+  C --> D["Non-max suppression"]
+  D --> E["Evaluate"]
+  E --> F["Annotated results"]
+```
+
 ## Techniques
 
 - Bounding-box annotation handling
