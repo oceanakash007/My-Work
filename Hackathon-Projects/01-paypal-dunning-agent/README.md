@@ -2,8 +2,6 @@
 
 > Paste a messy message → get a real PayPal invoice. Then let an AI agent chase the money for you.
 
-**Live demo:** `<YOUR-RENDER-URL>` · **Video:** `<YOUR-YOUTUBE-URL>`
-
 Freelancers and micro-businesses lose hours every month writing invoices and awkwardly chasing late payments — and many simply never get paid. **Dunning Agent** is an AI accounts-receivable assistant that:
 
 1. **Turns anything into an invoice.** Paste a WhatsApp message, an email, a note — or upload a photo of a job sheet. The AI extracts the client, line items, currency and due date (resolving things like "by Friday").
@@ -11,13 +9,11 @@ Freelancers and micro-businesses lose hours every month writing invoices and awk
 3. **Tracks every invoice live.** An **AG Grid** receivables dashboard pulls status straight from PayPal (Sent, Paid, Overdue) with sorting, filtering and one-click reminders.
 4. **Chases payments for you.** Type *"Remind everyone who hasn't paid, politely"* — the agent reads your PayPal invoices, decides who to chase, writes a personalised note for each, and **actually sends PayPal reminders**. It never touches paid or cancelled invoices.
 
-## 🧑‍⚖️ For judges — test it in 2 minutes
+## 🧪 Try it in 2 minutes
 
-1. Open the live demo: `<YOUR-RENDER-URL>` (free hosting: the first load may take ~30–50 s to wake up).
+1. Run it locally (see [Run it locally](#-run-it-locally)) with your own PayPal **sandbox** credentials.
 2. Click **Example 1** → **Draft invoice with AI** → check the draft → **Confirm & send via PayPal**.
-3. Click **Open payment page** and pay with this **PayPal sandbox buyer** account (fake money):
-   - Email: `<SANDBOX-PERSONAL-EMAIL>`
-   - Password: `<SANDBOX-PERSONAL-PASSWORD>`
+3. Click **Open payment page** and pay with a PayPal sandbox buyer account (fake money).
 4. Watch the invoice turn **PAID** in the grid (auto-refresh, 15 s).
 5. Create another invoice, leave it unpaid, then click the agent chip **"Remind every client with an unpaid invoice, politely"** and watch the action log.
 
