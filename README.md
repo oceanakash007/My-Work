@@ -10,6 +10,7 @@
   <a href="#-quick-start"><b>Quick Start</b></a> ·
   <a href="#%EF%B8%8F-project-catalog"><b>Project Catalog</b></a> ·
   <a href="#%EF%B8%8F-gallery"><b>Gallery</b></a> ·
+  <a href="#-featured-projects"><b>Featured</b></a> ·
   <a href="#-how-every-project-is-built"><b>How it works</b></a> ·
   <a href="CONTRIBUTING.md"><b>Contribute</b></a>
 </p>
@@ -279,6 +280,29 @@ For every other project, its README names the public dataset. Download it into a
     <td align="center"><a href="Robotics-Projects/01-robot-localisation-kalman-filters/"><img src="Robotics-Projects/01-robot-localisation-kalman-filters/images/EKF.png" alt="EKF localisation"/></a><br/><sub><b>EKF localisation</b></sub></td>
   </tr>
 </table>
+
+---
+
+## ⭐ Featured projects
+
+The six I would open first.
+
+| Project | What it is | Stack |
+|---|---|---|
+| [**Dunning Agent**](Hackathon-Projects/01-paypal-dunning-agent/) | Turns a messy message or photo into a real PayPal invoice, then an AI agent chases late payments. | Next.js · PayPal API · LLM agent |
+| [**SkinVerdict**](Hackathon-Projects/02-youcam-skinverdict/) | Analyses a face photo and scores how well skincare products fit that skin. Five versions, v0 to v4. | Node PWA · YouCam API |
+| [**Heart-disease study reproduction**](Data-Science-Projects/machine-learning/09-heart-disease-stacking-reproduction/) | Shows a published 98.5% accuracy is leakage from duplicate records (≈0.83 on unique patients). | scikit-learn · stacking · CV |
+| [**Retail forecasting (M5)**](Data-Science-Projects/ml-pipelines/retail-forecasting-m5/) | Config-driven forecasting pipeline with leakage-aware evaluation and tests. | LightGBM · pandas |
+| [**Enterprise RAG platform**](RAG-Projects/02-enterprise-rag-platform/) | From a framework-free RAG system to GraphRAG, agentic RAG and an evaluation harness. | LangGraph · Qdrant · FastAPI |
+| [**EKF robot localisation**](Robotics-Projects/01-robot-localisation-kalman-filters/) | Extended and unscented Kalman filters on a bicycle-model robot. | MATLAB |
+
+---
+
+## 🧗 The hardest parts, and how I handled them
+
+- **Trusting a number.** A published heart-attack model reported 98.5% accuracy. Reproducing it, I found duplicated patient records leaking into the test set; on the 303 unique patients accuracy fell to about 0.83. I rebuilt the evaluation with repeated cross-validation and a significance test, so the improvement I report is one I can defend. Details: [`09-heart-disease-stacking-reproduction`](Data-Science-Projects/machine-learning/09-heart-disease-stacking-reproduction/).
+- **Reproducible without shipping data.** Most datasets are large or carry their own licences. Instead of committing them, every project uses relative `data/` paths and names its public source, and each applied-statistics study records it in a `data/MANIFEST.json` so the data downloads on first run.
+- **Keeping 195 projects safe to publish.** Notebooks had hard-coded paths and cloud keys. I moved keys to environment variables ([`.env.example`](.env.example)) and added a CI privacy guard ([`scripts/privacy_guard.py`](scripts/privacy_guard.py)) that fails the build if a secret or local path slips in.
 
 ---
 
