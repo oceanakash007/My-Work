@@ -4,6 +4,35 @@
 
 Converts hourly weather at LGA, JFK and EWR airports to SI units, computes daily and monthly mean wind speeds, finds the ten windiest days, treats an extreme outlier, and compares the three airports.
 
+## Pipeline
+
+```mermaid
+flowchart LR
+  A["Public data"]
+  B["pandas datetime handling"]
+  C["Unit conversion"]
+  D["groupby aggregation"]
+  E["Evaluate"]
+  F["Results"]
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E --> F
+```
+
+## Results
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="images/notebook-output-1.png" alt="Notebook output 1" width="100%"/><br/><sub>Notebook output 1</sub></td>
+    <td align="center" width="50%"><img src="images/notebook-output-2.png" alt="Notebook output 2" width="100%"/><br/><sub>Notebook output 2</sub></td>
+  </tr>
+</table>
+
+<sub>Figures saved from the executed notebook.</sub>
+
+
 ## Techniques
 
 - pandas datetime handling

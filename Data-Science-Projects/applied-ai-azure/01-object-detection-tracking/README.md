@@ -4,6 +4,24 @@
 
 Sends images and video frames to the Azure AI Vision object-detection API, draws the returned bounding boxes with OpenCV, and tracks simple performance metrics across frames.
 
+## Pipeline
+
+```mermaid
+flowchart LR
+  A["Public data"]
+  B["Azure AI Vision REST API"]
+  C["OpenCV drawing and video capture"]
+  D["matplotlib"]
+  E["Evaluate"]
+  F["Results"]
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E --> F
+```
+
+
 ## Techniques
 
 - Azure AI Vision REST API

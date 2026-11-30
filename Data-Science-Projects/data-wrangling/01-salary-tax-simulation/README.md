@@ -4,6 +4,24 @@
 
 Simulates weekly salaries for ten people and calculates annual income tax, weekly PAYG withholding and refunds under Australian resident tax rates. Then shows the effect of employer-paid before-tax superannuation.
 
+## Pipeline
+
+```mermaid
+flowchart LR
+  A["Public data"]
+  B["Base Python functions"]
+  C["Progressive tax brackets"]
+  D["Linear withholding formulas"]
+  E["Evaluate"]
+  F["Results"]
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E --> F
+```
+
+
 ## Techniques
 
 - Base Python functions
