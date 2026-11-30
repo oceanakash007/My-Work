@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 decision-support service for the front door of an emergency department. It assigns an Emergency Severity Index level from vital signs, chief complaint, predicted resources and high-risk features; screens the time-critical pathways; places the patient in a zone and a bed that honours isolation capability and the shift's nurse-to-patient ratios; and forecasts the wait, the risk of leaving without being seen, the probability of admission and the boarding time.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 **Clinical note.** This is a decision-support prototype running on synthetic data. It is **not a medical device**, it has no regulatory clearance, and it **never replaces a triage nurse's judgement**. Every output is an advisory input to a human decision, and a nurse may always raise acuity.
 
 | File | Purpose |

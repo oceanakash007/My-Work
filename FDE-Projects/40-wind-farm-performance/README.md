@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 engine for a 72-turbine onshore wind farm. It reads seven days of ten-minute SCADA per turbine against a met-mast reference and answers two questions: **how is every machine performing against its warranty**, and **how should the farm be curtailed over the next window**.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `wind_turbines.json`: the site and layout, the turbine model and warranted power curve, 72 turbines on feeders, the met mast, the grid connection, a market price series, noise, shadow-flicker and bat constraints, a wind forecast, the availability category and alarm catalogues, and 500 turbine-days of ten-minute SCADA with seeded conditions. |

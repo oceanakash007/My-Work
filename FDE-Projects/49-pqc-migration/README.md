@@ -6,6 +6,8 @@ post-quantum standards, 36 hardware security modules and 44 software components.
 quantum exposure, applies Mosca's inequality, prices the migration on the wire and in the
 module, and sequences the work into waves that respect the dependency graph.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `crypto_inventory.json`: the programme's policy, the algorithm catalogue with the real wire sizes from FIPS 203/204/205 and SP 800-208, 36 HSMs, 44 libraries, 400 systems with an acyclic dependency graph, and the 4,000 cryptographic assets. |

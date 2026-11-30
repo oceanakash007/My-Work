@@ -4,6 +4,8 @@ A FastAPI + Pydantic v2 service for a fictional county assessor's office. It mea
 of a 500-parcel assessment roll with a ratio study built to the **IAAO Standard on Ratio Studies**,
 and it decides taxpayer appeals on comparable sales, cost and income.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `assessment_roll.json`: the jurisdiction's assessment date, mill rate, cap and acceptance ranges; 10 market areas; 8 property classes; the sale validity codes; the exemption rules; the adjustment limits; a monthly market-trend index; and the 500 parcels with their characteristics, assessments, sales, income and cost inputs. |

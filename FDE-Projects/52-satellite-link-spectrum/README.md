@@ -7,6 +7,8 @@ how much of the year it stays closed, decides whether the neighbours oblige anyo
 checks the contact against the Radio Regulations, and then fits what is left onto the antennas
 that exist.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `constellation_ops.json` (~5.7 MB): the operator's and the regulator's policy, 7 bands with their ITU-R P.838 rain coefficients and Article 21 flux limits, 16 modcods, 520 spacecraft, 48 stations with their climate and apertures, and 5,000 contacts with geometry, losses, rain, interferers and the data each is meant to move. |

@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 irrigation scheduler built on **FAO Irrigation and Drainage Paper 56** (Allen, Pereira, Raes and Smith, 1998). For each zone it:
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 * computes Penman-Monteith reference ET from station weather;
 * applies a crop-coefficient curve;
 * runs the daily root-zone water balance;

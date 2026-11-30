@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 replenishment engine for grocery and convenience retail. For every store x SKU position it forecasts demand, computes safety stock and the reorder point from both demand and supplier lead-time variability, estimates the probability and cost of a stockout, and produces case-pack-rounded replenishment orders that respect shelf space, supplier minimums, perishable shelf life and a spend budget.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `store_inventory_positions.json`: 8 suppliers and 500 store x SKU positions (23 products across 22 stores) with 56 days of daily sales, open POs and promotions. |

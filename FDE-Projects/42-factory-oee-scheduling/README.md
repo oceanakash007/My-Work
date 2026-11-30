@@ -5,6 +5,8 @@ shift-level machine events and reports **Overall Equipment Effectiveness** and t
 per line and shift; it then sequences the order book against a **sequence-dependent changeover
 matrix**, respecting allergen, colour, tooling, operator and material rules.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `production_orders.json`: a fictional plant (3 work centres, 6 lines, 24 products, 24 dies, 36 operators, 11 material grades), a full from-product/to-product changeover matrix, 14 days of shift events, 252 shift plans and the 500 production orders that form the record set. |

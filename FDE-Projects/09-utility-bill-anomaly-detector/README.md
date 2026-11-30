@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 microservice for smart electricity, water and gas meters. It prices consumption under real-world tariff structures, projects the end-of-cycle bill against the household's budget, spots usage anomalies against a weather-normalised model, and catches continuous-flow leaks from overnight hourly data.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `household_utility_meters.json`: 500 meters, each with 45 days of daily readings, 48 hours of hourly readings and a ground-truth label (standard library only). |

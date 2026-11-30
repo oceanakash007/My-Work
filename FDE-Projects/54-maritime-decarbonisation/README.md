@@ -4,6 +4,8 @@ A FastAPI + Pydantic v2 service over a reporting year of fleet operations: **5,0
 320 ships of 10 types, burning 14 marine fuels between 44 ports. It answers the three questions a
 shipowner now has to answer at once — and shows why they do not agree with each other.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `fleet_compliance.json` (~5 MB): the three regimes' constants for the year, 10 ship types with their reference lines and rating boundaries, 14 fuels with their calorific value and emission factors, 44 ports, 320 ships with machinery, prior ratings, banked surplus and allowances held, and the year's 5,000 voyages with fuel burnt at sea and alongside. |

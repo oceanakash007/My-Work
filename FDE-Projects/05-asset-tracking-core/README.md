@@ -2,6 +2,8 @@
 
 A mobile-first custody service for expensive field equipment: survey instruments, cinema cameras, workstations, drones, and test and measurement gear. A worker scans an asset's QR or Data Matrix label with the company app. The service validates the label, the GPS fix and the worker's credentials, applies the custody state machine with geofence checks, enforces anomaly policy (unreturned assets, overdue returns, maintenance holds), and resolves conflicts from offline scans.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `enterprise_asset_ledger.json`: 500 assets plus registries of workers, job sites and depots. |

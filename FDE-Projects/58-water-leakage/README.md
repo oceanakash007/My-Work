@@ -6,6 +6,8 @@ window, the day's pressure, the day's billed and unbilled consumption and the er
 in between, together with the zones themselves and the 740-odd leakage-reduction
 schemes available in them.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `water_leakage.json` (~6.8 MB): the IWA water balance structure, the leakage index bands, the pressure-leakage exponents, the meter accuracy classes, the pipe materials, the diurnal pressure shapes, 250 invented zones with their assets, the schemes available in each, and the 6,500 zone-days. |

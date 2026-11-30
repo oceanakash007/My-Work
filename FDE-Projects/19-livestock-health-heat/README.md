@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 service for a dairy herd fitted with sensors:
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 * activity collars;
 * rumination sensors;
 * reticulorumen temperature boluses;

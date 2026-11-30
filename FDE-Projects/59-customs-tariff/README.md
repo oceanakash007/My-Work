@@ -7,6 +7,8 @@ preferential agreements with their own product-specific rules of origin, twelve
 tariff-rate quotas run first come first served, three definitive anti-dumping
 measures and a steel safeguard.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `customs_declarations.json` (~7.8 MB): the tariff lines with their duty types and units, the excise and VAT treatments, the countries and currencies, the agreements with their accepted proofs, the product-specific origin rules, the preferential rates, the quotas, the trade defence measures, 380 invented importers, 320 invented suppliers, and the 6,500 declarations. |

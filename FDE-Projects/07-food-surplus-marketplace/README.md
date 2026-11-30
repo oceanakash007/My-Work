@@ -2,6 +2,8 @@
 
 A hyper-local B2B2C marketplace backend. Bakeries, restaurants, grocers, cafes and caterers post surplus food that is close to expiry. Nearby consumers buy it at dynamic, time-decaying discounts, and verified non-profits collect it free using signed driver authorisations. The service guarantees no overselling under concurrent claims, enforces food-safety pickup windows, and schedules reminders plus a no-show release so food is collected before it spoils.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `food_surplus_marketplace.json`: 500 listings across Bengaluru (INR), London (GBP) and Toronto (CAD), plus vendor and charity registries. |

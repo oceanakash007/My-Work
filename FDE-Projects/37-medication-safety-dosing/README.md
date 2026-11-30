@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 prescribing-safety engine for inpatient pharmacy. It screens a new order against the patient it is written for — renal function, dose, interactions, allergies and the burdens that only appear when a regimen is read as a whole — and produces the pharmacist's alert worklist for the whole ward.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 > **A prototype on synthetic data, not a medical device.** It does not replace a pharmacist's or prescriber's judgement, and the formulary, interaction pairs and thresholds here are invented for testing.
 
 | File | Purpose |

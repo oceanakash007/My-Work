@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 perioperative scheduling engine. It takes a surgical waiting list, a block schedule and the hospital's perioperative resources, and produces a room-by-room day or week schedule that respects every hard constraint a real OR board respects: room capability, block ownership, surgeon and anaesthesia availability, instrument-tray sterilisation turnaround, wound-class sequencing, post-anaesthesia care unit bays hour by hour, intensive-care beds, staffed hours, and a reserve held back for emergent cases.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 > A prototype on synthetic data. Scheduling decisions belong to the perioperative committee and the attending surgeons; this service proposes a board, it does not approve one.
 
 | File | Purpose |

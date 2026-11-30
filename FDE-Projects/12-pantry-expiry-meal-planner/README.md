@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 microservice that cuts household food waste. It works out the *real* expiry of every item in the kitchen, tells you what to do about food that is about to go off, and builds a meal plan that uses the soonest-expiring food first.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `household_pantry_inventory.json`: a 45-ingredient catalog, 40 recipes, and 500 pantry lots across 60 households. |

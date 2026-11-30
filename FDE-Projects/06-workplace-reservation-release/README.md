@@ -2,6 +2,8 @@
 
 People book meeting rooms and then don't show up. This service stops those "ghost" bookings from blocking space. Every reservation for a room, focus pod, hot desk or piece of shared equipment has to be claimed in person: an NFC tap, a floor-level Wi-Fi fingerprint, or BLE iBeacon proximity. If nobody claims it within **5 minutes** of the start time, an automated cancellation loop releases it, marks the resource available, records reclaim analytics, and queues a calendar sync so free/busy in Outlook or Google matches reality.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `corporate_resource_bookings.json`: 4 buildings, 270 resources and 500 non-overlapping bookings. |

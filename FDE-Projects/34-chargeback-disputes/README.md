@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 decision engine for a card-accepting merchant's open chargeback inventory. It answers the two questions a disputes team asks about every case: **when must this be answered**, and **is it worth answering**. For each dispute it computes the binding deadline on the banking calendar, works out whether the issuer already owns the loss, verifies every exhibit against the transaction record, estimates the win probability from a transparent model, and recommends the action with the lowest expected loss among the filings the stage allows.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `disputes_ledger.json`: the merchant's processing profile, the four networks with their windows and fees, 54 reason codes with per-code evidence matrices, the monitoring-programme thresholds, FX rates, and 500 disputes with full authorisation, order, fulfilment, refund and evidence records. |

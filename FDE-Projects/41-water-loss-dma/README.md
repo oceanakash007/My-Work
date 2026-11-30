@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 engine for district metered area (DMA) water balance, leakage analysis and active leakage control planning. It reconciles each district against the IWA/AWWA M36 standard water balance, estimates leakage bottom-up from minimum night flow, detects bursts and other anomalies in the logger series, and schedules the next round of survey, pressure-management and repair work against a budget and real crews.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `water_network.json`: the utility and its economics, 24 districts with connection and mains data, a 207-row meter register, 17 pressure-reducing valves, known leaks, 8 crews, the intervention catalogue, last year's water balance, and 500 district-days of 15-minute inlet, outlet and pressure logging with seeded anomalies. |

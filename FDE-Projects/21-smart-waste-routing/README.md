@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 service that replaces fixed weekly collection rounds with **demand-driven routes**. It forecasts each bin's fill from its ultrasonic sensor history and decides which bins must be emptied. It then builds truck routes that respect body volume, payload, shift hours, disposal trips and access windows, and compares the result with the legacy fixed schedule.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `smart_bins.json`: a fictional city (7 districts, 2 depots, landfill, MRF and compost facility), 14 stream-dedicated trucks, and 500 bins (240 L to 3,000 L) with 14 days of 2-hourly fill readings. About 13 % of sensors carry injected faults, and the true fill rate is recorded for each bin. |

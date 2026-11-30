@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 service that turns a dense network of low-cost PM sensors, anchored by a few regulatory reference monitors, into:
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 * **Air Quality Index** conditions, using the official EPA breakpoints and NowCast;
 * **population exposure** by neighbourhood, including children and older adults;
 * **targeted health alerts** for schools, hospitals, senior centres, sports fields and individual subscribers, based on current readings and a 6-hour forecast.

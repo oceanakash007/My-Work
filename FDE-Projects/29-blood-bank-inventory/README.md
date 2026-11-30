@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 transfusion-service engine over an inventory of red cells, apheresis platelets, plasma and cryoprecipitate. It recomputes every unit's dating from its own collection, irradiation, thaw and wash times, selects units that are compatible in the right direction for the component, honours antibody history and special requirements, offers electronic crossmatch only when the standards allow it, and reserves units under a lock so two patients can never be given the same bag.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 > **This is a prototype on synthetic data. It is not a licensed blood establishment computer software system.** A real deployment needs FDA clearance, full validation, and the transfusion service's own medical director sign-off.
 
 | File | Purpose |

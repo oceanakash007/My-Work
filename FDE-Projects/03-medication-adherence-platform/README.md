@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 gateway. Edge devices (smart pillboxes with a camera, or a phone app) send on-device pill recognition results to it. The gateway checks them against the prescribed regimen, records adherence in a tamper-evident log, and routes escalating alerts to caregivers when a dose is wrong or missed.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 > **Clinical safety notice.** This is reference software running on synthetic data. It is **not** a cleared medical device. Before any clinical use you would need regulatory classification (FDA SaMD / EU MDR Rule 11), clinical validation of the recognition model, an ISO 14971 hazard analysis, IEC 62304 lifecycle controls, and sign-off from a clinical safety officer. Pill appearances in the dataset are fictional and must never be used to identify a real medication.
 
 | File | Purpose |

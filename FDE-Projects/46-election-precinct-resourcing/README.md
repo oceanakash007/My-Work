@@ -4,6 +4,8 @@ A FastAPI + Pydantic v2 service for a fictional county election office. It model
 each of 500 polling places half-hour by half-hour, and it allocates the warehouse's spare machines,
 poll books, scanners and standby workers to the precincts where they remove the most waiting.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `polling_places.json`: the election and its arrival profile, 6 jurisdictions, 24 ballot styles, 8 equipment models, the warehouse inventory, 3,600 poll workers, and the 500 precincts with their registration, turnout, equipment, staffing, accessibility, language requirement and ballot order. |

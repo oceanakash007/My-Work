@@ -5,6 +5,8 @@ datasets by 48 analysts through 16 mechanisms, with 36 federated training jobs b
 does the Rényi accounting, checks the calibration and the sensitivity, looks at the cells a
 release would actually publish, and watches the budget compose rather than add.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `privacy_ledger.json` (~15 MB): the privacy policy, 16 mechanisms, 220 datasets with their subject counts and budgets, 48 analysts, 36 federated jobs, and 4,500 releases with their mechanisms, noise scales, cohorts and the equivalence classes they would publish. |

@@ -9,6 +9,19 @@ Freelancers and micro-businesses lose hours every month writing invoices and awk
 3. **Tracks every invoice live.** An **AG Grid** receivables dashboard pulls status straight from PayPal (Sent, Paid, Overdue) with sorting, filtering and one-click reminders.
 4. **Chases payments for you.** Type *"Remind everyone who hasn't paid, politely"* — the agent reads your PayPal invoices, decides who to chase, writes a personalised note for each, and **actually sends PayPal reminders**. It never touches paid or cancelled invoices.
 
+## 🖼️ Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="Screenshots/1.png" alt="Receivables dashboard" width="420"/><br/><sub>Receivables dashboard, live from PayPal</sub></td>
+    <td align="center"><img src="Screenshots/2.png" alt="AI drafts an invoice from a pasted message" width="420"/><br/><sub>AI drafts an invoice from a pasted message</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="Screenshots/5.png" alt="Collections agent action log" width="420"/><br/><sub>Collections agent chasing late payers</sub></td>
+    <td align="center"><img src="Screenshots/6.png" alt="PayPal sandbox invoice page" width="420"/><br/><sub>The real PayPal sandbox invoice the client receives</sub></td>
+  </tr>
+</table>
+
 ## 🧪 Try it in 2 minutes
 
 1. Run it locally (see [Run it locally](#-run-it-locally)) with your own PayPal **sandbox** credentials.

@@ -12,6 +12,19 @@ Built for the YouCam (Perfect Corp) hackathon. The project went through five ite
 | [`v3/`](v3/) | Ingredient scanner and expanded ingredient knowledge base |
 | [`v4/`](v4/) **(final)** | OCR and barcode scanning, sync, shareable results, embeddable shop widget demo, calibration notes, rule export script |
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="images/scan.png" alt="Scan screen" width="250"/><br/><sub>Scan</sub></td>
+    <td align="center"><img src="images/report.png" alt="Skin report with score and concerns" width="250"/><br/><sub>Skin report</sub></td>
+    <td align="center"><img src="images/verdict.png" alt="Should I buy this? ingredient check" width="250"/><br/><sub>Should I buy this?</sub></td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center"><img src="images/shop-demo.png" alt="Retailer widget demo store" width="700"/><br/><sub>Retailer widget in a demo store. Screens captured from v4 in sample mode (sample data, not a real photo).</sub></td>
+  </tr>
+</table>
+
 ## Run (final version)
 
 ```bash

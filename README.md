@@ -279,6 +279,16 @@ For every other project, its README names the public dataset. Download it into a
     <td align="center"><a href="Data-Science-Projects/machine-learning/08-sydney-housing-price-app/"><img src="Data-Science-Projects/machine-learning/08-sydney-housing-price-app/images/fig5_predictions.png" alt="Housing predictions"/></a><br/><sub><b>Housing price model</b></sub></td>
     <td align="center"><a href="Robotics-Projects/01-robot-localisation-kalman-filters/"><img src="Robotics-Projects/01-robot-localisation-kalman-filters/images/EKF.png" alt="EKF localisation"/></a><br/><sub><b>EKF localisation</b></sub></td>
   </tr>
+  <tr>
+    <td align="center"><a href="Hackathon-Projects/01-paypal-dunning-agent/"><img src="Hackathon-Projects/01-paypal-dunning-agent/Screenshots/1.png" alt="Dunning Agent dashboard"/></a><br/><sub><b>Dunning Agent (hackathon)</b></sub></td>
+    <td align="center"><a href="Hackathon-Projects/02-youcam-skinverdict/"><img src="Hackathon-Projects/02-youcam-skinverdict/images/report.png" alt="SkinVerdict report" height="220"/></a><br/><sub><b>SkinVerdict (hackathon)</b></sub></td>
+    <td align="center"><a href="RAG-Projects/10-document-analysis/"><img src="RAG-Projects/10-document-analysis/examples/liability-cap-highlighted.png" alt="Clause highlighted in a contract" height="220"/></a><br/><sub><b>Document analysis (RAG)</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="FDE-Projects/10-subscription-leak-tracker/"><img src="FDE-Projects/10-subscription-leak-tracker/images/live-api-response.png" alt="Subscription tracker API response"/></a><br/><sub><b>Subscription tracker API (FDE)</b></sub></td>
+    <td align="center"><a href="FDE-Projects/30-airline-reaccommodation/"><img src="FDE-Projects/30-airline-reaccommodation/images/live-api-response.png" alt="Airline re-accommodation API response"/></a><br/><sub><b>Airline re-accommodation API (FDE)</b></sub></td>
+    <td align="center"><a href="RAG-Projects/08-multimodal-rag/"><img src="RAG-Projects/08-multimodal-rag/docs/examples/figure-2-levelised-cost.png" alt="Chart retrieved by multimodal RAG"/></a><br/><sub><b>Multimodal RAG: chart retrieval</b></sub></td>
+  </tr>
 </table>
 
 ---

@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 day-ahead **peer-to-peer energy market** for a solar community behind one distribution transformer. The service:
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 * forecasts every site's PV and load for the trading day;
 * runs home batteries for self-consumption;
 * applies dynamic export limits on each feeder and the transformer;
