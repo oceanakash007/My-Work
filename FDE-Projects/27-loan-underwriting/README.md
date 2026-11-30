@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 underwriting and pricing engine for a four-program consumer lending shop: 30-year and 15-year first-lien fixed-rate mortgages, an auto loan secured by the vehicle, and an unsecured personal installment loan. It develops qualifying income the way agency selling guides do, measures capacity and collateral, applies the ability-to-repay and qualified-mortgage tests, prices the loan, and returns a decision with specific reason codes and a counteroffer.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `loan_applications.json`: 500 applications across the four programs with borrowers, income components, liabilities, collateral, credit attributes, fee sheets, pricing tables and program policy, plus seeded decision ground truth and nine classes of seeded data defects. |

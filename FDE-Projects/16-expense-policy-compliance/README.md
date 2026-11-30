@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 rule engine that audits employee expense reports against a travel and expense (T&E) policy before reimbursement. It catches the problems a finance team actually chases (over-cap hotels, per-diem overruns, missing receipts, bars and casinos, duplicate and shared-meal double claims, split charges, threshold hugging, self-approval) and turns each report into a decision with exact reimbursable, disallowed and held amounts.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `expense_reports.json`: the policy (18 cities with lodging caps and M&IE rates), FX rates, 120 fictional employees and 500 expense reports (about 4,000 lines). About 35 % of reports carry seeded violations as ground truth. |

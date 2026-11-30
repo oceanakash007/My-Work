@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 gross-to-net payroll engine for a multi-state employer. It prices each workweek under the FLSA, withholds federal income tax with the Publication 15-T percentage method and the post-2020 Form W-4, applies FICA against the year-to-date wage bases, sources wages to work states by hours worked with reciprocity and resident-state credits, enforces the IRC 402(g), HSA and dependent-care limits, applies garnishments in statutory priority against the Consumer Credit Protection Act disposable-earnings limits, and returns a pay stub in which every intermediate figure is shown. Every monetary value is a `Decimal` rounded half-up to the cent, and every stub reconciles exactly.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `payroll_employees.json`: the `tax_tables` reference section, four pay groups, and 500 employees with W-4 data, deductions, garnishments, year-to-date accumulators and a timecard. |

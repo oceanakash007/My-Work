@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 prescreening engine for clinical research recruitment. It evaluates de-identified patient charts against structured trial eligibility criteria one criterion at a time, returns MET / NOT_MET / UNKNOWN with a plain-language reason for each, ranks the surviving patient-trial pairs by how well they fit and how far the patient would have to travel, and issues prescreen referrals that reserve a screening slot at a specific site. It is decision support for research staff: nothing here is an enrolment decision, and every match must be confirmed by the site investigator at a consented screening visit.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `trial_prescreen.json`: 40 residence areas, 30 fictional trials (20 oncology, 10 cardiometabolic) with 7-16 structured criteria and 2-4 sites each, and 500 de-identified synthetic patients with diagnoses, stage, ECOG, dated labs, biomarkers and therapy lines. |

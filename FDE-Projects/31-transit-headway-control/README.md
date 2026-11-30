@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 real-time control engine for frequent bus service. From one AVL snapshot it predicts every downstream stop arrival with a confidence interval, measures schedule adherence and headway regularity, detects bunching and gapping, prices the passenger cost of irregular headways as excess waiting time, and recommends the holding, expressing, short-turning and gap-bus actions a dispatcher can authorise without stranding riders.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `bus_network.json`: Lakeport Regional Transit (fictional) with 20 frequent routes, 40 directional patterns, 1,670 stops carrying per-band segment run-time history, 508 GTFS-like trips, 10 standby buses, and 500 in-service vehicle-trip records with their recent stop-arrival events. |

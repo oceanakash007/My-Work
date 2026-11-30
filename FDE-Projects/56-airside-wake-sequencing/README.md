@@ -6,6 +6,8 @@ types, against the RECAT-EU wake turbulence scheme, the radar minima, the runway
 occupancy each category costs, the A-CDM milestones, and the 826 stands the aircraft
 then have to fit on.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `airside_operations.json` (~6 MB): the RECAT-EU scheme with both separation matrices, 38 real aircraft types, 6 real airports with their real runway designators, lengths and modes, 826 invented stands, 60 invented carriers, and the 6,500 movements. |

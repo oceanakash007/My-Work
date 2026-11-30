@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 engine that values every open tax lot in a household's brokerage accounts, decides which unrealised losses may **legally** be harvested, and builds a trade plan to a loss target without tripping the wash-sale rule. It scans both spouses and every account — taxable and tax-deferred — because IRC section 1091 is not account-scoped, and it publishes the repurchase blackout the plan creates.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 > Illustrative synthetic data and illustrative rates. **This service is not tax advice**; a plan it produces is an input for a tax adviser, not a filing position.
 
 | File | Purpose |

@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 service that reviews temperature data-logger records from pharmaceutical shipments and proposes a disposition in line with Good Distribution Practice (EU GDP Guidelines 2013/C 343/01, WHO TRS 961 Annex 9) and USP <1079> / <1079.2>. It covers:
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 * **data integrity** checks on the logger record;
 * **excursion detection** with leg-level root cause;
 * **mean kinetic temperature (MKT)**;

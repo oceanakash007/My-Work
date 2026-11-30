@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 service for mixed commercial fleets: Class 8 tractors, Class 6 box trucks, cargo vans, refuse trucks and transit buses. It turns daily telematics, brake and tyre inspections, service history and J1939 fault codes into component-level failure risk, then schedules bundled work orders into depot bays. Out-of-service units are pulled immediately, and the rest are booked around parts lead times and route commitments.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `fleet_telematics.json`: 5 depots (bays, bookings, parts stock), a component catalog, the maintenance policy and 500 vehicles with valid-check-digit VINs, 30 days of telematics, inspections, service records and fault codes. |

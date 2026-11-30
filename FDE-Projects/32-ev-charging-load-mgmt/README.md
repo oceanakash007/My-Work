@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 smart-charging controller for a workplace car park and a fleet depot that share one utility service. It models each vehicle's charging curve and the energy needed to reach its target state of charge, respects the three nested hard limits that actually exist in a car park (connector, panel/feeder, utility service), fills the cheapest 15-minute slots first without raising the billing period's demand peak, meets every departure deadline it can and says plainly which ones it cannot, and emits OCPP 1.6 `SetChargingProfile` payloads.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `ev_charging_site.json`: one site (service rating, 5 distribution circuits, 96-slot base-load and solar profiles, TOU tariff, demand charge), 46 chargers, 190 vehicles and 500 charging sessions. |

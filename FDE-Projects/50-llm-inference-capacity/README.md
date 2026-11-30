@@ -6,6 +6,8 @@ architectures — half a billion to 671 billion parameters, dense and mixture-of
 and 24-hour traffic profile. It sizes the key-value cache, times a decode step against the
 roofline, prices a million tokens, and rightsizes the fleet against a budget.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `inference_fleet.json` (~17 MB): the serving policy, 28 model architectures with parameter counts computed from their shapes, 12 accelerator SKUs, the numeric formats, four service classes, and 3,000 deployments each with a day of hourly traffic. |

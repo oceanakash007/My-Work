@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 engine for an airline's irregular-operations (IRROPS) day. It applies the day's cancellations and delays to the schedule, finds the bookings whose itinerary is actually broken, ranks the affected passengers, searches the remaining network for re-protection inside real seat inventory and minimum connecting times, and prices each option: EU Regulation 261/2004 compensation, care and downgrade reimbursement, US DOT refund eligibility and 14 CFR part 250 denied-boarding exposure.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `irrops_day.json`: 18 airports, ~324 flights over two operating days, ~34 disruptions, the compensation rule tables, and 500 PNRs (~1 060 passengers) with seeded ground truth. |

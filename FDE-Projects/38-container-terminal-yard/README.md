@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 service for the landside half of a container terminal. It audits every box in the stacking yard against the rules that actually govern a slot — gantry reach and stacking height, weight sequence, ground bearing, reefer plugs, IMDG segregation, the out-of-gauge pad, customs inspection access — prices the rehandles that each slot will cost when the box has to come out again, tracks dwell and demurrage, and sequences a vessel's ship-to-shore cranes bay by bay.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `yard_inventory.json`: a fictional 14-block terminal with RTG and RMG blocks, reefer plug rows, a dangerous-goods stack and an out-of-gauge pad; 3 berths with 7 ship-to-shore cranes; 4 vessel calls with bay-by-bay stowage, 510 inbound units and load lists; straddle carriers, terminal tractors and reach stackers; the IMDG 7.2.4 segregation table; the demurrage tariff; and 500 containers with valid ISO 6346 check digits. |

@@ -5,6 +5,8 @@ Great Britain-style electricity market: **6,500 bid-offer acceptances** issued t
 balancing mechanism units owned by 40 parties across 336 half-hour settlement periods,
 together with every party's metered and contracted position in each of them.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `imbalance_settlement.json` (~7.5 MB): the plant technologies and their dynamic characteristics, the fourteen grid supply point groups, the interconnectors and their capacities, 40 invented parties, 280 invented units, 336 settlement periods with their demand and available capacity, 13,440 party positions, and the 6,500 acceptances. |

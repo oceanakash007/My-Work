@@ -2,6 +2,8 @@
 
 An accounts-payable control service built on FastAPI + Pydantic v2. Every supplier invoice is matched against its **purchase order** (what was ordered, and at what price) and its **goods receipt** (what actually arrived). The invoice is then screened for the patterns behind most AP losses, given a risk score, and routed to a payment decision.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `ap_invoice_ledger.json`: vendor master, purchase orders, goods receipts and 500 invoices, with labelled fraud and error scenarios. |

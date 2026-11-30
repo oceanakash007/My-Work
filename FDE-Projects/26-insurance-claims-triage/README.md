@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 first-notice-of-loss (FNOL) triage engine for personal auto and HO-3 homeowners business. For every claim it verifies coverage against the policy as it stood on the loss date, develops the initial estimate into an ultimate severity, computes the payable indemnity net of coinsurance, the per-occurrence deductible and every applicable limit, sets indemnity and expense reserves, scores an explainable table of fraud red flags against an SIU referral threshold, estimates subrogation recovery, and routes the claim to straight-through payment, an adjuster with the right licence and capacity, SIU, or a human-reviewed coverage denial.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `pc_claims.json`: 449 policies, 31 adjusters, 5 catastrophe events, per-state fair-claims rules and 500 FNOL records across 10 states, with labelled fraud, severity and coverage-issue ground truth. |

@@ -5,6 +5,8 @@ reviews a queue of 500 permit applications against the zoning ordinance and the 
 code, returns a finding for every standard that is not met, prices the permit, tracks the statutory
 review clock, and records the decision.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `permit_applications.json`: the jurisdiction's ordinance parameters, 8 zoning districts with their bulk and use tables, 4 overlay districts, 21 use classes, the parking and egress standards, the fee schedule, the document catalogue, and the 500 permit applications. |

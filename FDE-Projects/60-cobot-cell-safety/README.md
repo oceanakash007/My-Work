@@ -7,6 +7,8 @@ current production**, each assessed against the biomechanical limits of the
 the cell's sensing can actually hold, and the performance level the safety
 function behind it actually achieves.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `cobot_cell_safety.json` (~8.4 MB): the 29-row biomechanical limit table, 26 published robot specifications, the four collaborative operations, the five performance levels with their failure-rate bands, the five designated architectures, the 16-row simplified method, the 8-row risk graph, the lifetime and coverage bands, the five detection resolutions, 120 invented cells and the 6,500 motion segments. |

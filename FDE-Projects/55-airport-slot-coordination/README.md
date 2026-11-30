@@ -5,6 +5,8 @@ A FastAPI + Pydantic v2 service over one season's slot filing at 24 Level 3 coor
 against declared capacities expressed as rolling limits on arrivals, departures, total movements,
 terminal passengers and stands.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `slot_coordination.json` (~7.7 MB): the season's coordination framework, 24 real airports with their reference codes and coordination parameters, 32 real ICAO aircraft types, 90 invented carriers, 3,200 historic series from the equivalent season with the slots allocated and operated, and the 7,000 requests. |

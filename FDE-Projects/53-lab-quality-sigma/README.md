@@ -8,6 +8,8 @@ how good each method is, whether the control rules in use would catch an error t
 how many patients would be reported wrongly before they did, and what the result's uncertainty
 actually is.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `lab_quality.json` (~15 MB): the quality policy, 36 measurands with their biological variation and allowable error, 5 analyser platforms, 10 laboratories, 300 analysers, the Westgard rule catalogue decomposed into its component rules, 3,600 procedures with thirty runs of control at two or three levels, and 720 paired method comparisons. |

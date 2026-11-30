@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 dispatch engine for field-service operations covering HVAC, elevators, POS terminals, fibre and standby generators. It ranks open tickets by SLA urgency, and for each ticket it finds the technician who can legally and practically do the job at the lowest total cost, without breaking shifts, certifications or the customer's access window.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `field_service_tickets.json`: 60 technicians, a parts catalog and 500 tickets around Greater Chicago. |

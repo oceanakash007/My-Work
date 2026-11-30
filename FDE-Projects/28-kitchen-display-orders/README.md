@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 kitchen display system (KDS) and expediting engine for a single-kitchen, multi-channel restaurant: dine-in courses, pickup quotes and third-party delivery hand-offs all fed from one make line. It learns cook times from the kitchen's own prep history, books every item into a real station slot, starts the items of a course on a stagger so they land together, keeps allergen work off shared equipment, and tells each station what to start next.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `kitchen_orders.json`: the restaurant and its stations with per-period staffing, the menu with recipes, allergens and hold limits, modifiers, ingredient stock, about 4,400 prep-time observations, and 500 tickets across dine-in, pickup, delivery and drive-thru with seeded allergy conflicts and late courses. |

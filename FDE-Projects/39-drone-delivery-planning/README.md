@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 flight-planning engine for a small unmanned aircraft parcel network: six launch sites, a mixed multirotor and hybrid VTOL fleet, a modelled airspace with no-fly polygons and temporary flight restrictions, an hourly weather tape, and 500 delivery missions. It answers whether each mission can be flown today, and builds the day's flights with real routing, wind and energy arithmetic.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `drone_missions.json`: the service area, 6 depots with pads and battery benches, 16 aircraft, the airspace (no-fly, temporary restrictions, controlled grids, noise zones, obstacles), 28 alternate landing sites, 24 hours of weather and 500 missions with seeded blocking scenarios. |

@@ -2,6 +2,8 @@
 
 A FastAPI + Pydantic v2 microservice that turns raw bank and card transactions into a clean subscription inventory. It flags the ways recurring charges leak money: unrequested new charges, silent price hikes, free trials that converted to paid, paid-but-unused services, duplicate services, upcoming annual renewals and charges made after a cancellation.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `subscription_ledger.json`: a fictional merchant catalog plus 500 subscriptions for about 140 users, each with full charge history and noisy card descriptors. |

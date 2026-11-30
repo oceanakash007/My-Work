@@ -5,6 +5,8 @@ multinational with twelve sites in eight countries. It computes a line-level Sco
 inventory with dual Scope 2 reporting, runs eleven data-quality rules over every line, and
 evaluates a decarbonisation plan against the target pathway with a marginal abatement cost curve.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 > Every emission factor in the bundled dataset is illustrative. Replace the whole factor set with
 > the published factors for your reporting year before any figure leaves the building.
 

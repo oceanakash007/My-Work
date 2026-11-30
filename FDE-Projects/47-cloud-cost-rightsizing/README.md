@@ -4,6 +4,8 @@ A FastAPI + Pydantic v2 FinOps service over a vendor-neutral, multi-account clou
 resources across 9 accounts and 6 regions, with 30 days of daily cost and utilisation telemetry.
 It classifies waste, detects cost anomalies, and sequences a rightsizing and commitment plan.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `cloud_resources.json`: the billing period and its FOCUS columns, 9 accounts, the service catalogue, 6 regions, 7 instance families with their sizes, the storage types, the commitment terms, the commitments already bought, the tag policy, and the 500 resources with a 30-day daily series each. |

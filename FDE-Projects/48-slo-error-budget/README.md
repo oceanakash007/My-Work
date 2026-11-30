@@ -6,6 +6,8 @@ It computes error budgets, evaluates the SRE Workbook's multiwindow multi-burn-r
 conditions, says which objectives are not achievable at all given what they depend on, and
 assembles the escalation for an incident.
 
+<p align="center"><img src="images/live-api-response.png" alt="Live API response from the running service" width="85%"/><br/><sub>A real response from this service, running on its generated sample data.</sub></p>
+
 | File | Purpose |
 |---|---|
 | `dataset_generator.py` | Builds `service_slos.json`: the window conventions, the burn-rate alert policy, the error-budget policy and its consequences, the paging rules, 12 teams, 60 services with their dependency graph, 8 journeys, 180 engineers with their shifts, the pages raised over the window, and the 500 objectives with their event counts over the window and over each of the seven alerting windows. |
