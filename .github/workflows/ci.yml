@@ -18,8 +18,8 @@ jobs:
     name: Privacy & secret guard
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Scan for secrets, emails, personal paths and denylisted terms
@@ -32,7 +32,7 @@ jobs:
     name: Ruff (Python + notebooks)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/ruff-action@v3
         with:
           # Root rules only (real bugs). Sub-projects keep their own stricter configs for local use.
@@ -42,8 +42,8 @@ jobs:
     name: Validate notebooks & repo hygiene
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - run: pip install nbformat
